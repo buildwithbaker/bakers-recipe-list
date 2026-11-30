@@ -3,7 +3,7 @@
     "description": "Pinned USDA FoodData Central records for site macro estimates. One entry per food; per100g is per 100 g edible portion as listed by USDA. gPerCup / gPerEach / edibleFactor document how The Chef converted recipe amounts to grams; the site does not read them.",
     "source": "USDA FoodData Central API, pulled 2026-11-14 by The Chef",
     "preference": "Foundation, then SR Legacy; Branded only where the ingredient is itself a branded product with no generic record (gochujang, mirin, seasoned rice vinegar, chili crisp, chipotles in adobo, French-fried onions).",
-    "count": 211
+    "count": 216
   },
   "foods": {
     "allspice": {
@@ -2836,6 +2836,70 @@
         "fiber": 1.7
       },
       "gPerCup": 139
+    },
+    "beef-chuck-mock-tender-raw": {
+      "fdcId": 171220,
+      "description": "Beef, chuck, mock tender steak, boneless, separable lean and fat, trimmed to 0\" fat, choice, raw",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 131,
+        "protein": 21.2,
+        "fat": 5.18,
+        "carbs": 0,
+        "fiber": 0
+      }
+    },
+    "barley-pearled": {
+      "fdcId": 170284,
+      "description": "Barley, pearled, raw",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 352,
+        "protein": 9.91,
+        "fat": 1.16,
+        "carbs": 77.7,
+        "fiber": 15.6
+      },
+      "gPerCup": 200
+    },
+    "wild-rice-raw": {
+      "fdcId": 2710821,
+      "description": "Wild rice, dry, raw",
+      "dataType": "Foundation",
+      "per100g": {
+        "kcal": 369,
+        "protein": 12.8,
+        "fat": 1.7,
+        "carbs": 75.7,
+        "fiber": 4.26
+      },
+      "gPerCup": 160
+    },
+    "stock-chicken-home": {
+      "fdcId": 172884,
+      "description": "Soup, stock, chicken, home-prepared",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 36.0,
+        "protein": 2.52,
+        "fat": 1.2,
+        "carbs": 3.53,
+        "fiber": 0
+      },
+      "gPerCup": 240
+    },
+    "turkey-roasted-meat": {
+      "fdcId": 171481,
+      "description": "Turkey, whole, meat only, cooked, roasted",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 159,
+        "protein": 29.1,
+        "fat": 3.84,
+        "carbs": 0,
+        "fiber": 0
+      },
+      "gPerCup": 140
     }
   }
 }
