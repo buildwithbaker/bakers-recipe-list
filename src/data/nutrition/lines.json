@@ -6662,6 +6662,191 @@
           "exclude": "garnish, no amount given"
         }
       }
+    },
+    "beef-barley-soup": {
+      "lines": {
+        "2½ lb chuck tender roast": {
+          "food": "beef-chuck-mock-tender-raw",
+          "grams": 1077.3,
+          "note": "chuck tender (mock tender); assumes about 5% of the weight is the gristle seam pulled out after braising (estimate)"
+        },
+        "1½ tsp table salt": {
+          "food": "salt",
+          "grams": 9.1
+        },
+        "½ tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 1.1
+        },
+        "1 Tbsp canola oil": {
+          "food": "canola-oil",
+          "grams": 13.6
+        },
+        "2 medium onions, diced": {
+          "food": "onion",
+          "grams": 220.0
+        },
+        "5 garlic cloves, minced": {
+          "food": "garlic",
+          "grams": 15.0
+        },
+        "2 Tbsp tomato paste": {
+          "food": "tomato-paste",
+          "grams": 32.8
+        },
+        "½ cup dry red wine": {
+          "food": "wine-red",
+          "grams": 118.0
+        },
+        "12 cups low-sodium beef broth": {
+          "food": "broth-beef-ls",
+          "grams": 2880.0
+        },
+        "1 (14.5 oz) can diced tomatoes, with juice": {
+          "food": "tomato-canned",
+          "grams": 411.1
+        },
+        "2 Tbsp Worcestershire sauce, plus more to taste": {
+          "food": "worcestershire",
+          "grams": 34.4
+        },
+        "1 tsp dried thyme": {
+          "food": "thyme-dried",
+          "grams": 0.9
+        },
+        "2 bay leaves": {
+          "food": "bay-leaf",
+          "grams": 1.2
+        },
+        "1 cup pearled barley": {
+          "food": "barley-pearled",
+          "grams": 200
+        },
+        "1 (16 oz) bag frozen mixed vegetables": {
+          "food": "mixed-vegetables-frozen",
+          "grams": 453.6
+        },
+        "1 tsp table salt, plus more to taste": {
+          "food": "salt",
+          "grams": 6.1
+        },
+        "1 Tbsp red wine vinegar": {
+          "food": "vinegar-red-wine",
+          "grams": 14.9
+        },
+        "¼ cup chopped fresh parsley": {
+          "food": "parsley",
+          "grams": 15.0
+        }
+      }
+    },
+    "turkey-wild-rice-soup": {
+      "lines": {
+        "1 roasted turkey carcass, plus neck, wing tips and any jellied drippings": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "4 to 5 qt cold water": {
+          "exclude": "becomes the stock, counted on the turkey stock line"
+        },
+        "1 onion, quartered": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "2 carrots, cut in chunks": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "2 celery ribs, cut in chunks": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "2 bay leaves": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "4 sprigs fresh thyme": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "1 tsp whole black peppercorns": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "1 handful parsley stems": {
+          "exclude": "simmered in the stock and strained out; the stock is counted on the turkey stock line"
+        },
+        "1 cup cultivated wild rice": {
+          "food": "wild-rice-raw",
+          "grams": 160
+        },
+        "2 qt water": {
+          "exclude": "rice cooking water, drained off"
+        },
+        "1 tsp table salt": {
+          "exclude": "salt for the rice cooking water, mostly drained off"
+        },
+        "2 Tbsp butter, for the mushrooms": {
+          "food": "butter",
+          "grams": 28.4
+        },
+        "8 oz cremini mushrooms, sliced": {
+          "food": "mushroom-cremini",
+          "grams": 226.8
+        },
+        "8 Tbsp butter, for the roux": {
+          "food": "butter",
+          "grams": 113.5
+        },
+        "1 large onion, diced": {
+          "food": "onion",
+          "grams": 150,
+          "note": "large onion, about 150 g"
+        },
+        "3 carrots, diced": {
+          "food": "carrot",
+          "grams": 183.0
+        },
+        "3 celery ribs, diced": {
+          "food": "celery",
+          "grams": 120.0
+        },
+        "4 garlic cloves, minced": {
+          "food": "garlic",
+          "grams": 12.0
+        },
+        "1 tsp dried thyme": {
+          "food": "thyme-dried",
+          "grams": 0.9
+        },
+        "¾ cup all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 93.8
+        },
+        "8 cups turkey stock, warm": {
+          "food": "stock-chicken-home",
+          "grams": 1920,
+          "note": "homemade turkey carcass stock; USDA home-prepared chicken stock is the closest record"
+        },
+        "2 cups 2% milk, warm": {
+          "food": "milk-2pct",
+          "grams": 488.0
+        },
+        "3 cups chopped leftover turkey": {
+          "food": "turkey-roasted-meat",
+          "grams": 420,
+          "note": "3 cups chopped roasted meat at 140 g per cup"
+        },
+        "2 tsp table salt, plus more to taste": {
+          "food": "salt",
+          "grams": 12.2
+        },
+        "½ tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 1.1
+        },
+        "3 Tbsp cooking sherry": {
+          "food": "wine-sherry-cooking",
+          "grams": 44.2
+        },
+        "¼ cup chopped fresh parsley": {
+          "food": "parsley",
+          "grams": 15.0
+        }
+      }
     }
   }
 }

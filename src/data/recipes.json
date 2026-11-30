@@ -7496,17 +7496,328 @@
   },
   {
     "id": "beef-barley-soup",
-    "name": "Beef Barley Soup",
+    "name": "Vegetable Beef Barley Soup",
     "section": "SOUPS",
     "category": "Soups",
     "source": "Original",
-    "tags": [
-      "#beef",
-      "#soup"
+    "tags": [],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "For the beef:"
+      },
+      {
+        "type": "item",
+        "text": "2½ lb chuck tender roast"
+      },
+      {
+        "type": "item",
+        "text": "1½ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp black pepper"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp canola oil"
+      },
+      {
+        "type": "header",
+        "text": "For the soup:"
+      },
+      {
+        "type": "item",
+        "text": "2 medium onions, diced"
+      },
+      {
+        "type": "item",
+        "text": "5 garlic cloves, minced"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp tomato paste"
+      },
+      {
+        "type": "item",
+        "text": "½ cup dry red wine"
+      },
+      {
+        "type": "item",
+        "text": "12 cups low-sodium beef broth"
+      },
+      {
+        "type": "item",
+        "text": "1 (14.5 oz) can diced tomatoes, with juice"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp Worcestershire sauce, plus more to taste"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp dried thyme"
+      },
+      {
+        "type": "item",
+        "text": "2 bay leaves"
+      },
+      {
+        "type": "item",
+        "text": "1 cup pearled barley"
+      },
+      {
+        "type": "item",
+        "text": "1 (16 oz) bag frozen mixed vegetables"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt, plus more to taste"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp red wine vinegar"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup chopped fresh parsley"
+      }
     ],
-    "ingredients": [],
-    "instructions": [],
-    "is_blank": true
+    "instructions": [
+      {
+        "step": "Season the Roast",
+        "detail": "Pat the chuck tender (2½ lb) dry and season it all over with the salt (1½ tsp) and pepper (½ tsp). Leave it whole, gristle seam and all."
+      },
+      {
+        "step": "Sear",
+        "detail": "Heat the oven to 300°F. In a 7-quart or larger Dutch oven, heat the oil (1 Tbsp) over medium-high until it shimmers. Sear the roast 4 to 5 minutes per side until deep brown all over, about 15 to 20 minutes total. Set it aside.",
+        "why": "One whole piece has far less cut surface than cubes, so a lean cut like chuck tender loses less moisture over a long braise."
+      },
+      {
+        "step": "Build the Base",
+        "detail": "Lower the heat to medium. Cook the onions (2, diced) 6 to 8 minutes until golden. Add the garlic (5 cloves) and tomato paste (2 Tbsp) and cook 2 minutes, until the paste darkens. Pour in the red wine (½ cup), scrape up the fond and reduce by half, about 2 minutes.",
+        "why": "Reducing the wine first keeps the soup from tasting sharp and boozy."
+      },
+      {
+        "step": "Braise the Roast",
+        "detail": "Return the roast and its juices. Add 4 cups of the beef broth (from the 12 cups), the diced tomatoes (14.5 oz can), Worcestershire (2 Tbsp), thyme (1 tsp) and bay leaves (2). The liquid should come about halfway up the roast; add a splash more broth if it doesn't. Cover tightly and braise in the oven 2½ to 3½ hours, turning the roast once halfway, until a skewer slides in and out with no grip.",
+        "why": "Liquid halfway up keeps the browned crust from washing off; turning it once keeps the exposed top from drying out."
+      },
+      {
+        "step": "Rest and Cut",
+        "detail": "Lift the roast onto a board and rest 15 minutes. Pull out the gristle seam that runs through the middle, then cut the meat across the grain into bite-size pieces.",
+        "why": "The seam pulls out easily once braised, and a short rest lets the meat cut into pieces instead of shredding."
+      },
+      {
+        "step": "Add the Barley",
+        "detail": "Set the pot on the stovetop. Add the remaining beef broth (8 cups) and the barley (1 cup). Simmer gently, uncovered, 35 to 45 minutes, until the barley is tender.",
+        "why": "The barley's starch is what thickens the soup."
+      },
+      {
+        "step": "Finish",
+        "detail": "Return the beef. Add the frozen mixed vegetables (16 oz bag) and salt (1 tsp) and simmer 8 to 10 minutes, until the vegetables are hot and tender. Remove the bay leaves. Off the heat, stir in the red wine vinegar (1 Tbsp) and parsley (¼ cup). Taste, then add more Worcestershire and salt as needed, salt in ¼ tsp steps.",
+        "why": "Frozen vegetables go in last so they stay bright instead of turning to mush; low-sodium broth reduces as it cooks, so salt goes in at the end."
+      }
+    ],
+    "notes": [
+      "Barley keeps absorbing liquid in the fridge. Thin leftovers with broth when reheating.",
+      "For more body, bloom unflavored gelatin in a little cold water and stir it in with the broth, up to 1 tsp per cup."
+    ],
+    "is_blank": false,
+    "description": "Whole chuck tender seared and braised in beef broth with tomatoes, red wine and Worcestershire, then cut up and finished with barley and mixed vegetables.",
+    "added": "2026-11-29",
+    "prepTime": "PT35M",
+    "cookTime": "PT4H",
+    "recipeYield": "8 servings"
+  },
+  {
+    "id": "turkey-wild-rice-soup",
+    "name": "Creamy Turkey Wild Rice Soup",
+    "section": "CHEFS DRAFTS",
+    "category": "Soups",
+    "source": "Original",
+    "tags": [],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "For the stock:"
+      },
+      {
+        "type": "item",
+        "text": "1 roasted turkey carcass, plus neck, wing tips and any jellied drippings"
+      },
+      {
+        "type": "item",
+        "text": "4 to 5 qt cold water"
+      },
+      {
+        "type": "item",
+        "text": "1 onion, quartered"
+      },
+      {
+        "type": "item",
+        "text": "2 carrots, cut in chunks"
+      },
+      {
+        "type": "item",
+        "text": "2 celery ribs, cut in chunks"
+      },
+      {
+        "type": "item",
+        "text": "2 bay leaves"
+      },
+      {
+        "type": "item",
+        "text": "4 sprigs fresh thyme"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp whole black peppercorns"
+      },
+      {
+        "type": "item",
+        "text": "1 handful parsley stems"
+      },
+      {
+        "type": "header",
+        "text": "For the wild rice:"
+      },
+      {
+        "type": "item",
+        "text": "1 cup cultivated wild rice"
+      },
+      {
+        "type": "item",
+        "text": "2 qt water"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt"
+      },
+      {
+        "type": "header",
+        "text": "For the soup:"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp butter, for the mushrooms"
+      },
+      {
+        "type": "item",
+        "text": "8 oz cremini mushrooms, sliced"
+      },
+      {
+        "type": "item",
+        "text": "8 Tbsp butter, for the roux"
+      },
+      {
+        "type": "item",
+        "text": "1 large onion, diced"
+      },
+      {
+        "type": "item",
+        "text": "3 carrots, diced"
+      },
+      {
+        "type": "item",
+        "text": "3 celery ribs, diced"
+      },
+      {
+        "type": "item",
+        "text": "4 garlic cloves, minced"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp dried thyme"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup all-purpose flour"
+      },
+      {
+        "type": "item",
+        "text": "8 cups turkey stock, warm"
+      },
+      {
+        "type": "item",
+        "text": "2 cups 2% milk, warm"
+      },
+      {
+        "type": "item",
+        "text": "3 cups chopped leftover turkey"
+      },
+      {
+        "type": "item",
+        "text": "2 tsp table salt, plus more to taste"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp black pepper"
+      },
+      {
+        "type": "item",
+        "text": "3 Tbsp cooking sherry"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup chopped fresh parsley"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Start the Stock",
+        "detail": "Break the carcass into pieces that fit an 8-quart pot. Add the neck, wing tips and drippings jelly with the fat skimmed off. Cover with the cold water (4 to 5 qt, 2 inches over the bones) and bring slowly to a bare simmer, about 180 to 190°F. Skim the foam for the first 30 to 45 minutes. Do not stir.",
+        "why": "A cold start and a bare simmer keep the stock clear; a boil churns the fat into it."
+      },
+      {
+        "step": "Add the Aromatics",
+        "detail": "After 3 hours, add the onion (1, quartered), carrots (2), celery (2 ribs), bay leaves (2), thyme sprigs (4), peppercorns (1 tsp) and parsley stems (1 handful). Simmer 1 hour more.",
+        "why": "Vegetables give up their flavor in about an hour and turn sweet and cloudy after that."
+      },
+      {
+        "step": "Strain",
+        "detail": "Strain through a colander, then a fine-mesh strainer, and skim the fat. Pick any meat off the frame and add it to the chopped turkey. Measure out 8 cups and freeze the rest."
+      },
+      {
+        "step": "Cook the Wild Rice",
+        "detail": "During the stock's last hour, rinse the wild rice (1 cup) and simmer it in the water (2 qt) with the salt (1 tsp) 45 to 55 minutes, until the kernels split and are chewy-tender. Drain.",
+        "why": "Cooked in the soup, wild rice drinks the stock and its starch turns the soup gluey."
+      },
+      {
+        "step": "Brown the Mushrooms",
+        "detail": "In a 7-quart Dutch oven, melt the butter (2 Tbsp) over medium-high. Spread the mushrooms (8 oz) out, leave them 3 to 4 minutes, then stir and cook 3 minutes more until browned. Set aside."
+      },
+      {
+        "step": "Make the Roux",
+        "detail": "Lower the heat to medium and melt the butter (8 Tbsp). Cook the onion (1, diced), carrots (3, diced) and celery (3 ribs, diced) 8 to 10 minutes, until soft but not browned. Add the garlic (4 cloves) and thyme (1 tsp) for 1 minute. Sprinkle in the flour (¾ cup) and stir 4 to 5 minutes, until barely blond and toasty.",
+        "why": "A light roux thickens more than a dark one, and the cooking takes away the raw flour taste."
+      },
+      {
+        "step": "Add the Stock",
+        "detail": "Take the pot off the heat for 1 minute. Whisk in the warm stock (8 cups) in 3 additions, smoothing each before the next. Return to the heat and simmer gently 15 to 20 minutes, stirring, until the carrots are tender and the soup coats a spoon.",
+        "why": "Warm stock into a slightly cooled roux gives the starch time to spread out before it sets, so it does not lump."
+      },
+      {
+        "step": "Bring It Together",
+        "detail": "Stir in the warm milk (2 cups), turkey (3 cups), cooked wild rice, mushrooms, salt (2 tsp) and pepper (½ tsp). Heat 5 to 8 minutes just below a simmer. Do not boil.",
+        "why": "The turkey is already cooked, and a long simmer dries it into threads."
+      },
+      {
+        "step": "Finish",
+        "detail": "Off the heat, stir in the cooking sherry (3 Tbsp) and parsley (¼ cup). Taste and add salt.",
+        "why": "Cooking sherry is salted, so it goes in before the final salt check."
+      }
+    ],
+    "notes": [
+      "Use the carcass and leftover turkey within 3 to 4 days of roasting, or freeze them.",
+      "The soup thickens as it sits. Thin it with extra stock or milk.",
+      "Freeze extra stock rather than the finished soup, which can turn grainy."
+    ],
+    "is_blank": false,
+    "description": "Creamy turkey and wild rice soup built on a stock from the holiday carcass, with a blond roux, browned mushrooms and a splash of sherry.",
+    "prepTime": "PT40M",
+    "cookTime": "PT4H30M",
+    "recipeYield": "8 servings"
   },
   {
     "id": "minestrone",
