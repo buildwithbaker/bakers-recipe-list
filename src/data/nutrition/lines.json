@@ -6847,6 +6847,78 @@
           "grams": 15.0
         }
       }
+    },
+    "lemon-lime-chicken": {
+      "lines": {
+        "1 lemon": {
+          "food": "lemon-juice",
+          "grams": 36.0,
+          "note": "juice only, zest negligible: 3 Tbsp (45 g); 2 Tbsp of the combined juice goes in the marinade at 50%, the rest is the off-heat finish counted in full. Both citrus lines count 80%, folded into grams"
+        },
+        "1 lime": {
+          "food": "lime-juice",
+          "grams": 24.0,
+          "note": "juice only, zest negligible: 2 Tbsp (30 g); counted 80% as with the lemon (marinade share at 50%, finish in full), folded into grams"
+        },
+        "2 Tbsp avocado or vegetable oil": {
+          "food": "canola-oil",
+          "grams": 27.2,
+          "retain": 0.5,
+          "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "4 garlic cloves, minced": {
+          "food": "garlic",
+          "grams": 12.0,
+          "retain": 0.5,
+          "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 jalapeño, minced": {
+          "food": "jalapeno",
+          "grams": 14.0,
+          "retain": 0.5,
+          "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 tsp ground cumin": {
+          "food": "cumin",
+          "grams": 2.0,
+          "retain": 0.5,
+          "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 tsp dried oregano": {
+          "food": "oregano-dried",
+          "grams": 0.9,
+          "retain": 0.5,
+          "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1½ tsp table salt": {
+          "food": "salt",
+          "grams": 9.1,
+          "retain": 0.5,
+          "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "½ tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 1.1,
+          "retain": 0.5,
+          "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "2 lb boneless skinless chicken thighs (about 8)": {
+          "food": "chicken-thigh-raw",
+          "grams": 907.2
+        },
+        "1 Tbsp avocado or vegetable oil": {
+          "food": "canola-oil",
+          "grams": 13.6,
+          "note": "searing oil; stays with the chicken and the pan juices poured over it"
+        },
+        "2 Tbsp water": {
+          "exclude": "water, no macros"
+        },
+        "¼ cup chopped fresh cilantro": {
+          "food": "cilantro",
+          "grams": 4.0
+        }
+      }
     }
   }
 }
