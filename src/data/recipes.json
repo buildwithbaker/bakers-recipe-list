@@ -2303,16 +2303,123 @@
   {
     "id": "lemon-lime-chicken",
     "name": "Lemon Lime Chicken",
-    "section": "MEXICAN",
+    "section": "CHEFS DRAFTS",
     "category": "Mexican",
     "source": "Original",
     "tags": [
       "#chicken",
-      "#mexican"
+      "#mexican",
+      "#skillet"
     ],
-    "ingredients": [],
-    "instructions": [],
-    "is_blank": true
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Marinade"
+      },
+      {
+        "type": "item",
+        "text": "1 lemon"
+      },
+      {
+        "type": "item",
+        "text": "1 lime"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp avocado or vegetable oil"
+      },
+      {
+        "type": "item",
+        "text": "4 garlic cloves, minced"
+      },
+      {
+        "type": "item",
+        "text": "1 jalapeño, minced"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp ground cumin"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp dried oregano"
+      },
+      {
+        "type": "item",
+        "text": "1½ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp black pepper"
+      },
+      {
+        "type": "header",
+        "text": "Chicken"
+      },
+      {
+        "type": "item",
+        "text": "2 lb boneless skinless chicken thighs (about 8)"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp avocado or vegetable oil"
+      },
+      {
+        "type": "header",
+        "text": "To Finish"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp water"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup chopped fresh cilantro"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Make the Marinade",
+        "detail": "Finely grate the zest of the lemon (1) and lime (1), then juice both into a small cup (about 5 Tbsp juice). In a large bowl or zip-top bag, combine the zest, 2 Tbsp of the juice, the oil (2 Tbsp), garlic (4 cloves), jalapeño (1), cumin (1 tsp), oregano (1 tsp), table salt (1½ tsp) and black pepper (½ tsp). Cover the remaining juice (about 3 Tbsp) and refrigerate it for the finish.",
+        "why": "The zest holds most of the citrus aroma and survives the pan; the juice's brightness cooks off, so most of it waits for the end."
+      },
+      {
+        "step": "Marinate",
+        "detail": "Add the chicken thighs (2 lb), turn to coat, and refrigerate 2 to 8 hours. In a pinch, 30 minutes still flavors the surface.",
+        "why": "Salt is what seasons inward and needs a couple of hours; past 8 hours the citrus starts turning the surface mealy."
+      },
+      {
+        "step": "Dry the Chicken",
+        "detail": "Scrape the marinade off the thighs and pat them dry with paper towels.",
+        "why": "A wet surface stalls at 212°F and steams gray instead of browning, and garlic and jalapeño bits burn in a searing-hot pan."
+      },
+      {
+        "step": "Sear in Two Batches",
+        "detail": "Heat a 12-inch skillet over medium-high until very hot, add 2 tsp of the oil, and lay in half the thighs smooth side down with space between them, pressing each flat for 5 seconds. Cook without moving 5 to 6 minutes, until they release on their own and are deep brown, then flip and cook 4 to 5 minutes more, until they read 175°F. Move them to a board, add the last 1 tsp oil, and repeat with the rest.",
+        "why": "All 8 thighs at once flood the pan and drop it below browning heat. Thighs are safe at 165°F, but their connective tissue softens at 175°F."
+      },
+      {
+        "step": "Finish the Pan Juices",
+        "detail": "Take the skillet off the heat, pour in the saved citrus juice (about 3 Tbsp) and water (2 Tbsp), and scrape up the browned bits.",
+        "why": "Fresh citrus keeps its flavor added off the heat; boiled, it goes flat."
+      },
+      {
+        "step": "Serve",
+        "detail": "Rest the thighs 5 minutes, slice, pour the pan juices over, and top with the cilantro (¼ cup)."
+      }
+    ],
+    "notes": [
+      "Juice only, no fresh fruit: use 3 Tbsp lemon juice and 2 Tbsp lime juice (5 Tbsp total), with 2 Tbsp in the marinade and 3 Tbsp saved for the finish. Without the zest the citrus flavor is milder.",
+      "Good over rice or sliced into tacos.",
+      "Keeps 3 to 4 days in the fridge."
+    ],
+    "is_blank": false,
+    "description": "Boneless chicken thighs marinated in lemon and lime zest, garlic, cumin, oregano and jalapeño, seared hard and finished with fresh citrus pan juices.",
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
+    "waitTime": "PT2H",
+    "waitLabel": "marinate 2-8 hr first",
+    "recipeYield": "4 servings"
   },
   {
     "id": "fajita",
