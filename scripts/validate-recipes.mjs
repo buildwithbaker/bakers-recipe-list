@@ -16,6 +16,7 @@ import { SECTIONS } from '../src/data/sections.js';
 import { CONTROLLED_TAGS } from '../src/data/tagFacets.js';
 import { AUTO_TAG_VOCABULARY } from '../src/utils/autoTags.js';
 import { validateNutrition } from '../src/utils/nutrition.js';
+import { ingredientLineProblem } from '../src/utils/ingredientLineRule.js';
 
 // The tags a WRITTEN recipe may carry by hand: the controlled list in
 // src/data/tagFacets.js (docs/internal/tag-criteria.md says what earns a place
@@ -372,6 +373,12 @@ recipes.forEach((r, i) => {
       }
       if (typeof ing.text !== 'string' || ing.text.trim() === '') {
         errors.push(`${where} ingredient #${j} text must be a non-empty string`);
+      } else if (ing.type === 'item') {
+        // One amount per line, at the start (recipe.schema.json, ingredients.items.text).
+        const problem = ingredientLineProblem(ing.text);
+        if (problem) {
+          errors.push(`${where} [${r.id}] ingredient #${j} ${JSON.stringify(ing.text)} ${problem}`);
+        }
       }
     });
   }

@@ -132,6 +132,8 @@ function fixture({
   // The nutrition check: the pure module, plus data that skips every fixture
   // recipe that would need a mapping (the nutrition rules have their own tests).
   copyFileSync(join(repoRoot, 'src', 'utils', 'nutrition.js'), join(root, 'src', 'utils', 'nutrition.js'));
+  // The one-amount-per-line ingredient rule.
+  copyFileSync(join(repoRoot, 'src', 'utils', 'ingredientLineRule.js'), join(root, 'src', 'utils', 'ingredientLineRule.js'));
   mkdirSync(join(root, 'src', 'data', 'nutrition'), { recursive: true });
   const nutritionLines = {};
   for (const r of records) {
@@ -174,6 +176,21 @@ describe('validate-recipes.mjs', () => {
     const { code, output } = runValidator(repoRoot);
     expect(code).toBe(0);
     expect(output).toMatch(summaryLine(EXPECTED_RECORDS, Object.keys(idManifest.removed ?? {}).length, 0));
+  });
+
+  it('fails an item line with a second amount, naming the recipe id and the line', () => {
+    const records = clone(BASE_RECORDS);
+    records[0].ingredients = [{ type: 'item', text: '¾ cup (1½ sticks) butter' }];
+    const { code, output } = runValidator(fixture({ records }));
+    expect(code).not.toBe(0);
+    expect(output).toMatch(/\[alpha-recipe\] ingredient #0 "¾ cup \(1½ sticks\) butter" has a second amount/);
+  });
+
+  it('does not apply the ingredient-line rule to section headers', () => {
+    const records = clone(BASE_RECORDS);
+    records[0].ingredients = [{ type: 'section', text: 'For 2 pans (9 inch)' }, { type: 'item', text: '1 egg' }];
+    const { code } = runValidator(fixture({ records }));
+    expect(code).toBe(0);
   });
 
   it('fails when an id is changed', () => {

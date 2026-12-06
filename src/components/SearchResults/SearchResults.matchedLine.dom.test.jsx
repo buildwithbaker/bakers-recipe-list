@@ -30,7 +30,7 @@ describe('SearchResults: matchedLine', () => {
   it('an ingredient hit passes the first matching line', () => {
     const got = linesFor('red onion', SEARCH_MODES.INGREDIENT);
     expect(got.get('Persian Chicken')).toBe('1 red onion, chopped');
-    expect(got.get('Quick Pickled Red Onions')).toBe('1 large red onion (about ¾ lb)');
+    expect(got.get('Quick Pickled Red Onions')).toBe('1 large red onion');
   });
 
   it('a name hit passes nothing', () => {

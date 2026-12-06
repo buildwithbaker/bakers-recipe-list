@@ -93,7 +93,11 @@
         "required": ["type", "text"],
         "properties": {
           "type": { "type": "string", "enum": ["item", "section", "header"] },
-          "text": { "type": "string", "minLength": 1 }
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "For type:\"item\" lines: an item line has one amount, at the start (a number, fraction, mixed number or range). The servings control scales only that amount, so no second amount for the same ingredient may appear anywhere in the line. That means no equivalents like '(1½ sticks)', '(about 4 cups)', '(about 2 large)' or '1 cup (8 oz)'; no 'plus ...' extras or '+' sums; no amounts for an alternative ('(or ½ tsp dried)'); and no amounts inside usage notes. Still allowed: numbers that describe one unit. That covers package size after the count ('1 can (15 oz)', '2 cans (15 oz each)'), weight each ('(about 6 oz each)'), cut size ('1-inch'), °F, lean ratio or fat percent, a per-lb rate, a time, and pieces per item ('cut into 3 pieces'). Extra information goes elsewhere: as a per-each weight, as ratio words ('or half as much dried'), on its own line ('1 Tbsp butter, for the pan'), or in the recipe's notes. Enforced by scripts/validate-recipes.mjs via src/utils/ingredientLineRule.js, since a JSON Schema pattern cannot express it."
+          }
         }
       }
     },
