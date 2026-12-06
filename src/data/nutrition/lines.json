@@ -270,6 +270,81 @@
         }
       }
     },
+    "beef-stew-fancy": {
+      "lines": {
+        "3 lb boneless beef chuck roast": {
+          "food": "beef-chuck-raw",
+          "grams": 1360.8,
+          "fatRetain": 0.65,
+          "note": "fat cap trimmed and rendered fat skimmed before serving; braises with skimmed fat keep 65% of their fat (estimate)"
+        },
+        "3 tsp table salt, divided": {
+          "food": "salt",
+          "grams": 18.3
+        },
+        "2 Tbsp vegetable oil, divided": {
+          "food": "canola-oil",
+          "grams": 27.2
+        },
+        "1½ lb Yukon Gold potatoes, scrubbed, cut into 1½-inch chunks": {
+          "food": "potato-raw",
+          "grams": 680.4,
+          "note": "no Yukon Gold record; generic potatoes, flesh and skin"
+        },
+        "4 medium carrots, peeled, cut into 1½-inch chunks": {
+          "food": "carrot",
+          "grams": 244.0
+        },
+        "2 ribs celery, cut into 1-inch pieces": {
+          "food": "celery",
+          "grams": 80.0
+        },
+        "1 tsp dried thyme leaves": {
+          "food": "thyme-dried",
+          "grams": 0.9
+        },
+        "2 bay leaves": {
+          "exclude": "discarded before serving"
+        },
+        "1 large onion, chopped": {
+          "food": "onion",
+          "grams": 150.0,
+          "note": "large onion taken as about 150 g (estimate)"
+        },
+        "2 Tbsp tomato paste": {
+          "food": "tomato-paste",
+          "grams": 32.8
+        },
+        "4 cloves garlic, minced": {
+          "food": "garlic",
+          "grams": 12.0
+        },
+        "¼ cup all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 31.3
+        },
+        "2 cups low-sodium beef broth": {
+          "food": "broth-beef-ls",
+          "grams": 480.0
+        },
+        "1 Tbsp red wine vinegar": {
+          "food": "vinegar-red-wine",
+          "grams": 14.9
+        },
+        "2 Tbsp Worcestershire sauce, divided": {
+          "food": "worcestershire",
+          "grams": 34.4
+        },
+        "1½ cups frozen peas": {
+          "food": "peas-frozen",
+          "grams": 201.0
+        },
+        "½ tsp ground black pepper": {
+          "food": "black-pepper",
+          "grams": 1.1
+        }
+      }
+    },
     "pork-stew": {
       "lines": {
         "2.5 lb boneless pork shoulder (Boston butt), cut into 2 large pieces": {
