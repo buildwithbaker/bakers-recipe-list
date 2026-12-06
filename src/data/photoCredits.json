@@ -143,5 +143,15 @@
   "cajun-blackened-chicken-cutlets": { "ai": true, "alt": "AI-generated image of two blackened chicken breast cutlets on a white plate, one sliced, with a lemon wedge." },
   "quick-pickled-red-onions": { "ai": true, "alt": "AI-generated image of thin-sliced pickled red onions in pink brine in a glass jar with peppercorns and a bay leaf." },
   "sticky-balsamic-honey-soy-chicken": { "ai": true, "alt": "AI-generated image of glazed chicken cubes over white rice, topped with green onion and sesame seeds." },
-  "smoky-rice-and-red-beans": { "ai": true, "alt": "AI-generated image of orange-tinted rice with red kidney beans, green pepper and green onion in a white bowl." }
+  "smoky-rice-and-red-beans": { "ai": true, "alt": "AI-generated image of orange-tinted rice with red kidney beans, green pepper and green onion in a white bowl." },
+  "butter-chicken": { "ai": true, "alt": "AI-generated image of butter chicken with charred thigh pieces in an orange tomato cream sauce, with basmati rice and cilantro in a white bowl." },
+  "sheet-pan-chicken-shawarma-breasts": { "ai": true, "alt": "AI-generated image of two naan wraps filled with sliced spiced chicken, romaine, cucumber, pickled red onion and garlic yogurt sauce on a white plate." },
+  "turkey-wild-rice-soup": { "ai": true, "alt": "AI-generated image of creamy turkey wild rice soup with carrots, celery and mushrooms in a white bowl." },
+  "spinach-pepper-cheddar-egg-muffins": { "ai": true, "alt": "AI-generated image of six baked egg muffins with red pepper, spinach and cheddar on a white plate, one cut in half." },
+  "pastitsio": { "ai": true, "alt": "AI-generated image of a square of pastitsio showing layers of ziti, beef sauce and thick golden-topped béchamel on a white plate." },
+  "beef-stroganoff-noodle-bake": { "ai": true, "alt": "AI-generated image of a serving of beef stroganoff noodle bake with egg noodles, ground beef, mushrooms and a golden panko topping on a white plate." },
+  "chicken-divan": { "ai": true, "alt": "AI-generated image of a serving of chicken divan with broccoli and chicken under cheddar sauce and a golden panko crust on a white plate." },
+  "baked-arroz-con-pollo": { "ai": true, "alt": "AI-generated image of arroz con pollo in a white baking dish with golden rice, chicken thighs, olives, peas, cilantro and lime wedges." },
+  "baked-chicken-biryani": { "ai": true, "alt": "AI-generated image of chicken biryani in a white baking dish topped with fried onions, mint and cilantro, one corner scooped to show the chicken." },
+  "tater-tot-hotdish": { "ai": true, "alt": "AI-generated image of tater tot hotdish in a white baking dish with golden tots in rows, one corner scooped to show beef, green beans and corn." }
 }
