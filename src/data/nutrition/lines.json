@@ -122,7 +122,7 @@
           "fatRetain": 0.65,
           "note": "fat skimmed from the braise; assumes 35% of the fat leaves the dish (estimate, not a measured figure)"
         },
-        "2 tsp seasoned salt (1 tsp if the pork was dry-brined)": {
+        "2 tsp seasoned salt (half that if the pork was dry-brined)": {
           "food": "salt",
           "grams": 12.2
         },
@@ -170,7 +170,7 @@
           "food": "water",
           "grams": 29.6
         },
-        "About ½ cup barbecue sauce": {
+        "½ cup barbecue sauce, to finish": {
           "food": "bbq-sauce",
           "grams": 143.0
         },
@@ -196,7 +196,7 @@
           "food": "canola-oil",
           "grams": 27.2
         },
-        "1 jar (16 oz) whole pepperoncini, ¼ cup of the brine reserved separately": {
+        "1 jar (16 oz) whole pepperoncini, some brine reserved separately": {
           "food": "pepperoncini",
           "grams": 453.6
         },
@@ -224,7 +224,7 @@
           "food": "chile-dried",
           "grams": 4.0
         },
-        "¼ cup reserved pepperoncini brine (3 Tbsp before the reduction, 1 Tbsp off the heat)": {
+        "¼ cup reserved pepperoncini brine, divided": {
           "food": "pepperoncini",
           "grams": 34.0
         }
@@ -523,7 +523,7 @@
     },
     "soy-garlic-paprika-drumsticks": {
       "lines": {
-        "8 chicken drumsticks (about 2½ lb), skin on": {
+        "8 chicken drumsticks (about 5 oz each), skin on": {
           "food": "chicken-drumstick-raw",
           "grams": 793.8,
           "note": "bone-in weight; assumes about 30% is bone (estimate, not from the KB)"
@@ -544,7 +544,7 @@
           "food": "paprika",
           "grams": 6.9
         },
-        "2 tsp crushed red pepper flakes (or 1 Tbsp gochugaru)": {
+        "2 tsp crushed red pepper flakes (or half again as much gochugaru)": {
           "food": "cayenne",
           "grams": 3.5
         },
@@ -588,7 +588,7 @@
           "food": "black-pepper",
           "grams": 1.1
         },
-        "1 tsp fresh thyme (or ½ tsp dried)": {
+        "1 tsp fresh thyme (or half as much dried)": {
           "food": "thyme-fresh",
           "grams": 1.6
         },
@@ -695,7 +695,7 @@
           "food": "paprika",
           "grams": 6.9
         },
-        "Reserved rendered beef fat (about ¼ cup, drained from the beef)": {
+        "¼ cup reserved rendered beef fat (drained from the beef)": {
           "exclude": "this fat came from the ground beef, which is already counted at full fat"
         },
         "½ cup shredded sharp cheddar": {
@@ -716,7 +716,7 @@
     },
     "sheet-pan-paprika-chicken-thighs-with-potatoes": {
       "lines": {
-        "2 lb boneless skinless chicken thighs (about 8)": {
+        "2 lb boneless skinless chicken thighs": {
           "food": "chicken-thigh-raw",
           "grams": 907.2
         },
@@ -807,7 +807,7 @@
           "food": "black-pepper",
           "grams": 1.1
         },
-        "1 rotisserie chicken, meat pulled (about 4 cups)": {
+        "1 rotisserie chicken, meat pulled": {
           "food": "chicken-roasted-meat",
           "grams": 560.0
         },
@@ -827,7 +827,7 @@
     },
     "pork-medallions-mustard-cider-pan-sauce": {
       "lines": {
-        "1½ lb pork tenderloin (1 large or 2 small), silver skin trimmed": {
+        "1½ lb pork tenderloin, silver skin trimmed": {
           "food": "pork-tenderloin-raw",
           "grams": 680.4
         },
@@ -847,7 +847,7 @@
           "food": "brown-sugar",
           "grams": 13.8
         },
-        "2 tsp fresh thyme leaves (or ¾ tsp dried)": {
+        "2 tsp fresh thyme leaves (or about a third as much dried)": {
           "food": "thyme-fresh",
           "grams": 3.2
         },
@@ -964,7 +964,7 @@
           "food": "monterey-jack",
           "grams": 113.0
         },
-        "4 oz Velveeta, cut into cubes (or ¾ cup more shredded cheese, though the sauce is more likely to turn grainy)": {
+        "4 oz Velveeta, cut into cubes": {
           "food": "process-cheese",
           "grams": 113.4
         },
@@ -1117,7 +1117,7 @@
     },
     "broccoli-chicken-stir-fry": {
       "lines": {
-        "16 oz broccoli (~2 heads)": {
+        "16 oz broccoli": {
           "food": "broccoli",
           "grams": 453.6
         },
@@ -1145,7 +1145,10 @@
           "food": "water",
           "grams": 1896.0
         },
-        "1 tsp table salt + 2 tsp oil (blanching)": {
+        "1 tsp table salt, for the blanching water": {
+          "exclude": "goes in the blanching water, which is poured off"
+        },
+        "2 tsp oil, for the blanching water": {
           "exclude": "goes in the blanching water, which is poured off"
         },
         "2 Tbsp oil (stir fry)": {
@@ -1360,7 +1363,7 @@
           "food": "cornstarch",
           "grams": 96.0
         },
-        "About 2 cups vegetable oil, for frying": {
+        "2 cups vegetable oil, for frying": {
           "food": "canola-oil",
           "grams": 26,
           "note": "frying oil mostly stays in the pan; counts only the oil absorbed, about 5 g per 100 g of coated raw chicken (KB nutrition module-03, Bognar 2002)"
@@ -1393,7 +1396,7 @@
           "food": "onion",
           "grams": 55.0
         },
-        "½ red bell pepper, diced (~¾ cup)": {
+        "½ red bell pepper, diced": {
           "food": "bell-pepper-red",
           "grams": 111.8
         },
@@ -1608,9 +1611,14 @@
           "food": "sesame-oil",
           "grams": 13.6
         },
-        "1 Tbsp cornstarch + 2 Tbsp water": {
+        "1 Tbsp cornstarch": {
+          "food": "cornstarch",
+          "grams": 8.0,
+          "note": "split from the slurry line 2026-12-05; the old mapping counted the whole line as water and left the cornstarch out"
+        },
+        "2 Tbsp water, for the slurry": {
           "food": "water",
-          "grams": 44.4
+          "grams": 29.6
         }
       }
     },
@@ -1742,7 +1750,7 @@
           "food": "black-pepper",
           "grams": 1.1
         },
-        "1 lb russet potatoes (about 2 medium), peeled and cut into ½-inch dice": {
+        "1 lb russet potatoes, peeled and cut into ½-inch dice": {
           "food": "potato-russet-raw",
           "grams": 453.6
         },
@@ -1766,7 +1774,7 @@
           "food": "chile-hot-raw",
           "grams": 10.0
         },
-        "2 medium carrots, cut into ¼-inch dice (about 1 cup)": {
+        "2 medium carrots, cut into ¼-inch dice": {
           "food": "carrot",
           "grams": 128.0
         },
@@ -1955,7 +1963,7 @@
     },
     "spicy-peanut-chicken": {
       "lines": {
-        "1½ lb boneless skinless chicken breast (about 2 large), cut into 1-inch pieces": {
+        "1½ lb boneless skinless chicken breast, cut into 1-inch pieces": {
           "food": "chicken-breast-raw",
           "grams": 680.4
         },
@@ -1979,7 +1987,7 @@
           "food": "soy-sauce",
           "grams": 31.9
         },
-        "2 Tbsp lime juice (about 1 lime)": {
+        "2 Tbsp lime juice": {
           "food": "lime-juice",
           "grams": 30.2
         },
@@ -1991,7 +1999,7 @@
           "food": "garlic",
           "grams": 9.0
         },
-        "2 Tbsp chili crisp (or 2 Tbsp sriracha)": {
+        "2 Tbsp chili crisp (or the same amount of sriracha)": {
           "food": "sriracha",
           "grams": 33.8
         },
@@ -2034,7 +2042,7 @@
           "food": "sesame-oil",
           "grams": 13.6
         },
-        "1½ lb boneless skinless chicken breast (about 2 large), cut into 1-inch chunks": {
+        "1½ lb boneless skinless chicken breast, cut into 1-inch chunks": {
           "food": "chicken-breast-raw",
           "grams": 680.4
         },
@@ -2058,7 +2066,7 @@
           "food": "canola-oil",
           "grams": 6.8
         },
-        "1 large head broccoli, cut into florets (about 4 cups)": {
+        "1 large head broccoli, cut into florets": {
           "food": "broccoli",
           "grams": 364.0
         },
@@ -2192,7 +2200,7 @@
           "food": "salt",
           "grams": 3.0
         },
-        "12 to 14 fresh egg pasta sheets, about 4½ by 9 inches, blanched (see Noodle Dough), or 12 no-boil dried sheets": {
+        "12 to 14 fresh egg pasta sheets, about 4½ by 9 inches, blanched (see Noodle Dough)": {
           "food": "pasta-fresh",
           "grams": 572,
           "note": "13 sheets x 44 g (the Noodle Dough recipe makes about 1¼ lb for 12-14 sheets)"
@@ -2409,7 +2417,7 @@
     },
     "sheet-pan-chicken-shawarma-breasts": {
       "lines": {
-        "2 large boneless skinless chicken breasts (about 1¼ lb)": {
+        "2 large boneless skinless chicken breasts (about 10 oz each)": {
           "food": "chicken-breast-raw",
           "grams": 567.0
         },
@@ -2419,11 +2427,14 @@
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "1½ Tbsp lemon juice, plus the zest of ½ lemon": {
+        "1½ Tbsp lemon juice": {
           "food": "lemon-juice",
           "grams": 22.9,
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "½ lemon, zested": {
+          "exclude": "zest or wedges only, negligible"
         },
         "3 garlic cloves, grated": {
           "food": "garlic",
@@ -2431,11 +2442,14 @@
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "1 Tbsp olive oil, plus ½ Tbsp for the rack": {
+        "1 Tbsp olive oil": {
           "food": "olive-oil",
           "grams": 13.5,
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "½ Tbsp olive oil, for the rack": {
+          "exclude": "greases the rack, little of it is eaten (also left out before this line was split)"
         },
         "1 tsp ground cumin": {
           "food": "cumin",
@@ -2530,7 +2544,7 @@
           "food": "miracle-whip",
           "grams": 58.8
         },
-        "¾ tsp wasabi paste (start at ½ tsp, up to 1 tsp)": {
+        "¾ tsp wasabi paste, to taste": {
           "food": "wasabi",
           "grams": 3.8
         },
@@ -2546,7 +2560,7 @@
     },
     "hot-honey-chicken-sandwiches": {
       "lines": {
-        "1 rotisserie chicken (about 3 cups meat)": {
+        "1 rotisserie chicken": {
           "food": "chicken-roasted-meat",
           "grams": 420.0
         },
@@ -2586,7 +2600,7 @@
           "food": "cabbage",
           "grams": 450.0
         },
-        "2 Tbsp + 2 tsp mayonnaise": {
+        "2⅔ Tbsp mayonnaise": {
           "food": "mayonnaise",
           "grams": 36.7
         },
@@ -2647,7 +2661,7 @@
           "food": "salt",
           "grams": 4.6
         },
-        "1 stalk lemongrass, trimmed, cut into 3 pieces and smashed (or 1 Tbsp lemongrass paste)": {
+        "1 stalk lemongrass, trimmed, cut into 3 pieces and smashed": {
           "exclude": "zest or wedges only, negligible"
         },
         "4 thin slices fresh ginger": {
@@ -2693,9 +2707,12 @@
           "food": "olive-oil",
           "grams": 20.2
         },
-        "1½ Tbsp lemon juice, plus the zest of ½ lemon": {
+        "1½ Tbsp lemon juice": {
           "food": "lemon-juice",
           "grams": 22.9
+        },
+        "½ lemon, zested": {
+          "exclude": "zest or wedges only, negligible"
         },
         "¼ tsp ground cumin": {
           "food": "cumin",
@@ -2725,7 +2742,7 @@
     },
     "crispy-onion-and-black-pepper-russet-chunks": {
       "lines": {
-        "2½ lb russet potatoes (about 3 large), scrubbed": {
+        "2½ lb russet potatoes, scrubbed": {
           "food": "potato-russet-raw",
           "grams": 1134.0
         },
@@ -2805,7 +2822,7 @@
           "food": "vinegar-cider",
           "grams": 5.0
         },
-        "1 tsp fresh thyme leaves or 2 Tbsp chopped parsley": {
+        "1 tsp fresh thyme leaves": {
           "food": "thyme-fresh",
           "grams": 1.6
         }
@@ -2849,7 +2866,7 @@
           "food": "black-pepper",
           "grams": 0.6
         },
-        "1 bag (14 to 16 oz) coleslaw mix, about 7 cups": {
+        "1 bag (14 to 16 oz) coleslaw mix": {
           "food": "cabbage",
           "grams": 425.2
         }
@@ -2897,7 +2914,7 @@
           "food": "yogurt-greek-nonfat",
           "grams": 30.6
         },
-        "½ cup vanilla protein powder (about 1½ scoops)": {
+        "½ cup vanilla protein powder": {
           "food": "protein-powder-whey",
           "grams": 50.0
         },
@@ -2940,7 +2957,7 @@
           "food": "honey",
           "grams": 84.8
         },
-        "⅔ cup protein powder (about 2 scoops)": {
+        "⅔ cup protein powder": {
           "food": "protein-powder-whey",
           "grams": 66.7
         },
@@ -3048,7 +3065,7 @@
           "food": "oats-rolled",
           "grams": 81.0
         },
-        "⅔ cup vanilla protein powder (about 2 scoops)": {
+        "⅔ cup vanilla protein powder": {
           "food": "protein-powder-whey",
           "grams": 66.7
         },
@@ -3329,7 +3346,7 @@
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "1 lime, zested and juiced (about 2 Tbsp juice)": {
+        "1 lime, zested and juiced": {
           "food": "lime-juice",
           "grams": 30.2,
           "retain": 0.5,
@@ -3427,7 +3444,7 @@
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "1 lemon, zested and juiced (about 2 Tbsp juice)": {
+        "1 lemon, zested and juiced": {
           "food": "lemon-juice",
           "grams": 30.5,
           "retain": 0.5,
@@ -3507,7 +3524,7 @@
     },
     "strawberry-spinach-smoothie": {
       "lines": {
-        "1 cup baby spinach, loosely packed (1 large handful)": {
+        "1 cup baby spinach, loosely packed": {
           "food": "spinach",
           "grams": 30.0
         },
@@ -3535,7 +3552,7 @@
           "food": "flax-ground",
           "grams": 7.0
         },
-        "½-inch piece fresh ginger, peeled and sliced thin (or ¼ tsp ground ginger)": {
+        "1 piece fresh ginger (½ inch), peeled and sliced thin": {
           "food": "ginger",
           "grams": 3,
           "note": "½-inch piece of fresh ginger, about 3 g"
@@ -3565,7 +3582,7 @@
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "1 tsp Kashmiri chili powder (or 1 tsp paprika plus a pinch of cayenne)": {
+        "1 tsp Kashmiri chili powder (or the same amount of paprika plus a pinch of cayenne)": {
           "food": "cayenne",
           "grams": 1.8,
           "retain": 0.5,
@@ -3718,15 +3735,15 @@
           "fatRetain": 0.65,
           "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
         },
-        "1 medium yellow onion, diced (about 1 cup)": {
+        "1 medium yellow onion, diced": {
           "food": "onion",
           "grams": 160.0
         },
-        "1 green bell pepper, diced (about 1 cup)": {
+        "1 green bell pepper, diced": {
           "food": "bell-pepper-green",
           "grams": 149.0
         },
-        "2 celery stalks, diced (about ¾ cup)": {
+        "2 celery stalks, diced": {
           "food": "celery",
           "grams": 75.8
         },
@@ -3746,7 +3763,7 @@
           "food": "worcestershire",
           "grams": 17.2
         },
-        "1 can (15.5 oz) kidney beans, drained and rinsed (about 1½ cups)": {
+        "1 can (15.5 oz) kidney beans, drained and rinsed": {
           "food": "kidney-beans-canned",
           "grams": 263.7
         },
@@ -3775,11 +3792,14 @@
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "3 Tbsp lemon juice (about 1 lemon), plus the zest": {
+        "3 Tbsp lemon juice": {
           "food": "lemon-juice",
           "grams": 45.8,
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 lemon, zested": {
+          "exclude": "zest or wedges only, negligible"
         },
         "6 garlic cloves, grated": {
           "food": "garlic",
@@ -3787,11 +3807,14 @@
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "2 Tbsp olive oil, plus 1 Tbsp for the rack": {
+        "2 Tbsp olive oil": {
           "food": "olive-oil",
           "grams": 27.0,
           "retain": 0.5,
           "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 Tbsp olive oil, for the rack": {
+          "exclude": "greases the rack, little of it is eaten (also left out before this line was split)"
         },
         "2 tsp ground cumin": {
           "food": "cumin",
@@ -3938,7 +3961,7 @@
           "food": "avocado",
           "grams": 450.0
         },
-        "1½ Tbsp lime juice (about 1 lime)": {
+        "1½ Tbsp lime juice": {
           "food": "lime-juice",
           "grams": 22.7
         },
@@ -3966,7 +3989,7 @@
     },
     "sticky-balsamic-honey-soy-chicken": {
       "lines": {
-        "1½ lb boneless skinless chicken breast (about 2 large)": {
+        "1½ lb boneless skinless chicken breast": {
           "food": "chicken-breast-raw",
           "grams": 680.4
         },
@@ -4170,7 +4193,7 @@
           "food": "salt",
           "grams": 4.6
         },
-        "Zest of 1 lime": {
+        "1 lime, zested": {
           "exclude": "zest or wedges only, negligible"
         }
       }
@@ -4185,7 +4208,7 @@
           "food": "salt",
           "grams": 3.0
         },
-        "1 Tbsp gochugaru (Korean chili flakes), or 1 tsp red pepper flakes": {
+        "1 Tbsp gochugaru (Korean chili flakes), or a third as much red pepper flakes": {
           "food": "cayenne",
           "grams": 5.3
         },
@@ -4347,7 +4370,7 @@
           "food": "garlic",
           "grams": 3.0
         },
-        "3 Tbsp lemon juice (about 1 lemon)": {
+        "3 Tbsp lemon juice": {
           "food": "lemon-juice",
           "grams": 45.8
         },
@@ -4437,7 +4460,7 @@
           "food": "olive-oil",
           "grams": 13.5
         },
-        "1 Tbsp chopped fresh dill, or 1 tsp dried": {
+        "1 Tbsp chopped fresh dill, or a third as much dried": {
           "food": "dill-fresh",
           "grams": 0.6
         },
@@ -4795,7 +4818,7 @@
           "food": "milk-whole",
           "grams": 488.0
         },
-        "8 oz sharp cheddar cheese, shredded from the block (2 cups)": {
+        "8 oz sharp cheddar cheese, shredded from the block": {
           "food": "cheddar",
           "grams": 226.8
         },
@@ -5355,7 +5378,7 @@
           "food": "potato-russet-raw",
           "grams": 1360.8
         },
-        "1 lb fully cooked ham, cut into ½-inch dice (about 3 cups)": {
+        "1 lb fully cooked ham, cut into ½-inch dice": {
           "food": "ham-cooked",
           "grams": 453.6
         },
@@ -5413,9 +5436,14 @@
           "food": "garlic",
           "grams": 9.0
         },
-        "2 chipotle peppers in adobo, minced, plus 1 Tbsp of the sauce": {
+        "2 chipotle peppers in adobo, minced": {
           "food": "chipotle-adobo",
           "grams": 30.0
+        },
+        "1 Tbsp adobo sauce from the can": {
+          "food": "chipotle-adobo",
+          "grams": 15.0,
+          "note": "1 Tbsp of the adobo sauce; split from the chipotle line 2026-12-05, when the sauce was first counted"
         },
         "1 can (14.5 oz) fire-roasted diced tomatoes": {
           "food": "tomato-canned",
@@ -5467,7 +5495,7 @@
     },
     "greek-lemon-chicken-orzo-bake": {
       "lines": {
-        "2 lb boneless skinless chicken thighs (about 8)": {
+        "2 lb boneless skinless chicken thighs": {
           "food": "chicken-thigh-raw",
           "grams": 907.2
         },
@@ -5491,7 +5519,7 @@
           "food": "olive-oil",
           "grams": 27.0
         },
-        "2 lemons, zested and juiced (about ⅓ cup juice)": {
+        "2 lemons, zested and juiced": {
           "food": "lemon-juice",
           "grams": 81.3
         },
@@ -5708,7 +5736,7 @@
     },
     "quick-pickled-red-onions": {
       "lines": {
-        "1 large red onion (about ¾ lb)": {
+        "1 large red onion": {
           "food": "onion-red",
           "grams": 340.2
         },
@@ -5748,7 +5776,7 @@
     },
     "smashed-spiced-cucumbers-mint": {
       "lines": {
-        "1 English cucumber (or 2 regular, peeled in stripes)": {
+        "1 English cucumber": {
           "food": "cucumber-english",
           "grams": 400.0
         },
@@ -5780,9 +5808,12 @@
           "food": "cayenne",
           "grams": 0.9
         },
-        "1 Tbsp lemon juice, plus the zest of ½ lemon": {
+        "1 Tbsp lemon juice": {
           "food": "lemon-juice",
           "grams": 15.2
+        },
+        "½ lemon, zested": {
+          "exclude": "zest or wedges only, negligible"
         },
         "1 tsp dried mint, crumbled": {
           "food": "mint-dried",
@@ -5792,7 +5823,7 @@
     },
     "cajun-blackened-chicken-cutlets": {
       "lines": {
-        "2 boneless skinless chicken breasts (about 1½ lb)": {
+        "2 boneless skinless chicken breasts (about 12 oz each)": {
           "food": "chicken-breast-raw",
           "grams": 680.4
         },
@@ -5928,7 +5959,7 @@
           "food": "canola-oil",
           "grams": 13.6
         },
-        "8 cups low-sodium chicken broth (two 32-oz boxes)": {
+        "8 cups low-sodium chicken broth": {
           "food": "broth-chicken-ls",
           "grams": 1920.0
         },
@@ -5986,13 +6017,18 @@
           "food": "water",
           "grams": 44.4
         },
-        "1 cup (2 sticks) unsalted butter": {
+        "1 cup unsalted butter": {
           "food": "butter",
           "grams": 227.0
         },
-        "2½ cups whole milk, plus ½ cup for holding": {
+        "2½ cups whole milk": {
           "food": "milk-whole",
           "grams": 610.0
+        },
+        "½ cup whole milk, for holding": {
+          "food": "milk-whole",
+          "grams": 122.0,
+          "note": "poured over the mash in the slow cooker and eaten; split from the main milk line 2026-12-05, when it was first counted"
         },
         "¼ cup mayonnaise": {
           "food": "mayonnaise",
@@ -6010,13 +6046,16 @@
     },
     "sweet-potato-casserole-pecan-crumble": {
       "lines": {
-        "5 lb sweet potatoes (6-7 medium)": {
+        "5 lb sweet potatoes": {
           "food": "sweet-potato-raw",
           "grams": 2268.0
         },
-        "6 Tbsp unsalted butter, melted, plus 1 Tbsp for the pan": {
+        "6 Tbsp unsalted butter, melted": {
           "food": "butter",
           "grams": 85.1
+        },
+        "1 Tbsp unsalted butter, for the pan": {
+          "exclude": "greases the pan, little of it is eaten (also left out before this line was split)"
         },
         "⅓ cup packed brown sugar": {
           "food": "brown-sugar",
@@ -6068,13 +6107,35 @@
         }
       }
     },
+    "brown-sugar-butter-sweet-potatoes": {
+      "lines": {
+        "4 large sweet potatoes (about 12 oz each)": {
+          "food": "sweet-potato-raw",
+          "grams": 1225.0,
+          "note": "4 x 12 oz = 1361 g as bought; about 10% lost to the peel after boiling (estimate)"
+        },
+        "¾ cup salted butter, cut into pats": {
+          "food": "butter",
+          "grams": 170.3,
+          "note": "pinned record is unsalted butter; salted differs only in sodium"
+        },
+        "1 cup packed brown sugar": {
+          "food": "brown-sugar",
+          "grams": 220.0
+        },
+        "½ tsp table salt": {
+          "food": "salt",
+          "grams": 3.0
+        }
+      }
+    },
     "cranberry-sage-stuffing": {
       "lines": {
         "2 bags (12-14 oz each) herb-seasoned cubed stuffing mix": {
           "food": "stuffing-mix",
           "grams": 737.1
         },
-        "1 bag (6 oz) dried cranberries, about 1⅓ cups": {
+        "1 bag (6 oz) dried cranberries": {
           "food": "cranberries-dried",
           "grams": 170.1
         },
@@ -6082,15 +6143,18 @@
           "food": "parsley",
           "grams": 30.0
         },
-        "¾ cup (1½ sticks) unsalted butter, plus 1 Tbsp for the pans": {
+        "¾ cup unsalted butter": {
           "food": "butter",
           "grams": 170.2
         },
-        "2 large yellow onions, diced (about 3 cups)": {
+        "1 Tbsp unsalted butter, for the pans": {
+          "exclude": "greases the pans, little of it is eaten (also left out before this line was split)"
+        },
+        "2 large yellow onions, diced": {
           "food": "onion",
           "grams": 480.0
         },
-        "4 ribs celery, diced (about 2 cups)": {
+        "4 ribs celery, diced": {
           "food": "celery",
           "grams": 202.0
         },
@@ -6102,7 +6166,7 @@
           "food": "sage-ground",
           "grams": 2.0
         },
-        "4 cups low-sodium chicken broth, plus up to 1 cup more": {
+        "4 to 5 cups low-sodium chicken broth": {
           "food": "broth-chicken-ls",
           "grams": 960.0
         },
@@ -6122,9 +6186,12 @@
           "food": "green-beans-canned",
           "grams": 1479.9
         },
-        "5 Tbsp unsalted butter, plus 1 Tbsp for the pan": {
+        "5 Tbsp unsalted butter": {
           "food": "butter",
           "grams": 70.9
+        },
+        "1 Tbsp unsalted butter, for the pan": {
+          "exclude": "greases the pan, little of it is eaten (also left out before this line was split)"
         },
         "12 oz cremini or white mushrooms, sliced": {
           "food": "mushroom-cremini",
@@ -6210,7 +6277,7 @@
     },
     "brown-butter-skillet-corn": {
       "lines": {
-        "2½ lb frozen sweet corn, thawed and patted very dry (about 7½ cups)": {
+        "2½ lb frozen sweet corn, thawed and patted very dry": {
           "food": "corn-frozen",
           "grams": 1134.0
         },
@@ -6285,7 +6352,7 @@
           "food": "sugar",
           "grams": 66.7
         },
-        "2¼ tsp (1 packet) instant yeast": {
+        "2¼ tsp instant yeast": {
           "food": "yeast",
           "grams": 6.8
         },
@@ -6333,7 +6400,7 @@
           "food": "miracle-whip",
           "grams": 36.7
         },
-        "¾ tsp wasabi paste (start at ½ tsp, up to 1 tsp)": {
+        "¾ tsp wasabi paste, to taste": {
           "food": "wasabi",
           "grams": 3.8
         },
@@ -6368,7 +6435,7 @@
           "food": "salt",
           "grams": 1.5
         },
-        "1 cup (8 oz) sour cream": {
+        "1 cup sour cream": {
           "food": "sour-cream",
           "grams": 230.0
         },
@@ -6645,12 +6712,12 @@
           "grams": 490,
           "note": "10 x 49 g (USDA portion for a 7-8 inch refrigerated flour tortilla)"
         },
-        "3½ cups shredded rotisserie chicken (about 1 bird, skin discarded)": {
+        "3½ cups shredded rotisserie chicken (skin discarded)": {
           "food": "chicken-roasted-meat",
           "grams": 490,
           "note": "3½ cups x 140 g per cup of chopped roasted meat (USDA portion), skin discarded"
         },
-        "3 cups shredded pepper jack (12 oz), divided": {
+        "3 cups shredded pepper jack, divided": {
           "food": "monterey-jack",
           "grams": 339.0
         },
@@ -6902,7 +6969,7 @@
           "retain": 0.5,
           "note": "marinade is scraped off before searing; counts 50% of it as clinging to the food (KB nutrition module-05)"
         },
-        "2 lb boneless skinless chicken thighs (about 8)": {
+        "2 lb boneless skinless chicken thighs": {
           "food": "chicken-thigh-raw",
           "grams": 907.2
         },

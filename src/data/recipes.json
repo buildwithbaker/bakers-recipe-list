@@ -255,7 +255,7 @@
       },
       {
         "type": "item",
-        "text": "2 tsp seasoned salt (1 tsp if the pork was dry-brined)"
+        "text": "2 tsp seasoned salt (half that if the pork was dry-brined)"
       },
       {
         "type": "item",
@@ -311,7 +311,7 @@
       },
       {
         "type": "item",
-        "text": "About ½ cup barbecue sauce"
+        "text": "½ cup barbecue sauce, to finish"
       },
       {
         "type": "item",
@@ -386,7 +386,7 @@
       },
       {
         "type": "item",
-        "text": "1 jar (16 oz) whole pepperoncini, ¼ cup of the brine reserved separately"
+        "text": "1 jar (16 oz) whole pepperoncini, some brine reserved separately"
       },
       {
         "type": "item",
@@ -418,7 +418,7 @@
       },
       {
         "type": "item",
-        "text": "¼ cup reserved pepperoncini brine (3 Tbsp before the reduction, 1 Tbsp off the heat)"
+        "text": "¼ cup reserved pepperoncini brine, divided"
       }
     ],
     "instructions": [
@@ -1469,7 +1469,7 @@
       },
       {
         "type": "item",
-        "text": "8 chicken drumsticks (about 2½ lb), skin on"
+        "text": "8 chicken drumsticks (about 5 oz each), skin on"
       },
       {
         "type": "item",
@@ -1493,7 +1493,7 @@
       },
       {
         "type": "item",
-        "text": "2 tsp crushed red pepper flakes (or 1 Tbsp gochugaru)"
+        "text": "2 tsp crushed red pepper flakes (or half again as much gochugaru)"
       },
       {
         "type": "item",
@@ -1604,7 +1604,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp fresh thyme (or ½ tsp dried)"
+        "text": "1 tsp fresh thyme (or half as much dried)"
       },
       {
         "type": "item",
@@ -1792,7 +1792,7 @@
       },
       {
         "type": "item",
-        "text": "Reserved rendered beef fat (about ¼ cup, drained from the beef)"
+        "text": "¼ cup reserved rendered beef fat (drained from the beef)"
       },
       {
         "type": "header",
@@ -1884,7 +1884,7 @@
     "ingredients": [
       {
         "type": "item",
-        "text": "2 lb boneless skinless chicken thighs (about 8)"
+        "text": "2 lb boneless skinless chicken thighs"
       },
       {
         "type": "item",
@@ -2034,7 +2034,7 @@
       },
       {
         "type": "item",
-        "text": "1 rotisserie chicken, meat pulled (about 4 cups)"
+        "text": "1 rotisserie chicken, meat pulled"
       },
       {
         "type": "item",
@@ -2127,7 +2127,7 @@
       },
       {
         "type": "item",
-        "text": "1½ lb pork tenderloin (1 large or 2 small), silver skin trimmed"
+        "text": "1½ lb pork tenderloin, silver skin trimmed"
       },
       {
         "type": "item",
@@ -2147,7 +2147,7 @@
       },
       {
         "type": "item",
-        "text": "2 tsp fresh thyme leaves (or ¾ tsp dried)"
+        "text": "2 tsp fresh thyme leaves (or about a third as much dried)"
       },
       {
         "type": "item",
@@ -2358,7 +2358,7 @@
       },
       {
         "type": "item",
-        "text": "2 lb boneless skinless chicken thighs (about 8)"
+        "text": "2 lb boneless skinless chicken thighs"
       },
       {
         "type": "item",
@@ -2560,11 +2560,11 @@
       },
       {
         "type": "item",
-        "text": "3½ cups shredded rotisserie chicken (about 1 bird, skin discarded)"
+        "text": "3½ cups shredded rotisserie chicken (skin discarded)"
       },
       {
         "type": "item",
-        "text": "3 cups shredded pepper jack (12 oz), divided"
+        "text": "3 cups shredded pepper jack, divided"
       },
       {
         "type": "header",
@@ -2779,7 +2779,7 @@
       },
       {
         "type": "item",
-        "text": "4 oz Velveeta, cut into cubes (or ¾ cup more shredded cheese, though the sauce is more likely to turn grainy)"
+        "text": "4 oz Velveeta, cut into cubes"
       },
       {
         "type": "item",
@@ -2862,6 +2862,9 @@
         "step": "Serve",
         "detail": "Sauce will thicken as it stands. Serve once desired consistency is reached."
       }
+    ],
+    "notes": [
+      "No Velveeta: use ¾ cup more shredded cheese instead, though the sauce is more likely to turn grainy."
     ],
     "is_blank": false,
     "description": "Taco pasta with seasoned ground beef in a three-cheese sauce of cheddar, Monterey Jack and Velveeta.",
@@ -3101,7 +3104,7 @@
       },
       {
         "type": "item",
-        "text": "16 oz broccoli (~2 heads)"
+        "text": "16 oz broccoli"
       },
       {
         "type": "item",
@@ -3129,7 +3132,11 @@
       },
       {
         "type": "item",
-        "text": "1 tsp table salt + 2 tsp oil (blanching)"
+        "text": "1 tsp table salt, for the blanching water"
+      },
+      {
+        "type": "item",
+        "text": "2 tsp oil, for the blanching water"
       },
       {
         "type": "item",
@@ -3555,7 +3562,7 @@
       },
       {
         "type": "item",
-        "text": "About 2 cups vegetable oil, for frying"
+        "text": "2 cups vegetable oil, for frying"
       },
       {
         "type": "header",
@@ -3640,7 +3647,7 @@
       },
       {
         "type": "item",
-        "text": "½ red bell pepper, diced (~¾ cup)"
+        "text": "½ red bell pepper, diced"
       },
       {
         "type": "item",
@@ -4004,7 +4011,11 @@
       },
       {
         "type": "item",
-        "text": "1 Tbsp cornstarch + 2 Tbsp water"
+        "text": "1 Tbsp cornstarch"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp water, for the slurry"
       }
     ],
     "instructions": [
@@ -4272,7 +4283,7 @@
       },
       {
         "type": "item",
-        "text": "1 lb russet potatoes (about 2 medium), peeled and cut into ½-inch dice"
+        "text": "1 lb russet potatoes, peeled and cut into ½-inch dice"
       },
       {
         "type": "item",
@@ -4296,7 +4307,7 @@
       },
       {
         "type": "item",
-        "text": "2 medium carrots, cut into ¼-inch dice (about 1 cup)"
+        "text": "2 medium carrots, cut into ¼-inch dice"
       },
       {
         "type": "item",
@@ -4675,7 +4686,7 @@
     "ingredients": [
       {
         "type": "item",
-        "text": "1½ lb boneless skinless chicken breast (about 2 large), cut into 1-inch pieces"
+        "text": "1½ lb boneless skinless chicken breast, cut into 1-inch pieces"
       },
       {
         "type": "item",
@@ -4703,7 +4714,7 @@
       },
       {
         "type": "item",
-        "text": "2 Tbsp lime juice (about 1 lime)"
+        "text": "2 Tbsp lime juice"
       },
       {
         "type": "item",
@@ -4715,7 +4726,7 @@
       },
       {
         "type": "item",
-        "text": "2 Tbsp chili crisp (or 2 Tbsp sriracha)"
+        "text": "2 Tbsp chili crisp (or the same amount of sriracha)"
       },
       {
         "type": "item",
@@ -4810,7 +4821,7 @@
       },
       {
         "type": "item",
-        "text": "1½ lb boneless skinless chicken breast (about 2 large), cut into 1-inch chunks"
+        "text": "1½ lb boneless skinless chicken breast, cut into 1-inch chunks"
       },
       {
         "type": "item",
@@ -4842,7 +4853,7 @@
       },
       {
         "type": "item",
-        "text": "1 large head broccoli, cut into florets (about 4 cups)"
+        "text": "1 large head broccoli, cut into florets"
       },
       {
         "type": "item",
@@ -5095,7 +5106,7 @@
       },
       {
         "type": "item",
-        "text": "12 to 14 fresh egg pasta sheets, about 4½ by 9 inches, blanched (see Noodle Dough), or 12 no-boil dried sheets"
+        "text": "12 to 14 fresh egg pasta sheets, about 4½ by 9 inches, blanched (see Noodle Dough)"
       },
       {
         "type": "item",
@@ -5171,19 +5182,20 @@
         "why": "Cut it hot and you get a plate of slurry; the starch and egg have to cool and set before it will hold a slice."
       }
     ],
+    "notes": [
+      "Shred your own mozzarella. Pre-shredded is dusted with cellulose to stop clumping, and it melts grainy.",
+      "Parmigiano goes in the filling and on top for a reason. It is high in protein and low in moisture and breaks if melted into a sauce, so it works as seasoning and a dry crust instead.",
+      "Make the sauce a day ahead to split the work. It is better on day two, since flavor keeps diffusing in the cold. Cool it in containers no deeper than 2 inches, uncovered in an ice bath for 20 minutes, then refrigerate uncovered before lidding. Never put a hot covered pot straight into the refrigerator.",
+      "Using no-boil sheets? They cook by pulling water out of the sauce. Stop the reduction while the sauce is still a little loose, or stir in ½ cup water, and make sure sauce reaches every edge, or the corners bake up leathery.",
+      "No fresh sheets: 12 no-boil dried sheets work in their place."
+    ],
     "is_blank": false,
     "description": "Beef and hot Italian sausage lasagna with a whole-milk ricotta layer, built in one 9x13 pan.",
     "prepTime": "PT45M",
     "cookTime": "PT3H",
     "waitTime": "PT30M",
     "waitLabel": "rest 30 min before slicing",
-    "recipeYield": "8 servings (one 9x13)",
-    "notes": [
-      "Shred your own mozzarella. Pre-shredded is dusted with cellulose to stop clumping, and it melts grainy.",
-      "Parmigiano goes in the filling and on top for a reason. It is high in protein and low in moisture and breaks if melted into a sauce, so it works as seasoning and a dry crust instead.",
-      "Make the sauce a day ahead to split the work. It is better on day two, since flavor keeps diffusing in the cold. Cool it in containers no deeper than 2 inches, uncovered in an ice bath for 20 minutes, then refrigerate uncovered before lidding. Never put a hot covered pot straight into the refrigerator.",
-      "Using no-boil sheets? They cook by pulling water out of the sauce. Stop the reduction while the sauce is still a little loose, or stir in ½ cup water, and make sure sauce reaches every edge, or the corners bake up leathery."
-    ]
+    "recipeYield": "8 servings (one 9x13)"
   },
   {
     "id": "stuffed-meatballs",
@@ -5622,7 +5634,7 @@
       },
       {
         "type": "item",
-        "text": "2 large boneless skinless chicken breasts (about 1¼ lb)"
+        "text": "2 large boneless skinless chicken breasts (about 10 oz each)"
       },
       {
         "type": "item",
@@ -5630,7 +5642,11 @@
       },
       {
         "type": "item",
-        "text": "1½ Tbsp lemon juice, plus the zest of ½ lemon"
+        "text": "1½ Tbsp lemon juice"
+      },
+      {
+        "type": "item",
+        "text": "½ lemon, zested"
       },
       {
         "type": "item",
@@ -5638,7 +5654,11 @@
       },
       {
         "type": "item",
-        "text": "1 Tbsp olive oil, plus ½ Tbsp for the rack"
+        "text": "1 Tbsp olive oil"
+      },
+      {
+        "type": "item",
+        "text": "½ Tbsp olive oil, for the rack"
       },
       {
         "type": "item",
@@ -5856,7 +5876,7 @@
       },
       {
         "type": "item",
-        "text": "¾ tsp wasabi paste (start at ½ tsp, up to 1 tsp)"
+        "text": "¾ tsp wasabi paste, to taste"
       },
       {
         "type": "item",
@@ -5919,7 +5939,7 @@
       },
       {
         "type": "item",
-        "text": "1 rotisserie chicken (about 3 cups meat)"
+        "text": "1 rotisserie chicken"
       },
       {
         "type": "item",
@@ -5967,7 +5987,7 @@
       },
       {
         "type": "item",
-        "text": "2 Tbsp + 2 tsp mayonnaise"
+        "text": "2⅔ Tbsp mayonnaise"
       },
       {
         "type": "item",
@@ -6085,7 +6105,7 @@
       },
       {
         "type": "item",
-        "text": "1 stalk lemongrass, trimmed, cut into 3 pieces and smashed (or 1 Tbsp lemongrass paste)"
+        "text": "1 stalk lemongrass, trimmed, cut into 3 pieces and smashed"
       },
       {
         "type": "item",
@@ -6134,6 +6154,9 @@
         "detail": "Pull out the lemongrass stalk and the ginger, fluff with a fork, and fold in the lime zest (1 lime). Top with the toasted coconut (2 Tbsp).",
         "why": "Zest goes in last because its aromatic oils fade fast with heat."
       }
+    ],
+    "notes": [
+      "No fresh lemongrass: use 1 Tbsp lemongrass paste per stalk."
     ],
     "is_blank": false,
     "description": "Stovetop jasmine rice simmered in coconut milk with lemongrass and ginger, finished with lime zest and toasted coconut.",
@@ -6204,7 +6227,11 @@
       },
       {
         "type": "item",
-        "text": "1½ Tbsp lemon juice, plus the zest of ½ lemon"
+        "text": "1½ Tbsp lemon juice"
+      },
+      {
+        "type": "item",
+        "text": "½ lemon, zested"
       },
       {
         "type": "item",
@@ -6439,7 +6466,7 @@
       },
       {
         "type": "item",
-        "text": "2½ lb russet potatoes (about 3 large), scrubbed"
+        "text": "2½ lb russet potatoes, scrubbed"
       },
       {
         "type": "item",
@@ -6593,7 +6620,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp fresh thyme leaves or 2 Tbsp chopped parsley"
+        "text": "1 tsp fresh thyme leaves"
       }
     ],
     "instructions": [
@@ -6621,7 +6648,8 @@
     ],
     "notes": [
       "Sharing the oven with a main: roast the carrots on the lower rack, and take them out before you switch the oven to broil.",
-      "Watch the last 5 minutes. Glaze goes from sticky to burnt fast at 425°F."
+      "Watch the last 5 minutes. Glaze goes from sticky to burnt fast at 425°F.",
+      "Parsley works in place of the thyme: use 2 Tbsp chopped."
     ],
     "is_blank": false,
     "description": "Carrots roasted at 425°F until tender, then glazed with honey, butter, crushed red pepper and a splash of cider vinegar and roasted until sticky at the edges.",
@@ -6703,7 +6731,7 @@
       },
       {
         "type": "item",
-        "text": "1 bag (14 to 16 oz) coleslaw mix, about 7 cups"
+        "text": "1 bag (14 to 16 oz) coleslaw mix"
       }
     ],
     "instructions": [
@@ -6829,7 +6857,7 @@
       },
       {
         "type": "item",
-        "text": "½ cup vanilla protein powder (about 1½ scoops)"
+        "text": "½ cup vanilla protein powder"
       },
       {
         "type": "item",
@@ -6901,7 +6929,7 @@
       },
       {
         "type": "item",
-        "text": "⅔ cup protein powder (about 2 scoops)"
+        "text": "⅔ cup protein powder"
       },
       {
         "type": "item",
@@ -7107,7 +7135,7 @@
       },
       {
         "type": "item",
-        "text": "⅔ cup vanilla protein powder (about 2 scoops)"
+        "text": "⅔ cup vanilla protein powder"
       },
       {
         "type": "item",
@@ -7973,7 +8001,7 @@
       },
       {
         "type": "item",
-        "text": "1 lime, zested and juiced (about 2 Tbsp juice)"
+        "text": "1 lime, zested and juiced"
       },
       {
         "type": "item",
@@ -8112,7 +8140,7 @@
       },
       {
         "type": "item",
-        "text": "1 lemon, zested and juiced (about 2 Tbsp juice)"
+        "text": "1 lemon, zested and juiced"
       },
       {
         "type": "item",
@@ -8287,7 +8315,7 @@
     "ingredients": [
       {
         "type": "item",
-        "text": "1 cup baby spinach, loosely packed (1 large handful)"
+        "text": "1 cup baby spinach, loosely packed"
       },
       {
         "type": "item",
@@ -8315,7 +8343,7 @@
       },
       {
         "type": "item",
-        "text": "½-inch piece fresh ginger, peeled and sliced thin (or ¼ tsp ground ginger)"
+        "text": "1 piece fresh ginger (½ inch), peeled and sliced thin"
       },
       {
         "type": "item",
@@ -8341,7 +8369,8 @@
     ],
     "notes": [
       "Spinach carries non-heme iron, which absorbs poorly on its own but noticeably better alongside vitamin C - the strawberries (½ cup) are the biggest vitamin C contributor here, which is why they lead the fruit rather than the blueberries (¼ cup). Peanut butter (1 heaping Tbsp) and ground flaxseed (1 Tbsp) cover magnesium, and the Greek yogurt (⅓ cup) adds the protein that flattens the blood sugar spike a straight fruit smoothie gives you. Ginger (½-inch piece) adds heat and cuts the flat sweetness of the banana. One tradeoff worth knowing: the calcium in the yogurt and milk does blunt iron absorption somewhat, so treat this as a magnesium-and-protein drink rather than an iron one.",
-      "Lower the lactose by swapping the whole milk (½ cup) for lactose-free milk or by cutting it to ¼ cup and loosening with water - the Greek yogurt (⅓ cup) is already strained and low in lactose, so the milk is where most of it sits. Mango (¼ cup frozen) can stand in for the blueberries (¼ cup) but pushes the drink sweeter and drops the vitamin C. Unsweetened cocoa powder (1 Tbsp) adds magnesium and pairs with the peanut butter (1 heaping Tbsp), but fights the berries - use it only if you drop the strawberries (½ cup) and blueberries (¼ cup) and lean on the banana."
+      "Lower the lactose by swapping the whole milk (½ cup) for lactose-free milk or by cutting it to ¼ cup and loosening with water - the Greek yogurt (⅓ cup) is already strained and low in lactose, so the milk is where most of it sits. Mango (¼ cup frozen) can stand in for the blueberries (¼ cup) but pushes the drink sweeter and drops the vitamin C. Unsweetened cocoa powder (1 Tbsp) adds magnesium and pairs with the peanut butter (1 heaping Tbsp), but fights the berries - use it only if you drop the strawberries (½ cup) and blueberries (¼ cup) and lean on the banana.",
+      "No fresh ginger: use ¼ tsp ground ginger."
     ],
     "is_blank": false,
     "description": "A spinach, strawberry and blueberry smoothie with banana, Greek yogurt, peanut butter, flax and fresh ginger.",
@@ -8396,7 +8425,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp Kashmiri chili powder (or 1 tsp paprika plus a pinch of cayenne)"
+        "text": "1 tsp Kashmiri chili powder (or the same amount of paprika plus a pinch of cayenne)"
       },
       {
         "type": "item",
@@ -8599,15 +8628,15 @@
       },
       {
         "type": "item",
-        "text": "1 medium yellow onion, diced (about 1 cup)"
+        "text": "1 medium yellow onion, diced"
       },
       {
         "type": "item",
-        "text": "1 green bell pepper, diced (about 1 cup)"
+        "text": "1 green bell pepper, diced"
       },
       {
         "type": "item",
-        "text": "2 celery stalks, diced (about ¾ cup)"
+        "text": "2 celery stalks, diced"
       },
       {
         "type": "item",
@@ -8627,7 +8656,7 @@
       },
       {
         "type": "item",
-        "text": "1 can (15.5 oz) kidney beans, drained and rinsed (about 1½ cups)"
+        "text": "1 can (15.5 oz) kidney beans, drained and rinsed"
       },
       {
         "type": "header",
@@ -8715,7 +8744,11 @@
       },
       {
         "type": "item",
-        "text": "3 Tbsp lemon juice (about 1 lemon), plus the zest"
+        "text": "3 Tbsp lemon juice"
+      },
+      {
+        "type": "item",
+        "text": "1 lemon, zested"
       },
       {
         "type": "item",
@@ -8723,7 +8756,11 @@
       },
       {
         "type": "item",
-        "text": "2 Tbsp olive oil, plus 1 Tbsp for the rack"
+        "text": "2 Tbsp olive oil"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp olive oil, for the rack"
       },
       {
         "type": "item",
@@ -8924,7 +8961,7 @@
       },
       {
         "type": "item",
-        "text": "1½ Tbsp lime juice (about 1 lime)"
+        "text": "1½ Tbsp lime juice"
       },
       {
         "type": "item",
@@ -9020,7 +9057,7 @@
       },
       {
         "type": "item",
-        "text": "1½ lb boneless skinless chicken breast (about 2 large)"
+        "text": "1½ lb boneless skinless chicken breast"
       },
       {
         "type": "item",
@@ -9394,7 +9431,7 @@
       },
       {
         "type": "item",
-        "text": "Zest of 1 lime"
+        "text": "1 lime, zested"
       }
     ],
     "instructions": [
@@ -9458,7 +9495,7 @@
       },
       {
         "type": "item",
-        "text": "1 Tbsp gochugaru (Korean chili flakes), or 1 tsp red pepper flakes"
+        "text": "1 Tbsp gochugaru (Korean chili flakes), or a third as much red pepper flakes"
       },
       {
         "type": "item",
@@ -9743,7 +9780,7 @@
       },
       {
         "type": "item",
-        "text": "3 Tbsp lemon juice (about 1 lemon)"
+        "text": "3 Tbsp lemon juice"
       },
       {
         "type": "item",
@@ -9918,7 +9955,7 @@
       },
       {
         "type": "item",
-        "text": "1 Tbsp chopped fresh dill, or 1 tsp dried"
+        "text": "1 Tbsp chopped fresh dill, or a third as much dried"
       },
       {
         "type": "item",
@@ -10648,7 +10685,7 @@
       },
       {
         "type": "item",
-        "text": "8 oz sharp cheddar cheese, shredded from the block (2 cups)"
+        "text": "8 oz sharp cheddar cheese, shredded from the block"
       },
       {
         "type": "item",
@@ -11668,7 +11705,7 @@
       },
       {
         "type": "item",
-        "text": "1 lb fully cooked ham, cut into ½-inch dice (about 3 cups)"
+        "text": "1 lb fully cooked ham, cut into ½-inch dice"
       },
       {
         "type": "header",
@@ -11784,7 +11821,11 @@
       },
       {
         "type": "item",
-        "text": "2 chipotle peppers in adobo, minced, plus 1 Tbsp of the sauce"
+        "text": "2 chipotle peppers in adobo, minced"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp adobo sauce from the can"
       },
       {
         "type": "item",
@@ -11902,7 +11943,7 @@
       },
       {
         "type": "item",
-        "text": "2 lb boneless skinless chicken thighs (about 8)"
+        "text": "2 lb boneless skinless chicken thighs"
       },
       {
         "type": "item",
@@ -11930,7 +11971,7 @@
       },
       {
         "type": "item",
-        "text": "2 lemons, zested and juiced (about ⅓ cup juice)"
+        "text": "2 lemons, zested and juiced"
       },
       {
         "type": "header",
@@ -12331,7 +12372,7 @@
     "ingredients": [
       {
         "type": "item",
-        "text": "1 large red onion (about ¾ lb)"
+        "text": "1 large red onion"
       },
       {
         "type": "item",
@@ -12423,7 +12464,7 @@
       },
       {
         "type": "item",
-        "text": "1 English cucumber (or 2 regular, peeled in stripes)"
+        "text": "1 English cucumber"
       },
       {
         "type": "item",
@@ -12463,7 +12504,11 @@
       },
       {
         "type": "item",
-        "text": "1 Tbsp lemon juice, plus the zest of ½ lemon"
+        "text": "1 Tbsp lemon juice"
+      },
+      {
+        "type": "item",
+        "text": "½ lemon, zested"
       },
       {
         "type": "item",
@@ -12486,6 +12531,9 @@
         "detail": "Toss the cucumber with the spiced oil, lemon juice (1 Tbsp) and zest, and dried mint (1 tsp). Taste and add a pinch of salt if needed. Serve within an hour, or chill 30 minutes.",
         "why": "Lemon and salt keep drawing water out the longer it sits, so dress it close to serving."
       }
+    ],
+    "notes": [
+      "No English cucumber: use 2 regular cucumbers for each one, peeled in stripes."
     ],
     "is_blank": false,
     "description": "Smashed cucumbers salted and drained, then tossed in olive oil warmed with garlic, coriander, paprika, cumin and chili, finished with lemon and dried mint.",
@@ -12512,7 +12560,7 @@
       },
       {
         "type": "item",
-        "text": "2 boneless skinless chicken breasts (about 1½ lb)"
+        "text": "2 boneless skinless chicken breasts (about 12 oz each)"
       },
       {
         "type": "item",
@@ -13038,7 +13086,7 @@
       },
       {
         "type": "item",
-        "text": "3 Tbsp + 1 tsp table salt (½ tsp per lb of turkey)"
+        "text": "3⅓ Tbsp table salt (½ tsp per lb of turkey)"
       },
       {
         "type": "item",
@@ -13066,7 +13114,7 @@
       },
       {
         "type": "item",
-        "text": "Zest of 2 oranges (keep the oranges)"
+        "text": "2 oranges, zested (keep the oranges)"
       },
       {
         "type": "header",
@@ -13074,7 +13122,7 @@
       },
       {
         "type": "item",
-        "text": "½ cup (1 stick) unsalted butter, softened"
+        "text": "½ cup unsalted butter, softened"
       },
       {
         "type": "item",
@@ -13082,11 +13130,11 @@
       },
       {
         "type": "item",
-        "text": "2 Tbsp chopped fresh sage (or 2 tsp dried)"
+        "text": "2 Tbsp chopped fresh sage (or a third as much dried)"
       },
       {
         "type": "item",
-        "text": "1 Tbsp fresh thyme leaves (or 1 tsp dried)"
+        "text": "1 Tbsp fresh thyme leaves (or a third as much dried)"
       },
       {
         "type": "item",
@@ -13094,7 +13142,7 @@
       },
       {
         "type": "item",
-        "text": "The 2 zested oranges, quartered"
+        "text": "The zested oranges, quartered"
       },
       {
         "type": "header",
@@ -13102,7 +13150,7 @@
       },
       {
         "type": "item",
-        "text": "1 whole turkey, 18-22 lb, thawed"
+        "text": "1 whole turkey (18-22 lb each), thawed"
       }
     ],
     "instructions": [
@@ -13191,7 +13239,7 @@
       },
       {
         "type": "item",
-        "text": "8 cups low-sodium chicken broth (two 32-oz boxes)"
+        "text": "8 cups low-sodium chicken broth"
       },
       {
         "type": "item",
@@ -13302,11 +13350,15 @@
       },
       {
         "type": "item",
-        "text": "1 cup (2 sticks) unsalted butter"
+        "text": "1 cup unsalted butter"
       },
       {
         "type": "item",
-        "text": "2½ cups whole milk, plus ½ cup for holding"
+        "text": "2½ cups whole milk"
+      },
+      {
+        "type": "item",
+        "text": "½ cup whole milk, for holding"
       },
       {
         "type": "item",
@@ -13362,8 +13414,8 @@
   {
     "id": "sweet-potato-casserole-pecan-crumble",
     "name": "Sweet Potato Casserole with Pecan Crumble",
-    "section": "THANKSGIVING",
-    "category": "Thanksgiving",
+    "section": "CHEFS DRAFTS",
+    "category": "Sides",
     "source": "Original",
     "tags": [
       "#side-dish",
@@ -13378,11 +13430,15 @@
       },
       {
         "type": "item",
-        "text": "5 lb sweet potatoes (6-7 medium)"
+        "text": "5 lb sweet potatoes"
       },
       {
         "type": "item",
-        "text": "6 Tbsp unsalted butter, melted, plus 1 Tbsp for the pan"
+        "text": "6 Tbsp unsalted butter, melted"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp unsalted butter, for the pan"
       },
       {
         "type": "item",
@@ -13467,10 +13523,89 @@
     ],
     "is_blank": false,
     "description": "Roasted sweet potatoes whipped with butter, brown sugar and cinnamon under a crunchy brown sugar pecan crumble.",
-    "added": "2026-11-07",
     "prepTime": "PT25M",
     "cookTime": "PT1H50M",
     "recipeYield": "15 servings"
+  },
+  {
+    "id": "brown-sugar-butter-sweet-potatoes",
+    "name": "Brown Sugar Butter Sweet Potatoes",
+    "section": "THANKSGIVING",
+    "category": "Thanksgiving",
+    "source": "Original",
+    "tags": [
+      "#side-dish",
+      "#vegetarian",
+      "#oven"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Sweet potatoes:"
+      },
+      {
+        "type": "item",
+        "text": "4 large sweet potatoes (about 12 oz each)"
+      },
+      {
+        "type": "header",
+        "text": "Topping:"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup salted butter, cut into pats"
+      },
+      {
+        "type": "item",
+        "text": "1 cup packed brown sugar"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp table salt"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Parboil Whole",
+        "detail": "Makes about 8 servings. Put the whole, unpeeled sweet potatoes (4 large) in a large pot, cover with cold water by 1 inch and bring to a boil over high heat. Drop to a steady simmer and cook 20-25 minutes, until a knife goes in but meets resistance in the center.",
+        "why": "Starting in cold water lets the flesh warm slowly through the range where a cell-wall enzyme firms it, so the slices and later the cubes hold their shape."
+      },
+      {
+        "step": "Cool and Peel",
+        "detail": "Lift the potatoes out and let them sit until cool enough to handle, about 20 minutes. Heat the oven to 375°F. Peel off the skins by hand.",
+        "why": "They keep cooking from the inside while they rest; pulled fully soft, they would turn to mash when cubed and stirred."
+      },
+      {
+        "step": "Slice",
+        "detail": "Cut each potato into ¾-inch medallions, 5 to 7 per potato depending on size. Lay them in a single layer in a 9x13 baking dish."
+      },
+      {
+        "step": "Butter and Sugar",
+        "detail": "Poke a hole in the center of each medallion with a butter knife. Set a pat of the butter (¾ cup total, about 1½ tsp per medallion) right over each hole. Sprinkle the brown sugar (1 cup) evenly over the top, then the salt (½ tsp).",
+        "why": "The hole gives the melting butter a path into the middle of each slice instead of running straight off into the dish."
+      },
+      {
+        "step": "Bake",
+        "detail": "Bake uncovered 20-25 minutes, until the butter and sugar are bubbling across the whole dish, not just at the edges.",
+        "why": "Water from the potatoes keeps the syrup near boiling so it cannot burn while loose; the risk is the thin film at the dish edges, which is why 375°F and not hotter."
+      },
+      {
+        "step": "Cube and Coat",
+        "detail": "Let the dish sit 1-2 minutes. Cut each medallion into bite-size cubes, scrape everything into a serving bowl with all the syrup and stir until every cube is coated.",
+        "why": "A minute off the heat lets the syrup thicken enough to cling, and the fresh cut faces soak it up."
+      }
+    ],
+    "notes": [
+      "Scales by the potato: for each large sweet potato use 3 Tbsp salted butter, ¼ cup packed brown sugar and ⅛ tsp table salt. One or two potatoes fit an 8x8 dish."
+    ],
+    "is_blank": false,
+    "description": "Whole sweet potatoes parboiled, sliced into medallions, baked under butter and brown sugar until bubbling, then cubed and stirred through the syrup.",
+    "added": "2026-12-05",
+    "prepTime": "PT15M",
+    "cookTime": "PT55M",
+    "waitTime": "PT20M",
+    "waitLabel": "cool before peeling (20 min)",
+    "recipeYield": "8 servings"
   },
   {
     "id": "cranberry-sage-stuffing",
@@ -13494,7 +13629,7 @@
       },
       {
         "type": "item",
-        "text": "1 bag (6 oz) dried cranberries, about 1⅓ cups"
+        "text": "1 bag (6 oz) dried cranberries"
       },
       {
         "type": "item",
@@ -13506,15 +13641,19 @@
       },
       {
         "type": "item",
-        "text": "¾ cup (1½ sticks) unsalted butter, plus 1 Tbsp for the pans"
+        "text": "¾ cup unsalted butter"
       },
       {
         "type": "item",
-        "text": "2 large yellow onions, diced (about 3 cups)"
+        "text": "1 Tbsp unsalted butter, for the pans"
       },
       {
         "type": "item",
-        "text": "4 ribs celery, diced (about 2 cups)"
+        "text": "2 large yellow onions, diced"
+      },
+      {
+        "type": "item",
+        "text": "4 ribs celery, diced"
       },
       {
         "type": "item",
@@ -13530,7 +13669,7 @@
       },
       {
         "type": "item",
-        "text": "4 cups low-sodium chicken broth, plus up to 1 cup more"
+        "text": "4 to 5 cups low-sodium chicken broth"
       },
       {
         "type": "item",
@@ -13604,7 +13743,11 @@
       },
       {
         "type": "item",
-        "text": "5 Tbsp unsalted butter, plus 1 Tbsp for the pan"
+        "text": "5 Tbsp unsalted butter"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp unsalted butter, for the pan"
       },
       {
         "type": "item",
@@ -13796,7 +13939,7 @@
     "ingredients": [
       {
         "type": "item",
-        "text": "2½ lb frozen sweet corn, thawed and patted very dry (about 7½ cups)"
+        "text": "2½ lb frozen sweet corn, thawed and patted very dry"
       },
       {
         "type": "item",
@@ -13953,7 +14096,7 @@
       },
       {
         "type": "item",
-        "text": "2¼ tsp (1 packet) instant yeast"
+        "text": "2¼ tsp instant yeast"
       },
       {
         "type": "item",
@@ -14066,7 +14209,7 @@
       },
       {
         "type": "item",
-        "text": "¾ tsp wasabi paste (start at ½ tsp, up to 1 tsp)"
+        "text": "¾ tsp wasabi paste, to taste"
       },
       {
         "type": "item",
@@ -14164,7 +14307,7 @@
       },
       {
         "type": "item",
-        "text": "1 cup (8 oz) sour cream"
+        "text": "1 cup sour cream"
       },
       {
         "type": "item",
