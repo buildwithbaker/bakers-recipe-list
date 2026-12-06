@@ -554,6 +554,140 @@
     "recipeYield": "6 servings"
   },
   {
+    "id": "beef-stew-fancy",
+    "name": "Beef Stew (Fancy)",
+    "section": "SLOW COOKER",
+    "category": "Slow Cooker",
+    "source": "Original",
+    "tags": [
+      "#beef",
+      "#slow-cooker",
+      "#make-ahead"
+    ],
+    "ingredients": [
+      {
+        "type": "item",
+        "text": "3 lb boneless beef chuck roast"
+      },
+      {
+        "type": "item",
+        "text": "3 tsp table salt, divided"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp vegetable oil, divided"
+      },
+      {
+        "type": "item",
+        "text": "1½ lb Yukon Gold potatoes, scrubbed, cut into 1½-inch chunks"
+      },
+      {
+        "type": "item",
+        "text": "4 medium carrots, peeled, cut into 1½-inch chunks"
+      },
+      {
+        "type": "item",
+        "text": "2 ribs celery, cut into 1-inch pieces"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp dried thyme leaves"
+      },
+      {
+        "type": "item",
+        "text": "2 bay leaves"
+      },
+      {
+        "type": "item",
+        "text": "1 large onion, chopped"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp tomato paste"
+      },
+      {
+        "type": "item",
+        "text": "4 cloves garlic, minced"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup all-purpose flour"
+      },
+      {
+        "type": "item",
+        "text": "2 cups low-sodium beef broth"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp red wine vinegar"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp Worcestershire sauce, divided"
+      },
+      {
+        "type": "item",
+        "text": "1½ cups frozen peas"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp ground black pepper"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Season the Roast",
+        "detail": "Trim any thick fat cap off the outside of the chuck roast (3 lb), and cut it in half if it is too long to lie flat in the slow cooker. Pat it dry and season all over with salt (2 tsp).",
+        "why": "The roast goes in whole and gets cut up at the end: big pieces match the only tested slow cooker times for chuck, while small cubes held 8 to 10 hours fall apart into dry strings, and one roast sears in one go instead of three crowded batches."
+      },
+      {
+        "step": "Load the Vegetables",
+        "detail": "Spread the potatoes (1½ lb), carrots (4 medium) and celery (2 ribs) over the bottom and up the sides of the slow cooker. Sprinkle with salt (1 tsp) and thyme (1 tsp), and tuck in the bay leaves (2).",
+        "why": "The heating element wraps the lower side wall and root vegetables cook slower than the meat, so they go against it with the beef on top."
+      },
+      {
+        "step": "Sear the Beef",
+        "detail": "Heat oil (1 Tbsp) in a large skillet over medium-high until it shimmers and just starts to smoke. Sear the roast, turning, until deep brown on all sides, 7 to 10 minutes. Set it on top of the vegetables.",
+        "why": "Nothing inside a slow cooker ever gets hot enough to brown, so this sear is the only browning the stew gets."
+      },
+      {
+        "step": "Build the Base",
+        "detail": "Leave about 2 Tbsp of fat in the skillet, pouring off any extra or adding oil (1 Tbsp) if it looks dry. Lower the heat to medium, add the onion (1 large) and cook until translucent with browned edges, 6 to 8 minutes. Stir in the tomato paste (2 Tbsp) and cook, stirring, until it darkens to brick red, 60 to 90 seconds. Add the garlic (4 cloves) for 30 seconds, then sprinkle in the flour (¼ cup) and stir for 2 minutes.",
+        "why": "Flour cooked into the fat here is a roux, one of only two thickeners documented to last through a full slow cooker run. Cornstarch added at the start loses its thickening power."
+      },
+      {
+        "step": "Add the Broth",
+        "detail": "Whisk in the broth (2 cups) a little at a time, scraping up the browned bits, then add the red wine vinegar (1 Tbsp) and Worcestershire (1 Tbsp). Bring to a simmer, whisking until smooth and lightly thickened. Pour over the roast and vegetables.",
+        "why": "Red wine vinegar carries about ten times the acid of wine, so 1 Tbsp does the job of a cup. This is much less liquid than a stovetop stew uses. A slow cooker loses almost nothing to evaporation and the beef and vegetables add their own juices, so the pot ends with more liquid than it started with."
+      },
+      {
+        "step": "Slow Cook",
+        "detail": "Cover and cook on High for 1 hour, then on Low for 7 to 9 hours, until a skewer slides into the thickest part of the beef and back out with no grip (195 to 205°F). Keep the lid on until then.",
+        "why": "USDA prefers the first hour on High to get the pot hot faster. Each lid lift drops the temperature 10 to 15°F and costs 20 to 30 minutes of cooking."
+      },
+      {
+        "step": "Cut the Beef",
+        "detail": "Move the roast to a cutting board and discard the bay leaves (2). Skim the fat off the surface of the liquid with a ladle. Cut or pull the beef into 1½-inch chunks along its natural seams, discarding large pockets of fat and gristle, and return it to the pot."
+      },
+      {
+        "step": "Finish",
+        "detail": "Stir in the peas (1½ cups), Worcestershire (1 Tbsp) and pepper (½ tsp). Cover and cook on High until the peas are hot, about 30 minutes; if the gravy is thinner than you like, leave the lid off for this stretch instead. Taste and add salt if needed.",
+        "why": "Peas go in last because acid in the stew turns long-cooked green vegetables olive drab, and ground pepper and Worcestershire's punch fade over a long cook. Lid off on High is the best-documented way to thicken in a slow cooker; it concentrates the salt too, so taste after."
+      }
+    ],
+    "notes": [
+      "Sized for a 6-quart or larger slow cooker. Keep it between half and two-thirds full; this batch overfills a 4- or 5-quart, and an overfilled pot heats too slowly.",
+      "For deeper seasoning, salt the roast (2 tsp) up to a day ahead and refrigerate it uncovered, then pat dry before searing. Avoid salting 10 to 30 minutes ahead, which leaves a wet surface that will not brown.",
+      "Reheat leftovers on the stove or in the microwave to 165°F, not in the slow cooker, which heats too slowly to reheat safely."
+    ],
+    "is_blank": false,
+    "description": "Chuck roast seared whole and slow cooked over potatoes and carrots in a tomato paste and red wine vinegar gravy, then cut into chunks and finished with peas and Worcestershire.",
+    "added": "2026-12-06",
+    "prepTime": "PT30M",
+    "cookTime": "PT10H",
+    "recipeYield": "6 servings"
+  },
+  {
     "id": "pork-stew",
     "name": "Pork Stew",
     "section": "SLOW COOKER",
