@@ -3,7 +3,7 @@
     "description": "Pinned USDA FoodData Central records for site macro estimates. One entry per food; per100g is per 100 g edible portion as listed by USDA. gPerCup / gPerEach / edibleFactor document how The Chef converted recipe amounts to grams; the site does not read them.",
     "source": "USDA FoodData Central API, pulled 2026-11-14 by The Chef",
     "preference": "Foundation, then SR Legacy; Branded only where the ingredient is itself a branded product with no generic record (gochujang, mirin, seasoned rice vinegar, chili crisp, chipotles in adobo, French-fried onions).",
-    "count": 216
+    "count": 218
   },
   "foods": {
     "allspice": {
@@ -2900,6 +2900,32 @@
         "fiber": 0
       },
       "gPerCup": 140
+    },
+    "marinara": {
+      "fdcId": 332282,
+      "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+      "dataType": "Foundation",
+      "per100g": {
+        "kcal": 45.0,
+        "protein": 1.41,
+        "fat": 1.48,
+        "carbs": 8.05,
+        "fiber": 1.8
+      },
+      "gPerCup": 250
+    },
+    "ricotta-whole": {
+      "fdcId": 746766,
+      "description": "Cheese, ricotta, whole milk",
+      "dataType": "Foundation",
+      "per100g": {
+        "kcal": 157,
+        "protein": 7.81,
+        "fat": 11.0,
+        "carbs": 6.86,
+        "fiber": 0
+      },
+      "gPerCup": 246
     }
   }
 }

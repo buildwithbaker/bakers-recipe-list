@@ -7061,6 +7061,98 @@
           "grams": 4.0
         }
       }
+    },
+    "baked-spaghetti-with-meatballs": {
+      "lines": {
+        "1 lb ground beef, 80/20": {
+          "food": "beef-ground-80-raw",
+          "grams": 453.6,
+          "fatRetain": 0.65,
+          "note": "meatballs baked on a sheet pan first and moved off the rendered fat; uses the site 35% fat-loss convention for drained ground beef, not a measured figure"
+        },
+        "½ cup plain dry breadcrumbs": {
+          "food": "breadcrumbs",
+          "grams": 54.0
+        },
+        "¼ cup 2% milk": {
+          "food": "milk-2pct",
+          "grams": 61.0
+        },
+        "1 large egg": {
+          "food": "egg-whole",
+          "grams": 50.0
+        },
+        "¼ cup grated Parmesan": {
+          "food": "parmesan",
+          "grams": 25.0
+        },
+        "¼ cup yellow onion, finely chopped": {
+          "food": "onion",
+          "grams": 40.0
+        },
+        "2 cloves garlic, minced": {
+          "food": "garlic",
+          "grams": 10.0
+        },
+        "1 tsp dried oregano": {
+          "food": "oregano-dried",
+          "grams": 0.9
+        },
+        "¾ tsp table salt": {
+          "food": "salt",
+          "grams": 4.6
+        },
+        "½ tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 1.1
+        },
+        "3 quarts water": {
+          "food": "water",
+          "grams": 2844.0
+        },
+        "1½ Tbsp table salt, for the pasta water": {
+          "food": "water",
+          "grams": 22.2
+        },
+        "12 oz spaghetti": {
+          "food": "pasta-dry",
+          "grams": 340.2
+        },
+        "1 jar (24 oz) marinara sauce": {
+          "food": "marinara",
+          "grams": 680.4,
+          "note": "24-oz jar; generic USDA marinara, so brands with more oil or sugar run higher"
+        },
+        "3 cloves garlic, minced": {
+          "food": "garlic",
+          "grams": 15.0
+        },
+        "1½ tsp dried oregano": {
+          "food": "oregano-dried",
+          "grams": 1.4
+        },
+        "1½ tsp crushed red pepper": {
+          "food": "cayenne",
+          "grams": 2.7,
+          "note": "crushed red pepper flakes; USDA has no separate flake record, so ground red pepper (cayenne) stands in, 1½ tsp at 85 g per cup"
+        },
+        "1 container (15 oz) whole-milk ricotta": {
+          "food": "ricotta-whole",
+          "grams": 425.2
+        },
+        "½ cup grated Parmesan": {
+          "food": "parmesan",
+          "grams": 50.0
+        },
+        "¼ tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 0.6
+        },
+        "2 cups shredded low-moisture mozzarella": {
+          "food": "mozzarella-lm-whole",
+          "grams": 226.0
+        }
+      }
     }
   }
 }

@@ -13662,6 +13662,176 @@
     "recipeYield": "15 servings"
   },
   {
+    "id": "baked-spaghetti-with-meatballs",
+    "name": "Baked Spaghetti with Meatballs",
+    "section": "CHEFS DRAFTS",
+    "category": "Italian",
+    "source": "Original",
+    "tags": [
+      "#beef",
+      "#pasta",
+      "#casserole",
+      "#oven",
+      "#italian"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Meatballs:"
+      },
+      {
+        "type": "item",
+        "text": "1 lb ground beef, 80/20"
+      },
+      {
+        "type": "item",
+        "text": "½ cup plain dry breadcrumbs"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup 2% milk"
+      },
+      {
+        "type": "item",
+        "text": "1 large egg"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup grated Parmesan"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup yellow onion, finely chopped"
+      },
+      {
+        "type": "item",
+        "text": "2 cloves garlic, minced"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp dried oregano"
+      },
+      {
+        "type": "item",
+        "text": "¾ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp black pepper"
+      },
+      {
+        "type": "header",
+        "text": "Spaghetti and sauce:"
+      },
+      {
+        "type": "item",
+        "text": "3 quarts water"
+      },
+      {
+        "type": "item",
+        "text": "1½ Tbsp table salt, for the pasta water"
+      },
+      {
+        "type": "item",
+        "text": "12 oz spaghetti"
+      },
+      {
+        "type": "item",
+        "text": "1 jar (24 oz) marinara sauce"
+      },
+      {
+        "type": "item",
+        "text": "3 cloves garlic, minced"
+      },
+      {
+        "type": "item",
+        "text": "1½ tsp dried oregano"
+      },
+      {
+        "type": "item",
+        "text": "1½ tsp crushed red pepper"
+      },
+      {
+        "type": "header",
+        "text": "Ricotta layer:"
+      },
+      {
+        "type": "item",
+        "text": "1 container (15 oz) whole-milk ricotta"
+      },
+      {
+        "type": "item",
+        "text": "1 large egg"
+      },
+      {
+        "type": "item",
+        "text": "½ cup grated Parmesan"
+      },
+      {
+        "type": "item",
+        "text": "¼ tsp black pepper"
+      },
+      {
+        "type": "header",
+        "text": "Topping:"
+      },
+      {
+        "type": "item",
+        "text": "2 cups shredded low-moisture mozzarella"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup grated Parmesan"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Mix the Meatballs",
+        "detail": "Heat the oven to 425°F and line a rimmed sheet pan with parchment. In a large bowl, stir the breadcrumbs (½ cup) into the milk (¼ cup) and let them sit 5 minutes. Stir in the egg (1), Parmesan (¼ cup), onion (¼ cup), garlic (2 cloves), oregano (1 tsp), salt (¾ tsp) and black pepper (½ tsp). Add the ground beef (1 lb) and mix with your hands just until it looks even.",
+        "why": "The soaked crumbs hold moisture inside the meatball. Salt worked into ground beef makes it bind and turn springy, so stop mixing as soon as it comes together or the meatballs bake up tight."
+      },
+      {
+        "step": "Roll and Bake",
+        "detail": "Roll the mixture into 1-inch balls, about a rounded tablespoon each; you should get about 36. Set them on the sheet pan with a little space between them and bake 10 to 12 minutes, until browned and 160°F in the center. Turn the oven down to 375°F.",
+        "why": "Baking them first leaves the fat from the 80/20 beef on the pan instead of in the casserole, and the space between them lets them brown instead of steam."
+      },
+      {
+        "step": "Boil the Spaghetti",
+        "detail": "While the meatballs bake, bring the water (3 quarts) and salt (1½ Tbsp) to a boil in a large pot. Break the spaghetti (12 oz) in half and cook it 2 minutes short of the package time. Scoop out ½ cup of the cooking water, then drain.",
+        "why": "The spaghetti keeps cooking and soaking up sauce in the oven, so pasta boiled all the way now comes out soft. Halved strands scoop out of the dish in neat portions."
+      },
+      {
+        "step": "Mix the Ricotta",
+        "detail": "In a medium bowl, stir together the ricotta (15 oz), egg (1), Parmesan (½ cup) and black pepper (¼ tsp).",
+        "why": "The egg sets as it bakes, so the layer holds together when you cut a square instead of running."
+      },
+      {
+        "step": "Sauce the Spaghetti",
+        "detail": "Set the empty pasta pot over low heat. Add the marinara (1 jar), garlic (3 cloves), oregano (1½ tsp), crushed red pepper (1½ tsp) and the reserved cooking water (½ cup), and stir about 2 minutes, until steaming. Take the pot off the heat and fold in the spaghetti and the meatballs.",
+        "why": "The sauce looks loose with the extra water, but the pasta drinks it in the oven. Without it the top layer bakes dry."
+      },
+      {
+        "step": "Layer",
+        "detail": "Spread half of the spaghetti and meatballs in a 9x13-inch baking dish. Dollop the ricotta mixture over the top and spread it into an even layer. Cover with the rest of the spaghetti and meatballs."
+      },
+      {
+        "step": "Bake",
+        "detail": "Cover the dish tightly with foil and bake at 375°F for 20 minutes. Uncover, scatter on the mozzarella (2 cups) and Parmesan (¼ cup), and bake 12 to 15 minutes more, until the edges bubble and the cheese is browned in spots. Rest 10 minutes before cutting.",
+        "why": "The foil traps steam so the pasta finishes without drying out. The cheese goes on late so it browns without sticking to the foil, and the rest lets the ricotta layer firm up enough to cut clean."
+      }
+    ],
+    "notes": [
+      "For a saucier plate, warm a second jar of marinara and spoon it over at the table. A second jar in the dish itself overfills a standard 9x13.",
+      "To make ahead, assemble through the Layer step, cover and refrigerate up to a day. Add 10 to 15 minutes to the covered bake.",
+      "Leftovers keep 3 to 4 days in the fridge. Reheat covered with a splash of water so the pasta does not dry out."
+    ],
+    "is_blank": false,
+    "description": "Spaghetti and small baked beef meatballs tossed with jarred marinara, layered around a ricotta and Parmesan filling, and baked under mozzarella.",
+    "prepTime": "PT25M",
+    "cookTime": "PT55M",
+    "recipeYield": "8 servings (one 9x13)"
+  },
+  {
     "id": "brown-sugar-butter-sweet-potatoes",
     "name": "Brown Sugar Butter Sweet Potatoes",
     "section": "THANKSGIVING",
