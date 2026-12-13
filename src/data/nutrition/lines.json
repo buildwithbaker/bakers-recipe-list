@@ -7136,17 +7136,9 @@
           "grams": 2.7,
           "note": "crushed red pepper flakes; USDA has no separate flake record, so ground red pepper (cayenne) stands in, 1½ tsp at 85 g per cup"
         },
-        "1 container (15 oz) whole-milk ricotta": {
-          "food": "ricotta-whole",
-          "grams": 425.2
-        },
-        "½ cup grated Parmesan": {
-          "food": "parmesan",
-          "grams": 50.0
-        },
-        "¼ tsp black pepper": {
-          "food": "black-pepper",
-          "grams": 0.6
+        "8 oz low-moisture mozzarella, cut into ½-inch cubes": {
+          "food": "mozzarella-lm-whole",
+          "grams": 226.8
         },
         "2 cups shredded low-moisture mozzarella": {
           "food": "mozzarella-lm-whole",
