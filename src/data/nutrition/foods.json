@@ -3,7 +3,7 @@
     "description": "Pinned USDA FoodData Central records for site macro estimates. One entry per food; per100g is per 100 g edible portion as listed by USDA. gPerCup / gPerEach / edibleFactor document how The Chef converted recipe amounts to grams; the site does not read them.",
     "source": "USDA FoodData Central API, pulled 2026-11-14 by The Chef",
     "preference": "Foundation, then SR Legacy; Branded only where the ingredient is itself a branded product with no generic record (gochujang, mirin, seasoned rice vinegar, chili crisp, chipotles in adobo, French-fried onions).",
-    "count": 218
+    "count": 223
   },
   "foods": {
     "allspice": {
@@ -2926,6 +2926,73 @@
         "fiber": 0
       },
       "gPerCup": 246
+    },
+    "bread-white": {
+      "fdcId": 174924,
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 266.0,
+        "protein": 8.85,
+        "fat": 3.33,
+        "carbs": 49.4,
+        "fiber": 2.7
+      },
+      "gPerEach": 25,
+      "eachLabel": "slice"
+    },
+    "taco-shell": {
+      "fdcId": 172800,
+      "description": "Taco shells, baked",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 476.0,
+        "protein": 6.41,
+        "fat": 21.8,
+        "carbs": 63.5,
+        "fiber": 6.7
+      },
+      "gPerEach": 13,
+      "eachLabel": "shell (used for flat tostada shells too)"
+    },
+    "refried-beans-canned": {
+      "fdcId": 172438,
+      "description": "Refried beans, canned, traditional style",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 90.0,
+        "protein": 4.98,
+        "fat": 2.01,
+        "carbs": 13.6,
+        "fiber": 3.7
+      },
+      "gPerCup": 252
+    },
+    "cotija": {
+      "fdcId": 170898,
+      "description": "Cheese, mexican, queso cotija",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 366.0,
+        "protein": 20.0,
+        "fat": 30.0,
+        "carbs": 3.97,
+        "fiber": 0.0
+      },
+      "gPerCup": 120
+    },
+    "mustard-seed": {
+      "fdcId": 170929,
+      "description": "Spices, mustard seed, ground",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 508.0,
+        "protein": 26.1,
+        "fat": 36.2,
+        "carbs": 28.1,
+        "fiber": 12.2
+      },
+      "gPerCup": 158
     }
   }
 }

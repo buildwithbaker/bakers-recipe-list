@@ -13832,6 +13832,988 @@
     "recipeYield": "8 servings (one 9x13)"
   },
   {
+    "id": "chicken-tikka-skewers",
+    "name": "Chicken Tikka Skewers",
+    "section": "CHEFS DRAFTS",
+    "category": "Indian",
+    "source": "Original",
+    "tags": [
+      "#chicken",
+      "#indian",
+      "#oven",
+      "#make-ahead"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Marinade:"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup plain Greek yogurt"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp lemon juice"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp vegetable oil"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp grated fresh ginger"
+      },
+      {
+        "type": "item",
+        "text": "4 garlic cloves, grated"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp sweet paprika"
+      },
+      {
+        "type": "item",
+        "text": "1½ tsp cayenne"
+      },
+      {
+        "type": "item",
+        "text": "2 tsp garam masala"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp ground cumin"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp ground coriander"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp ground turmeric"
+      },
+      {
+        "type": "item",
+        "text": "1¼ tsp table salt"
+      },
+      {
+        "type": "header",
+        "text": "Chicken:"
+      },
+      {
+        "type": "item",
+        "text": "1½ lb chicken tenderloins"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp butter, melted"
+      },
+      {
+        "type": "header",
+        "text": "To finish:"
+      },
+      {
+        "type": "item",
+        "text": "1 lemon, cut into wedges"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup chopped fresh cilantro"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Trim and Cut",
+        "detail": "Pull the white tendon out of each chicken tenderloin (1½ lb total), then cut each one into 2 or 3 pieces about 1½ inches long.",
+        "why": "Even pieces reach temperature together, and the cut faces give the marinade and the broiler more surface to work on."
+      },
+      {
+        "step": "Marinate",
+        "detail": "In a large bowl whisk the Greek yogurt (¾ cup), lemon juice (2 Tbsp), vegetable oil (1 Tbsp), ginger (1 Tbsp), garlic (4 cloves), paprika (1 Tbsp), cayenne (1½ tsp), garam masala (2 tsp), cumin (1 tsp), coriander (1 tsp), turmeric (½ tsp) and table salt (1¼ tsp). Add the chicken (1½ lb), turn to coat every piece, cover and refrigerate 4 to 8 hours.",
+        "why": "Salt needs a few hours to work into the meat, but past about 8 hours the acid starts turning the surface of a cut this thin soft and mealy."
+      },
+      {
+        "step": "Set Up",
+        "detail": "Move an oven rack so the top of the chicken will sit about 4 inches below the broiler, and heat the broiler on high for 5 minutes. Line a rimmed sheet pan with foil, set a wire rack on it and oil the rack. Thread the chicken onto 6 to 8 skewers (metal, or wooden ones soaked 30 minutes) with a little space between pieces, letting thick clumps of marinade fall back into the bowl, and lay them on the rack.",
+        "why": "The rack keeps the chicken out of its own drippings so the bottom browns instead of steaming, and the gaps let the edges char."
+      },
+      {
+        "step": "Broil",
+        "detail": "Broil 5 to 6 minutes, until charred in spots. Turn the skewers, brush with the melted butter (2 Tbsp) and broil 4 to 5 minutes more, until the thickest piece reads 160°F.",
+        "why": "Tenderloin is breast meat, which dries out quickly above about 155°F; pulling at 160°F and resting carries it to the 165°F safe minimum."
+      },
+      {
+        "step": "Rest and Finish",
+        "detail": "Rest 5 minutes, then squeeze the lemon wedges (1 lemon) over the skewers and scatter the cilantro (¼ cup)."
+      }
+    ],
+    "notes": [
+      "If you find Kashmiri chile powder, use 1 Tbsp of it in place of the paprika and cayenne for a deeper red with a little less heat.",
+      "The butter goes on only at the turn: its milk solids burn if they sit under the broiler for the whole cook."
+    ],
+    "is_blank": false,
+    "description": "Chicken tenderloin chunks marinated in spiced yogurt with ginger and garlic, skewered and broiled until charred, finished with butter, lemon and cilantro.",
+    "prepTime": "PT20M",
+    "cookTime": "PT12M",
+    "waitTime": "PT4H",
+    "waitLabel": "marinate 4-8 hr first",
+    "recipeYield": "4 servings"
+  },
+  {
+    "id": "nashville-hot-chicken-tenders",
+    "name": "Nashville Hot Chicken Tenders",
+    "section": "CHEFS DRAFTS",
+    "category": "American",
+    "source": "Original",
+    "tags": [
+      "#chicken",
+      "#skillet"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Chicken and brine:"
+      },
+      {
+        "type": "item",
+        "text": "1½ lb chicken tenderloins"
+      },
+      {
+        "type": "item",
+        "text": "1 cup buttermilk"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp Louisiana-style hot sauce"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt"
+      },
+      {
+        "type": "header",
+        "text": "Dredge:"
+      },
+      {
+        "type": "item",
+        "text": "1 cup all-purpose flour"
+      },
+      {
+        "type": "item",
+        "text": "1 cup cornstarch"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp black pepper"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp garlic powder"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp paprika"
+      },
+      {
+        "type": "header",
+        "text": "Frying:"
+      },
+      {
+        "type": "item",
+        "text": "5 cups peanut or canola oil"
+      },
+      {
+        "type": "header",
+        "text": "Hot oil:"
+      },
+      {
+        "type": "item",
+        "text": "3 Tbsp cayenne"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp dark brown sugar"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp paprika"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp garlic powder"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "½ cup hot frying oil, from the skillet"
+      },
+      {
+        "type": "header",
+        "text": "To serve:"
+      },
+      {
+        "type": "item",
+        "text": "4 slices white sandwich bread"
+      },
+      {
+        "type": "item",
+        "text": "½ cup dill pickle chips"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Brine",
+        "detail": "Pull the white tendon out of each chicken tenderloin (1½ lb). Whisk the buttermilk (1 cup), hot sauce (1 Tbsp) and table salt (1 tsp) in a bowl, add the chicken, cover and refrigerate 2 to 12 hours.",
+        "why": "Thin cuts need about 2 hours for the salt to work in, and buttermilk's lactic acid is mild enough that a full 12 hours won't turn the meat mushy."
+      },
+      {
+        "step": "Dredge",
+        "detail": "Whisk the flour (1 cup), cornstarch (1 cup), table salt (1 tsp), black pepper (1 tsp), garlic powder (1 tsp) and paprika (1 tsp) in a wide dish. Drizzle 2 Tbsp of the buttermilk brine into the dredge and rub it in with your fingers to make small shaggy clumps. Lift each tenderloin, let the excess drip off, press it firmly into the dredge on both sides and set it on a wire rack. Rest 15 minutes.",
+        "why": "Half cornstarch fries into a harder crust that stays crisp longer, and the rest lets the coating hydrate and set so it doesn't sheet off in the oil."
+      },
+      {
+        "step": "Heat the Oil",
+        "detail": "Pour the oil (5 cups) into a 12-inch cast-iron skillet; it should be about 1 inch deep and the skillet no more than half full. Clip a thermometer on with the tip at mid-depth, not touching the bottom, and heat over medium-high to 350°F. Set a wire rack over a sheet pan in a 200°F oven, and keep a sheet pan or lid within reach of the stove.",
+        "why": "Hot oil and water don't mix: a fire is smothered by sliding a lid or sheet pan over it, never by water."
+      },
+      {
+        "step": "Fry",
+        "detail": "Fry 4 or 5 tenderloins at a time, 3 to 4 minutes per side, turning once, keeping the oil between 300°F and 325°F. They're done when deep golden and the thickest piece reads 165°F. Move each batch to the rack in the oven and let the oil climb back to 350°F before the next.",
+        "why": "Four or five pieces is about the most a skillet of oil can take before it drops below 300°F, where the crust stops setting and the chicken soaks up oil."
+      },
+      {
+        "step": "Make the Hot Oil",
+        "detail": "After the last batch, turn off the burner and let the oil settle for 2 minutes. In a heatproof bowl stir together the cayenne (3 Tbsp), brown sugar (1 Tbsp), paprika (1 tsp), garlic powder (½ tsp) and table salt (½ tsp). Carefully ladle in the hot frying oil (½ cup) and whisk until smooth.",
+        "why": "The hot oil blooms the cayenne so it tastes toasted rather than raw and dusty, and the sugar rounds off its edge."
+      },
+      {
+        "step": "Coat and Serve",
+        "detail": "Brush the hot oil all over each tender. Serve on the white bread (4 slices) topped with the pickle chips (½ cup).",
+        "why": "The bread catches the dripping oil, and the pickles' acid cuts the fat."
+      }
+    ],
+    "notes": [
+      "Let the frying oil cool below 150°F, strain it through a coffee filter and store it capped. Oil used for breaded chicken is good for about one more session."
+    ],
+    "is_blank": false,
+    "description": "Buttermilk-brined chicken tenderloins in a crisp flour and cornstarch crust, shallow-fried in cast iron and brushed with cayenne hot oil, served on white bread with pickles.",
+    "prepTime": "PT30M",
+    "cookTime": "PT30M",
+    "waitTime": "PT2H",
+    "waitLabel": "brine 2-12 hr first",
+    "recipeYield": "4 servings"
+  },
+  {
+    "id": "chicken-karaage",
+    "name": "Chicken Karaage",
+    "section": "CHEFS DRAFTS",
+    "category": "Asian",
+    "source": "Original",
+    "tags": [
+      "#chicken",
+      "#skillet"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Chicken and marinade:"
+      },
+      {
+        "type": "item",
+        "text": "1½ lb chicken tenderloins"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp soy sauce"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp cooking sherry"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp grated fresh ginger"
+      },
+      {
+        "type": "item",
+        "text": "2 garlic cloves, grated"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp sugar"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp toasted sesame oil"
+      },
+      {
+        "type": "header",
+        "text": "Coating:"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup cornstarch"
+      },
+      {
+        "type": "header",
+        "text": "Frying:"
+      },
+      {
+        "type": "item",
+        "text": "5 cups peanut or canola oil"
+      },
+      {
+        "type": "header",
+        "text": "To serve:"
+      },
+      {
+        "type": "item",
+        "text": "2 cups finely shredded green cabbage"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup mayonnaise"
+      },
+      {
+        "type": "item",
+        "text": "1 lemon, cut into wedges"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Cut",
+        "detail": "Pull the white tendon out of each chicken tenderloin (1½ lb), then cut each one into 2 pieces about 1½ inches long."
+      },
+      {
+        "step": "Marinate",
+        "detail": "In a bowl stir together the soy sauce (2 Tbsp), cooking sherry (2 Tbsp), ginger (1 Tbsp), garlic (2 cloves), sugar (1 tsp) and sesame oil (1 tsp). Add the chicken, toss and refrigerate 30 minutes to 2 hours.",
+        "why": "Cooking sherry is already salted, which is why the soy is lighter than in most karaage marinades."
+      },
+      {
+        "step": "Coat",
+        "detail": "Tip the chicken into a colander for a minute to drain, but don't pat it dry. Toss a few pieces at a time in the cornstarch (¾ cup), press it on, shake off the excess and set them on a wire rack. Rest 10 minutes, until the dry white patches turn damp.",
+        "why": "A pure-starch coating fries into a hard, glassy shell that stays crisp longer than flour, and the rest lets it hydrate so it doesn't fall off in the oil."
+      },
+      {
+        "step": "First Fry",
+        "detail": "Pour the oil (5 cups) into a 12-inch cast-iron skillet, about 1 inch deep, clip a thermometer on with the tip at mid-depth and heat to 325°F. Fry the chicken in 2 or 3 batches for about 3 minutes, turning once, until pale gold. Move each batch to a wire rack over a sheet pan and rest 4 minutes.",
+        "why": "The first, cooler fry cooks the inside without scorching the outside, and moisture moves to the surface while the pieces rest."
+      },
+      {
+        "step": "Second Fry",
+        "detail": "Heat the oil to 375°F and fry the chicken again in batches for 1 to 1½ minutes, until deep golden and crackly and the thickest piece reads 165°F. Drain on the rack.",
+        "why": "The second fry only has to build crust, and the surface it hits is drier than it was the first time."
+      },
+      {
+        "step": "Serve",
+        "detail": "Pile the chicken on the shredded cabbage (2 cups) with the mayonnaise (¼ cup) and lemon wedges (1 lemon) on the side."
+      }
+    ],
+    "notes": [
+      "Potato starch is the traditional coating and gives a slightly lighter, crunchier crust. Use it in place of the cornstarch if you find it.",
+      "Japanese Kewpie mayo is richer and tangier than American mayo and is the usual dip if you can get it."
+    ],
+    "is_blank": false,
+    "description": "Japanese fried chicken: tenderloin pieces marinated in soy, ginger and garlic, coated in starch and double-fried in cast iron until crackly, served with cabbage, mayo and lemon.",
+    "prepTime": "PT20M",
+    "cookTime": "PT25M",
+    "waitTime": "PT30M",
+    "waitLabel": "marinate 30 min-2 hr first",
+    "recipeYield": "4 servings"
+  },
+  {
+    "id": "chicken-tinga-tostadas",
+    "name": "Chicken Tinga Tostadas",
+    "section": "CHEFS DRAFTS",
+    "category": "Mexican",
+    "source": "Original",
+    "tags": [
+      "#chicken",
+      "#mexican",
+      "#skillet"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Chicken:"
+      },
+      {
+        "type": "item",
+        "text": "1½ lb chicken tenderloins"
+      },
+      {
+        "type": "item",
+        "text": "4 cups water"
+      },
+      {
+        "type": "item",
+        "text": "½ medium white onion"
+      },
+      {
+        "type": "item",
+        "text": "2 garlic cloves, smashed"
+      },
+      {
+        "type": "item",
+        "text": "1 bay leaf"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt"
+      },
+      {
+        "type": "header",
+        "text": "Tinga sauce:"
+      },
+      {
+        "type": "item",
+        "text": "1 can (14.5 oz) whole peeled tomatoes"
+      },
+      {
+        "type": "item",
+        "text": "3 chipotles in adobo"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp adobo sauce from the can"
+      },
+      {
+        "type": "item",
+        "text": "2 garlic cloves"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp dried Mexican oregano"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp vegetable oil"
+      },
+      {
+        "type": "item",
+        "text": "1 large white onion, thinly sliced"
+      },
+      {
+        "type": "header",
+        "text": "Tostadas:"
+      },
+      {
+        "type": "item",
+        "text": "8 tostada shells"
+      },
+      {
+        "type": "item",
+        "text": "1 can (16 oz) refried beans"
+      },
+      {
+        "type": "item",
+        "text": "2 cups finely shredded green cabbage"
+      },
+      {
+        "type": "item",
+        "text": "½ cup sour cream"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp lime juice"
+      },
+      {
+        "type": "item",
+        "text": "½ cup crumbled cotija cheese"
+      },
+      {
+        "type": "item",
+        "text": "1 avocado, sliced"
+      },
+      {
+        "type": "item",
+        "text": "1 lime, cut into wedges"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Poach",
+        "detail": "Bring the water (4 cups), onion half (½ onion), smashed garlic (2 cloves), bay leaf (1) and table salt (1 tsp) to a simmer in a wide pot. Add the chicken tenderloins (1½ lb), cover and turn the heat to its lowest setting so the water stays still, with no bubbles, about 170°F to 180°F. Cook 10 to 12 minutes, until the thickest piece reads 160°F.",
+        "why": "Poaching below a simmer keeps lean breast meat juicy; boiling overcooks the outside long before the center gets there."
+      },
+      {
+        "step": "Shred",
+        "detail": "Lift the chicken out, rest it 5 minutes and shred it with two forks. Strain and keep 1 cup of the poaching liquid."
+      },
+      {
+        "step": "Blend the Sauce",
+        "detail": "Blend the tomatoes with their juice (1 can), chipotles (3), adobo sauce (1 Tbsp), garlic (2 cloves), Mexican oregano (½ tsp), table salt (½ tsp) and ½ cup of the poaching liquid until smooth."
+      },
+      {
+        "step": "Cook the Onion",
+        "detail": "Heat the vegetable oil (2 Tbsp) in a 12-inch skillet over medium. Add the sliced onion (1 large) and cook 8 to 10 minutes, stirring now and then, until soft and just golden at the edges."
+      },
+      {
+        "step": "Fry the Sauce",
+        "detail": "Raise the heat to medium-high and pour in the blended sauce; it will spatter. Cook, stirring, 5 to 6 minutes, until it darkens a shade and thickens.",
+        "why": "Frying a blended sauce in the onion's oil concentrates it and cooks out the raw tomato and garlic taste before the chicken goes in."
+      },
+      {
+        "step": "Simmer",
+        "detail": "Stir in the shredded chicken and the remaining ½ cup of poaching liquid. Simmer 5 minutes, until the sauce clings to the chicken. Taste and add salt if it needs it."
+      },
+      {
+        "step": "Lime Crema",
+        "detail": "Stir the sour cream (½ cup) with the lime juice (1 Tbsp)."
+      },
+      {
+        "step": "Build",
+        "detail": "Warm the refried beans (1 can) and spread them over the tostada shells (8). Top with the tinga, then the shredded cabbage (2 cups), lime crema, cotija (½ cup) and avocado (1). Serve with the lime wedges (1 lime).",
+        "why": "The beans glue everything to the shell and slow down the sauce soaking into it, so the tostada stays crisp longer."
+      }
+    ],
+    "notes": [
+      "The tinga keeps 4 days in the fridge and freezes well, and it works just as well in tacos or burritos.",
+      "Mexican oregano tastes different from Mediterranean oregano; regular dried oregano works if that's what you have."
+    ],
+    "is_blank": false,
+    "description": "Poached, shredded chicken tenderloins simmered in a smoky chipotle-tomato sauce with sliced onion, piled on crisp tostadas with refried beans, cabbage, lime crema and cotija.",
+    "prepTime": "PT25M",
+    "cookTime": "PT35M",
+    "recipeYield": "4 servings"
+  },
+  {
+    "id": "bacon-okonomiyaki",
+    "name": "Bacon Okonomiyaki (Japanese Cabbage Pancakes)",
+    "section": "CHEFS DRAFTS",
+    "category": "Asian",
+    "source": "Original",
+    "tags": [
+      "#skillet",
+      "#pork"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Okonomi sauce:"
+      },
+      {
+        "type": "item",
+        "text": "3 Tbsp ketchup"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp Worcestershire sauce"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp soy sauce"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp sugar"
+      },
+      {
+        "type": "header",
+        "text": "Batter:"
+      },
+      {
+        "type": "item",
+        "text": "1 cup all-purpose flour"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp baking powder"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup low-sodium chicken broth"
+      },
+      {
+        "type": "item",
+        "text": "4 large eggs"
+      },
+      {
+        "type": "item",
+        "text": "4 cups finely shredded green cabbage"
+      },
+      {
+        "type": "item",
+        "text": "4 scallions, thinly sliced"
+      },
+      {
+        "type": "header",
+        "text": "Cooking:"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp vegetable oil"
+      },
+      {
+        "type": "item",
+        "text": "8 slices bacon"
+      },
+      {
+        "type": "header",
+        "text": "Toppings:"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup mayonnaise"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp bonito flakes, optional"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp aonori (seaweed flakes), optional"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Sauce",
+        "detail": "Whisk the ketchup (3 Tbsp), Worcestershire (2 Tbsp), soy sauce (1 Tbsp) and sugar (1 Tbsp) until the sugar dissolves."
+      },
+      {
+        "step": "Batter",
+        "detail": "In a large bowl whisk the flour (1 cup), baking powder (½ tsp) and table salt (½ tsp). Whisk in the chicken broth (¾ cup) and eggs (4) until smooth."
+      },
+      {
+        "step": "Fold",
+        "detail": "Fold in the cabbage (4 cups) and scallions (4) just until everything is coated. Don't beat it.",
+        "why": "The cabbage is the structure and the batter only binds it; folding gently keeps air in and the pancake light."
+      },
+      {
+        "step": "First Side",
+        "detail": "Heat half the oil (½ Tbsp) in a 10-inch nonstick or cast-iron skillet over medium. Spoon in half the batter and shape it into a round about ¾ inch thick. Lay 4 slices of the bacon across the top. Cook 5 to 6 minutes, until the underside is deep golden.",
+        "why": "Medium heat gives the thick center time to set before the outside burns."
+      },
+      {
+        "step": "Flip and Finish",
+        "detail": "Flip the pancake, bacon side down (slide it onto a plate and invert it back if that's easier). Cook 6 to 7 minutes, pressing lightly once, until the bacon is crisp and a skewer pushed into the center comes out with no wet batter. Flip back for 1 minute. Repeat with the remaining oil (½ Tbsp), batter and bacon (4 slices).",
+        "why": "Shredded fine, the cabbage cooks through in the 10 or so minutes the pancake takes, inside the window where it turns sweet before it starts to smell sulfurous."
+      },
+      {
+        "step": "Top and Serve",
+        "detail": "Brush each pancake with the sauce, zigzag the mayonnaise (¼ cup) over it and sprinkle with the bonito flakes (2 Tbsp) and aonori (1 tsp) if using. Cut into wedges."
+      }
+    ],
+    "notes": [
+      "Dashi is the traditional liquid. If you find instant dashi granules, use ¾ cup water with ½ tsp granules in place of the chicken broth.",
+      "Kewpie mayo is the usual topping; regular mayo works."
+    ],
+    "is_blank": false,
+    "description": "Osaka-style cabbage pancakes with scallions, cooked with bacon pressed into one face, brushed with a ketchup-Worcestershire okonomi sauce and drizzled with mayo.",
+    "prepTime": "PT20M",
+    "cookTime": "PT30M",
+    "recipeYield": "2 large pancakes (4 servings)"
+  },
+  {
+    "id": "haluski-with-kielbasa",
+    "name": "Haluski with Kielbasa",
+    "section": "CHEFS DRAFTS",
+    "category": "American",
+    "source": "Original",
+    "tags": [
+      "#noodles",
+      "#pork"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Cabbage and kielbasa:"
+      },
+      {
+        "type": "item",
+        "text": "1 package (14 oz) kielbasa, sliced into ½-inch coins"
+      },
+      {
+        "type": "item",
+        "text": "6 Tbsp salted butter"
+      },
+      {
+        "type": "item",
+        "text": "2 medium yellow onions, thinly sliced"
+      },
+      {
+        "type": "item",
+        "text": "1 medium head green cabbage, cored and cut into 1-inch pieces"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp black pepper"
+      },
+      {
+        "type": "header",
+        "text": "Noodles:"
+      },
+      {
+        "type": "item",
+        "text": "4 quarts water"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "12 oz wide egg noodles"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Brown the Kielbasa",
+        "detail": "In a 6-quart or larger Dutch oven over medium-high, brown the kielbasa (14 oz) 5 to 6 minutes, turning once. Move it to a plate, leaving the fat in the pot."
+      },
+      {
+        "step": "Onions",
+        "detail": "Lower the heat to medium, add 3 Tbsp of the butter and the onions (2), and cook 8 to 10 minutes, stirring, until soft and golden."
+      },
+      {
+        "step": "Cabbage",
+        "detail": "Raise the heat to medium-high. Add the cabbage (1 head) in 2 or 3 handfuls with the table salt (1 tsp), letting each batch wilt before adding the next. Cook uncovered 15 to 20 minutes, stirring every few minutes, until tender with browned edges.",
+        "why": "Cooked uncovered, the cabbage loses its water and browns and sweetens instead of stewing, which is where the sulfur smell comes from; the butter and smoked kielbasa carry the cooked-cabbage flavor it does develop."
+      },
+      {
+        "step": "Noodles",
+        "detail": "While the cabbage cooks, bring the water (4 quarts) and table salt (2 Tbsp) to a boil. Cook the egg noodles (12 oz) 1 minute short of the package time. Scoop out ½ cup of the noodle water, then drain.",
+        "why": "This is about 1% salt, enough to season the noodles all the way through."
+      },
+      {
+        "step": "Toss",
+        "detail": "Add the noodles, kielbasa, the remaining butter (3 Tbsp) and the black pepper (1 tsp) to the cabbage with a splash of the noodle water. Toss over medium heat 1 to 2 minutes, until glossy. Taste and add salt if it needs it."
+      }
+    ],
+    "notes": [
+      "If it tastes heavy, 1 to 2 tsp of apple cider vinegar stirred in at the end brightens it without making it taste sour.",
+      "Leftovers reheat well in a skillet with a pat of butter."
+    ],
+    "is_blank": false,
+    "description": "Pittsburgh-style haluski: green cabbage and onions browned slowly in butter, tossed with egg noodles and browned kielbasa coins.",
+    "prepTime": "PT15M",
+    "cookTime": "PT40M",
+    "recipeYield": "6 servings"
+  },
+  {
+    "id": "cabbage-poriyal",
+    "name": "Cabbage Poriyal (South Indian Cabbage Stir-Fry)",
+    "section": "CHEFS DRAFTS",
+    "category": "Sides",
+    "source": "Original",
+    "tags": [
+      "#indian",
+      "#vegetarian",
+      "#skillet",
+      "#side-dish"
+    ],
+    "ingredients": [
+      {
+        "type": "item",
+        "text": "½ cup unsweetened shredded coconut"
+      },
+      {
+        "type": "item",
+        "text": "3 Tbsp warm water"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp coconut oil"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp black mustard seeds"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp urad dal, optional"
+      },
+      {
+        "type": "item",
+        "text": "2 dried red chiles, broken in half"
+      },
+      {
+        "type": "item",
+        "text": "12 fresh or frozen curry leaves, optional"
+      },
+      {
+        "type": "item",
+        "text": "1 small yellow onion, finely chopped"
+      },
+      {
+        "type": "item",
+        "text": "1 serrano chile, finely chopped"
+      },
+      {
+        "type": "item",
+        "text": "¼ tsp ground turmeric"
+      },
+      {
+        "type": "item",
+        "text": "6 cups finely shredded green cabbage"
+      },
+      {
+        "type": "item",
+        "text": "¾ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp water"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Soak the Coconut",
+        "detail": "Stir the shredded coconut (½ cup) with the warm water (3 Tbsp) and set it aside.",
+        "why": "Dried coconut is close to dry fresh coconut once it soaks up a little water."
+      },
+      {
+        "step": "Temper",
+        "detail": "Heat the coconut oil (2 Tbsp) in a large skillet or wok over medium-high until it shimmers. Add the mustard seeds (1 tsp) and urad dal (1 tsp) if using, and cover partway. Cook 30 to 60 seconds, until the seeds pop and the dal turns golden. Add the dried chiles (2) and curry leaves (12) if using, and stir 10 seconds.",
+        "why": "Whole seeds need direct contact with hot fat to release their aroma, and the chiles and curry leaves go in last because they spit and scorch fast."
+      },
+      {
+        "step": "Onion",
+        "detail": "Add the onion (1 small) and serrano (1) and cook 3 to 4 minutes, until soft."
+      },
+      {
+        "step": "Cabbage",
+        "detail": "Add the turmeric (¼ tsp), cabbage (6 cups) and table salt (¾ tsp) and toss. Add the water (2 Tbsp), cover for 2 minutes, then uncover and stir-fry 3 to 4 minutes, until just tender with a little bite left.",
+        "why": "A few minutes of fast cooking keeps cabbage sweet; 15 to 30 minutes of stewing is what turns it gray and sulfurous."
+      },
+      {
+        "step": "Coconut",
+        "detail": "Off the heat, stir in the soaked coconut. Taste and add salt if it needs it."
+      }
+    ],
+    "notes": [
+      "Black mustard seeds and urad dal are at Indian grocers. Yellow mustard seeds from the spice aisle work but taste milder.",
+      "Fresh or frozen grated coconut is traditional and needs no soaking."
+    ],
+    "is_blank": false,
+    "description": "South Indian cabbage stir-fry: shredded cabbage tossed in coconut oil tempered with mustard seeds, dried chile and curry leaves, finished with coconut.",
+    "prepTime": "PT15M",
+    "cookTime": "PT12M",
+    "recipeYield": "4 servings"
+  },
+  {
+    "id": "german-braised-red-cabbage",
+    "name": "German Braised Red Cabbage with Bacon",
+    "section": "CHEFS DRAFTS",
+    "category": "Sides",
+    "source": "Original",
+    "tags": [
+      "#side-dish",
+      "#make-ahead"
+    ],
+    "ingredients": [
+      {
+        "type": "item",
+        "text": "4 slices bacon, chopped"
+      },
+      {
+        "type": "item",
+        "text": "1 medium yellow onion, thinly sliced"
+      },
+      {
+        "type": "item",
+        "text": "2 Granny Smith apples, peeled, cored and thinly sliced"
+      },
+      {
+        "type": "item",
+        "text": "1 medium head red cabbage, cored and thinly sliced"
+      },
+      {
+        "type": "item",
+        "text": "⅓ cup apple cider vinegar"
+      },
+      {
+        "type": "item",
+        "text": "3 Tbsp dark brown sugar"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup water"
+      },
+      {
+        "type": "item",
+        "text": "1 bay leaf"
+      },
+      {
+        "type": "item",
+        "text": "4 whole cloves"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp ground allspice"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp black pepper"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp butter"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp apple cider vinegar, to finish"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Bacon",
+        "detail": "In a Dutch oven over medium, cook the bacon (4 slices) 6 to 8 minutes, until crisp. Leave the bacon and its fat in the pot."
+      },
+      {
+        "step": "Onion and Apple",
+        "detail": "Add the onion (1) and cook 5 minutes, until soft. Add the apples (2) and cook 2 minutes more."
+      },
+      {
+        "step": "Cabbage",
+        "detail": "Add the red cabbage (1 head), vinegar (⅓ cup), brown sugar (3 Tbsp), water (¾ cup), bay leaf (1), cloves (4), allspice (½ tsp), table salt (1 tsp) and black pepper (½ tsp). Toss until the cabbage is coated.",
+        "why": "The vinegar goes in at the start because red cabbage's pigment stays red in acid and turns blue-gray if it cooks without it."
+      },
+      {
+        "step": "Braise",
+        "detail": "Cover, turn the heat to low and braise 60 to 75 minutes, stirring every 20 minutes, until the cabbage is very tender. If the pot goes dry, add 2 Tbsp water.",
+        "why": "Long-cooked cabbage takes on a cooked-cabbage flavor no matter what; bacon fat, apple, sugar and vinegar are what balance it."
+      },
+      {
+        "step": "Finish",
+        "detail": "Uncover, raise the heat to medium and cook 3 to 5 minutes, until the liquid reduces to a glossy glaze. Pick out the bay leaf and cloves, then stir in the butter (1 Tbsp) and the finishing vinegar (1 Tbsp). Taste for salt and sugar.",
+        "why": "The vinegar cooked in at the start gives depth; the splash at the end brings back the brightness the long braise cooked off."
+      }
+    ],
+    "notes": [
+      "It's better the next day and keeps 5 days in the fridge. Reheat covered over low.",
+      "Goes with pork chops, bratwurst or roast pork."
+    ],
+    "is_blank": false,
+    "description": "Red cabbage braised low and slow with bacon, onion, tart apple, cider vinegar, brown sugar and warm spices until tender and glossy.",
+    "prepTime": "PT20M",
+    "cookTime": "PT1H25M",
+    "recipeYield": "6 servings"
+  },
+  {
     "id": "brown-sugar-butter-sweet-potatoes",
     "name": "Brown Sugar Butter Sweet Potatoes",
     "section": "THANKSGIVING",

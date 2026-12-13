@@ -7153,6 +7153,568 @@
           "grams": 226.0
         }
       }
+    },
+    "chicken-tikka-skewers": {
+      "lines": {
+        "¾ cup plain Greek yogurt": {
+          "food": "yogurt-greek-nonfat",
+          "grams": 183.8,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "2 Tbsp lemon juice": {
+          "food": "lemon-juice",
+          "grams": 30.5,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 Tbsp vegetable oil": {
+          "food": "canola-oil",
+          "grams": 13.6,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 Tbsp grated fresh ginger": {
+          "food": "ginger",
+          "grams": 6.0,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "4 garlic cloves, grated": {
+          "food": "garlic",
+          "grams": 12.0,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 Tbsp sweet paprika": {
+          "food": "paprika",
+          "grams": 6.9,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1½ tsp cayenne": {
+          "food": "cayenne",
+          "grams": 2.7,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "2 tsp garam masala": {
+          "food": "cumin",
+          "grams": 4.0,
+          "retain": 0.5,
+          "note": "USDA has no garam masala record; ground cumin used as a proxy (about 2 g per tsp). Marinade counts 50% (KB nutrition module-05)"
+        },
+        "1 tsp ground cumin": {
+          "food": "cumin",
+          "grams": 2.0,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 tsp ground coriander": {
+          "food": "coriander-seed",
+          "grams": 1.7,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "½ tsp ground turmeric": {
+          "food": "turmeric",
+          "grams": 1.5,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1¼ tsp table salt": {
+          "food": "salt",
+          "grams": 7.6,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1½ lb chicken tenderloins": {
+          "food": "chicken-breast-raw",
+          "grams": 680.4
+        },
+        "2 Tbsp butter, melted": {
+          "food": "butter",
+          "grams": 28.4
+        },
+        "1 lemon, cut into wedges": {
+          "exclude": "zest or wedges only, negligible"
+        },
+        "¼ cup chopped fresh cilantro": {
+          "food": "cilantro",
+          "grams": 4.0
+        }
+      }
+    },
+    "nashville-hot-chicken-tenders": {
+      "lines": {
+        "1½ lb chicken tenderloins": {
+          "food": "chicken-breast-raw",
+          "grams": 680.4
+        },
+        "1 cup buttermilk": {
+          "food": "buttermilk",
+          "grams": 245.0,
+          "retain": 0.5,
+          "note": "brine is discarded; counts 50% of it as clinging to the chicken or worked into the dredge (KB nutrition module-05)"
+        },
+        "1 Tbsp Louisiana-style hot sauce": {
+          "food": "hot-sauce",
+          "grams": 16.9,
+          "retain": 0.5,
+          "note": "brine is discarded; counts 50% of it as clinging to the chicken or worked into the dredge (KB nutrition module-05)"
+        },
+        "1 tsp table salt": {
+          "food": "salt",
+          "grams": 6.1,
+          "retain": 0.5,
+          "note": "brine is discarded; counts 50% of it as clinging to the chicken or worked into the dredge (KB nutrition module-05)"
+        },
+        "1 cup all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 125.0,
+          "retain": 0.3,
+          "note": "only part of the dredge sticks; counts 30% (about 75 g of coating on 1½ lb of chicken, an estimate, not a measured figure)"
+        },
+        "1 cup cornstarch": {
+          "food": "cornstarch",
+          "grams": 128.0,
+          "retain": 0.3,
+          "note": "only part of the dredge sticks; counts 30% (about 75 g of coating on 1½ lb of chicken, an estimate, not a measured figure)"
+        },
+        "1 tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 2.3,
+          "retain": 0.3,
+          "note": "only part of the dredge sticks; counts 30% (about 75 g of coating on 1½ lb of chicken, an estimate, not a measured figure)"
+        },
+        "1 tsp garlic powder": {
+          "food": "garlic-powder",
+          "grams": 3.1,
+          "retain": 0.3,
+          "note": "only part of the dredge sticks; counts 30% (about 75 g of coating on 1½ lb of chicken, an estimate, not a measured figure)"
+        },
+        "1 tsp paprika": {
+          "food": "paprika",
+          "grams": 2.3,
+          "retain": 0.3,
+          "note": "only part of the dredge sticks; counts 30% (about 75 g of coating on 1½ lb of chicken, an estimate, not a measured figure)"
+        },
+        "5 cups peanut or canola oil": {
+          "food": "canola-oil",
+          "grams": 38.0,
+          "note": "frying oil mostly stays in the pan; counts only the oil absorbed, about 5 g per 100 g of coated raw chicken (KB nutrition module-03, Bognar 2002); about 755 g of chicken plus coating"
+        },
+        "3 Tbsp cayenne": {
+          "food": "cayenne",
+          "grams": 15.9
+        },
+        "1 Tbsp dark brown sugar": {
+          "food": "brown-sugar",
+          "grams": 13.8
+        },
+        "½ tsp garlic powder": {
+          "food": "garlic-powder",
+          "grams": 1.6
+        },
+        "½ tsp table salt": {
+          "food": "salt",
+          "grams": 3.0
+        },
+        "½ cup hot frying oil, from the skillet": {
+          "food": "canola-oil",
+          "grams": 109.0,
+          "retain": 0.8,
+          "note": "brushed onto the chicken; counts 80%, allowing for what stays in the bowl and brush (estimate)"
+        },
+        "½ cup dill pickle chips": {
+          "food": "pickles-dill",
+          "grams": 71.5
+        },
+        "4 slices white sandwich bread": {
+          "food": "bread-white",
+          "grams": 100.0,
+          "note": "4 slices at 25 g (USDA slice)"
+        }
+      }
+    },
+    "chicken-karaage": {
+      "lines": {
+        "1½ lb chicken tenderloins": {
+          "food": "chicken-breast-raw",
+          "grams": 680.4
+        },
+        "2 Tbsp soy sauce": {
+          "food": "soy-sauce",
+          "grams": 31.9,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "2 Tbsp cooking sherry": {
+          "food": "wine-sherry-cooking",
+          "grams": 29.5,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 Tbsp grated fresh ginger": {
+          "food": "ginger",
+          "grams": 6.0,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "2 garlic cloves, grated": {
+          "food": "garlic",
+          "grams": 6.0,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 tsp sugar": {
+          "food": "sugar",
+          "grams": 4.2,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "1 tsp toasted sesame oil": {
+          "food": "sesame-oil",
+          "grams": 4.5,
+          "retain": 0.5,
+          "note": "marinade is discarded; counts 50% of it as clinging to the food (KB nutrition module-05)"
+        },
+        "¾ cup cornstarch": {
+          "food": "cornstarch",
+          "grams": 96.0,
+          "retain": 0.5,
+          "note": "pieces are tossed and shaken; counts 50% of the starch as sticking (estimate, not a measured figure)"
+        },
+        "5 cups peanut or canola oil": {
+          "food": "canola-oil",
+          "grams": 37.0,
+          "note": "frying oil mostly stays in the pan; counts only the oil absorbed, about 5 g per 100 g of coated raw chicken (KB nutrition module-03, Bognar 2002); about 730 g of chicken plus coating, double-fried"
+        },
+        "2 cups finely shredded green cabbage": {
+          "food": "cabbage",
+          "grams": 178.0
+        },
+        "¼ cup mayonnaise": {
+          "food": "mayonnaise",
+          "grams": 55.0
+        },
+        "1 lemon, cut into wedges": {
+          "exclude": "zest or wedges only, negligible"
+        }
+      }
+    },
+    "chicken-tinga-tostadas": {
+      "lines": {
+        "1½ lb chicken tenderloins": {
+          "food": "chicken-breast-raw",
+          "grams": 680.4
+        },
+        "4 cups water": {
+          "food": "water",
+          "grams": 948.0
+        },
+        "½ medium white onion": {
+          "exclude": "poaching aromatic, strained out with the liquid"
+        },
+        "2 garlic cloves, smashed": {
+          "exclude": "poaching aromatic, strained out with the liquid"
+        },
+        "1 bay leaf": {
+          "exclude": "poaching aromatic, strained out with the liquid"
+        },
+        "1 tsp table salt": {
+          "food": "salt",
+          "grams": 6.1
+        },
+        "1 can (14.5 oz) whole peeled tomatoes": {
+          "food": "tomato-canned",
+          "grams": 411.1
+        },
+        "3 chipotles in adobo": {
+          "food": "chipotle-adobo",
+          "grams": 45.0
+        },
+        "2 garlic cloves": {
+          "food": "garlic",
+          "grams": 6.0
+        },
+        "½ tsp dried Mexican oregano": {
+          "food": "oregano-dried",
+          "grams": 0.5
+        },
+        "½ tsp table salt": {
+          "food": "salt",
+          "grams": 3.0
+        },
+        "2 Tbsp vegetable oil": {
+          "food": "canola-oil",
+          "grams": 27.2
+        },
+        "1 large white onion, thinly sliced": {
+          "food": "onion",
+          "grams": 110.0
+        },
+        "2 cups finely shredded green cabbage": {
+          "food": "cabbage",
+          "grams": 178.0
+        },
+        "½ cup sour cream": {
+          "food": "sour-cream",
+          "grams": 115.0
+        },
+        "1 Tbsp lime juice": {
+          "food": "lime-juice",
+          "grams": 15.1
+        },
+        "1 avocado, sliced": {
+          "food": "avocado",
+          "grams": 150.0
+        },
+        "1 lime, cut into wedges": {
+          "exclude": "zest or wedges only, negligible"
+        },
+        "1 Tbsp adobo sauce from the can": {
+          "food": "chipotle-adobo",
+          "grams": 15.0,
+          "note": "adobo sauce counted as chipotles in adobo"
+        },
+        "8 tostada shells": {
+          "food": "taco-shell",
+          "grams": 104.0,
+          "note": "USDA has no tostada shell record; baked corn taco shells used, 13 g per shell"
+        },
+        "1 can (16 oz) refried beans": {
+          "food": "refried-beans-canned",
+          "grams": 454.0
+        },
+        "½ cup crumbled cotija cheese": {
+          "food": "cotija",
+          "grams": 60.0,
+          "note": "crumbled, about 120 g per cup"
+        }
+      }
+    },
+    "bacon-okonomiyaki": {
+      "lines": {
+        "3 Tbsp ketchup": {
+          "food": "ketchup",
+          "grams": 45.0
+        },
+        "2 Tbsp Worcestershire sauce": {
+          "food": "worcestershire",
+          "grams": 34.4
+        },
+        "1 Tbsp soy sauce": {
+          "food": "soy-sauce",
+          "grams": 15.9
+        },
+        "1 Tbsp sugar": {
+          "food": "sugar",
+          "grams": 12.5
+        },
+        "1 cup all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 125.0
+        },
+        "½ tsp baking powder": {
+          "food": "baking-powder",
+          "grams": 2.0
+        },
+        "½ tsp table salt": {
+          "food": "salt",
+          "grams": 3.0
+        },
+        "¾ cup low-sodium chicken broth": {
+          "food": "broth-chicken-ls",
+          "grams": 180.0
+        },
+        "4 large eggs": {
+          "food": "egg-whole",
+          "grams": 200.0
+        },
+        "4 cups finely shredded green cabbage": {
+          "food": "cabbage",
+          "grams": 356.0
+        },
+        "4 scallions, thinly sliced": {
+          "food": "green-onion",
+          "grams": 60.0
+        },
+        "1 Tbsp vegetable oil": {
+          "food": "canola-oil",
+          "grams": 13.6
+        },
+        "8 slices bacon": {
+          "food": "bacon-cooked",
+          "grams": 64.0,
+          "note": "counted as cooked bacon, 8 g per slice; the fat it renders stays under the pancake"
+        },
+        "¼ cup mayonnaise": {
+          "food": "mayonnaise",
+          "grams": 55.0
+        },
+        "2 Tbsp bonito flakes, optional": {
+          "exclude": "optional garnish, negligible"
+        },
+        "1 tsp aonori (seaweed flakes), optional": {
+          "exclude": "optional garnish, negligible"
+        }
+      }
+    },
+    "haluski-with-kielbasa": {
+      "lines": {
+        "1 package (14 oz) kielbasa, sliced into ½-inch coins": {
+          "food": "kielbasa",
+          "grams": 396.9
+        },
+        "6 Tbsp salted butter": {
+          "food": "butter",
+          "grams": 85.1
+        },
+        "2 medium yellow onions, thinly sliced": {
+          "food": "onion",
+          "grams": 220.0
+        },
+        "1 medium head green cabbage, cored and cut into 1-inch pieces": {
+          "food": "cabbage",
+          "grams": 810.0,
+          "note": "medium head about 900 g, about 90% left after coring"
+        },
+        "1 tsp table salt": {
+          "food": "salt",
+          "grams": 6.1
+        },
+        "1 tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 2.3
+        },
+        "4 quarts water": {
+          "exclude": "noodle cooking water, poured off"
+        },
+        "2 Tbsp table salt": {
+          "exclude": "goes in the noodle water, which is poured off"
+        },
+        "12 oz wide egg noodles": {
+          "food": "egg-noodles-dry",
+          "grams": 340.2
+        }
+      }
+    },
+    "cabbage-poriyal": {
+      "lines": {
+        "½ cup unsweetened shredded coconut": {
+          "food": "coconut-unsweetened",
+          "grams": 40.0
+        },
+        "3 Tbsp warm water": {
+          "food": "water",
+          "grams": 44.4
+        },
+        "2 Tbsp coconut oil": {
+          "food": "canola-oil",
+          "grams": 27.2,
+          "note": "coconut oil counted as vegetable oil; same calories and fat per gram"
+        },
+        "2 dried red chiles, broken in half": {
+          "food": "chile-dried",
+          "grams": 2.0,
+          "note": "about 1 g per small dried chile"
+        },
+        "1 small yellow onion, finely chopped": {
+          "food": "onion",
+          "grams": 110.0
+        },
+        "1 serrano chile, finely chopped": {
+          "food": "chile-hot-raw",
+          "grams": 10.0
+        },
+        "¼ tsp ground turmeric": {
+          "food": "turmeric",
+          "grams": 0.8
+        },
+        "6 cups finely shredded green cabbage": {
+          "food": "cabbage",
+          "grams": 534.0
+        },
+        "¾ tsp table salt": {
+          "food": "salt",
+          "grams": 4.6
+        },
+        "2 Tbsp water": {
+          "food": "water",
+          "grams": 29.6
+        },
+        "1 tsp black mustard seeds": {
+          "food": "mustard-seed",
+          "grams": 3.3
+        },
+        "1 tsp urad dal, optional": {
+          "exclude": "optional, negligible"
+        },
+        "12 fresh or frozen curry leaves, optional": {
+          "exclude": "optional, negligible"
+        }
+      }
+    },
+    "german-braised-red-cabbage": {
+      "lines": {
+        "4 slices bacon, chopped": {
+          "food": "bacon-cooked",
+          "grams": 32.0
+        },
+        "1 medium yellow onion, thinly sliced": {
+          "food": "onion",
+          "grams": 110.0
+        },
+        "2 Granny Smith apples, peeled, cored and thinly sliced": {
+          "food": "apple",
+          "grams": 340.0,
+          "note": "2 medium apples at 200 g, about 85% left after peeling and coring"
+        },
+        "1 medium head red cabbage, cored and thinly sliced": {
+          "food": "cabbage",
+          "grams": 810.0,
+          "note": "medium head about 900 g, about 90% left after coring; green cabbage record (red is within a few kcal)"
+        },
+        "⅓ cup apple cider vinegar": {
+          "food": "vinegar-cider",
+          "grams": 79.7
+        },
+        "3 Tbsp dark brown sugar": {
+          "food": "brown-sugar",
+          "grams": 41.2
+        },
+        "¾ cup water": {
+          "food": "water",
+          "grams": 177.8
+        },
+        "1 bay leaf": {
+          "exclude": "removed before serving"
+        },
+        "4 whole cloves": {
+          "exclude": "removed before serving"
+        },
+        "½ tsp ground allspice": {
+          "food": "allspice",
+          "grams": 0.9
+        },
+        "1 tsp table salt": {
+          "food": "salt",
+          "grams": 6.1
+        },
+        "½ tsp black pepper": {
+          "food": "black-pepper",
+          "grams": 1.1
+        },
+        "1 Tbsp butter": {
+          "food": "butter",
+          "grams": 14.2
+        },
+        "1 Tbsp apple cider vinegar, to finish": {
+          "food": "vinegar-cider",
+          "grams": 14.9
+        }
+      }
     }
   }
 }
