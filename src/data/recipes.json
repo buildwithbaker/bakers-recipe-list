@@ -14794,6 +14794,146 @@
     "recipeYield": "6 servings"
   },
   {
+    "id": "chicken-tetrazzini",
+    "name": "Chicken Tetrazzini",
+    "section": "CHEFS DRAFTS",
+    "category": "American",
+    "source": "Original",
+    "tags": [
+      "#chicken",
+      "#casserole",
+      "#pasta"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Chicken:"
+      },
+      {
+        "type": "item",
+        "text": "2 lb boneless skinless chicken thighs"
+      },
+      {
+        "type": "item",
+        "text": "4 cups low-sodium chicken broth"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt, divided"
+      },
+      {
+        "type": "header",
+        "text": "Pasta:"
+      },
+      {
+        "type": "item",
+        "text": "1 lb spaghetti"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp table salt, for the pasta water"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp butter, for the baking dish"
+      },
+      {
+        "type": "header",
+        "text": "Mushroom Sherry Cream Sauce:"
+      },
+      {
+        "type": "item",
+        "text": "6 Tbsp butter, divided"
+      },
+      {
+        "type": "item",
+        "text": "8 oz white mushrooms, sliced"
+      },
+      {
+        "type": "item",
+        "text": "1 small yellow onion, diced"
+      },
+      {
+        "type": "item",
+        "text": "3 cloves garlic, minced"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup cooking sherry"
+      },
+      {
+        "type": "item",
+        "text": "⅓ cup all-purpose flour"
+      },
+      {
+        "type": "item",
+        "text": "1 cup heavy cream"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp ground black pepper"
+      },
+      {
+        "type": "header",
+        "text": "Peas and Parmesan:"
+      },
+      {
+        "type": "item",
+        "text": "1½ cups frozen peas"
+      },
+      {
+        "type": "item",
+        "text": "1 cup grated Parmesan, divided"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Poach the Chicken",
+        "detail": "In a Dutch oven or large pot, bring the broth (4 cups) and salt (½ tsp) to a simmer. Add the chicken thighs (2 lb) whole, turn the heat down to a bare simmer, cover, and cook 20 to 25 minutes, until the thickest thigh reads 175°F.",
+        "why": "Thighs need 175 to 185°F for their connective tissue to soften, and poaching them in the broth puts their flavor into the liquid that becomes the sauce."
+      },
+      {
+        "step": "Cook the Pasta",
+        "detail": "Meanwhile, heat the oven to 375°F and rub a 9x13 baking dish with butter (1 tsp). Bring 4 quarts of water and salt (1 Tbsp) to a boil, break the spaghetti (1 lb) in half, and cook it 2 minutes less than the low end of the package time. Drain.",
+        "why": "The spaghetti finishes cooking in the oven by soaking up sauce, so fully cooked pasta would turn soft."
+      },
+      {
+        "step": "Cut the Chicken",
+        "detail": "Move the chicken to a cutting board. Pour the poaching broth into a 4-cup measure; you need 3 cups, so top it up with water if it came up short. Cut the chicken into bite-size pieces."
+      },
+      {
+        "step": "Brown the Mushrooms",
+        "detail": "Wipe out the pot and melt butter (2 Tbsp) over medium-high heat. Add the mushrooms (8 oz) and cook, stirring only now and then, 6 to 8 minutes until their liquid is gone and they brown. Add the onion (1 small) and cook 4 minutes until soft, then the garlic (3 cloves) for 30 seconds. Pour in the sherry (¼ cup), scrape up the browned bits, and simmer until it is nearly gone, 1 to 2 minutes.",
+        "why": "Mushrooms only brown after their water cooks off, and reducing the sherry drives off its raw alcohol edge."
+      },
+      {
+        "step": "Make the Sauce",
+        "detail": "Turn the heat to medium, add butter (4 Tbsp), and once it melts sprinkle in the flour (⅓ cup). Stir 2 minutes until it smells toasty and just starts to color. Take the pot off the heat for a minute, then whisk in the reserved broth (3 cups) in three additions, whisking smooth each time, then the cream (1 cup). Return to medium heat and simmer 5 minutes, stirring the bottom, until it lightly coats a spoon. Season with pepper (½ tsp) and salt (½ tsp), then taste.",
+        "why": "Warm broth into a slightly cooled roux disperses the flour before it sets into lumps, and the sauce stays loose because the pasta drinks liquid and flour sauces tighten as they bake and cool."
+      },
+      {
+        "step": "Combine",
+        "detail": "Take the pot off the heat and stir in Parmesan (½ cup) until melted. Add the spaghetti, chicken and frozen peas (1½ cups, no need to thaw) and toss until everything is coated.",
+        "why": "Cheese stirred into a boiling sauce turns grainy, so it goes in off the heat."
+      },
+      {
+        "step": "Bake",
+        "detail": "Spread the mixture in the buttered dish and sprinkle with Parmesan (½ cup). Bake uncovered 25 to 30 minutes, until bubbling at the edges and golden on top. Rest 10 minutes before serving.",
+        "why": "The rest lets the sauce set so it holds on the plate instead of running."
+      }
+    ],
+    "notes": [
+      "For a lighter sauce, use 2% milk in place of the heavy cream; the roux still thickens it.",
+      "Cooking sherry is salted, which is why the sauce gets only ½ tsp of salt before tasting.",
+      "Reheat leftovers covered, with a splash of broth or milk, to 165°F."
+    ],
+    "is_blank": false,
+    "description": "Chicken thighs poached in broth, then baked with spaghetti, browned mushrooms and peas in a sherry cream sauce made from the poaching liquid, under Parmesan.",
+    "prepTime": "PT20M",
+    "cookTime": "PT1H",
+    "recipeYield": "8 servings (one 9x13)"
+  },
+  {
     "id": "brown-sugar-butter-sweet-potatoes",
     "name": "Brown Sugar Butter Sweet Potatoes",
     "section": "THANKSGIVING",

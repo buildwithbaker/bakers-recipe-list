@@ -7707,6 +7707,75 @@
           "grams": 14.9
         }
       }
+    },
+    "chicken-tetrazzini": {
+      "lines": {
+        "2 lb boneless skinless chicken thighs": {
+          "food": "chicken-thigh-raw",
+          "grams": 907.2
+        },
+        "4 cups low-sodium chicken broth": {
+          "food": "broth-chicken-ls",
+          "grams": 720.0,
+          "note": "3 of the 4 cups go into the sauce; the rest is left over or simmers off while poaching (estimate)"
+        },
+        "1 tsp table salt, divided": {
+          "food": "salt",
+          "grams": 6.1
+        },
+        "1 lb spaghetti": {
+          "food": "pasta-dry",
+          "grams": 453.6
+        },
+        "1 Tbsp table salt, for the pasta water": {
+          "exclude": "seasons the pasta water, drained off"
+        },
+        "1 tsp butter, for the baking dish": {
+          "food": "butter",
+          "grams": 4.7
+        },
+        "6 Tbsp butter, divided": {
+          "food": "butter",
+          "grams": 85.1
+        },
+        "8 oz white mushrooms, sliced": {
+          "food": "mushroom-white",
+          "grams": 226.8
+        },
+        "1 small yellow onion, diced": {
+          "food": "onion",
+          "grams": 70.0,
+          "note": "small onion, about 70 g (estimate; foods.json lists a medium at 110 g)"
+        },
+        "3 cloves garlic, minced": {
+          "food": "garlic",
+          "grams": 9.0
+        },
+        "¼ cup cooking sherry": {
+          "food": "wine-sherry-cooking",
+          "grams": 59.0
+        },
+        "⅓ cup all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 41.7
+        },
+        "1 cup heavy cream": {
+          "food": "cream-heavy",
+          "grams": 238.0
+        },
+        "½ tsp ground black pepper": {
+          "food": "black-pepper",
+          "grams": 1.1
+        },
+        "1½ cups frozen peas": {
+          "food": "peas-frozen",
+          "grams": 201.0
+        },
+        "1 cup grated Parmesan, divided": {
+          "food": "parmesan",
+          "grams": 100.0
+        }
+      }
     }
   }
 }
