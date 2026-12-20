@@ -5719,7 +5719,7 @@
           "fatRetain": 0.65,
           "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
         },
-        "1 tsp table salt": {
+        "1 tsp table salt, for the keema": {
           "food": "salt",
           "grams": 6.1
         },
@@ -5772,8 +5772,9 @@
           "grams": 201.0
         },
         "2 tsp garam masala": {
-          "food": "masa-harina",
-          "grams": 4.8
+          "food": "cumin",
+          "grams": 4.0,
+          "note": "USDA has no garam masala record; ground cumin stands in (was mis-mapped to masa harina)"
         },
         "1 Tbsp lemon juice": {
           "food": "lemon-juice",
@@ -5799,9 +5800,14 @@
           "food": "turmeric",
           "grams": 1.5
         },
-        "¾ cup whole milk, warmed": {
-          "food": "milk-whole",
+        "¾ cup 2% milk, warmed": {
+          "food": "milk-2pct",
           "grams": 183.0
+        },
+        "1 tsp celery salt": {
+          "food": "salt",
+          "grams": 6.0,
+          "note": "celery salt is mostly salt with a little ground celery seed; counted as salt"
         },
         "2 Tbsp chopped fresh cilantro": {
           "food": "cilantro",
@@ -7118,10 +7124,10 @@
           "food": "pasta-dry",
           "grams": 340.2
         },
-        "1 jar (24 oz) marinara sauce": {
+        "2 jars (24 oz each) marinara sauce": {
           "food": "marinara",
-          "grams": 680.4,
-          "note": "24-oz jar; generic USDA marinara, so brands with more oil or sugar run higher"
+          "grams": 1360.8,
+          "note": "two 24-oz jars; generic USDA marinara, so brands with more oil or sugar run higher"
         },
         "3 cloves garlic, minced": {
           "food": "garlic",
@@ -7143,6 +7149,10 @@
         "2 cups shredded low-moisture mozzarella": {
           "food": "mozzarella-lm-whole",
           "grams": 226.0
+        },
+        "¼ cup grated Parmesan, for the top": {
+          "food": "parmesan",
+          "grams": 25.0
         }
       }
     },
@@ -7710,33 +7720,30 @@
     },
     "chicken-tetrazzini": {
       "lines": {
-        "2 lb boneless skinless chicken thighs": {
+        "1½ lb boneless skinless chicken thighs": {
           "food": "chicken-thigh-raw",
-          "grams": 907.2
-        },
-        "4 cups low-sodium chicken broth": {
-          "food": "broth-chicken-ls",
-          "grams": 720.0,
-          "note": "3 of the 4 cups go into the sauce; the rest is left over or simmers off while poaching (estimate)"
+          "grams": 680.4
         },
         "1 tsp table salt, divided": {
           "food": "salt",
           "grams": 6.1
         },
-        "1 lb spaghetti": {
-          "food": "pasta-dry",
-          "grams": 453.6
+        "½ tsp ground black pepper, divided": {
+          "food": "black-pepper",
+          "grams": 1.1
         },
-        "1 Tbsp table salt, for the pasta water": {
-          "exclude": "seasons the pasta water, drained off"
+        "2 Tbsp vegetable oil, divided": {
+          "food": "canola-oil",
+          "grams": 27.2
         },
-        "1 tsp butter, for the baking dish": {
+        "1 carton (32 oz) low-sodium chicken broth": {
+          "food": "broth-chicken-ls",
+          "grams": 720.0,
+          "note": "3 of the 4 cups go into the dish; the rest is held back for the looseness check (estimate)"
+        },
+        "4 Tbsp butter, divided": {
           "food": "butter",
-          "grams": 4.7
-        },
-        "6 Tbsp butter, divided": {
-          "food": "butter",
-          "grams": 85.1
+          "grams": 56.8
         },
         "8 oz white mushrooms, sliced": {
           "food": "mushroom-white",
@@ -7751,29 +7758,36 @@
           "food": "garlic",
           "grams": 9.0
         },
-        "¼ cup cooking sherry": {
+        "2 Tbsp cooking sherry": {
           "food": "wine-sherry-cooking",
-          "grams": 59.0
+          "grams": 29.5
         },
-        "⅓ cup all-purpose flour": {
+        "6 Tbsp all-purpose flour": {
           "food": "flour-ap",
-          "grams": 41.7
+          "grams": 46.9
         },
         "1 cup heavy cream": {
           "food": "cream-heavy",
           "grams": 238.0
         },
-        "½ tsp ground black pepper": {
-          "food": "black-pepper",
-          "grams": 1.1
+        "12 oz spaghetti": {
+          "food": "pasta-dry",
+          "grams": 340.2
         },
-        "1½ cups frozen peas": {
+        "1 Tbsp table salt, for the pasta water": {
+          "exclude": "seasons the pasta water, drained off"
+        },
+        "1 cup frozen peas": {
           "food": "peas-frozen",
-          "grams": 201.0
+          "grams": 134.0
         },
         "1 cup grated Parmesan, divided": {
           "food": "parmesan",
           "grams": 100.0
+        },
+        "1 tsp butter, for the baking dish": {
+          "food": "butter",
+          "grams": 4.7
         }
       }
     }
