@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { createHash } from 'node:crypto';
 import { afterAll, describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,6 +9,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { EXPECTED_RECORDS } from './recordCount.js';
 import idManifest from './recipes.ids.json';
+import { canonicalJson } from '../../scripts/validate-recipes.mjs';
 
 // Tests for scripts/validate-recipes.mjs itself.
 //
@@ -58,6 +60,7 @@ const BASE_MANIFEST = {
 };
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
+const gateHash = (v) => createHash('sha256').update(canonicalJson(v), 'utf8').digest('hex');
 
 // The validator insists on exactly 66 baseline ids. Fixtures carry alpha and
 // beta plus filler ids that are declared removed, so the count is right without
@@ -107,6 +110,10 @@ function fixture({
   baseline = BASE_BASELINE,
   fillFiller = true,
   mealSets = [],
+  // The recipe gate files. By default every fixture record is frozen as legacy,
+  // so only the gate's own cases see the gate.
+  legacy,
+  gateRecords = {},
 } = {}) {
   manifest = clone(manifest);
   if (fillFiller) {
@@ -146,6 +153,10 @@ function fixture({
   writeFileSync(join(root, 'src', 'data', 'recipes.ids.json'), JSON.stringify(manifest, null, 2));
   writeFileSync(join(root, 'src', 'data', 'mealSets.json'), JSON.stringify(mealSets, null, 2));
   writeFileSync(join(root, 'src', 'data', 'cookbookBaseline.json'), JSON.stringify({ ids: baseline }, null, 2));
+  mkdirSync(join(root, 'src', 'data', 'gate'), { recursive: true });
+  const frozen = legacy ?? Object.fromEntries(records.map((r) => [r.id, gateHash(r)]));
+  writeFileSync(join(root, 'src', 'data', 'gate', 'legacy.json'), JSON.stringify({ recipes: frozen }));
+  writeFileSync(join(root, 'src', 'data', 'gate', 'records.json'), JSON.stringify({ version: 1, records: gateRecords }));
   // Files the fixture serves from public/, keyed by path (e.g. 'diagrams/x.svg').
   for (const [path, body] of Object.entries(publicFiles)) {
     mkdirSync(dirname(join(root, 'public', path)), { recursive: true });
@@ -176,6 +187,38 @@ describe('validate-recipes.mjs', () => {
     const { code, output } = runValidator(repoRoot);
     expect(code).toBe(0);
     expect(output).toMatch(summaryLine(EXPECTED_RECORDS, Object.keys(idManifest.removed ?? {}).length, 0));
+  });
+
+  // --- recipe gate lock ----------------------------------------------------
+
+  it('hashes canonical JSON the way the Chef does', () => {
+    expect(gateHash({ b: 1, a: ['½ cup', true] })).toBe('989a04db361c7bdbf1ad91129739f8edc6250ffce2c815b0b33aaaa4640a29e2');
+  });
+
+  it('fails a recipe changed with no gate record, and passes it with one', () => {
+    const legacy = Object.fromEntries(BASE_RECORDS.map((r) => [r.id, gateHash(r)]));
+    const records = clone(BASE_RECORDS);
+    records[0].instructions[0].detail = 'Until done!';
+    const failed = runValidator(fixture({ records, legacy }));
+    expect(failed.code).not.toBe(0);
+    expect(failed.output).toMatch(/RECIPE-GATE: alpha-recipe was added or changed without a passing recipe gate record/);
+    expect(failed.output).not.toMatch(/RECIPE-GATE: beta-recipe/);
+
+    const gateRecords = { 'alpha-recipe': { sha256: gateHash(records[0]) } };
+    expect(runValidator(fixture({ records, legacy, gateRecords })).code).toBe(0);
+  });
+
+  it('fails a new recipe that has no gate record', () => {
+    const legacy = { 'alpha-recipe': gateHash(BASE_RECORDS[0]) };
+    const { code, output } = runValidator(fixture({ legacy }));
+    expect(code).not.toBe(0);
+    expect(output).toMatch(/RECIPE-GATE: beta-recipe/);
+  });
+
+  it('only warns about a gate record for a recipe that is not there', () => {
+    const { code, output } = runValidator(fixture({ gateRecords: { 'gone-recipe': { sha256: 'x' } } }));
+    expect(code).toBe(0);
+    expect(output).toMatch(/records\.json has "gone-recipe"/);
   });
 
   it('fails an item line with a second amount, naming the recipe id and the line', () => {

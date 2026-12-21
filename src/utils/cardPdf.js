@@ -10,7 +10,9 @@
 //
 // pdf-lib is passed in, not imported, so this module costs nothing until the
 // lazy chunk (recipeCard.js) hands it over, and tests can run it in Node.
-import { stripStepAmounts } from './stepAmounts.js';
+import { yieldLabel } from './authoredYield.js';
+import { scaleIngredientText } from './scaleIngredient.js';
+import { SCALED_STEPS_NOTE, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
 import { gatherWhyNotes, stepNumbers } from './whyNotes.js';
 
 export const PAGE = { width: 5 * 72, height: 7 * 72 };
@@ -45,9 +47,13 @@ function duration(iso) {
   return [m[1] && `${m[1]} HR`, m[2] && `${m[2]} MIN`].filter(Boolean).join(' ') || null;
 }
 
-export function metaLine(recipe, servings) {
+export function metaLine(recipe, servings, factor = 1) {
   const parts = [];
-  if (recipe.recipeYield) parts.push(recipe.recipeYield);
+  // A scaled card says the yield it was scaled to, not the authored one.
+  if (factor !== 1 && servings?.servings) {
+    parts.push(yieldLabel({ count: Math.round(servings.servings * factor), unit: servings.unit ?? 'serving', about: servings.about }));
+  } else if (factor !== 1) parts.push(`${recipe.recipeYield ?? 'Recipe'} ×${factor}`);
+  else if (recipe.recipeYield) parts.push(recipe.recipeYield);
   else if (servings?.servings) parts.push(`Serves about ${Math.round(servings.servings)}`);
   const prep = duration(recipe.prepTime);
   const cook = duration(recipe.cookTime);
@@ -98,12 +104,13 @@ export function wrapRuns(runs, width, size, measure) {
  * @param servings  estimateServings() result, used when no yield is authored
  * @param diagrams  [{ caption?, width, height }] — the technique diagrams in
  *   recipe order, with their pixel size (only the aspect ratio is used)
+ * @param factor    the page's servings multiplier; 1 is the recipe as written
  * @returns { pages: Array<Array<op>> } where an op is
  *   { kind: 'text', text, font, size, colour, x, y } |
  *   { kind: 'dot', x, y, r, colour } | { kind: 'line', x1, y1, x2, y2, width, colour } |
  *   { kind: 'image', index, x, y, width, height } (index into `diagrams`, y = bottom edge)
  */
-export function layoutCard({ recipe, settings, measure, servings = null, diagrams = [] }) {
+export function layoutCard({ recipe, settings, measure, servings = null, diagrams = [], factor = 1 }) {
   const pages = [];
   let ops;
   let y;
@@ -117,6 +124,7 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
   const text = (t, font, size, colour, x, yy = y) => ops.push({ kind: 'text', text: t, font, size, colour, x, y: yy });
 
   const stepText = (t) => (settings.amounts ? clean(t) : clean(stripStepAmounts(t)));
+  const bodyText = (t) => (settings.amounts ? clean(scaleStepAmounts(t, factor)) : clean(stripStepAmounts(t)));
   const lineH = SIZE.body * LEAD;
 
   newPage();
@@ -130,7 +138,7 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
   }
 
   // Meta line, then a rule
-  const meta = metaLine(recipe, servings);
+  const meta = metaLine(recipe, servings, factor);
   if (meta) {
     y -= 6;
     for (const l of wrapRuns([{ text: meta, font: 'sans', colour: 'amber' }], CONTENT_W, SIZE.meta, measure)) {
@@ -169,7 +177,7 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
       if (ing.type !== 'item') {
         return { sub: true, lines: wrapRuns([{ text: clean(ing.text).replace(/:$/, '').toUpperCase(), font: 'sansBold', colour: 'amber' }], colW, SIZE.body, measure) };
       }
-      return { sub: false, lines: wrapRuns([{ text: ing.text, font: 'sans', colour: 'ink' }], colW - indent, SIZE.body, measure) };
+      return { sub: false, lines: wrapRuns([{ text: scaleIngredientText(ing.text, factor), font: 'sans', colour: 'ink' }], colW - indent, SIZE.body, measure) };
     };
     const cells = ingredients.map(cell);
     const cellH = (c) => c.lines.length * lineH + 2;
@@ -234,8 +242,8 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
     const stepLines = (i) => {
       const s = steps[i];
       const runs = s.detail
-        ? [{ text: `${stepText(s.step)}.`, font: 'sansBold', colour: 'navy' }, { text: stepText(s.detail), font: 'sans', colour: 'ink' }]
-        : [{ text: stepText(s.step), font: 'sans', colour: 'ink' }];
+        ? [{ text: `${stepText(s.step)}.`, font: 'sansBold', colour: 'navy' }, { text: bodyText(s.detail), font: 'sans', colour: 'ink' }]
+        : [{ text: bodyText(s.step), font: 'sans', colour: 'ink' }];
       if (settings.why && s.why) runs.push({ text: s.why, font: 'sansItalic', colour: 'muted' });
       return wrapRuns(runs, CONTENT_W - indent, SIZE.body, measure);
     };
@@ -266,6 +274,16 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
         for (const p of l) text(p.text, p.font, SIZE.body, p.colour, MARGIN_X + indent + p.x);
       });
     });
+    if (factor !== 1) {
+      const lines = wrapRuns([{ text: SCALED_STEPS_NOTE, font: 'sansItalic', colour: 'muted' }], CONTENT_W, SIZE.body, measure);
+      keepTogether(lines.length);
+      lines.forEach((l, li) => {
+        const step = li === 0 ? lineH + 5 : lineH;
+        ensure(step);
+        y -= step;
+        for (const p of l) text(p.text, p.font, SIZE.body, p.colour, MARGIN_X + p.x);
+      });
+    }
   }
 
   // Notes: the recipe's own, then the why notes the reader moved out of the
@@ -355,7 +373,7 @@ const FONT_KEYS = ['serif', 'sans', 'sansBold', 'sansItalic'];
  *   never fetches); omit or pass [] for none
  * @returns Uint8Array
  */
-export async function buildCardPdf({ pdfLib, fontkit, fontBytes, recipe, settings, servings, diagrams = [] }) {
+export async function buildCardPdf({ pdfLib, fontkit, fontBytes, recipe, settings, servings, diagrams = [], factor = 1 }) {
   const { PDFDocument, rgb } = pdfLib;
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -376,7 +394,7 @@ export async function buildCardPdf({ pdfLib, fontkit, fontBytes, recipe, setting
   const images = [];
   for (const d of diagrams) images.push(await doc.embedPng(d.png));
   const { pages } = layoutCard({
-    recipe, settings, measure, servings,
+    recipe, settings, measure, servings, factor,
     diagrams: diagrams.map((d, i) => ({ caption: d.caption, width: images[i].width, height: images[i].height })),
   });
 

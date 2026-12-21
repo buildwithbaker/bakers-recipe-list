@@ -56,11 +56,11 @@ export async function fetchDiagrams(recipe, all = techniques) {
 
 export const cardFileName = (recipe) => `${recipe.id}-card.pdf`;
 
-export async function downloadRecipeCard(recipe, settings) {
+export async function downloadRecipeCard(recipe, settings, factor = 1) {
   const fontBytes = await fetchFonts();
   const diagrams = await fetchDiagrams(recipe);
   const bytes = await buildCardPdf({
-    pdfLib, fontkit, fontBytes, recipe, settings, servings: estimateServings(recipe), diagrams,
+    pdfLib, fontkit, fontBytes, recipe, settings, servings: estimateServings(recipe), diagrams, factor,
   });
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
   const a = document.createElement('a');

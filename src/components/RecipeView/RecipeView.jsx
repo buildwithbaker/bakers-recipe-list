@@ -30,7 +30,7 @@ import { linkIngredientText, linkTargetsFor } from '../../utils/mealSets.js';
 import { asTag, chipLabel } from '../RecipeCard/cardChips.js';
 import { formatMinutes, isoToMinutes, recipeTimes } from '../../utils/isoDuration.js';
 import { gatherWhyNotes, hasWhy, stepNumbers } from '../../utils/whyNotes.js';
-import { hasStepAmounts, stripStepAmounts } from '../../utils/stepAmounts.js';
+import { SCALED_STEPS_NOTE, hasStepAmounts, scaleStepAmounts, stepsScale, stripStepAmounts } from '../../utils/stepAmounts.js';
 import { techniquesById } from '../../data/techniqueIndex.js';
 import { techniqueIdsOf } from '../../utils/techniqueUsage.js';
 import { useTechniquePopup } from '../../hooks/useTechniquePopup.js';
@@ -198,7 +198,7 @@ function Ingredients({ recipeId, items, scale, servings, onScaleDown, onScaleUp,
 // Method
 // ---------------------------------------------------------------------------
 
-function Method({ steps, headingId, Heading, settings, onSettingChange, scaled, onTechnique }) {
+function Method({ steps, headingId, Heading, settings, onSettingChange, scale, onTechnique }) {
   if (!steps?.length) return null;
   const count = steps.filter((s) => s.type !== 'section' && s.type !== 'header').length;
   // Numbering restarts after a version marker, so each version of a
@@ -209,6 +209,8 @@ function Method({ steps, headingId, Heading, settings, onSettingChange, scaled, 
   // "Amounts in steps" off is a display transform only; the why is never
   // touched by it.
   const text = (t) => (settings.amounts ? t : stripStepAmounts(t));
+  // A step's body scales with the servings while its amounts are shown.
+  const body = (t) => (settings.amounts ? scaleStepAmounts(t, scale) : stripStepAmounts(t));
   // The why sits in the step's own paragraph, after a space, as its own
   // element: turning it off removes it and nothing else.
   const why = (s) => settings.why && s.why && <>{' '}<span className={styles.why}>{s.why}</span></>;
@@ -237,10 +239,8 @@ function Method({ steps, headingId, Heading, settings, onSettingChange, scaled, 
           <DisplaySettings settings={settings} onChange={onSettingChange} showWhyRow={withWhy} />
         )}
       </div>
-      {/* The step amounts are written for the original yield; the scaler
-          only rescales the ingredient list. */}
-      {scaled && settings.amounts && withAmounts && (
-        <p className={styles.scaledHint}>Amounts in steps are for the original recipe.</p>
+      {scale !== 1 && settings.amounts && stepsScale(steps) && (
+        <p className={styles.scaledHint}>{SCALED_STEPS_NOTE}</p>
       )}
       <ol className={styles.steps}>
         {steps.map((s, i) => {
@@ -257,10 +257,10 @@ function Method({ steps, headingId, Heading, settings, onSettingChange, scaled, 
                     <span className={styles.stepTitle}>{text(s.step)}</span>
                     {technique(s)}
                   </span>
-                  <p>{text(s.detail)}{why(s)}</p>
+                  <p>{body(s.detail)}{why(s)}</p>
                 </>
               ) : (
-                <p>{text(s.step)}{why(s)}{technique(s)}</p>
+                <p>{body(s.step)}{why(s)}{technique(s)}</p>
               )}
             </li>
           );
@@ -458,7 +458,7 @@ export default function RecipeView({
     setCardBusy(true);
     try {
       const { downloadRecipeCard } = await import('../../utils/recipeCard.js');
-      await downloadRecipeCard(recipe, display);
+      await downloadRecipeCard(recipe, display, scale);
     } catch {
       toast('Could not make the card. Check your connection and try again');
     } finally {
@@ -637,7 +637,7 @@ export default function RecipeView({
                 Heading={Heading}
                 settings={display}
                 onSettingChange={changeDisplay}
-                scaled={scale !== 1}
+                scale={scale}
                 onTechnique={popup.open}
               />
               <RecipeNotes notes={recipe.notes} steps={recipe.instructions} settings={display} Heading={Heading} />

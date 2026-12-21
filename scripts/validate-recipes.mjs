@@ -9,6 +9,7 @@
 // key={recipe.name}, ?recipe=<name> deep links), so duplicate names corrupt
 // state and lookups — guarded here.
 
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -25,6 +26,19 @@ import { ingredientLineProblem } from '../src/utils/ingredientLineRule.js';
 // unapproved tag, and fails the build. Blank placeholders are exempt until they
 // are written: their tags are checked the day is_blank turns false.
 const ALLOWED_TAGS = new Set([...CONTROLLED_TAGS, ...AUTO_TAG_VOCABULARY]);
+
+// JSON with object keys sorted at every level, no whitespace, non-ASCII kept as
+// is. Must match the Chef's Python json.dumps(obj, sort_keys=True,
+// separators=(',', ':'), ensure_ascii=False): the recipe gate hashes this.
+export function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+  if (value !== null && typeof value === 'object') {
+    return `{${Object.keys(value).filter((k) => value[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
 
 // Photo weight ceiling. An untreated phone photo runs 3-5 MB; the collection has
 // hundreds of records, so accepting them would put hundreds of megabytes of
@@ -642,6 +656,31 @@ if (dups.length) {
         else if (rec.is_blank) errors.push(`${at} recipe id "${rid}" is a blank placeholder (is_blank)`);
       }
     });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Recipe gate lock (src/data/gate/). A recipe passes when its canonical hash is
+// the one in records.json (it passed the Chef's recipe_gate.py) or in
+// legacy.json (it was live before the lock, and has not changed since).
+// ---------------------------------------------------------------------------
+{
+  const readGate = (name) => JSON.parse(readFileSync(join(root, 'src/data/gate', name), 'utf8'));
+  const legacy = readGate('legacy.json').recipes;
+  const { records } = readGate('records.json');
+  const ids = new Set();
+  for (const r of recipes) {
+    if (typeof r?.id !== 'string') continue;
+    ids.add(r.id);
+    const hash = sha256(canonicalJson(r));
+    if (records[r.id]?.sha256 === hash || legacy[r.id] === hash) continue;
+    errors.push(
+      `RECIPE-GATE: ${r.id} was added or changed without a passing recipe gate record. ` +
+        `The Chef runs recipe_gate.py record ${r.id}.entry.json and adds the line to src/data/gate/records.json.`,
+    );
+  }
+  for (const id of Object.keys(records)) {
+    if (!ids.has(id)) console.warn(`! RECIPE-GATE: records.json has "${id}", which is not in recipes.json`);
   }
 }
 

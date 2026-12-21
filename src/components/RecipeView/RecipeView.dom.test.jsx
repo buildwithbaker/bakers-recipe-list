@@ -12,6 +12,7 @@ import { AI_PHOTO_CAPTION, CAPTION_LINK_TEXT, DRAFT_PHOTO_CAPTION, TESTED } from
 import { DISPLAY_KEYS } from '../../utils/displaySettings.js';
 import { CookHistoryProvider } from '../../context/CookHistoryContext.jsx';
 import RecipeView from './RecipeView.jsx';
+import { SCALED_STEPS_NOTE } from '../../utils/stepAmounts.js';
 
 // `image` guarantees a photo even before build-photos has run (CI tests run
 // before the build); a sized photo in src/photos/ wins when present.
@@ -246,9 +247,9 @@ describe('RecipeView display settings', () => {
     expect(screen.queryByRole('button', { name: 'Display' })).toBeNull();
   });
 
-  it('says step amounts are for the original recipe only while scaled with amounts on', () => {
+  it('says what does not scale only while scaled with amounts on', () => {
     render(<RecipeView recipe={pilot} headingLevel={1} />);
-    const hint = 'Amounts in steps are for the original recipe.';
+    const hint = SCALED_STEPS_NOTE;
     expect(screen.queryByText(hint)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
     expect(screen.getByText(hint)).toBeTruthy();

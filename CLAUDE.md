@@ -9,6 +9,10 @@ See @docs/internal/architecture.md for the deep architecture reference (data mod
 - npm run lint   # must pass before any commit (if lint script exists)
 - Deploy: GitHub Pages via .github/workflows/deploy.yml (deploys on merge to main).
 
+## Recipe data
+- A recipe content change needs a matching line in `src/data/gate/records.json`, or the build fails (`RECIPE-GATE`).
+- `src/data/gate/legacy.json` is frozen: never edit it.
+
 ## Branching (main is protected - PR only)
 
 `main` is protected: direct pushes are rejected. **Never run `git push origin main`.**
