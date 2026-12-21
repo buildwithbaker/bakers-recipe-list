@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import recipes from '../data/recipes.json';
-import { isAmountParenthetical, stripStepAmounts } from './stepAmounts.js';
+import { isAmountParenthetical, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
+import { stepNumbers } from './whyNotes.js';
 
 const published = recipes.filter((r) => !r.is_blank);
 const stepTexts = published.flatMap((r) =>
@@ -68,5 +69,73 @@ describe('stripStepAmounts', () => {
     const steps = byId('seared-chicken-breast-with-cranberry-thyme-pan-sauce').instructions;
     expect(stripStepAmounts(steps[0].step)).toBe('Soak the sauce base (make ahead)');
     expect(stripStepAmounts(steps[2].step)).toBe('Sear (stovetop, no oven)');
+  });
+});
+
+describe('scaleStepAmounts', () => {
+  it.each([
+    ['add the cream (1 cup)', 2, 'add the cream (2 cups)'],
+    ['salt (½ tsp)', 2, 'salt (1 tsp)'],
+    ['salt (½ tsp)', 0.5, 'salt (¼ tsp)'],
+    ['garlic (3 cloves)', 2, 'garlic (6 cloves)'],
+    ['marinara (2 jars)', 2, 'marinara (4 jars)'],
+    ['broth (1 to 2 Tbsp)', 2, 'broth (2 to 4 Tbsp)'],
+    ['Set aside 1¼ cups of the sauce', 2, 'Set aside 2½ cups of the sauce'],
+    ['top the liquid up to 3 cups', 2, 'top the liquid up to 6 cups'],
+    ['the milk (2 cups)', 0.5, 'the milk (1 cup)'],
+    ['broth (about ½ cup)', 2, 'broth (about 1 cup)'],
+    ['mayo (2 Tbsp + 2 tsp)', 2, 'mayo (4 Tbsp + 4 tsp)'],
+    ['drumsticks (8, about 2½ lb)', 2, 'drumsticks (16, about 5 lb)'],
+    ['chiles (4 oz can, undrained)', 2, 'chiles (2 × 4 oz can, undrained)'],
+    ['breast (2, about 6 oz each)', 2, 'breast (4, about 6 oz each)'],
+    ['beef (1 lb, 80/20)', 2, 'beef (2 lb, 80/20)'],
+    ['the onion (1 small onion)', 2, 'the onion (2 small onions)'],
+  ])('%s ×%s', (input, factor, out) => {
+    expect(scaleStepAmounts(input, factor)).toBe(out);
+  });
+
+  it.each([
+    'Bake at 350°F for 20 minutes in a 9x13-inch dish',
+    'cut into 1½-inch chunks',
+    'drain 2 to 3 times',
+    '80/20 ground beef',
+    'use 2% milk, as in step 1',
+    'cook to 165°F (195 to 205°F inside)',
+    'Simmer (45 to 50 minutes total).',
+    'Bake for 30 minutes (40-45 if cold from the fridge)',
+    'ginger (½-inch piece, peeled)',
+    'In a 4- to 5-quart slow cooker or a 12-inch skillet',
+    'brown in two batches of 1 lb',
+    'add water 1 Tbsp at a time',
+    'all 12 cups of a muffin tin',
+    'Pour ¾ of the total glaze (3 portions)',
+    'about 3 Tbsp of rub per rack',
+    'oil (about 2 cups, enough for ½ inch in the pan)',
+  ])('leaves "%s" alone', (input) => {
+    expect(scaleStepAmounts(input, 2)).toBe(input);
+  });
+
+  it('returns every published string unchanged at factor 1', () => {
+    for (const { text } of stepTexts) expect(scaleStepAmounts(text, 1)).toBe(text);
+  });
+
+  // Report only: what the catalog scales at ×2, and what it leaves as written.
+  it('sweeps every published recipe at ×2', () => {
+    let count = 0;
+    const scaledRecipes = new Set();
+    const left = [];
+    for (const r of published) {
+      const numbers = stepNumbers(r.instructions);
+      r.instructions.forEach((s, i) => {
+        scaleStepAmounts(s.detail || s.step, 2, (didScale, match) => {
+          if (didScale) {
+            count += 1;
+            scaledRecipes.add(r.id);
+          } else left.push(`${r.id} step ${numbers[i]}: ${match}`);
+        });
+      });
+    }
+    console.log(`Step scaling sweep: ${count} amounts scaled across ${scaledRecipes.size} recipes; ${left.length} left as written:\n${left.join('\n')}`);
+    expect(count).toBeGreaterThan(0);
   });
 });

@@ -228,3 +228,30 @@ describe('card layout: group headings stay with their first line', () => {
     expect(movedToPageTwo).toBeGreaterThan(0);
   });
 });
+
+describe('a card for scaled servings', () => {
+  const measure = (key, t, size) => t.length * size * 0.5;
+  const recipe = {
+    name: 'Test',
+    recipeYield: '4 servings',
+    ingredients: [{ type: 'item', text: '1 cup cream' }],
+    instructions: [{ step: 'Pour', detail: 'Add the cream (1 cup).', why: 'Use (1 cup) here.' }],
+  };
+  const words = (factor) => layoutCard({ recipe, settings: { why: true, amounts: true }, measure, factor, servings: { servings: 4, unit: 'serving' } })
+    .pages.flat().filter((op) => op.kind === 'text').map((op) => op.text).join(' ');
+
+  it('scales the ingredients, step amounts and yield, not the why, and says so', () => {
+    const out = words(2);
+    expect(out).toContain('8 SERVINGS');
+    expect(out).toContain('2 cup cream');
+    expect(out).toContain('Add the cream (2 cups).');
+    expect(out).toContain('Use (1 cup) here.');
+    expect(out).toContain('Cook times, pan sizes');
+  });
+
+  it('is the recipe as written at factor 1', () => {
+    const out = words(1);
+    expect(out).toContain('Add the cream (1 cup).');
+    expect(out).not.toContain('Cook times, pan sizes');
+  });
+});
