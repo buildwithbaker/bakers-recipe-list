@@ -4,6 +4,7 @@
 // the why notes and the JSON-LD never pass through here.
 import { formatQuantity } from './fractions.js';
 import { AMOUNT_PATTERN as AMOUNT, scaleLeadingAmount } from './scaleIngredient.js';
+import { agreeNoun } from './unitNouns.js';
 
 const FRACTIONS = '¼½¾⅓⅔⅛⅜⅝⅞';
 
@@ -26,10 +27,50 @@ export function isAmountParenthetical(content) {
   return QUANTITY_START.test(c) && !DURATION.test(c);
 }
 
+// Words that come before the number: "(about ½ cup)", "(from the 12 cups)".
+const LEAD_IN = /^\s*(?:(?:about|scant|up to|start with|from(?: the)?)\s+)?/i;
+
+// A number that is not a quantity of food: a temperature, a time, a size.
+const NOT_A_QUANTITY = new RegExp(
+  `^(?:${AMOUNT})(?:\\s*(?:-|–|to)\\s*(?:${AMOUNT}))?\\s*-?\\s*`
+    + '(?:°|degrees?\\b|F\\b|%|inch|in\\b|x\\s*\\d|hrs?\\b|hours?\\b|mins?\\b|minutes?\\b'
+    + '|secs?\\b|seconds?\\b|days?\\b|times\\b|if cold\\b|portions?\\b)',
+  'i',
+);
+
+// Also not an amount: a rate ("1 tsp per lb"), and oil measured by the pan's depth.
+const FIXED_CONTENT = /^\S+\s+\S+\s+per\b|\benough for\b.*\binch/i;
+
+// A vessel's size, which never scales: a number hyphenated to its unit
+// ("3-quart", "4- to 5-quart"), a hyphenated capacity anywhere in the
+// parenthesis, or "5 quarts or more".
+const HYPHENATED_START = new RegExp(
+  `^(?:${AMOUNT})(?:\\s*[-–]\\s*(?:${AMOUNT}))?-(?=[a-z\\s])`,
+  'i',
+);
+const HYPHENATED_CAPACITY = new RegExp(`(?:${AMOUNT})-(?:quart|qt|cup|pint)\\b`, 'i');
+const CAPACITY_CONTENT = new RegExp(
+  `^(?:at least\\s+(?:${AMOUNT})\\s+(?:quarts?|qt)|(?:${AMOUNT})\\s+(?:quarts?|qt)\\s+or\\s+(?:more|larger))\\b`,
+  'i',
+);
+
+/**
+ * Whether a parenthesis holds an amount of food: the one test behind both
+ * scaling it and taking it out, so a temperature, a time or a size is left
+ * alone by both.
+ */
+export function isStepAmount(content) {
+  if (!isAmountParenthetical(content)) return false;
+  const c = content.trim();
+  const body = c.slice(c.match(LEAD_IN)[0].length);
+  return ![NOT_A_QUANTITY, FIXED_CONTENT, HYPHENATED_START, HYPHENATED_CAPACITY, CAPACITY_CONTENT]
+    .some((re) => re.test(body));
+}
+
 export function stripStepAmounts(text) {
   if (!text) return text;
   return text
-    .replace(/\s*\(([^()]*)\)/g, (match, content) => (isAmountParenthetical(content) ? '' : match))
+    .replace(/\s*\(([^()]*)\)/g, (match, content) => (isStepAmount(content) ? '' : match))
     .replace(/ {2,}/g, ' ')
     .replace(/ +([,.;:!?])/g, '$1')
     .trim();
@@ -43,42 +84,10 @@ export const hasStepAmounts = (steps) =>
 // Scaling
 // ---------------------------------------------------------------------------
 
-// Words that come before the number: "(about ½ cup)", "(from the 12 cups)".
-const LEAD_IN = /^\s*(?:(?:about|scant|up to|start with|from(?: the)?)\s+)?/i;
-
-// A number that is not a quantity of food: a temperature, a time, a size.
-const NOT_A_QUANTITY = new RegExp(
-  `^(?:${AMOUNT})(?:\\s*(?:-|–|to)\\s*(?:${AMOUNT}))?\\s*-?\\s*`
-    + '(?:°|degrees?\\b|F\\b|%|inch|in\\b|x\\s*\\d|hrs?\\b|hours?\\b|mins?\\b|minutes?\\b'
-    + '|secs?\\b|seconds?\\b|days?\\b|times\\b|if cold\\b|portions?\\b)',
-  'i',
-);
-
-// Also left alone: a rate ("1 tsp per lb"), and oil measured by the pan's depth.
-const FIXED_CONTENT = /^\S+\s+\S+\s+per\b|\benough for\b.*\binch/i;
-
 // "4 oz can" names the size of one can, so the count goes in front of it.
 const SIZED_CONTAINER = new RegExp(`^(?:${AMOUNT})\\s*oz\\s+(?:can|bag|jar|package|carton)\\b`, 'i');
 
 const UNITS = 'cups?|Tbsp|tsp|quarts?|pints?|lbs?|oz|cloves?|jars?|cans?|cartons?|packages?';
-
-// Nouns that follow a count and change with it. Tbsp, tsp, lb and oz do not.
-const PLURALS = {
-  cup: 'cups', quart: 'quarts', pint: 'pints', clove: 'cloves', jar: 'jars', can: 'cans',
-  carton: 'cartons', package: 'packages', packet: 'packets', head: 'heads', stalk: 'stalks',
-  rib: 'ribs', bag: 'bags', bunch: 'bunches', lemon: 'lemons', lime: 'limes', orange: 'oranges',
-  onion: 'onions', tomato: 'tomatoes', leaf: 'leaves', piece: 'pieces', handful: 'handfuls',
-  slice: 'slices', half: 'halves',
-};
-const SINGULARS = Object.fromEntries(Object.entries(PLURALS).map(([one, many]) => [many, one]));
-const NOUN_RE = new RegExp(
-  `^(\\s+(?:(?:small|medium|large|heaping)\\s+)?)(${[...Object.keys(SINGULARS), ...Object.keys(PLURALS)].join('|')})\\b`,
-);
-
-const agree = (rest, high) => rest.replace(NOUN_RE, (m, space, noun) => {
-  const one = SINGULARS[noun] ?? noun;
-  return `${space}${high > 1 ? PLURALS[one] : one}`;
-});
 
 // A second amount of the same thing inside one parenthesis: "2 Tbsp + 2 tsp",
 // "1 Tbsp fresh or 1 tsp dried", "8, about 2½ lb". A per-piece or per-serving
@@ -96,16 +105,15 @@ function scaleAmountContent(content, factor, note) {
     note?.(true, `(${content})`);
     return `${lead}${formatQuantity(factor)} × ${body}`;
   }
-  const fixed = NOT_A_QUANTITY.test(body) || FIXED_CONTENT.test(body);
-  const scaled = fixed ? null : scaleLeadingAmount(body, factor);
+  const scaled = scaleLeadingAmount(body, factor);
   if (!scaled) {
     note?.(false, `(${content})`);
     return content;
   }
   note?.(true, `(${content})`);
-  const rest = agree(scaled.rest, scaled.high).replace(SECOND_RE, (m, joiner, qty, unit) => {
+  const rest = agreeNoun(scaled.rest, scaled.high).replace(SECOND_RE, (m, joiner, qty, unit) => {
     const second = scaleLeadingAmount(qty, factor);
-    return `${joiner}${second.text}${agree(unit, second.high)}`;
+    return `${joiner}${second.text}${agreeNoun(unit, second.high)}`;
   });
   return `${lead}${scaled.text}${rest}`;
 }
@@ -121,9 +129,24 @@ const BARE_RE = new RegExp(
 const FIXED_BEFORE = /\b(?:batches of|portions of|per|every)\s+(?:about\s+)?$/i;
 const FIXED_AFTER = /^(?:\s+(?:at a time|each|steps?\b|of a muffin|muffin)|[^.;,()]{0,30}?\bper\b)/i;
 
+// A vessel's capacity: "holds 5 quarts", or "at least 6 quarts" / "5 quarts or
+// more" where the sentence is about a vessel and no food follows the unit.
+const HOLDS_BEFORE = /\bholds?\s+(?:(?:about|at least)\s+)?$/i;
+const VESSEL = /\b(?:pot|oven|dish|pan|skillet|saucepan|cooker|container|bowl|crock)\b[^.]*$/i;
+const NO_FOOD_AFTER = /^(?:\s+or\s+(?:more|larger))?(?:\s*[.,;:)]|\s+capacity\b|$)/i;
+
+function isCapacity(before, unit, after) {
+  if (!/(?:quart|pint|cup)s?$/i.test(unit)) return false;
+  if (HOLDS_BEFORE.test(before)) return true;
+  const bounded = /\bat least\s+$/i.test(before) || /^\s+or\s+(?:more|larger)\b/i.test(after);
+  return bounded && VESSEL.test(before) && NO_FOOD_AFTER.test(after);
+}
+
 function scaleBare(segment, factor, note) {
   return segment.replace(BARE_RE, (match, qty, unit, offset) => {
-    if (FIXED_BEFORE.test(segment.slice(0, offset)) || FIXED_AFTER.test(segment.slice(offset + match.length))) {
+    const before = segment.slice(0, offset);
+    const after = segment.slice(offset + match.length);
+    if (FIXED_BEFORE.test(before) || FIXED_AFTER.test(after) || isCapacity(before, unit, after)) {
       note?.(false, match);
       return match;
     }
@@ -133,7 +156,7 @@ function scaleBare(segment, factor, note) {
       return match;
     }
     note?.(true, match);
-    return `${scaled.text}${agree(unit, scaled.high)}`;
+    return `${scaled.text}${agreeNoun(unit, scaled.high)}`;
   });
 }
 
@@ -152,7 +175,9 @@ export function scaleStepAmounts(text, factor, note) {
     .map((part, i) => {
       if (i % 2 === 0) return scaleBare(part, factor, note);
       const content = part.slice(1, -1);
-      return isAmountParenthetical(content) ? `(${scaleAmountContent(content, factor, note)})` : part;
+      if (isStepAmount(content)) return `(${scaleAmountContent(content, factor, note)})`;
+      if (isAmountParenthetical(content)) note?.(false, part);
+      return part;
     })
     .join('');
 }
