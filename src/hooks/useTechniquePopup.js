@@ -10,7 +10,7 @@
 //          that is about to push a new entry on top (so Back from there lands
 //          on the recipe with the popup closed, not on a stale marked entry)
 //
-// App.jsx's popstate handler reads path, overlays, page and tab off the entry;
+// useAppNavigation's popstate handler reads path, overlays, page and tab off the entry;
 // all of those are carried over unchanged, so it sees no change and the recipe
 // stays put. The marker is read back from history.state too, so Forward and a
 // reload restore a popup that was open.

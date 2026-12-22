@@ -71,13 +71,13 @@ thing most likely to surprise you if you last read the old docs.
 | `aboutPath(base, hash)` / `isAboutPath(pathname)` | the About page at `/bakers-recipe-list/about/` |
 | `draftsPath(base)` / `isDraftsPath(pathname)` | the Chef's Drafts page at `/bakers-recipe-list/drafts/` |
 
-`App.jsx` reads the path on first paint and on every `popstate`, resolves it
+`useAppNavigation` (`src/hooks/`, called once, by `App.jsx`) reads the path on first paint and on every `popstate`, resolves it
 through `resolveRecipe`, and renders. Opening a recipe from the list is a real
 `pushState` to its path, so Back pops the recipe for free.
 
 ### `?recipe=` is legacy and works forever
 
-Old shared links carry `?recipe=<key>`. On load, `App.jsx` resolves that key and
+Old shared links carry `?recipe=<key>`. On load, `useAppNavigation` resolves that key and
 `replaceState`s to the equivalent `/r/<slug>/`, preserving `?q=`. A key that
 resolves to nothing leaves the visitor on the list with the URL cleaned, rather
 than showing them an error. **Do not remove this path.** Links live in other
@@ -522,10 +522,12 @@ scripts/
 
 src/
   main.jsx                  bootstrap: state migration, SW update hook, render
-  App.jsx                   ★ routing (path ⇄ recipe), overlay history, modal-vs-page
+  App.jsx                   the shell: search, category, shopping list, and which view renders
 
   components/
     RecipeView/             ★ THE recipe body — used by BOTH frames
+    RecipeIngredients/ RecipeMethod/ RecipeNotes/ CookLogSection/
+                            its sections, used only by RecipeView and styled by its stylesheet
     RecipeModal/            modal chrome only: backdrop, dialog, close, open-full-page
     RecipePage/             full-page frame: back link, card, meal sets
     MealSets/               "Make it a meal": the hand-picked set members, real <a href> links
@@ -536,6 +538,8 @@ src/
     SearchBar/ ShoppingList/ MacroCard/ UsdaKeyNotice/ ErrorBoundary/
 
   hooks/
+    useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs
+    useLandingHistory.js    the list entry put behind a direct load
     useWakeLock.js          cook mode (React wrapper over utils/screenLock.js)
     useMacroEstimate.js     ★ USDA pipeline for one recipe (useReducer machine)
     useShoppingList / useCookLog / useCookHistory / usePinnedRecipes /
@@ -559,6 +563,7 @@ src/
     photoFiles.js           rules for the src/photos/ drop folder (+ photoCredits.json guard)
     photoCredit.js          AI-photo credits (data/photoCredits.json); also imported by prerender.mjs
     photoCaption.js         the caption under an AI photo (Cookbook adds the tested sentence)
+    currentEntry.js         the current URL and history entry, read and written
     navHistory.js           tab + layer history rules, injectable history (tested)
     colour.js               tint mixing + WCAG contrast for the category palette
     search.js               one search across the Cookbook + drafts (Name / Ingredient / All)
