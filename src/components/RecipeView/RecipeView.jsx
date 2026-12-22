@@ -13,6 +13,7 @@ import { estimateServings } from '../../utils/estimateServings.js';
 import { yieldLabel } from '../../utils/authoredYield.js';
 import { useMacroEstimate } from '../../hooks/useMacroEstimate.js';
 import { scaleIngredientText } from '../../utils/scaleIngredient.js';
+import { BATCH_STEPS, batchLine, batchNote } from '../../utils/batch.js';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { getEffectiveTags } from '../../utils/autoTags.js';
 import { useToast } from '../../hooks/useToast.jsx';
@@ -74,7 +75,7 @@ const hourglass = (
   </svg>
 );
 
-function Ingredients({ recipeId, items, scale, servings, onScaleDown, onScaleUp, onAddToList, onListModeChange, onViewRecipe, Heading, toast }) {
+function Ingredients({ recipeId, items, batch, scale, steps, servings, onScaleDown, onScaleUp, onAddToList, onListModeChange, onViewRecipe, Heading, toast }) {
   const linkTargets = useMemo(() => linkTargetsFor(recipeId), [recipeId]);
   const [ticks, toggleTick, clearTicks] = useIngredientTicks(recipeId);
   const [selecting, setSelecting] = useState(false);
@@ -133,13 +134,15 @@ function Ingredients({ recipeId, items, scale, servings, onScaleDown, onScaleUp,
         )}
       </div>
 
-      {servings && !selecting && (
+      {(batch || servings) && !selecting && (
         <div className={styles.scaler} data-print-hide>
           {/* The authored yield's own words ("4 servings", "8 patties",
               "About 24 balls"); an estimate stays "About N servings". */}
-          <span>{yieldLabel({ count: Math.round(servings.servings * scale), unit: servings.unit, about: servings.about })}{scale !== 1 && <> (×{scale % 1 === 0 ? scale : scale.toFixed(2)})</>}</span>
-          <button type="button" className={styles.stepBtn} onClick={onScaleDown} aria-label="Fewer servings" disabled={scale <= SCALE_STEPS[0]}>−</button>
-          <button type="button" className={styles.stepBtn} onClick={onScaleUp} aria-label="More servings" disabled={scale >= SCALE_STEPS.at(-1)}>+</button>
+          {batch ? <span>{batchLine(batch, scale, servings)}</span> : (
+            <span>{yieldLabel({ count: Math.round(servings.servings * scale), unit: servings.unit, about: servings.about })}{scale !== 1 && <> (×{scale % 1 === 0 ? scale : scale.toFixed(2)})</>}</span>
+          )}
+          <button type="button" className={styles.stepBtn} onClick={onScaleDown} aria-label={batch ? 'Fewer batches' : 'Fewer servings'} disabled={scale <= steps[0]}>−</button>
+          <button type="button" className={styles.stepBtn} onClick={onScaleUp} aria-label={batch ? 'More batches' : 'More servings'} disabled={scale >= steps.at(-1)}>+</button>
         </div>
       )}
 
@@ -198,7 +201,7 @@ function Ingredients({ recipeId, items, scale, servings, onScaleDown, onScaleUp,
 // Method
 // ---------------------------------------------------------------------------
 
-function Method({ steps, headingId, Heading, settings, onSettingChange, scale, onTechnique }) {
+function Method({ steps, headingId, Heading, settings, onSettingChange, batch, scale, onTechnique }) {
   if (!steps?.length) return null;
   const count = steps.filter((s) => s.type !== 'section' && s.type !== 'header').length;
   // Numbering restarts after a version marker, so each version of a
@@ -209,8 +212,12 @@ function Method({ steps, headingId, Heading, settings, onSettingChange, scale, o
   // "Amounts in steps" off is a display transform only; the why is never
   // touched by it.
   const text = (t) => (settings.amounts ? t : stripStepAmounts(t));
-  // A step's body scales with the servings while its amounts are shown.
-  const body = (t) => (settings.amounts ? scaleStepAmounts(t, scale) : stripStepAmounts(t));
+  // A step's body scales with the servings while its amounts are shown. A
+  // batch recipe's steps never do: they are for one batch, made again.
+  const body = (t) => {
+    if (!settings.amounts) return stripStepAmounts(t);
+    return batch ? t : scaleStepAmounts(t, scale);
+  };
   // The why sits in the step's own paragraph, after a space, as its own
   // element: turning it off removes it and nothing else.
   const why = (s) => settings.why && s.why && <>{' '}<span className={styles.why}>{s.why}</span></>;
@@ -239,7 +246,8 @@ function Method({ steps, headingId, Heading, settings, onSettingChange, scale, o
           <DisplaySettings settings={settings} onChange={onSettingChange} showWhyRow={withWhy} />
         )}
       </div>
-      {scale !== 1 && settings.amounts && stepsScale(steps) && (
+      {batch && scale > 1 && <p className={styles.scaledHint}>{batchNote(batch, scale)}</p>}
+      {!batch && scale !== 1 && settings.amounts && stepsScale(steps) && (
         <p className={styles.scaledHint}>{SCALED_STEPS_NOTE}</p>
       )}
       <ol className={styles.steps}>
@@ -443,9 +451,10 @@ export default function RecipeView({
   const wait = isoToMinutes(recipe.waitTime);
   const hasSource = recipe.source && recipe.source !== 'Original';
 
-  const scaleIdx = SCALE_STEPS.indexOf(scale);
-  const scaleDown = () => { if (scaleIdx > 0) setScale(SCALE_STEPS[scaleIdx - 1]); };
-  const scaleUp = () => { if (scaleIdx < SCALE_STEPS.length - 1) setScale(SCALE_STEPS[scaleIdx + 1]); };
+  const scaleSteps = recipe.batch ? BATCH_STEPS : SCALE_STEPS;
+  const scaleIdx = scaleSteps.indexOf(scale);
+  const scaleDown = () => { if (scaleIdx > 0) setScale(scaleSteps[scaleIdx - 1]); };
+  const scaleUp = () => { if (scaleIdx < scaleSteps.length - 1) setScale(scaleSteps[scaleIdx + 1]); };
 
   const changeDisplay = (name, on) => {
     setDisplay((prev) => ({ ...prev, [name]: on }));
@@ -620,7 +629,9 @@ export default function RecipeView({
             <Ingredients
               recipeId={recipe.id}
               items={recipe.ingredients}
+              batch={recipe.batch}
               scale={scale}
+              steps={scaleSteps}
               servings={servingEstimate}
               onScaleDown={scaleDown}
               onScaleUp={scaleUp}
@@ -637,6 +648,7 @@ export default function RecipeView({
                 Heading={Heading}
                 settings={display}
                 onSettingChange={changeDisplay}
+                batch={recipe.batch}
                 scale={scale}
                 onTechnique={popup.open}
               />

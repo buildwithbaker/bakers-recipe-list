@@ -279,3 +279,26 @@ describe('a card for scaled servings', () => {
     expect(out).not.toContain('Cook times, pan sizes');
   });
 });
+
+describe('card for a batch recipe', () => {
+  const recipe = {
+    name: 'Bake',
+    batch: 'one 9x13',
+    recipeYield: '8 servings',
+    prepTime: 'PT10M',
+    cookTime: 'PT30M',
+    ingredients: [{ type: 'item', text: '1 cup cream' }],
+    instructions: [{ step: 'Pour', detail: 'Add the cream (1 cup).' }],
+  };
+  const layout = (factor) => layoutCard({ recipe, settings: ON, measure, factor, servings: { servings: 8, unit: 'serving' } });
+
+  it('is one batch whatever the page count is', () => {
+    expect(layout(3)).toEqual(layout(1));
+    expect(allText(layout(3))).toContain('1 cup cream');
+  });
+
+  it('ends the meta line with the pan, once', () => {
+    expect(metaLine(recipe)).toBe('PREP 10 MIN · COOK 30 MIN · 8 SERVINGS (ONE 9X13)');
+    expect(metaLine({ ...recipe, recipeYield: '8 servings (one 9x13)' })).toBe('PREP 10 MIN · COOK 30 MIN · 8 SERVINGS (ONE 9X13)');
+  });
+});

@@ -176,6 +176,12 @@
       "type": "string",
       "minLength": 1,
       "description": "OPTIONAL. The yield AS AUTHORED, e.g. \"4 servings\", \"about 24 cookies\". This is deliberately separate from estimateServings.js, which GUESSES a serving count at runtime for the scaler. Only an authored yield is published as fact in the JSON-LD; an estimate never is."
+    },
+    "batch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "OPTIONAL. The one pan this recipe is sized to, e.g. \"one 9x13\". The page and shopping list then scale in whole batches and the steps are never scaled."
     }
   }
 }

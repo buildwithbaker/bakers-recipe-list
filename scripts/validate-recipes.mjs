@@ -264,7 +264,7 @@ recipes.forEach((r, i) => {
   if (typeof r.is_blank !== 'boolean') errors.push(`${where} is_blank must be a boolean`);
 
   // Optional fields — absent is always valid; present must be well formed.
-  const optionalStrings = ['image', 'description', 'prepTime', 'cookTime', 'recipeYield', 'waitTime', 'waitLabel', 'added'];
+  const optionalStrings = ['image', 'description', 'prepTime', 'cookTime', 'recipeYield', 'batch', 'waitTime', 'waitLabel', 'added'];
   optionalStrings.forEach((k) => {
     if (!(k in r)) return;
     if (typeof r[k] !== 'string' || r[k].trim() === '') {

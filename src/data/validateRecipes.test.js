@@ -215,6 +215,21 @@ describe('validate-recipes.mjs', () => {
     expect(output).toMatch(/RECIPE-GATE: beta-recipe/);
   });
 
+  it('accepts a batch pan description, up to 40 characters, and the gate hashes it', () => {
+    const records = clone(BASE_RECORDS);
+    records[0].batch = 'one 9x13';
+    expect(runValidator(fixture({ records })).code).toBe(0);
+
+    // Adding it to a frozen recipe is a change like any other.
+    const legacy = Object.fromEntries(BASE_RECORDS.map((r) => [r.id, gateHash(r)]));
+    expect(runValidator(fixture({ records, legacy })).output).toMatch(/RECIPE-GATE: alpha-recipe/);
+
+    records[0].batch = 'x'.repeat(41);
+    const long = runValidator(fixture({ records }));
+    expect(long.code).not.toBe(0);
+    expect(long.output).toMatch(/batch is 41 chars, over the 40 limit/);
+  });
+
   it('only warns about a gate record for a recipe that is not there', () => {
     const { code, output } = runValidator(fixture({ gateRecords: { 'gone-recipe': { sha256: 'x' } } }));
     expect(code).toBe(0);
