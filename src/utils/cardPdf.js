@@ -157,11 +157,26 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
     if (!room(h) && h <= PAGE.height - TOP - BOTTOM) newPage();
   };
 
-  const heading = (label) => {
-    ensure(SIZE.heading + 10 + 3 * lineH); // never a heading alone at the foot of a page
+  const headingH = SIZE.heading + 10;
+  const freshH = PAGE.height - TOP - BOTTOM;
+  // `below` is the height that must share the heading's page.
+  const heading = (label, below = 3 * lineH) => {
+    ensure(headingH + below); // never a heading alone at the foot of a page
     y -= SIZE.heading + 6;
     text(label, 'serif', SIZE.heading, 'navy', MARGIN_X);
     y -= 4;
+  };
+
+  // The heading of a section of paragraphs, kept with its first block: the
+  // whole of it when that fits a fresh page under the heading, else its first
+  // line. Returns whether that block may still move as one (keepTogether); a
+  // block too tall to sit under the heading splits instead of leaving it behind.
+  // `lead` is the height of any sub-heading above the block.
+  const sectionHeading = (label, lineCount, lead = 0) => {
+    const whole = lead + lineCount * lineH + 3;
+    const fits = headingH + whole <= freshH;
+    heading(label, fits ? whole + 0.01 : lead + lineH + 3);
+    return fits;
   };
 
   // Ingredients: two columns, read down the left then down the right. Laid
@@ -236,7 +251,6 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
   // Method
   const steps = recipe.instructions ?? [];
   if (steps.length) {
-    heading('Method');
     const numbers = stepNumbers(steps);
     const indent = 18;
     const stepLines = (i) => {
@@ -247,6 +261,9 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
       if (settings.why && s.why) runs.push({ text: s.why, font: 'sansItalic', colour: 'muted' });
       return wrapRuns(runs, CONTENT_W - indent, SIZE.body, measure);
     };
+    const first = numbers.findIndex((n) => n !== null);
+    const leadH = (first < 0 ? steps.length : first) * (SIZE.body + 6);
+    const firstWhole = sectionHeading('Method', first < 0 ? 0 : stepLines(first).length, leadH);
     steps.forEach((s, i) => {
       if (numbers[i] === null) {
         // Keep the sub-heading with what follows: the next step's first line,
@@ -255,7 +272,7 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
         for (let j = i + 1; j < steps.length; j += 1) {
           if (numbers[j] === null) { need += SIZE.body + 6; continue; }
           const n = stepLines(j).length * lineH + 3;
-          need += n <= PAGE.height - TOP - BOTTOM ? n : lineH + 3;
+          need += n <= freshH && (j !== first || firstWhole) ? n : lineH + 3;
           break;
         }
         ensure(need);
@@ -265,7 +282,7 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
         return;
       }
       const lines = stepLines(i);
-      keepTogether(lines.length);
+      if (i !== first || firstWhole) keepTogether(lines.length);
       lines.forEach((l, li) => {
         const step = li === 0 ? lineH + 3 : lineH;
         ensure(step);
@@ -294,11 +311,11 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
     ...gathered.map((g) => [{ text: `${g.label}:`, font: 'sansBold', colour: 'navy' }, { text: g.why, font: 'sansItalic', colour: 'muted' }]),
   ];
   if (notes.length) {
-    heading('Notes');
     const indent = 8;
-    for (const runs of notes) {
-      const lines = wrapRuns(runs, CONTENT_W - indent, SIZE.body, measure);
-      keepTogether(lines.length);
+    const noteLines = notes.map((runs) => wrapRuns(runs, CONTENT_W - indent, SIZE.body, measure));
+    const firstWhole = sectionHeading('Notes', noteLines[0].length);
+    for (const [n, lines] of noteLines.entries()) {
+      if (n > 0 || firstWhole) keepTogether(lines.length);
       lines.forEach((l, li) => {
         const step = li === 0 ? lineH + 3 : lineH;
         ensure(step);
@@ -312,8 +329,6 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
   // Technique: each diagram at the content width, its caption below. One that
   // does not fit in the rest of the page starts a new page rather than shrinking.
   if (diagrams.length) {
-    const freshH = PAGE.height - TOP - BOTTOM;
-    const headingH = SIZE.heading + 10;
     const captionOf = (d) => (d.caption ? wrapRuns([{ text: d.caption, font: 'sansItalic', colour: 'muted' }], CONTENT_W, SIZE.body, measure) : []);
     const plan = diagrams.map((d) => {
       const caption = captionOf(d);
@@ -331,8 +346,7 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
       return { caption, w, h, need: h + extra };
     });
     // The heading travels with the first diagram.
-    ensure(headingH + plan[0].need);
-    heading('Technique');
+    heading('Technique', plan[0].need);
     plan.forEach((p, i) => {
       if (i > 0) ensure(p.need);
       y -= 4;

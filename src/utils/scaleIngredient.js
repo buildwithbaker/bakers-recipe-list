@@ -2,6 +2,7 @@
 // Used by RecipeModal (display) and App.jsx (shopping list export).
 import { parseIngredient } from './parseIngredient.js';
 import { formatQuantity, parseQuantityStr } from './fractions.js';
+import { agreeUnit } from './unitNouns.js';
 
 const LEADING_QTY_RE = /^([\d½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘./\s]+)/;
 
@@ -40,12 +41,22 @@ export function scaleLeadingAmount(text, scale) {
   return { text: formatQuantity(value * scale), high: value * scale, rest: text.slice(one[0].length) };
 }
 
+// "4 oz can" is one can of that size, so the count goes in front of it and the
+// size stays: "2 (4 oz) cans".
+const SIZED_CONTAINER_RE = new RegExp(`^(${AMOUNT})\\s*oz\\s+((?:can|bag|jar|package|packet|carton)s?)\\b`, 'i');
+
 export function scaleIngredientText(text, scale) {
   if (scale === 1) return text;
 
+  const sized = text.match(SIZED_CONTAINER_RE);
+  if (sized) {
+    const container = agreeUnit(` ${sized[2]}`, scale);
+    return `${formatQuantity(scale)} (${sized[1]} oz)${container}${text.slice(sized[0].length)}`;
+  }
+
   if (LEADING_RANGE_RE.test(text)) {
     const range = scaleLeadingAmount(text, scale);
-    if (range) return `${range.text}${range.rest}`;
+    if (range) return `${range.text}${agreeUnit(range.rest, range.high)}`;
   }
 
   const parsed = parseIngredient(text);
@@ -53,5 +64,5 @@ export function scaleIngredientText(text, scale) {
   const newQty = parsed.quantity * scale;
   const qStr = formatQuantity(newQty);
   const after = text.replace(LEADING_QTY_RE, '').trimStart();
-  return after ? `${qStr} ${after}` : qStr;
+  return after ? `${qStr}${agreeUnit(` ${after}`, newQty)}` : qStr;
 }

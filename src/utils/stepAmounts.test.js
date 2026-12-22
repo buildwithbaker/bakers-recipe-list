@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import recipes from '../data/recipes.json';
-import { isAmountParenthetical, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
+import { isAmountParenthetical, isStepAmount, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
 import { stepNumbers } from './whyNotes.js';
 
 const published = recipes.filter((r) => !r.is_blank);
@@ -24,7 +24,7 @@ describe('stripStepAmounts', () => {
 
   it('leaves no amount parenthetical in any published step', () => {
     const survivors = stepTexts.flatMap(({ id, text }) =>
-      parentheticals(stripStepAmounts(text)).filter(isAmountParenthetical).map((c) => `${id}: (${c})`),
+      parentheticals(stripStepAmounts(text)).filter(isStepAmount).map((c) => `${id}: (${c})`),
     );
     expect(survivors).toEqual([]);
   });
@@ -33,7 +33,7 @@ describe('stripStepAmounts', () => {
     let kept = 0;
     for (const { id, text } of stepTexts) {
       const out = stripStepAmounts(text);
-      for (const c of parentheticals(text).filter((p) => !isAmountParenthetical(p))) {
+      for (const c of parentheticals(text).filter((p) => !isStepAmount(p))) {
         expect(out, id).toContain(`(${c})`);
         kept += 1;
       }
@@ -47,6 +47,14 @@ describe('stripStepAmounts', () => {
       const out = stripStepAmounts(text);
       expect(out, id).not.toMatch(/ {2}/);
       expect(out, id).not.toMatch(/ [,.;:!?]/);
+    }
+  });
+
+  it('strips an amount and keeps temperatures, times, sizes and asides', () => {
+    expect(stripStepAmounts('Add the cream (1 cup).')).toBe('Add the cream.');
+    for (const c of ['350°F', 'about 10 minutes', '45 to 50 minutes total', '195 to 205°F',
+      '3-quart, at least 2 inches deep', 'seeds in for more heat']) {
+      expect(stripStepAmounts(`Cook (${c}).`), c).toBe(`Cook (${c}).`);
     }
   });
 
@@ -113,6 +121,25 @@ describe('scaleStepAmounts', () => {
     'oil (about 2 cups, enough for ½ inch in the pan)',
   ])('leaves "%s" alone', (input) => {
     expect(scaleStepAmounts(input, 2)).toBe(input);
+  });
+
+  it.each([
+    'Use a baking dish (3-quart, at least 2 inches deep).',
+    'If the Dutch oven holds 5 quarts or more, use it.',
+    'You need a pot that takes at least 6 quarts.',
+    'Use a Dutch oven (5 quarts or more).',
+    'Pour into a 4-cup measure.',
+  ])('never scales the vessel in "%s"', (input) => {
+    expect(scaleStepAmounts(input, 2)).toBe(input);
+  });
+
+  it.each([
+    ['the water (3 quarts)', 'the water (6 quarts)'],
+    ['Set aside 1¼ cups of the sauce', 'Set aside 2½ cups of the sauce'],
+    ['beef (1 lb, cut into ½-inch dice)', 'beef (2 lb, cut into ½-inch dice)'],
+    ['In the pot, boil at least 4 quarts water.', 'In the pot, boil at least 8 quarts water.'],
+  ])('still scales the food in "%s"', (input, out) => {
+    expect(scaleStepAmounts(input, 2)).toBe(out);
   });
 
   it('returns every published string unchanged at factor 1', () => {

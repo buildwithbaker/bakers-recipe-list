@@ -229,6 +229,30 @@ describe('card layout: group headings stay with their first line', () => {
   });
 });
 
+// "Method" and "Notes" are never left at the foot of a page: the ingredient
+// list is grown a line at a time so each heading lands at every height.
+describe('card layout: section headings stay with their first block', () => {
+  const sentence = 'Stir the pot slowly and keep the heat low until it thickens. ';
+  const pageOf = (layout, test) => layout.pages.findIndex((page) => page.some((op) => op.kind === 'text' && test(op)));
+
+  // Sentences in the first step and note: short, part of a page, over a page.
+  it.each([2, 8, 30, 45])('for Method and Notes, %i sentences long', (length) => {
+    for (let count = 1; count <= 80; count += 1) {
+      const recipe = {
+        name: 'Headings',
+        ingredients: Array.from({ length: count }, (_, i) => ({ type: 'item', text: `i${i}` })),
+        instructions: [{ step: 'Cook', detail: sentence.repeat(length), why: sentence }],
+        notes: [sentence.repeat(length)],
+      };
+      const layout = layoutCard({ recipe, settings: ON, measure });
+      expect(pageOf(layout, (op) => op.text === 'Method'), `Method, ${count} ingredients`)
+        .toBe(pageOf(layout, (op) => op.font === 'serif' && op.text === '1'));
+      expect(pageOf(layout, (op) => op.text === 'Notes'), `Notes, ${count} ingredients`)
+        .toBe(pageOf(layout, (op) => op.x === 38 && op.font === 'sans' && op.text.startsWith('Stir the pot')));
+    }
+  }, 30000);
+});
+
 describe('a card for scaled servings', () => {
   const measure = (key, t, size) => t.length * size * 0.5;
   const recipe = {
@@ -243,7 +267,7 @@ describe('a card for scaled servings', () => {
   it('scales the ingredients, step amounts and yield, not the why, and says so', () => {
     const out = words(2);
     expect(out).toContain('8 SERVINGS');
-    expect(out).toContain('2 cup cream');
+    expect(out).toContain('2 cups cream');
     expect(out).toContain('Add the cream (2 cups).');
     expect(out).toContain('Use (1 cup) here.');
     expect(out).toContain('Cook times, pan sizes');
