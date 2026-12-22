@@ -55,10 +55,17 @@ export function metaLine(recipe, servings, factor = 1) {
   } else if (factor !== 1) parts.push(`${recipe.recipeYield ?? 'Recipe'} ×${factor}`);
   else if (recipe.recipeYield) parts.push(recipe.recipeYield);
   else if (servings?.servings) parts.push(`Serves about ${Math.round(servings.servings)}`);
+  // A batch recipe's line ends with its yield and pan: "8 servings (one 9x13)".
+  const yielded = recipe.batch ? parts.pop() : undefined;
   const prep = duration(recipe.prepTime);
   const cook = duration(recipe.cookTime);
   if (prep) parts.push(`Prep ${prep}`);
   if (cook) parts.push(`Cook ${cook}`);
+  if (recipe.batch) {
+    // Some authored yields already name the pan.
+    const named = yielded?.toLowerCase().includes(recipe.batch.toLowerCase());
+    parts.push(named ? yielded : [yielded, `(${recipe.batch})`].filter(Boolean).join(' '));
+  }
   return parts.join(' · ').toUpperCase();
 }
 
@@ -110,7 +117,9 @@ export function wrapRuns(runs, width, size, measure) {
  *   { kind: 'dot', x, y, r, colour } | { kind: 'line', x1, y1, x2, y2, width, colour } |
  *   { kind: 'image', index, x, y, width, height } (index into `diagrams`, y = bottom edge)
  */
-export function layoutCard({ recipe, settings, measure, servings = null, diagrams = [], factor = 1 }) {
+export function layoutCard({ recipe, settings, measure, servings = null, diagrams = [], factor: pageFactor = 1 }) {
+  // A batch recipe's card is always one batch, whatever the page is set to.
+  const factor = recipe.batch ? 1 : pageFactor;
   const pages = [];
   let ops;
   let y;

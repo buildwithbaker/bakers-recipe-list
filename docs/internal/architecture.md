@@ -660,8 +660,10 @@ without a phone — see `screenLock.test.js`.
 
 The workflow is [`adding-a-photo.md`](./adding-a-photo.md).
 
-Five **optional** fields exist on a recipe: `image`, `description`, `prepTime`,
-`cookTime`, `recipeYield`. All are validated only when present; every existing
+Optional fields on a recipe include `image`, `description`, `prepTime`,
+`cookTime`, `recipeYield` and `batch` (a recipe sized to one pan, such as
+"one 9x13": the list scales in whole batches, `utils/batch.js`, and the steps
+and the card stay at one batch). All are validated only when present; every existing
 record stays valid without them. `recipe.schema.json` is the contract.
 `image` (a path under `public/`) is the older photo mechanism and still works
 as a fallback, but a photo in `src/photos/` wins. No record uses it today.
