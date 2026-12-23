@@ -1,6 +1,6 @@
 // The history rules for tabs and layers, kept free of React and of `window`
-// so they are unit-tested against a fake history (navHistory.test.js). App.jsx
-// passes window.history in.
+// so they are unit-tested against a fake history (navHistory.test.js).
+// useAppNavigation passes window.history in.
 //
 // Every entry the app writes carries the same state shape:
 //   { overlays: [...layer tokens], page: bool, tab: 'recipes' | 'pinned' }

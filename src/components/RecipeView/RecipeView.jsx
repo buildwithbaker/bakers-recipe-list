@@ -6,20 +6,20 @@
 // renders it at /r/<slug>/ for someone who arrived from a shared link. They are
 // the same route, so a second renderer would be a second thing to keep correct
 // — which is exactly how a card and its page drift apart.
+//
+// Its sections (RecipeIngredients, RecipeMethod, RecipeNotes, CookLogSection)
+// are their own components, used only here.
 import { Component, lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './RecipeView.module.css';
 import { estimateServings } from '../../utils/estimateServings.js';
-import { yieldLabel } from '../../utils/authoredYield.js';
 import { useMacroEstimate } from '../../hooks/useMacroEstimate.js';
-import { scaleIngredientText } from '../../utils/scaleIngredient.js';
-import { BATCH_STEPS, batchLine, batchNote } from '../../utils/batch.js';
+import { BATCH_STEPS } from '../../utils/batch.js';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { getEffectiveTags } from '../../utils/autoTags.js';
 import { useToast } from '../../hooks/useToast.jsx';
 import { shareLink } from '../../utils/shareLink.js';
 import { useWakeLock } from '../../hooks/useWakeLock.js';
-import { useIngredientTicks } from '../../hooks/useIngredientTicks.js';
 import { cookModeMessage } from '../../utils/screenLock.js';
 import { aboutPath, learningPath, recipePath } from '../../utils/recipeRoute.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
@@ -27,19 +27,18 @@ import { SITE_NAME, recipeDocumentTitle } from '../../utils/siteTitle.js';
 import { recipePhoto } from '../../utils/recipePhoto.js';
 import { CAPTION_LINK_TEXT, photoCaptionFor } from '../../utils/photoCaption.js';
 import { DRAFT_LABEL, isDraft } from '../../data/sections.js';
-import { linkIngredientText, linkTargetsFor } from '../../utils/mealSets.js';
 import { asTag, chipLabel } from '../RecipeCard/cardChips.js';
 import { formatMinutes, isoToMinutes, recipeTimes } from '../../utils/isoDuration.js';
-import { gatherWhyNotes, hasWhy, stepNumbers } from '../../utils/whyNotes.js';
-import { SCALED_STEPS_NOTE, hasStepAmounts, scaleStepAmounts, stepsScale, stripStepAmounts } from '../../utils/stepAmounts.js';
 import { techniquesById } from '../../data/techniqueIndex.js';
 import { techniqueIdsOf } from '../../utils/techniqueUsage.js';
 import { useTechniquePopup } from '../../hooks/useTechniquePopup.js';
 import TechniqueSheet from '../TechniqueSheet/TechniqueSheet.jsx';
 import { loadDisplaySettings, saveDisplaySetting } from '../../utils/displaySettings.js';
-import DisplaySettings from '../DisplaySettings/DisplaySettings.jsx';
+import RecipeIngredients from '../RecipeIngredients/RecipeIngredients.jsx';
+import RecipeMethod from '../RecipeMethod/RecipeMethod.jsx';
+import RecipeNotes from '../RecipeNotes/RecipeNotes.jsx';
+import CookLogSection from '../CookLogSection/CookLogSection.jsx';
 import { categoryOf, categoryStyle } from '../../data/catalog.js';
-import { recipesById } from '../../data/recipeIndex.js';
 import { domainOf } from '../../utils/domainOf.js';
 import AiBadge from '../AiBadge/AiBadge.jsx';
 import Icon from '../Icon/Icon.jsx';
@@ -55,18 +54,7 @@ class MacroErrorBoundary extends Component {
 }
 
 const SCALE_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4];
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const isUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
-
-function formatDate(iso) {
-  try {
-    return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-  } catch { return ''; }
-}
-
-// ---------------------------------------------------------------------------
-// Ingredients
-// ---------------------------------------------------------------------------
 
 // Hourglass for the Plan ahead chip. Decorative: the words carry it.
 const hourglass = (
@@ -74,291 +62,6 @@ const hourglass = (
     <path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9" />
   </svg>
 );
-
-function Ingredients({ recipeId, items, batch, scale, steps, servings, onScaleDown, onScaleUp, onAddToList, onListModeChange, onViewRecipe, Heading, toast }) {
-  const linkTargets = useMemo(() => linkTargetsFor(recipeId), [recipeId]);
-  const [ticks, toggleTick, clearTicks] = useIngredientTicks(recipeId);
-  const [selecting, setSelecting] = useState(false);
-  const [selected, setSelected] = useState(() => new Set());
-
-  if (!items?.length) return null;
-
-  const itemIndices = items.reduce((acc, ing, i) => (ing.type === 'item' ? [...acc, i] : acc), []);
-  const lineText = (ing) => (ing.type === 'item' ? scaleIngredientText(ing.text, scale) : ing.text);
-
-  // "Add to shopping list" opens a pick list with every ingredient ticked, so
-  // the ones already in the cupboard can be left out.
-  const startSelecting = () => {
-    setSelected(new Set(itemIndices));
-    setSelecting(true);
-    onListModeChange?.(true);
-  };
-  const stopSelecting = () => {
-    setSelecting(false);
-    setSelected(new Set());
-    onListModeChange?.(false);
-  };
-  const confirm = () => {
-    const chosen = items.filter((ing, i) => ing.type === 'item' && selected.has(i));
-    onAddToList?.(chosen, scale);
-    stopSelecting();
-  };
-  const toggleSelected = (i) => setSelected((prev) => {
-    const next = new Set(prev);
-    if (next.has(i)) next.delete(i); else next.add(i);
-    return next;
-  });
-
-  const handleCopy = () => {
-    const text = items
-      .filter((ing) => ing.type !== 'section')
-      .map((ing) => (ing.type === 'header' ? `\n${ing.text}` : lineText(ing)))
-      .join('\n').trim();
-    navigator.clipboard?.writeText(text)
-      .then(() => toast('Ingredients copied'))
-      .catch(() => toast('Could not copy: your browser blocked the clipboard'));
-  };
-
-  const checked = selecting ? selected : ticks;
-  const onCheck = selecting ? toggleSelected : toggleTick;
-
-  return (
-    <section className={styles.ingredients} aria-labelledby={`${recipeId}-ing`}>
-      <div className={styles.sectionHead}>
-        <Heading id={`${recipeId}-ing`}>{selecting ? 'Add to shopping list' : 'Ingredients'}</Heading>
-        <span className={styles.n}>{itemIndices.length}</span>
-        {!selecting && ticks.size > 0 && (
-          <button type="button" className={styles.textBtn} onClick={clearTicks} data-print-hide>
-            Clear ticks
-          </button>
-        )}
-      </div>
-
-      {(batch || servings) && !selecting && (
-        <div className={styles.scaler} data-print-hide>
-          {/* The authored yield's own words ("4 servings", "8 patties",
-              "About 24 balls"); an estimate stays "About N servings". */}
-          {batch ? <span>{batchLine(batch, scale, servings)}</span> : (
-            <span>{yieldLabel({ count: Math.round(servings.servings * scale), unit: servings.unit, about: servings.about })}{scale !== 1 && <> (×{scale % 1 === 0 ? scale : scale.toFixed(2)})</>}</span>
-          )}
-          <button type="button" className={styles.stepBtn} onClick={onScaleDown} aria-label={batch ? 'Fewer batches' : 'Fewer servings'} disabled={scale <= steps[0]}>−</button>
-          <button type="button" className={styles.stepBtn} onClick={onScaleUp} aria-label={batch ? 'More batches' : 'More servings'} disabled={scale >= steps.at(-1)}>+</button>
-        </div>
-      )}
-
-      <ul className={styles.ingList}>
-        {items.map((ing, i) => {
-          if (ing.type === 'section' || ing.type === 'header') {
-            return <li key={i} className={styles.sub}>{ing.text.replace(/:$/, '')}</li>;
-          }
-          return (
-            <li key={i}>
-              <label className={styles.check}>
-                <input type="checkbox" checked={checked.has(i)} onChange={() => onCheck(i)} />
-                <span>
-                  {linkIngredientText(lineText(ing), linkTargets).map((part, k) => (part.id ? (
-                    <a
-                      key={k}
-                      href={recipePath(part.id)}
-                      onClick={(e) => {
-                        if (isModifiedClick(e) || !onViewRecipe) return;
-                        e.preventDefault();
-                        onViewRecipe(recipesById.get(part.id));
-                      }}
-                    >{part.text}</a>
-                  ) : part.text))}
-                </span>
-              </label>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className={styles.ingActions} data-print-hide>
-        {selecting ? (
-          <>
-            <button type="button" className={`${styles.btn} ${styles.primary}`} onClick={confirm} disabled={selected.size === 0}>
-              Add {plural(selected.size, 'item')}
-            </button>
-            <button type="button" className={styles.btn} onClick={stopSelecting}>Cancel</button>
-          </>
-        ) : (
-          <>
-            {onAddToList && (
-              <button type="button" className={styles.btn} onClick={startSelecting}>
-                <Icon name="plus" />Add to shopping list
-              </button>
-            )}
-            <button type="button" className={styles.btn} onClick={handleCopy}>Copy</button>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Method
-// ---------------------------------------------------------------------------
-
-function Method({ steps, headingId, Heading, settings, onSettingChange, batch, scale, onTechnique }) {
-  if (!steps?.length) return null;
-  const count = steps.filter((s) => s.type !== 'section' && s.type !== 'header').length;
-  // Numbering restarts after a version marker, so each version of a
-  // multi-version recipe counts from 1.
-  const numbers = stepNumbers(steps);
-  const withWhy = hasWhy(steps);
-  const withAmounts = hasStepAmounts(steps);
-  // "Amounts in steps" off is a display transform only; the why is never
-  // touched by it.
-  const text = (t) => (settings.amounts ? t : stripStepAmounts(t));
-  // A step's body scales with the servings while its amounts are shown. A
-  // batch recipe's steps never do: they are for one batch, made again.
-  const body = (t) => {
-    if (!settings.amounts) return stripStepAmounts(t);
-    return batch ? t : scaleStepAmounts(t, scale);
-  };
-  // The why sits in the step's own paragraph, after a space, as its own
-  // element: turning it off removes it and nothing else.
-  const why = (s) => settings.why && s.why && <>{' '}<span className={styles.why}>{s.why}</span></>;
-  // The (i) after a step's title opens its technique. Always shown, whether
-  // the why notes are on or off. Only an id that resolves gets a button.
-  const technique = (s) => {
-    const t = s.technique && techniquesById.get(s.technique);
-    if (!t) return null;
-    return (
-      <button
-        type="button"
-        className={styles.techBtn}
-        aria-label={`How to: ${t.title}`}
-        onClick={(e) => onTechnique?.(t.id, e.currentTarget)}
-      >
-        <Icon name="info" />
-      </button>
-    );
-  };
-  return (
-    <section className={styles.method} aria-labelledby={headingId}>
-      <div className={styles.sectionHead}>
-        <Heading id={headingId} tabIndex={-1}>Method</Heading>
-        <span className={styles.n}>{plural(count, 'step')}</span>
-        {(withWhy || withAmounts) && (
-          <DisplaySettings settings={settings} onChange={onSettingChange} showWhyRow={withWhy} />
-        )}
-      </div>
-      {batch && scale > 1 && <p className={styles.scaledHint}>{batchNote(batch, scale)}</p>}
-      {!batch && scale !== 1 && settings.amounts && stepsScale(steps) && (
-        <p className={styles.scaledHint}>{SCALED_STEPS_NOTE}</p>
-      )}
-      <ol className={styles.steps}>
-        {steps.map((s, i) => {
-          if (numbers[i] === null) {
-            return <li key={i} className={styles.sub}>{s.step}</li>;
-          }
-          // Classic steps carry a short title in `step` and the text in
-          // `detail`; grouped steps carry the text in `step` alone.
-          return (
-            <li key={i} className={styles.step} data-n={numbers[i]}>
-              {s.detail ? (
-                <>
-                  <span className={styles.stepHead}>
-                    <span className={styles.stepTitle}>{text(s.step)}</span>
-                    {technique(s)}
-                  </span>
-                  <p>{body(s.detail)}{why(s)}</p>
-                </>
-              ) : (
-                <p>{body(s.step)}{why(s)}{technique(s)}</p>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Recipe notes: the recipe's own notes, plus the why notes while they are
-// hidden from the method. Renders nothing when there is neither.
-// ---------------------------------------------------------------------------
-
-function RecipeNotes({ notes, steps, settings, Heading }) {
-  const headingId = useId();
-  const gathered = settings.why ? [] : gatherWhyNotes(steps, settings.amounts ? undefined : stripStepAmounts);
-  if (!notes?.length && !gathered.length) return null;
-  return (
-    <section className={styles.recipeNotes} aria-labelledby={headingId}>
-      <div className={styles.sectionHead}>
-        <Heading id={headingId}>Notes</Heading>
-      </div>
-      <ul className={styles.noteList}>
-        {(notes ?? []).map((note, i) => <li key={`note-${i}`}>{note}</li>)}
-        {gathered.map((g) => (
-          <li key={`why-${g.n}-${g.label}`}>
-            <span className={styles.noteStep}>{g.label}:</span> {g.why}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Notes (cook log)
-// ---------------------------------------------------------------------------
-
-function CookLogSection({ recipeId, Heading }) {
-  const { cookLog, logCook, updateNotes } = useCookHistoryContext();
-  const entry = cookLog[recipeId];
-  const [draft, setDraft] = useState(entry?.notes ?? '');
-  const [loggedFlash, setLoggedFlash] = useState(false);
-  const notesId = useId();
-
-  useEffect(() => { setDraft(cookLog[recipeId]?.notes ?? ''); }, [recipeId, cookLog]);
-
-  const handleBlur = () => {
-    const trimmed = draft.trim();
-    if (trimmed !== (entry?.notes ?? '').trim()) updateNotes(recipeId, trimmed);
-  };
-
-  const handleLogCook = () => {
-    logCook(recipeId);
-    setLoggedFlash(true);
-    setTimeout(() => setLoggedFlash(false), 2000);
-  };
-
-  const cookCount = entry?.dates?.length ?? 0;
-  const lastCooked = cookCount ? formatDate(entry.dates[cookCount - 1]) : null;
-
-  return (
-    <section className={styles.notes} data-print-hide>
-      <div className={styles.sectionHead}>
-        <Heading>My notes</Heading>
-        {cookCount > 0 && (
-          <span className={styles.n}>Cooked {cookCount}×{lastCooked && <> · last {lastCooked}</>}</span>
-        )}
-        <button type="button" className={`${styles.btn} ${styles.push}`} onClick={handleLogCook}>
-          {loggedFlash ? <><Icon name="check" />Logged</> : <><Icon name="plus" />Log a cook</>}
-        </button>
-      </div>
-      <label htmlFor={notesId} className="sr-only">Your notes on this recipe</label>
-      <textarea
-        id={notesId}
-        className={styles.notesArea}
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={handleBlur}
-        placeholder="Substitutions, tweaks, how it went…"
-        rows={3}
-      />
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Main component
-// ---------------------------------------------------------------------------
 
 /**
  * The recipe, with no opinion about the frame around it.
@@ -626,7 +329,7 @@ export default function RecipeView({
           <p className={styles.comingSoon}>Recipe coming soon. This one is on the list.</p>
         ) : (
           <div className={styles.columns}>
-            <Ingredients
+            <RecipeIngredients
               recipeId={recipe.id}
               items={recipe.ingredients}
               batch={recipe.batch}
@@ -642,7 +345,7 @@ export default function RecipeView({
               toast={toast}
             />
             <div className={listSelecting ? styles.dimmed : undefined}>
-              <Method
+              <RecipeMethod
                 steps={recipe.instructions}
                 headingId={methodId}
                 Heading={Heading}

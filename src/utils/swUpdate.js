@@ -36,7 +36,7 @@ function recipeOnScreen(location) {
   }
 }
 
-// Overlay stack recorded on the current history entry by App.jsx. Same shape
+// Overlay stack recorded on the current history entry by useAppNavigation. Same shape
 // the app's own back-button model reads.
 function overlaysOpen(history) {
   try {

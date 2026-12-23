@@ -6,7 +6,7 @@
 // writes dist/r/<slug>/index.html per recipe, so the app has to read the same
 // shape back. src/utils/recipeSlug.js owns the id <-> slug half of it.
 //
-// `?recipe=` keeps working forever - App.jsx resolves it on load and rewrites
+// `?recipe=` keeps working forever - currentEntry.js resolves it on load and rewrites
 // the entry to the equivalent path.
 import { idToSlug, slugToId } from './recipeSlug.js';
 
