@@ -1,4 +1,23 @@
 {
   "version": 1,
-  "records": {}
+  "records": {
+    "keema-shepherds-pie": {
+      "sha256": "2dd20ae1407f30e7c8a1a25084779bf9d65c3a0becdccf4bd9968d1f93bcb47a",
+      "gate_version": "2.0.0",
+      "passed_at": "2026-12-22 16:42 CST",
+      "entry_md5": "118955866227f15316fd8d4d1d311249"
+    },
+    "chicken-tetrazzini": {
+      "sha256": "639e75f12ecd272aa1ffcd630f5b6aff08bb7e4fde5b0f5389599b624b6eb976",
+      "gate_version": "2.0.0",
+      "passed_at": "2026-12-22 16:42 CST",
+      "entry_md5": "9f08c4be1f950f2d83d2f3151f4f3026"
+    },
+    "baked-spaghetti-with-meatballs": {
+      "sha256": "d09db588b81154661c75fa9a6018daf77ed352fa4ddc14ce751dfb05a6ff72d0",
+      "gate_version": "2.0.0",
+      "passed_at": "2026-12-22 16:42 CST",
+      "entry_md5": "f8ef80bbd81506f5883b352d91d8317d"
+    }
+  }
 }

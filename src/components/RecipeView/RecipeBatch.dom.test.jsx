@@ -8,7 +8,7 @@ import { batchLine, batchNote, panLabel } from '../../utils/batch.js';
 import { SCALED_STEPS_NOTE } from '../../utils/stepAmounts.js';
 import RecipeView from './RecipeView.jsx';
 
-const plain = displayRecipes.find((r) => r.id === 'chicken-tetrazzini');
+const plain = { ...displayRecipes.find((r) => r.id === 'chicken-tetrazzini'), batch: undefined };
 const recipe = { ...plain, batch: 'one 9x13' };
 
 beforeEach(() => {
