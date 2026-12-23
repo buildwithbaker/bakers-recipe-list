@@ -5717,7 +5717,7 @@
           "food": "beef-ground-80-raw",
           "grams": 907.2,
           "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "note": "browned and drained 2 to 3 times; 0.65 per KB protein module-09 (cooking and draining cut fat 31 to 35 percent)"
         },
         "1 tsp table salt, for the keema": {
           "food": "salt",
@@ -5747,7 +5747,7 @@
           "food": "onion",
           "grams": 110.0
         },
-        "2 jalapeños, minced": {
+        "2 jalapeños, minced (keep the seeds for more heat, remove them for less)": {
           "food": "jalapeno",
           "grams": 28.0
         },
@@ -5762,6 +5762,10 @@
         "3 Tbsp tomato paste": {
           "food": "tomato-paste",
           "grams": 49.1
+        },
+        "3 Tbsp all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 23.4
         },
         "1 cup low-sodium beef broth": {
           "food": "broth-beef-ls",
@@ -5785,8 +5789,7 @@
           "grams": 1360.8
         },
         "1 Tbsp table salt, for the potato water": {
-          "food": "water",
-          "grams": 14.8
+          "exclude": "seasons the potato water, drained off"
         },
         "6 Tbsp butter": {
           "food": "butter",
@@ -5800,7 +5803,7 @@
           "food": "turmeric",
           "grams": 1.5
         },
-        "¾ cup 2% milk, warmed": {
+        "¾ cup 2% milk": {
           "food": "milk-2pct",
           "grams": 183.0
         },
@@ -7074,7 +7077,7 @@
           "food": "beef-ground-80-raw",
           "grams": 453.6,
           "fatRetain": 0.65,
-          "note": "meatballs baked on a sheet pan first and moved off the rendered fat; uses the site 35% fat-loss convention for drained ground beef, not a measured figure"
+          "note": "meatballs baked on a sheet pan and lifted off the rendered fat; 0.65 per KB protein module-09 (cooking and draining cut fat 31 to 35 percent)"
         },
         "½ cup plain dry breadcrumbs": {
           "food": "breadcrumbs",
@@ -7098,7 +7101,7 @@
         },
         "2 cloves garlic, minced": {
           "food": "garlic",
-          "grams": 10.0
+          "grams": 6
         },
         "1 tsp dried oregano": {
           "food": "oregano-dried",
@@ -7113,12 +7116,10 @@
           "grams": 1.1
         },
         "3 quarts water": {
-          "food": "water",
-          "grams": 2844.0
+          "exclude": "pasta cooking water, drained off"
         },
         "1½ Tbsp table salt, for the pasta water": {
-          "food": "water",
-          "grams": 22.2
+          "exclude": "seasons the pasta water, drained off"
         },
         "12 oz spaghetti": {
           "food": "pasta-dry",
@@ -7131,7 +7132,7 @@
         },
         "3 cloves garlic, minced": {
           "food": "garlic",
-          "grams": 15.0
+          "grams": 9
         },
         "1½ tsp dried oregano": {
           "food": "oregano-dried",
