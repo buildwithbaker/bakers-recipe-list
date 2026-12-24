@@ -219,7 +219,7 @@ export default function RecipeList({
         </section>
       ))}
 
-      {/* Footer links: Learning to Cook, and Chef's Drafts (Adam's own
+      {/* Footer links: Learn to Cook, and Chef's Drafts (Adam's own
           reference) when there are any. Small muted lines at the very bottom, not a tab, a chip or a heading. A real link, so it can
           be opened in a new tab; a plain click is an in-app navigation. */}
       <footer className={styles.draftsFooter}>
@@ -231,7 +231,7 @@ export default function RecipeList({
             onOpenLearning();
           }}
         >
-          Learning to Cook
+          Learn to Cook
         </a>
         {DRAFT_ROWS.length > 0 && (
           <a

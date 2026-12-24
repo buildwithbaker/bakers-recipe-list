@@ -82,7 +82,7 @@ const hourglass = (
  * @param onAbout      (hash) -> the About page in-app; the AI photo caption
  *                     links to about/#photos and falls back to a plain
  *                     navigation without it
- * @param onLearn      (techniqueId) -> the Learning to Cook page in-app; the
+ * @param onLearn      (techniqueId) -> the Learn to Cook page in-app; the
  *                     technique popup's link falls back to a plain navigation
  *                     without it
  */
