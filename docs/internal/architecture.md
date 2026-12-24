@@ -45,7 +45,7 @@ colours are role-named tokens so a dark block could be added later.
 | Styling | CSS Modules per component; design tokens in `src/styles/tokens.css`; base + print rules in `src/styles/globals.css` |
 | Type | Young Serif (headings, self-hosted via `@fontsource/young-serif`, precached) + the system sans stack |
 | Data | static `src/data/recipes.json`, bundled at build |
-| Nutrition | USDA FoodData Central API |
+| Nutrition | pinned USDA FoodData Central data in `src/data/nutrition/`, loaded on demand (§11); no API call at runtime |
 | Hosting | GitHub Pages via Actions |
 | Node | 22 (see `.nvmrc`) |
 
@@ -535,13 +535,13 @@ src/
     RecipeCard/ SearchResults/ Highlight/ Icon/
     FiltersSheet/ Shelves/
     Masthead/ TabBar/ PinnedList/ AboutPage/ AiBadge/
-    SearchBar/ ShoppingList/ MacroCard/ UsdaKeyNotice/ ErrorBoundary/
+    SearchBar/ ShoppingList/ MacroCard/ ErrorBoundary/
 
   hooks/
     useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs
     useLandingHistory.js    the list entry put behind a direct load
     useWakeLock.js          cook mode (React wrapper over utils/screenLock.js)
-    useMacroEstimate.js     ★ USDA pipeline for one recipe (useReducer machine)
+    useMacroEstimate.js     ★ macros for one recipe; loads the nutrition data on demand (§11)
     useShoppingList / useCookLog / useCookHistory / usePinnedRecipes /
     useRecentlyViewed / useFocusTrap / useIngredientTicks
 
@@ -554,7 +554,8 @@ src/
     sections.js             SECTIONS + publicSectionLabel
     catalog.js              categories over sections, list rows and counts (§3a)
     stateMigration.js       one-time localStorage name→id migration
-    nutritionOverrides.json per-ingredient USDA overrides
+    nutrition/              pinned nutrition data: foods.json, lines.json, and the
+                            two modules that load them on demand (§11)
 
   utils/
     recipeRoute.js          path ⇄ recipe key
@@ -570,8 +571,9 @@ src/
     mealSets.js             meal-set lookups + ingredient-line links (data: mealSets.json)
     screenLock.js           wake-lock lifecycle, injectable nav/doc so it is testable
     autoTags.js             derived tags from category + ingredients, and #new from added
-    parseIngredient / convertToGrams / fractions / scaleIngredient /
-    estimateServings / estimateMacros / fetchNutrition / swUpdate
+    parseIngredient / fractions / scaleIngredient /
+    nutrition.js            the macro math and the build-time data check (no JSON imports)
+    estimateServings / swUpdate
 
   photos/                   drop folder for recipe photos (generated/ is gitignored)
   styles/tokens.css         design tokens (colour roles, type, space) — light only
@@ -583,33 +585,102 @@ src/
 
 ## 11. The nutrition pipeline
 
+Macros come from **pinned data in the repo**, not from a lookup. There is no
+USDA API call at runtime, no API key and no `sessionStorage` cache. That has
+been true since #174 (2026-11-14); until this section was rewritten on
+2026-12-24 it still described the old live-lookup pipeline (`fetchNutrition`,
+`estimateMacros`, `nutritionOverrides.json`, `VITE_USDA_API_KEY`), none of
+which exist any more.
+
+### The data
+
+Both files live in `src/data/nutrition/` and are maintained by The Chef:
+
+- `foods.json`: each food pinned to one USDA FoodData Central record
+  (`fdcId`), with per-100 g kcal, protein, fat, carbs and fiber.
+- `lines.json`: for every recipe that shows macros, every ingredient line
+  (keyed by its exact text) mapped to `{ food, grams, retain?, fatRetain? }`
+  or `{ exclude: reason }`. A recipe can instead carry `{ skip: reason }`.
+
+`src/utils/nutrition.js` holds the math (`computeMacros`) and the build-time
+check (`validateNutrition`). It has no JSON imports, so plain Node can run it.
+
+### The build fails on an unmapped line
+
+`scripts/validate-recipes.mjs` (the `prebuild` hook) reads both files with
+`fs` and runs `validateNutrition`. A written recipe outside Seasonings and
+Doughs with an ingredient line that has no mapping, a mapping to an unknown
+food, or a mapping for a line the recipe no longer has, fails `npm run build`
+and CI. Editing an ingredient line in `recipes.json` therefore means updating
+its key in `lines.json` in the same change.
+
+`scripts/prerender.mjs` does not read the nutrition data, and no prerendered
+page carries a nutrition number (not in the JSON-LD, not in `<noscript>`): an
+estimate is deliberately not published as fact.
+
+### The data loads when a recipe opens, not with the list
+
 ```
-RecipeView → useMacroEstimate(recipe, servingEstimate)
-               │  useReducer machine: unavailable | loading | done | rate-limited | error
-               ▼
-          estimateMacros(ingredients)
-               │  per ingredient: parseIngredient → fractions → convertToGrams
-               │                  fetchNutrition(name) → per-100g nutrients
-               │                  scale by grams, sum
-               ▼
-          MacroCard renders { status, macros, matchedCount, totalCount }
+RecipeView -> useMacroEstimate(recipe, servingEstimate)
+                |  first recipe that can have an estimate:
+                |    loadNutrition() -> import('./nutritionData.js')   (once, shared)
+                |  status: none | loading | unavailable | skipped | incomplete | ok
+                v
+           computeMacros(recipe, servings, foods, lines)   (synchronous, in the main chunk)
+                v
+           MacroCard renders { status, perServing, excluded, missing, reason }
 ```
 
-`MacroCard` sits in a closed **"Estimated nutrition"** `<details>` after the
-method, and the disclosure is omitted when there is nothing to show. The
-estimate still runs when the recipe opens; only its presentation is folded.
+Before 2026-12-24 `useMacroEstimate` imported the two JSON files statically,
+so the build put all of it (about 290 KB of JSON, 186 KB minified, 34 KB
+gzipped) in the main chunk and every visitor downloaded it with the home page.
+Now:
 
-- `SEASONINGS` and `DOUGHS` are excluded; so are blanks, recipes with no serving
-  estimate, and recipes where nothing matched.
-- `fetchNutrition.js` caches per ingredient in `sessionStorage` and consults
-  `nutritionOverrides.json` first. Nutrient ids: `1008` kcal, `1003` protein,
-  `1004` fat, `1005` carbs, `1079` fibre. Missing energy falls back to Atwater.
-- The USDA key is read from `VITE_USDA_API_KEY` at build time, falling back to
-  `DEMO_KEY` (~30 lookups before 429). **The key is visible in the bundle by
-  design** — USDA keys are free, per-IP rate limited and cannot be domain
-  restricted. Never put a sensitive key here.
-- Fix a bad match by adding to `nutritionOverrides.json`, not by special-casing
-  code.
+- `src/data/nutrition/nutritionData.js` is the **only** module that imports
+  the JSON, and nothing imports it statically. It holds data only, so its
+  chunk (`assets/nutritionData-<hash>.js`) keeps its name across deploys that
+  do not change the data, and a returning visitor does not download it again.
+- `src/data/nutrition/loadNutrition.js` loads it with a dynamic `import()`:
+  `loadNutrition()` returns one shared promise, `loadedNutrition()` returns
+  the data synchronously once it is in. A failed load is not remembered, so
+  the next recipe opened tries again.
+- `useMacroEstimate` starts the load when a recipe that can have an estimate
+  opens, in the card or on the full page. Blanks and Seasonings / Doughs never
+  start it. The first recipe opened waits for the chunk; every recipe after it
+  has its numbers on the first render.
+- `lazyNutrition.test.js` walks the static import graph from `main.jsx` and
+  fails if it reaches `nutritionData.js` or either JSON file. **Do not import
+  the data anywhere else**; ask `loadNutrition()` for it.
+
+What the reader sees:
+
+| status | "Estimated nutrition" section |
+|---|---|
+| `none` (blank, Seasonings / Doughs, no serving estimate) | not rendered |
+| `loading` | the closed disclosure, nothing under it yet |
+| `ok` | the five numbers per serving, and "Not counted (N)" for excluded lines |
+| `skipped` | "Nutrition not estimated" and the reason |
+| `incomplete` | "Nutrition unavailable: N ingredient lines are not mapped" (the build prevents this) |
+| `unavailable` | "Nutrition unavailable: the nutrition data did not load..."; the rest of the recipe works |
+
+A recipe with no serving estimate reports `none` while the data loads, not
+`loading`: the only thing the data can still say about it is "skipped", and a
+section that appears is better than one that vanishes.
+
+`MacroCard` (its own lazy chunk, as before) sits in a closed
+**"Estimated nutrition"** `<details>` after the method.
+
+### Offline
+
+The nutrition chunk is a `.js` file under `assets/`, so the service worker's
+existing `globPatterns` put it in the precache with no config change: an
+installed copy shows macros with no network. That precache fetch is made by
+the worker in the background after the first visit, not by the page. A first
+visit that goes offline before the worker has finished shows the
+`unavailable` line instead of numbers.
+
+To fix a wrong number, correct the mapping in `lines.json` or the record in
+`foods.json`; never special-case code.
 
 ---
 
@@ -730,7 +801,11 @@ keyed by **id**.
 - **Never render `recipe.category`.** See §8.
 - **`data-print-modal` must stay** on both the modal card and the page article —
   `globals.css` keys its print rules off that attribute.
-- **The USDA key in the bundle is intentional** and low-risk.
+- **There is no USDA key any more.** Nutrition is pinned data (§11); nothing
+  reads `VITE_USDA_API_KEY`.
+- **Never import the nutrition data statically.** `nutritionData.js` is
+  reached only through `loadNutrition()` (§11); a static import puts it back
+  in what the home page downloads, and `lazyNutrition.test.js` fails.
 - **Verifying prerendered output requires killing the service worker first.**
   See §9 and `AGENTS.md`.
 - **Cookbook only.** There are no To Try or For Review sections (removed
@@ -761,7 +836,7 @@ as the required `verify` check. It runs on every PR whatever its base, so a
 stacked PR is checked too, and on pushes to `main`.
 
 **Deploy** (`.github/workflows/deploy.yml`) builds and publishes `dist/` to
-GitHub Pages on merge to `main`, injecting `USDA_API_KEY` as
-`VITE_USDA_API_KEY`.
+GitHub Pages on merge to `main`. It needs no secret: nothing reads a USDA key
+any more (§11).
 
 `main` is protected: branch, PR, green checks, squash merge. Never push to it.

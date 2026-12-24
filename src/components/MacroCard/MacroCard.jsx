@@ -1,9 +1,21 @@
 import styles from './MacroCard.module.css';
 
-// `status` is computeMacros' result status (see hooks/useMacroEstimate.js).
+// `status` is useMacroEstimate's status (see hooks/useMacroEstimate.js):
+// computeMacros' result, or 'loading' / 'unavailable' while the nutrition data
+// is on its way or could not be fetched. 'loading' and 'none' render nothing.
 // `unit` is what one portion is called: "serving" unless the recipe's authored
 // yield names something else ("patty", "ball", ...).
 export default function MacroCard({ status, perServing, excluded = [], missing = [], reason, unit = 'serving' }) {
+  if (status === 'unavailable') {
+    return (
+      <div className={styles.card}>
+        <div className={styles.partial}>
+          Nutrition unavailable: the nutrition data did not load. Check your connection and reopen the recipe
+        </div>
+      </div>
+    );
+  }
+
   if (status === 'skipped') {
     return (
       <div className={styles.card}>

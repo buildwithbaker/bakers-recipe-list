@@ -364,7 +364,10 @@ export default function RecipeView({
           <div className={styles.extras} data-print-hide>
             {/* Closed by default: an estimate, useful on demand, not the point
                 of the page. Hidden entirely when there is nothing to estimate
-                (MacroCard renders nothing for those states either). */}
+                (MacroCard renders nothing for those states either). The
+                nutrition data loads when the recipe opens; until it is in the
+                disclosure is here with nothing under it, as it is while the
+                MacroCard chunk loads. */}
             {macroState.status !== 'none' && (
               <details className={styles.nutrition}>
                 <summary>Estimated nutrition</summary>
