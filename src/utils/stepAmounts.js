@@ -2,8 +2,7 @@
 // With "Amounts in steps" on they scale with the servings control; with it off
 // they are taken out. Display transforms only: recipes.json, the ingredients,
 // the why notes and the JSON-LD never pass through here.
-import { formatQuantity } from './fractions.js';
-import { AMOUNT_PATTERN as AMOUNT, scaleLeadingAmount } from './scaleIngredient.js';
+import { AMOUNT_PATTERN as AMOUNT, scaleLeadingAmount, scaleSizedContainer } from './scaleIngredient.js';
 import { agreeNoun } from './unitNouns.js';
 
 const FRACTIONS = '¼½¾⅓⅔⅛⅜⅝⅞';
@@ -84,9 +83,6 @@ export const hasStepAmounts = (steps) =>
 // Scaling
 // ---------------------------------------------------------------------------
 
-// "4 oz can" names the size of one can, so the count goes in front of it.
-const SIZED_CONTAINER = new RegExp(`^(?:${AMOUNT})\\s*oz\\s+(?:can|bag|jar|package|carton)\\b`, 'i');
-
 const UNITS = 'cups?|Tbsp|tsp|quarts?|pints?|lbs?|oz|cloves?|jars?|cans?|cartons?|packages?';
 
 // A second amount of the same thing inside one parenthesis: "2 Tbsp + 2 tsp",
@@ -101,9 +97,12 @@ const SECOND_RE = new RegExp(
 function scaleAmountContent(content, factor, note) {
   const lead = content.match(LEAD_IN)[0];
   const body = content.slice(lead.length);
-  if (SIZED_CONTAINER.test(body)) {
+  // "4 oz can" names the size of one can, so the count goes in front of it,
+  // written as the ingredient list writes it: "2 (4 oz) cans".
+  const sized = scaleSizedContainer(body, factor);
+  if (sized) {
     note?.(true, `(${content})`);
-    return `${lead}${formatQuantity(factor)} × ${body}`;
+    return `${lead}${sized}`;
   }
   const scaled = scaleLeadingAmount(body, factor);
   if (!scaled) {

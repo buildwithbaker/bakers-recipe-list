@@ -45,6 +45,16 @@ export function scaleLeadingAmount(text, scale) {
 // size stays: "2 (4 oz) cans".
 const SIZED_CONTAINER_RE = new RegExp(`^(${AMOUNT})\\s*oz\\s+((?:can|bag|jar|package|packet|carton)s?)\\b`, 'i');
 
+// A line or a step amount that starts with a package size, scaled; null when
+// `text` does not start with one. Shared with the step scaler (stepAmounts.js),
+// so a step reads the way the ingredient list does.
+export function scaleSizedContainer(text, scale) {
+  const sized = text.match(SIZED_CONTAINER_RE);
+  if (!sized) return null;
+  const container = agreeUnit(` ${sized[2]}`, scale);
+  return `${formatQuantity(scale)} (${sized[1]} oz)${container}${text.slice(sized[0].length)}`;
+}
+
 // The words after a scaled amount, in number with it: the unit ("2 cups") and,
 // on a counted line, the food ("2 small yellow onions").
 const agree = (rest, high) => agreeFood(agreeUnit(rest, high), high);
@@ -52,11 +62,8 @@ const agree = (rest, high) => agreeFood(agreeUnit(rest, high), high);
 export function scaleIngredientText(text, scale) {
   if (scale === 1) return text;
 
-  const sized = text.match(SIZED_CONTAINER_RE);
-  if (sized) {
-    const container = agreeUnit(` ${sized[2]}`, scale);
-    return `${formatQuantity(scale)} (${sized[1]} oz)${container}${text.slice(sized[0].length)}`;
-  }
+  const sized = scaleSizedContainer(text, scale);
+  if (sized) return sized;
 
   if (LEADING_RANGE_RE.test(text)) {
     const range = scaleLeadingAmount(text, scale);

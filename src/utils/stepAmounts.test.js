@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import recipes from '../data/recipes.json';
 import { isAmountParenthetical, isStepAmount, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
+import { scaleIngredientText } from './scaleIngredient.js';
 import { stepNumbers } from './whyNotes.js';
 
 const published = recipes.filter((r) => !r.is_blank);
@@ -94,7 +95,11 @@ describe('scaleStepAmounts', () => {
     ['broth (about ½ cup)', 2, 'broth (about 1 cup)'],
     ['mayo (2 Tbsp + 2 tsp)', 2, 'mayo (4 Tbsp + 4 tsp)'],
     ['drumsticks (8, about 2½ lb)', 2, 'drumsticks (16, about 5 lb)'],
-    ['chiles (4 oz can, undrained)', 2, 'chiles (2 × 4 oz can, undrained)'],
+    ['chiles (4 oz can, undrained)', 2, 'chiles (2 (4 oz) cans, undrained)'],
+    ['chiles (4 oz can, undrained)', 0.5, 'chiles (½ (4 oz) can, undrained)'],
+    ['the slaw mix (16 oz bag)', 3, 'the slaw mix (3 (16 oz) bags)'],
+    ['the diced tomatoes (14.5 oz can)', 2, 'the diced tomatoes (2 (14.5 oz) cans)'],
+    ['the tomatoes (about 28 oz can)', 2, 'the tomatoes (about 2 (28 oz) cans)'],
     ['breast (2, about 6 oz each)', 2, 'breast (4, about 6 oz each)'],
     ['beef (1 lb, 80/20)', 2, 'beef (2 lb, 80/20)'],
     ['the onion (1 small onion)', 2, 'the onion (2 small onions)'],
@@ -139,6 +144,21 @@ describe('scaleStepAmounts', () => {
     ['beef (1 lb, cut into ½-inch dice)', 'beef (2 lb, cut into ½-inch dice)'],
     ['In the pot, boil at least 4 quarts water.', 'In the pot, boil at least 8 quarts water.'],
   ])('still scales the food in "%s"', (input, out) => {
+    expect(scaleStepAmounts(input, 2)).toBe(out);
+  });
+
+  it('writes a package size the way the ingredient list does', () => {
+    expect(scaleIngredientText('4 oz can diced green chiles', 2)).toBe('2 (4 oz) cans diced green chiles');
+    expect(scaleStepAmounts('green chiles (4 oz can, undrained)', 2)).toBe('green chiles (2 (4 oz) cans, undrained)');
+    // No published step is left with the old "2 × 4 oz can" form.
+    for (const { id, text } of stepTexts) expect(scaleStepAmounts(text, 2), id).not.toMatch(/\d × \d/);
+  });
+
+  it.each([
+    ['broth (8 oz, warmed)', 'broth (16 oz, warmed)'],
+    ['the tomatoes (1 can, 15 oz each)', 'the tomatoes (2 cans, 15 oz each)'],
+    ['cream cheese (4 oz)', 'cream cheese (8 oz)'],
+  ])('a weight that is not a package size scales as before: "%s"', (input, out) => {
     expect(scaleStepAmounts(input, 2)).toBe(out);
   });
 
