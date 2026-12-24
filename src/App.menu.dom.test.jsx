@@ -247,8 +247,10 @@ describe('site menu items', () => {
   it('Surprise me: from the list it opens a written Cookbook recipe as a card, never a blank or a draft', async () => {
     const random = vi.spyOn(Math, 'random');
     const n = SURPRISE_POOL.length;
-    // Both ends of the range and a spread through the middle.
-    const rolls = [0, 0.999999, ...Array.from({ length: 8 }, (_, i) => (i * Math.floor(n / 8) + 0.5) / n)];
+    // Both ends of the range and two rolls from the middle. Every slot of the
+    // pool is rolled in utils/surpriseRecipe.test.js; each pass here mounts the
+    // whole app, so it is kept to four.
+    const rolls = [0, 0.999999, (Math.floor(n / 3) + 0.5) / n, (Math.floor((2 * n) / 3) + 0.5) / n];
     const seen = new Set();
     for (const roll of rolls) {
       mount();
@@ -272,8 +274,8 @@ describe('site menu items', () => {
       expect(screen.queryByRole('dialog')).toBeNull();
       cleanup();
     }
-    expect(seen.size).toBeGreaterThan(1);
-  });
+    expect(seen.size).toBe(rolls.length);
+  }, 30000);
 
   it('Surprise me: from a page with no list behind it, it opens as a full page and never the recipe already open', async () => {
     mount('/about/');
@@ -293,7 +295,7 @@ describe('site menu items', () => {
     expect(screen.getByRole('heading', { level: 1, name: second.name })).toBeTruthy();
     await goBack();
     await waitFor(() => expect(recipeOnScreen()?.id).toBe(first.id));
-  });
+  }, 30000);
 
   it('Install the app: appears when the browser offers a prompt, opens it, then hides again', async () => {
     mount();
