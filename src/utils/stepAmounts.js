@@ -1,6 +1,7 @@
 // The quantities a step repeats from the ingredient list, like "(1 tsp)".
 // With "Amounts in steps" on they scale with the servings control; with it off
-// they are taken out. Display transforms only: recipes.json, the ingredients,
+// they are taken out, and an amount written into the sentence still scales.
+// Display transforms only: recipes.json, the ingredients,
 // the why notes and the JSON-LD never pass through here.
 import { AMOUNT_PATTERN as AMOUNT, scaleLeadingAmount, scaleSizedContainer } from './scaleIngredient.js';
 import { agreeNoun } from './unitNouns.js';
@@ -159,6 +160,8 @@ function scaleBare(segment, factor, note) {
   });
 }
 
+const PARENTHESES = /(\([^()]*\))/;
+
 /**
  * A step's text with its amounts multiplied by `factor`. Temperatures, times,
  * sizes and pans are left alone.
@@ -170,7 +173,7 @@ export function scaleStepAmounts(text, factor, note) {
   if (!text || factor === 1) return text;
   // Odd entries of the split are the parentheses.
   return text
-    .split(/(\([^()]*\))/)
+    .split(PARENTHESES)
     .map((part, i) => {
       if (i % 2 === 0) return scaleBare(part, factor, note);
       const content = part.slice(1, -1);
@@ -181,11 +184,26 @@ export function scaleStepAmounts(text, factor, note) {
     .join('');
 }
 
-// Whether the servings control changes anything in this recipe's steps.
-export const stepsScale = (steps) =>
+/**
+ * A step with "Amounts in steps" off: the amounts repeated from the ingredient
+ * list are taken out, and an amount written into the sentence itself ("until
+ * it reaches 3 cups") still scales, because that one cannot be taken out. The
+ * same amounts scale here as outside the parentheses with the setting on.
+ */
+export function scaleBareStepAmounts(text, factor) {
+  if (!text || factor === 1) return stripStepAmounts(text);
+  return stripStepAmounts(
+    text.split(PARENTHESES).map((part, i) => (i % 2 === 0 ? scaleBare(part, factor) : part)).join(''),
+  );
+}
+
+// Whether the servings control changes anything in this recipe's steps, with
+// "Amounts in steps" on or off.
+export const stepsScale = (steps, amounts = true) =>
   (steps ?? []).some((s) => {
     const t = s.detail || s.step;
-    return Boolean(t) && scaleStepAmounts(t, 2) !== t;
+    if (!t) return false;
+    return amounts ? scaleStepAmounts(t, 2) !== t : scaleBareStepAmounts(t, 2) !== stripStepAmounts(t);
   });
 
 // The line that says what does not scale: under the method on the page and on
