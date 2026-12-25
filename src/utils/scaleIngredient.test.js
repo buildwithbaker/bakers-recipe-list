@@ -150,6 +150,30 @@ describe('scaleIngredientText', () => {
     });
   });
 
+  describe('a unit after a describing word agrees with the amount', () => {
+    it.each([
+      ['4 thin slices fresh ginger', 0.25, '1 thin slice fresh ginger'],
+      ['1 thin slice fresh ginger', 2, '2 thin slices fresh ginger'],
+      ['2 thick slices bacon', 0.5, '1 thick slice bacon'],
+      ['1 scant cup sugar', 2, '2 scant cups sugar'],
+      ['4 sprigs fresh thyme', 0.25, '1 sprig fresh thyme'],
+      ['1 sprig fresh thyme', 3, '3 sprigs fresh thyme'],
+    ])('%j at %s -> %j', (text, scale, want) => {
+      expect(scaleIngredientText(text, scale)).toBe(want);
+    });
+
+    it.each([
+      ['4 thin slices fresh ginger', 2, '8 thin slices fresh ginger'],
+      ['4 thin slices fresh ginger', 0.5, '2 thin slices fresh ginger'],
+      ['1 sprig fresh thyme', 0.5, '½ sprig fresh thyme'],
+      ['1 lb thin spaghetti', 2, '2 lb thin spaghetti'],
+      ['2 Tbsp thick soy sauce', 0.5, '1 Tbsp thick soy sauce'],
+      ['1 cup thinly sliced cups', 2, '2 cups thinly sliced cups'],
+    ])('leaves the words alone where nothing disagrees: %j at %s -> %j', (text, scale, want) => {
+      expect(scaleIngredientText(text, scale)).toBe(want);
+    });
+  });
+
   it('returns every ingredient line unchanged at scale 1', () => {
     for (const ing of recipes.flatMap((r) => r.ingredients ?? [])) {
       expect(scaleIngredientText(ing.text, 1)).toBe(ing.text);

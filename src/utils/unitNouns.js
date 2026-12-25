@@ -7,7 +7,7 @@ const UNIT_NOUNS = {
   cup: 'cups', quart: 'quarts', pint: 'pints', clove: 'cloves', jar: 'jars', can: 'cans',
   carton: 'cartons', package: 'packages', packet: 'packets', container: 'containers',
   head: 'heads', stalk: 'stalks', rib: 'ribs', bag: 'bags', bunch: 'bunches', piece: 'pieces',
-  handful: 'handfuls', slice: 'slices',
+  handful: 'handfuls', slice: 'slices', sprig: 'sprigs',
 };
 
 // Foods counted on their own. Only safe inside a step's amount parenthesis: in
@@ -19,10 +19,10 @@ const FOOD_NOUNS = {
 
 function agreement(plurals) {
   const singulars = Object.fromEntries(Object.entries(plurals).map(([one, many]) => [many, one]));
-  // The noun sits right after the number, past a size word or a package size:
-  // "2 large heads", "2 (14.5 oz) cans".
+  // The noun sits right after the number, past a describing word or a package
+  // size: "2 large heads", "1 thin slice", "2 (14.5 oz) cans".
   const re = new RegExp(
-    `^(\\s+(?:\\([^()]*\\)\\s+)?(?:(?:small|medium|large|heaping)\\s+)?)(${[...Object.keys(singulars), ...Object.keys(plurals)].join('|')})\\b`,
+    `^(\\s+(?:\\([^()]*\\)\\s+)?(?:(?:small|medium|large|heaping|scant|thin|thick)\\s+)?)(${[...Object.keys(singulars), ...Object.keys(plurals)].join('|')})\\b`,
   );
   // `high` is the amount (or the top of a range) just written before `rest`.
   return (rest, high) => rest.replace(re, (m, space, noun) => {
