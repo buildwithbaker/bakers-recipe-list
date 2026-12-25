@@ -174,6 +174,25 @@ describe('scaleIngredientText', () => {
     });
   });
 
+  // parseIngredient cannot name "fresh or frozen curry leaves" for the
+  // nutrition lookup, which used to leave the whole line unscaled.
+  describe('a line the nutrition parser cannot name', () => {
+    it('still scales its amount, with every word as written', () => {
+      expect(scaleIngredientText('12 fresh or frozen curry leaves, optional', 2)).toBe('24 fresh or frozen curry leaves, optional');
+      expect(scaleIngredientText('12 fresh or frozen curry leaves, optional', 0.25)).toBe('3 fresh or frozen curry leaves, optional');
+      expect(scaleIngredientText('12 fresh or frozen curry leaves, optional', 1)).toBe('12 fresh or frozen curry leaves, optional');
+    });
+
+    it.each([
+      'Salt and pepper to taste',
+      'Cooked rice, for serving',
+      '2% milk',
+      '1 cup flour + 2 Tbsp',
+    ])('leaves %j as written', (text) => {
+      expect(scaleIngredientText(text, 2)).toBe(text);
+    });
+  });
+
   it('returns every ingredient line unchanged at scale 1', () => {
     for (const ing of recipes.flatMap((r) => r.ingredients ?? [])) {
       expect(scaleIngredientText(ing.text, 1)).toBe(ing.text);

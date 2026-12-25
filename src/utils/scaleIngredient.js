@@ -3,6 +3,7 @@
 import { parseIngredient } from './parseIngredient.js';
 import { formatQuantity, parseQuantityStr } from './fractions.js';
 import { agreeFood, agreeUnit } from './unitNouns.js';
+import { ingredientLineProblem } from './ingredientLineRule.js';
 
 const LEADING_QTY_RE = /^([\d½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘./\s]+)/;
 
@@ -59,6 +60,16 @@ export function scaleSizedContainer(text, scale) {
 // on a counted line, the food ("2 small yellow onions").
 const agree = (rest, high) => agreeFood(agreeUnit(rest, high), high);
 
+// parseIngredient names the food for the nutrition lookup, and returns nothing
+// for a line whose name it cannot clean ("12 fresh or frozen curry leaves").
+// Such a line still scales when it has one amount, at the front, followed by
+// words. Only the number changes: the words stay exactly as written.
+function scaleUnnamed(text, scale) {
+  const lead = scaleLeadingAmount(text, scale);
+  if (!lead || !/^\s+[a-z]/i.test(lead.rest) || ingredientLineProblem(text)) return text;
+  return `${lead.text}${lead.rest}`;
+}
+
 export function scaleIngredientText(text, scale) {
   if (scale === 1) return text;
 
@@ -71,7 +82,7 @@ export function scaleIngredientText(text, scale) {
   }
 
   const parsed = parseIngredient(text);
-  if (!parsed) return text;
+  if (!parsed) return scaleUnnamed(text, scale);
   const newQty = parsed.quantity * scale;
   const qStr = formatQuantity(newQty);
   const after = text.replace(LEADING_QTY_RE, '').trimStart();
