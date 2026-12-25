@@ -95,7 +95,7 @@ describe('unattendedMinutes (the wait badge)', () => {
 
 describe('waitBadgeText', () => {
   it('says how long the wait is', () => {
-    expect(waitBadgeText(450)).toBe('Mostly waiting: 7 hr 30 min');
-    expect(waitBadgeText(60)).toBe('Mostly waiting: 1 hr');
+    expect(waitBadgeText(450)).toBe('Mostly hands-off: 7 hr 30 min');
+    expect(waitBadgeText(60)).toBe('Mostly hands-off: 1 hr');
   });
 });

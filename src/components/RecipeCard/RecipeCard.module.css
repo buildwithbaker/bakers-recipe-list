@@ -1,5 +1,5 @@
 /* Option A: a column of rows. The head row is the photo slot beside the top
-   row and title; time, Plan ahead, Mostly waiting, description and chips run
+   row and title; time, Plan ahead, Mostly hands-off, description and chips run
    full width under it. --cc / --cc-soft / --cc-mid come from the card's category
    (catalog.js categoryStyle); the fallbacks are the brand navy for anything
    without one. */

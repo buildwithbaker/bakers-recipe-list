@@ -700,7 +700,7 @@ a lone value reads as missing data.
 
 The card and the recipe header show two time badges, both decided from these
 fields and nothing else. **Plan ahead** shows when `waitTime` is set (its text
-is `waitLabel`). **Mostly waiting** shows when the cooking is long and
+is `waitLabel`). **Mostly hands-off** shows when the cooking is long and
 unattended: `cookTime` (the unattended cooking time) is an hour or more and
 longer than `prepTime` (the hands-on time). The rule and its one threshold
 (`LONG_WAIT_MINUTES`) are `unattendedMinutes` in `utils/isoDuration.js`.

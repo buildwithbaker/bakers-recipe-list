@@ -35,11 +35,11 @@ export function recipeTimes(recipe) {
 export const LONG_WAIT_MINUTES = 60;
 
 /**
- * Minutes of unattended cooking when the recipe is mostly waiting, else null.
+ * Minutes of unattended cooking when the recipe is mostly hands-off, else null.
  *
  * Read from the two times the schema already defines: prepTime is the hands-on
  * time and cookTime is the unattended cooking time (a braise, a slow cooker,
- * an oven bake). "Mostly waiting" is a cookTime of an hour or more that is
+ * an oven bake). "Mostly hands-off" is a cookTime of an hour or more that is
  * also longer than the hands-on time. Nothing is read from the name, the tags
  * or the section. waitTime (marinate, rise, chill) is not counted: it already
  * shows as "Plan ahead".
@@ -51,5 +51,5 @@ export function unattendedMinutes(recipe) {
   return unattended >= LONG_WAIT_MINUTES && unattended > times.handsOn ? unattended : null;
 }
 
-/** The words on the wait badge, e.g. "Mostly waiting: 7 hr 30 min". */
-export const waitBadgeText = (minutes) => `Mostly waiting: ${formatMinutes(minutes)}`;
+/** The words on the wait badge, e.g. "Mostly hands-off: 7 hr 30 min". */
+export const waitBadgeText = (minutes) => `Mostly hands-off: ${formatMinutes(minutes)}`;

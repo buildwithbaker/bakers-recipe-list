@@ -10,8 +10,9 @@
 // Layout (Option A, 2026-10-25), top to bottom: photo, the top row (NEW, the
 // category kicker, the draft and Made pills), title and pin; the ready time
 // with the hands-on time beside it; "Plan ahead" when the recipe has a wait;
-// "Mostly waiting" when the cooking is long and unattended; the description, two lines at most; then up to three tag chips. Difficulty
-// and the ingredient/step counts are not on the card.
+// "Mostly hands-off" when the cooking is long and unattended; the description,
+// two lines at most; then up to three tag chips. Difficulty and the
+// ingredient/step counts are not on the card.
 import { memo } from 'react';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { categoryOf, categoryStyle } from '../../data/catalog.js';
@@ -28,7 +29,7 @@ import Highlight from '../Highlight/Highlight.jsx';
 import { cardChips, chipLabel } from './cardChips.js';
 import styles from './RecipeCard.module.css';
 
-// Hourglass for the Plan ahead and Mostly waiting lines. Decorative: the words carry it.
+// Hourglass for the Plan ahead and Mostly hands-off lines. Decorative: the words carry it.
 const hourglass = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9" />

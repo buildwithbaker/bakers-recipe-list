@@ -67,25 +67,25 @@ describe('header facts', () => {
     expect(text).toMatch(/Source:/);
   });
 
-  it('shows the Mostly waiting chip when the cooking is long and unattended', () => {
+  it('shows the Mostly hands-off chip when the cooking is long and unattended', () => {
     const r = { ...shawarma, prepTime: 'PT20M', cookTime: 'PT7H30M' };
     render(<CookHistoryProvider><RecipeView recipe={r} headingLevel={1} /></CookHistoryProvider>);
     const header = screen.getByRole('heading', { level: 1 }).closest('header');
-    expect(within(header).getByText('Mostly waiting: 7 hr 30 min')).toBeTruthy();
+    expect(within(header).getByText('Mostly hands-off: 7 hr 30 min')).toBeTruthy();
     expect(header.textContent).toMatch(/7 hr 50 min · 20 min hands-on/);
   });
 
-  it('shows no Mostly waiting chip for a quick recipe', () => {
+  it('shows no Mostly hands-off chip for a quick recipe', () => {
     const r = { ...shawarma, prepTime: 'PT20M', cookTime: 'PT20M' };
     render(<CookHistoryProvider><RecipeView recipe={r} headingLevel={1} /></CookHistoryProvider>);
     expect(document.body.textContent).toMatch(/hands-on/);
-    expect(document.body.textContent).not.toMatch(/Mostly waiting/);
+    expect(document.body.textContent).not.toMatch(/Mostly hands-off/);
   });
 
   it('shows just Jump to method and Source for a recipe with no times', () => {
     const r = { ...shawarma, prepTime: undefined, cookTime: undefined, waitTime: undefined };
     render(<CookHistoryProvider><RecipeView recipe={r} headingLevel={1} /></CookHistoryProvider>);
-    expect(document.body.textContent).not.toMatch(/hands-on|Plan ahead|Mostly waiting/);
+    expect(document.body.textContent).not.toMatch(/hands-on|Plan ahead|Mostly hands-off/);
     expect(screen.getByRole('link', { name: 'Jump to method' })).toBeTruthy();
   });
 });
