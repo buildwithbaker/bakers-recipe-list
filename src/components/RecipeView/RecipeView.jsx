@@ -28,7 +28,9 @@ import { recipePhoto } from '../../utils/recipePhoto.js';
 import { CAPTION_LINK_TEXT, photoCaptionFor } from '../../utils/photoCaption.js';
 import { DRAFT_LABEL, isDraft } from '../../data/sections.js';
 import { asTag, chipLabel } from '../RecipeCard/cardChips.js';
-import { formatMinutes, isoToMinutes, recipeTimes } from '../../utils/isoDuration.js';
+import {
+  formatMinutes, isoToMinutes, recipeTimes, unattendedMinutes, waitBadgeText,
+} from '../../utils/isoDuration.js';
 import { techniquesById } from '../../data/techniqueIndex.js';
 import { techniqueIdsOf } from '../../utils/techniqueUsage.js';
 import { useTechniquePopup } from '../../hooks/useTechniquePopup.js';
@@ -56,7 +58,7 @@ class MacroErrorBoundary extends Component {
 const SCALE_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4];
 const isUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
 
-// Hourglass for the Plan ahead chip. Decorative: the words carry it.
+// Hourglass for the Plan ahead and Mostly waiting chips. Decorative: the words carry it.
 const hourglass = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9" />
@@ -152,6 +154,7 @@ export default function RecipeView({
   const tags = getEffectiveTags(recipe).filter((t) => t !== repeat);
   const times = recipeTimes(recipe);
   const wait = isoToMinutes(recipe.waitTime);
+  const unattended = unattendedMinutes(recipe);
   const hasSource = recipe.source && recipe.source !== 'Original';
 
   const scaleSteps = recipe.batch ? BATCH_STEPS : SCALE_STEPS;
@@ -255,6 +258,12 @@ export default function RecipeView({
                   <span className={styles.plan}>
                     {hourglass}
                     <span>{`Plan ahead: ${recipe.waitLabel || formatMinutes(wait)}`}</span>
+                  </span>
+                )}
+                {unattended !== null && (
+                  <span className={styles.wait}>
+                    {hourglass}
+                    <span>{waitBadgeText(unattended)}</span>
                   </span>
                 )}
                 <a href={`#${methodId}`} onClick={jumpToMethod} data-print-hide>Jump to method</a>

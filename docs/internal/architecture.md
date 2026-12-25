@@ -107,6 +107,12 @@ inside it could not rise above the shopping list's scrim. Anything that
 should hide the phone bar (the recipe modal, the Filters sheet) marks
 itself `data-hides-tabbar`; `globals.css` also zeroes `--tabbar-space` then.
 
+On About, Learning to Cook and Chef's Drafts **no tab is marked current**:
+those pages are none of the three. App passes `offTabs` and `currentTab` in
+`TabBar.jsx` drops the mark (no `aria-current`, so no current styling) on both
+bars. Shopping is still marked while its list is open over one of them. The
+tabs themselves and what a tap does are unchanged.
+
 A tab switch pushes an entry, only from the tap. A tap on the current tab
 scrolls to the top (this replaced the back-to-top button). A tab tapped over
 the shopping list *replaces* the list's entry, so Back from the new tab goes to
@@ -141,8 +147,8 @@ Graduating a draft into the Cookbook is a one-field change to its `section`;
 which the validator requires on every new Cookbook recipe; `AGENTS.md`.)
 
 Below the drafts, **Planned** (2026-10-31) lists every coming-soon placeholder
-by name (`PLANNED_ROWS` in `catalog.js`), grouped by category, so each
-"N more planned" count on the Cookbook list can be seen. A planned card is
+by name (`PLANNED_ROWS` in `catalog.js`), grouped by category. It is the one
+place they show: the Cookbook list does not count them. A planned card is
 plain text, not a link: a blank has no page of its own. The prerendered
 `/drafts/` carries the same list in its `<noscript>`, names only.
 
@@ -175,6 +181,10 @@ is always on screen at 390px) and put their own controls in it: the page's
 title only when one exists; there is no placeholder hero. The modal returns
 focus to the card that opened it when it closes.
 
+On a wide frame (760px and up) the ingredients sit beside the method. The
+ingredient box is as tall as its list: it has no scrollbar of its own and is
+not pinned, so the page (or the modal) scrolls as one.
+
 ---
 
 ## 3a. The browsing model — categories
@@ -194,7 +204,9 @@ list of matching cards.
 **Search.** `SearchResults` searches `ROWS` and then `DRAFT_ROWS`, so Chef's
 Drafts are findable and come last, each with its draft pill; coming-soon
 placeholders never are. A Name / Ingredient / All toggle under the box picks
-what the query is matched against. The mode lives in `App.jsx` beside the
+what the query is matched against. The toggle is rendered only while the box
+has text; with an empty box it is not in the page and takes no space, and the
+mode it was left on is kept. The mode lives in `App.jsx` beside the
 query, defaults to All, goes back to All when a tag is clicked (a tag search),
 and stays out of the URL: `?q=` alone is mirrored, so a shared link searches
 everything. `App` provides the mode through `SearchModeContext`
@@ -217,8 +229,9 @@ Each result card gets a `matchedLine` saying why it matched: the first
 matching ingredient line, `tag #x`, `source: x` or `category: x`; a name hit
 has none (`matchRecipe` / `searchMatches`).
 
-**Coming-soon placeholders are never listed.** Each category header says
-"N more planned" instead (`PLANNED_BY_CATEGORY`). They still have a URL and
+**Coming-soon placeholders are never listed**, and the category headers do
+not count them (the "N more planned" text was removed on 2026-12-24). The
+Chef's Drafts page names them under "Planned" (§3). They still have a URL and
 still open in the app if someone has one; they just are not browsable.
 
 **Category colour.** Each category owns one colour (`CATEGORIES[].color`).
@@ -684,6 +697,13 @@ Never searched or in the JSON-LD. The popup pushes one history entry
 
 `prepTime` and `cookTime` must be authored **together**: Google pairs them and
 a lone value reads as missing data.
+
+The card and the recipe header show two time badges, both decided from these
+fields and nothing else. **Plan ahead** shows when `waitTime` is set (its text
+is `waitLabel`). **Mostly waiting** shows when the cooking is long and
+unattended: `cookTime` (the unattended cooking time) is an hour or more and
+longer than `prepTime` (the hands-on time). The rule and its one threshold
+(`LONG_WAIT_MINUTES`) are `unattendedMinutes` in `utils/isoDuration.js`.
 
 ---
 

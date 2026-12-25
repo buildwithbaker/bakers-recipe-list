@@ -45,6 +45,7 @@ const PAIRS = [
   // purpose, so each card colour stays measured even if its other use goes.
   ['band-ink', 'band', 4.5],           // NEW pill
   ['accent-ink', 'accent-soft', 4.5],  // Plan ahead line
+  ['brand', 'brand-soft', 4.5],        // Mostly waiting line (card and recipe header)
   ['ink-muted', 'surface', 4.5],       // tag chips, hands-on time, description, matched line
   ['ink', 'surface', 4.5],             // ready time
 ];
