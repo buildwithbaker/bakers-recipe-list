@@ -18,6 +18,18 @@
       "gate_version": "2.0.0",
       "passed_at": "2026-12-22 16:42 CST",
       "entry_md5": "f8ef80bbd81506f5883b352d91d8317d"
+    },
+    "candy-cane-fudge-brownies": {
+      "sha256": "679bc7849d9115b39c6b5d62acfb8d16632145d40b7148b8e95c081fd7d5b04b",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 07:43 CST",
+      "entry_md5": "069502f6213f9b3d006a884fac3fcff8"
+    },
+    "red-and-green-cherry-pineapple-fruitcake": {
+      "sha256": "08c07f5f3eb1bc9425482702e77b7823fa6b3bd1598a825ca65fbaf3c3e86aaa",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 07:43 CST",
+      "entry_md5": "e4a2bac398c2fa10c18098d1e824ff5d"
     }
   }
 }

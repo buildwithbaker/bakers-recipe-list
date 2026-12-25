@@ -7791,6 +7791,132 @@
           "grams": 4.7
         }
       }
+    },
+    "candy-cane-fudge-brownies": {
+      "lines": {
+        "4 large eggs": {
+          "food": "egg-whole",
+          "grams": 200
+        },
+        "1¼ cups unsweetened cocoa powder": {
+          "food": "cocoa",
+          "grams": 107.5
+        },
+        "1 tsp table salt": {
+          "food": "salt",
+          "grams": 6.1
+        },
+        "1 tsp baking powder": {
+          "food": "baking-powder",
+          "grams": 4
+        },
+        "1 Tbsp vanilla extract": {
+          "food": "vanilla",
+          "grams": 13
+        },
+        "1 cup unsalted butter": {
+          "food": "butter",
+          "grams": 227
+        },
+        "2¼ cups granulated sugar": {
+          "food": "sugar",
+          "grams": 450
+        },
+        "1½ cups all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 187.5
+        },
+        "1½ cups semisweet chocolate chips, for the batter": {
+          "food": "chocolate-chips",
+          "grams": 252
+        },
+        "1 tsp butter, for the baking dish": {
+          "food": "butter",
+          "grams": 4.7
+        },
+        "½ cup semisweet chocolate chips, for the topping": {
+          "food": "chocolate-chips",
+          "grams": 84
+        },
+        "4 regular candy canes": {
+          "food": "candy-hard",
+          "grams": 56,
+          "note": "about 14 g each, a regular half-ounce cane (estimate)"
+        }
+      }
+    },
+    "red-and-green-cherry-pineapple-fruitcake": {
+      "lines": {
+        "¼ cup orange juice": {
+          "food": "orange-juice",
+          "grams": 62
+        },
+        "½ cup red candied cherries, halved": {
+          "food": "candied-fruit",
+          "grams": 81,
+          "note": "USDA has no candied cherry record; its candied fruit record is used. Weight at about 162 g per cup, 5 g per cherry (estimate)"
+        },
+        "½ cup green candied cherries, halved": {
+          "food": "candied-fruit",
+          "grams": 81,
+          "note": "USDA has no candied cherry record; its candied fruit record is used. Weight at about 162 g per cup, 5 g per cherry (estimate)"
+        },
+        "¾ cup pecans, chopped": {
+          "food": "pecans",
+          "grams": 81.8
+        },
+        "10 red and green candied cherries, for the top": {
+          "food": "candied-fruit",
+          "grams": 50,
+          "note": "USDA has no candied cherry record; its candied fruit record is used. Weight at about 162 g per cup, 5 g per cherry (estimate)"
+        },
+        "½ cup unsalted butter, softened": {
+          "food": "butter",
+          "grams": 113.5
+        },
+        "1 tsp baking powder": {
+          "food": "baking-powder",
+          "grams": 4
+        },
+        "½ tsp table salt": {
+          "food": "salt",
+          "grams": 3
+        },
+        "¼ tsp ground nutmeg": {
+          "food": "nutmeg",
+          "grams": 0.6
+        },
+        "1 tsp vanilla extract": {
+          "food": "vanilla",
+          "grams": 4.3
+        },
+        "3 large eggs, at room temperature": {
+          "food": "egg-whole",
+          "grams": 150
+        },
+        "1¾ cups all-purpose flour": {
+          "food": "flour-ap",
+          "grams": 218.8
+        },
+        "1 tsp butter, for the pan": {
+          "food": "butter",
+          "grams": 4.7
+        },
+        "¾ cup granulated sugar": {
+          "food": "sugar",
+          "grams": 150
+        },
+        "½ cup candied pineapple tidbits": {
+          "food": "candied-fruit",
+          "grams": 81,
+          "note": "USDA candied fruit record; about 162 g per cup (estimate)"
+        },
+        "¾ cup candied fruitcake mix": {
+          "food": "candied-fruit",
+          "grams": 121.5,
+          "note": "USDA candied fruit record; about 162 g per cup (estimate)"
+        }
+      }
     }
   }
 }
