@@ -15797,5 +15797,261 @@
     "waitTime": "PT2H",
     "waitLabel": "chill 2 hr before serving",
     "recipeYield": "12 servings (2 Tbsp each), about 1½ cups"
+  },
+  {
+    "id": "candy-cane-fudge-brownies",
+    "name": "Candy Cane Fudge Brownies",
+    "section": "CHEFS DRAFTS",
+    "category": "Desserts",
+    "source": "Modified",
+    "tags": [
+      "#oven",
+      "#make-ahead",
+      "#holiday"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Brownies:"
+      },
+      {
+        "type": "item",
+        "text": "4 large eggs"
+      },
+      {
+        "type": "item",
+        "text": "1¼ cups unsweetened cocoa powder"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp baking powder"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp vanilla extract"
+      },
+      {
+        "type": "item",
+        "text": "1 cup unsalted butter"
+      },
+      {
+        "type": "item",
+        "text": "2¼ cups granulated sugar"
+      },
+      {
+        "type": "item",
+        "text": "1½ cups all-purpose flour"
+      },
+      {
+        "type": "item",
+        "text": "1½ cups semisweet chocolate chips, for the batter"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp butter, for the baking dish"
+      },
+      {
+        "type": "header",
+        "text": "Candy Cane Half:"
+      },
+      {
+        "type": "item",
+        "text": "½ cup semisweet chocolate chips, for the topping"
+      },
+      {
+        "type": "item",
+        "text": "4 regular candy canes"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Heat the Oven and Line the Dish",
+        "detail": "Heat the oven to 325°F with a rack in the middle. Grease a 9x13 glass or ceramic baking dish with the butter for the dish (1 tsp). Line it with one sheet of parchment that covers the bottom and hangs over both long sides, so you can lift the whole slab out later.",
+        "why": "Glass runs hot at the edges, so this bakes lower and longer than the usual 350°F to keep the edges from going hard."
+      },
+      {
+        "step": "Mix the Eggs and Cocoa",
+        "detail": "In a large bowl, whisk the eggs (4), cocoa powder (1¼ cups), table salt (1 tsp), baking powder (1 tsp) and vanilla (1 Tbsp) for 1 to 2 minutes, until no dry cocoa is left. It will be a thick, dark paste; if it packs inside the whisk, knock it out and finish with a spatula."
+      },
+      {
+        "step": "Warm the Butter and Sugar",
+        "detail": "Melt the unsalted butter (1 cup) in a small saucepan over medium-low heat, or in the large pot if your small one holds less than 2 quarts. Stir in the sugar (2¼ cups) and keep stirring for about 2 to 4 minutes, until the mix is hot to the touch and looser and shinier. Go by the look, not the clock, and do not let it bubble. Take it off the heat.",
+        "why": "Warming dissolves some of the sugar, and that is what makes the shiny, crackly top. Melted butter also keeps air out, so they stay fudgy."
+      },
+      {
+        "step": "Make the Batter",
+        "detail": "Pour the warm butter and sugar into the cocoa bowl in 3 or 4 additions, whisking each one in before the next, until smooth. Switch to a spatula. Stir in the flour (1½ cups) and the chocolate chips for the batter (1½ cups) just until no dry flour shows. Some chips will melt into the batter. Scrape it into the lined dish and spread it level into the corners."
+      },
+      {
+        "step": "Bake",
+        "detail": "Bake 33 to 42 minutes, checking from 33 on. They are done when the edges are set and a toothpick pushed into the center comes out with moist crumbs on it but no wet batter. If you hit a melted chip, test another spot. Set the dish on a cooling rack.",
+        "why": "They keep setting as they cool, so a clean toothpick means they have gone too far."
+      },
+      {
+        "step": "Top One Half",
+        "detail": "As soon as the dish is out of the oven, scatter the chocolate chips for the topping (½ cup) over one half of the slab, split across the middle. Wait 5 minutes, then spread the softened chips into a thin layer with the back of a spoon, using a light touch so the crust does not break; give any chips that are still firm another minute or two. Leave the other half plain. Unwrap the candy canes (4), put them in a zip-top bag and crush them with a rolling pin into pieces about the size of peas or smaller. Let the chocolate cool 20 to 40 minutes, going by touch and not the clock: it is ready when it no longer feels warm but a fingertip still leaves a mark. Sprinkle the candy over it and press lightly so it sticks.",
+        "why": "On hot chocolate the candy melts into sticky puddles, so it goes on late."
+      },
+      {
+        "step": "Cool and Cut",
+        "detail": "Cool completely in the dish at room temperature, at least 3 hours or overnight, until the chocolate is firm and no longer looks wet; if it is still soft, wait longer. Cover loosely with foil once cool. Run a thin knife along the two short ends, then use the parchment to lift the slab onto a cutting board. Cut it into 24 pieces, 4 rows by 6, with a long straight-edged knife: press straight down, lift straight up, and wipe the blade between cuts. For the chocolate-topped half, warm the knife under hot water and dry it before each cut.",
+        "why": "A warm slab tears, and a cold knife cracks the chocolate layer."
+      }
+    ],
+    "notes": [
+      "Plan on at least 3 hours of cooling before you cut them.",
+      "Keep them covered at room temperature, not in the fridge. The candy turns sticky with moisture.",
+      "Dutch-process cocoa tastes smoother and darker. Regular unsweetened cocoa works too, with a slightly sharper taste.",
+      "Using a metal pan? Bake at 350°F for 28 to 32 minutes.",
+      "Based on King Arthur Baking's Fudge Brownies: https://www.kingarthurbaking.com/recipes/fudge-brownies-recipe"
+    ],
+    "is_blank": false,
+    "description": "Fudgy cocoa brownies with chocolate chips, half of them topped with chocolate and crushed candy cane.",
+    "prepTime": "PT25M",
+    "cookTime": "PT40M",
+    "recipeYield": "24 brownies",
+    "batch": "one 9x13"
+  },
+  {
+    "id": "red-and-green-cherry-pineapple-fruitcake",
+    "name": "Red and Green Cherry Pineapple Fruitcake",
+    "section": "CHEFS DRAFTS",
+    "category": "Desserts",
+    "source": "Modified",
+    "tags": [
+      "#oven",
+      "#make-ahead",
+      "#holiday"
+    ],
+    "ingredients": [
+      {
+        "type": "header",
+        "text": "Fruit and Nuts:"
+      },
+      {
+        "type": "item",
+        "text": "½ cup red candied cherries, halved"
+      },
+      {
+        "type": "item",
+        "text": "½ cup green candied cherries, halved"
+      },
+      {
+        "type": "item",
+        "text": "½ cup candied pineapple tidbits"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup candied fruitcake mix"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup pecans, chopped"
+      },
+      {
+        "type": "item",
+        "text": "10 red and green candied cherries, for the top"
+      },
+      {
+        "type": "header",
+        "text": "Cake:"
+      },
+      {
+        "type": "item",
+        "text": "½ cup unsalted butter, softened"
+      },
+      {
+        "type": "item",
+        "text": "¾ cup granulated sugar"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp baking powder"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp table salt"
+      },
+      {
+        "type": "item",
+        "text": "¼ tsp ground nutmeg"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp vanilla extract"
+      },
+      {
+        "type": "item",
+        "text": "3 large eggs, at room temperature"
+      },
+      {
+        "type": "item",
+        "text": "1¾ cups all-purpose flour"
+      },
+      {
+        "type": "item",
+        "text": "¼ cup orange juice"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp butter, for the pan"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Set Things Out and Mix the Fruit",
+        "detail": "Set out the butter and eggs so they lose their chill, about 30 minutes to 1 hour. If any of the fruit is packed in syrup, drain it and pat it dry. Cut any pineapple or fruitcake mix pieces bigger than a halved cherry. In a medium bowl, toss together the halved red cherries (½ cup), the halved green cherries (½ cup), the pineapple tidbits (½ cup), the fruitcake mix (¾ cup) and the pecans (¾ cup), pulling apart any fruit that is stuck together."
+      },
+      {
+        "step": "Line the Pan and Heat the Oven",
+        "detail": "Grease a metal 8½x4½-inch loaf pan with the butter for the pan (1 tsp). Line it with a strip of parchment that covers the bottom and hangs over both long sides. When the butter is soft enough to dent easily, heat the oven to 300°F with a rack in the middle.",
+        "why": "A cake this dense needs low heat, so the center cooks through before the outside dries out."
+      },
+      {
+        "step": "Cream the Butter and Sugar",
+        "detail": "In a large bowl, beat the softened butter (½ cup), sugar (¾ cup), baking powder (1 tsp), table salt (½ tsp), nutmeg (¼ tsp) and vanilla (1 tsp), scraping the bowl once or twice. With a hand mixer on medium, go 4 to 5 minutes, until pale yellow and lighter; if it turns nearly white, it has gone too far. By hand with a wooden spoon, go 8 to 10 minutes, until it is paler, holds together and no longer looks like wet sand.",
+        "why": "The sugar is kept low because the candied fruit brings plenty of its own."
+      },
+      {
+        "step": "Add the Eggs, Flour and Juice",
+        "detail": "Beat in the eggs (3) one at a time, mixing each one in before the next. It may look a little curdled, and the flour fixes that. Stir in about half the flour (1¾ cups in all), then all of the orange juice (¼ cup), then the rest of the flour, just until no dry flour shows. The batter will be thick."
+      },
+      {
+        "step": "Fold in the Fruit",
+        "detail": "With a spatula, fold in the bowl of fruit and pecans until it is spread evenly.",
+        "why": "The thick batter is what holds the fruit up, so there is no need to toss it in flour."
+      },
+      {
+        "step": "Fill the Pan and Top It",
+        "detail": "Scrape the batter into the pan, push it into the corners and level it, stopping ¾ inch below the rim. If there is batter left over, grease a cup or two of a muffin tin with a little extra butter, fill them three-quarters full and bake them beside the loaf; check them with a toothpick at 30 minutes. Cut the cherries for the top (10, some of each color) in half and press them lightly, cut side down, into the top of the loaf."
+      },
+      {
+        "step": "Bake",
+        "detail": "Bake 75 to 95 minutes, checking from 75 on and every 5 to 10 minutes after that. It is done when the top is light gold and a toothpick pushed into the center comes out with no wet batter; a few moist crumbs are fine. If you hit a cherry, test another spot. If the top browns before the center is done, lay a sheet of foil loosely over it."
+      },
+      {
+        "step": "Cool and Slice",
+        "detail": "Cool in the pan on a rack for 15 minutes. Run a thin knife along the two short ends, lift the cake out by the parchment and cool it completely on the rack, about 2 to 3 hours. Cut it into 12 slices with a serrated knife, using a gentle sawing motion.",
+        "why": "Warm fruitcake crumbles, and the fruit drags the knife."
+      }
+    ],
+    "notes": [
+      "Plan on 2 to 3 hours of cooling before you slice it.",
+      "It is good the day you bake it and better the next day, wrapped tightly at room temperature.",
+      "It freezes well for up to 3 months, wrapped tightly.",
+      "For a boozy one, use brandy or rum in place of the orange juice.",
+      "Using a glass loaf pan? Bake at 275°F and expect it to take longer.",
+      "Based on King Arthur Baking's Golden Fruitcake: https://www.kingarthurbaking.com/recipes/golden-fruitcake-recipe"
+    ],
+    "is_blank": false,
+    "description": "A golden loaf fruitcake with red and green candied cherries, candied pineapple, fruitcake mix and pecans, and no aging needed.",
+    "prepTime": "PT45M",
+    "cookTime": "PT1H25M",
+    "recipeYield": "12 slices",
+    "batch": "one 8½x4½ loaf pan"
   }
 ]
