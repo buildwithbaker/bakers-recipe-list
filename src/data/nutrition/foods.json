@@ -2993,6 +2993,30 @@
         "fiber": 12.2
       },
       "gPerCup": 158
+    },
+    "candy-hard": {
+      "fdcId": 167990,
+      "description": "Candies, hard",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 394,
+        "protein": 0.0,
+        "fat": 0.2,
+        "carbs": 98.0,
+        "fiber": 0.0
+      }
+    },
+    "candied-fruit": {
+      "fdcId": 167781,
+      "description": "Candied fruit",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 322,
+        "protein": 0.34,
+        "fat": 0.07,
+        "carbs": 82.7,
+        "fiber": 1.6
+      }
     }
   }
 }
