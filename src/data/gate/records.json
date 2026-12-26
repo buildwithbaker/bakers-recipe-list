@@ -242,6 +242,14 @@
       "from_category": "Marinades",
       "to_category": "Indian",
       "from_sha256": "2542583d372e643219f549819c3e227bd3cde6184747f226eee4f16d3085be99"
+    },
+    "sheet-pan-chicken-shawarma-thighs": {
+      "sha256": "602fd171a6b51d3637cfbe6d8cf154ac5ea7e31067b40729de2d0748cef814c4",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 22:06 UTC (Central zone unavailable)",
+      "rule": "NAME-ONLY",
+      "from_name": "Sheet Pan Chicken Shawarma Thighs",
+      "from_sha256": "19bed2e4e68d67a124e126a905ebc1bd5b6cf2cd87c56c79d859b77ac93de1d8"
     }
   }
 }

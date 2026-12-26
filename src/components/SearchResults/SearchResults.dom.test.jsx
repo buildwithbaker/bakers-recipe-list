@@ -137,7 +137,7 @@ describe("search results: Chef's Drafts", () => {
     render(<App />);
     search('red onion');
     await screen.findByText('5 results for “red onion”');
-    for (const name of ['Sheet Pan Chicken Shawarma Thighs', 'California Burgers with Special Sauce']) {
+    for (const name of ['Sheet-Pan Chicken Shawarma \\(Thigh\\)', 'California Burgers with Special Sauce']) {
       const card = screen.getByRole('link', { name: new RegExp(name) }).closest('li');
       expect(within(card).getByText(DRAFT_LABEL)).toBeTruthy();
     }
