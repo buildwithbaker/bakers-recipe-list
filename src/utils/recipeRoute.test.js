@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { aboutPath, draftsPath, isAboutPath, isDraftsPath, recipePath, recipeKeyFromPath } from './recipeRoute.js';
+import {
+  aboutPath, draftsPath, isAboutPath, isDraftsPath, isLearningPath, learningPath, lessonKeyFromPath, recipePath,
+  recipeKeyFromPath,
+} from './recipeRoute.js';
 import { rawRecipes, recipesById } from '../data/recipeIndex.js';
 
 // The tests pass `base` explicitly: import.meta.env.BASE_URL is '/' under
@@ -97,5 +100,28 @@ describe('draftsPath / isDraftsPath', () => {
     expect(isDraftsPath('/bakers-recipe-list/r/drafts/', BASE)).toBe(false);
     expect(isDraftsPath('/bakers-recipe-list/about/', BASE)).toBe(false);
     expect(isDraftsPath('/drafts/', BASE)).toBe(false);
+  });
+});
+
+describe('learningPath / isLearningPath / lessonKeyFromPath', () => {
+  it('builds the class page and a lesson under it', () => {
+    expect(learningPath(BASE)).toBe('/bakers-recipe-list/learning-to-cook/');
+    expect(learningPath(BASE, 'even-dice')).toBe('/bakers-recipe-list/learning-to-cook/even-dice/');
+  });
+
+  it('tells the class page from a lesson', () => {
+    expect(isLearningPath('/bakers-recipe-list/learning-to-cook/', BASE)).toBe(true);
+    expect(isLearningPath('/bakers-recipe-list/learning-to-cook', BASE)).toBe(true);
+    expect(isLearningPath('/bakers-recipe-list/learning-to-cook/even-dice/', BASE)).toBe(false);
+    expect(lessonKeyFromPath('/bakers-recipe-list/learning-to-cook/even-dice/', BASE)).toBe('even-dice');
+    expect(lessonKeyFromPath('/bakers-recipe-list/learning-to-cook/even-dice', BASE)).toBe('even-dice');
+    expect(lessonKeyFromPath('/bakers-recipe-list/learning-to-cook/', BASE)).toBe('');
+  });
+
+  it('names no lesson for a deeper path, a recipe, or another site', () => {
+    expect(lessonKeyFromPath('/bakers-recipe-list/learning-to-cook/even-dice/more/', BASE)).toBe('');
+    expect(lessonKeyFromPath('/bakers-recipe-list/r/even-dice/', BASE)).toBe('');
+    expect(lessonKeyFromPath('/learning-to-cook/even-dice/', BASE)).toBe('');
+    expect(recipeKeyFromPath('/bakers-recipe-list/learning-to-cook/even-dice/', BASE)).toBe('');
   });
 });

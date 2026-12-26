@@ -69,7 +69,7 @@ describe('the (i) button on a step', () => {
 });
 
 describe('the popup', () => {
-  it('opens as a modal dialog with kicker, title, diagram, How, Why and the link, in that order', () => {
+  it('opens as a modal dialog with kicker, title, diagram, How, Why and the links, in that order', () => {
     render(withProviders(<RecipeView recipe={carrots} headingLevel={1} />));
     fireEvent.click(trigger());
     const d = dialog();
@@ -78,19 +78,21 @@ describe('the popup', () => {
 
     const kicker = within(d).getByText(roll.kicker);
     const title = within(d).getByRole('heading', { name: roll.title });
-    const img = within(d).getByRole('img', { name: roll.diagram.alt });
+    const img = within(d).getByRole('img', { name: roll.diagrams[0].alt });
     const how = within(d).getByRole('list', { name: 'How' });
     const why = within(d).getByText(roll.why);
-    const link = within(d).getByRole('link', { name: 'All techniques in Learn to Cook' });
+    const lesson = within(d).getByRole('link', { name: 'Open the full lesson' });
+    const all = within(d).getByRole('link', { name: 'All lessons in Learn to Cook' });
 
-    const order = [kicker, title, img, how, why, link];
+    const order = [kicker, title, img, how, why, lesson, all];
     for (let i = 1; i < order.length; i += 1) {
       expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
     expect(how.tagName).toBe('OL');
     expect([...how.querySelectorAll('li')].map((li) => li.textContent)).toEqual(roll.how);
     expect(img.getAttribute('src')).toMatch(/diagrams\/honey-carrots-roll-cut\.svg$/);
-    expect(link.getAttribute('href')).toBe('/learning-to-cook/#carrot-roll-cut');
+    expect(lesson.getAttribute('href')).toBe('/learning-to-cook/carrot-roll-cut/');
+    expect(all.getAttribute('href')).toBe('/learning-to-cook/');
   });
 
   it('pushes exactly one history entry on open', () => {

@@ -107,6 +107,8 @@ function fixture({
   manifest = BASE_MANIFEST,
   publicFiles = {},
   techniques = [],
+  // One class holding every technique, unless a case brings its own.
+  classes = techniques.length ? [{ id: 'all', title: 'All', summary: 'All of them.', lessons: [...new Set(techniques.map((t) => t.id))] }] : [],
   baseline = BASE_BASELINE,
   fillFiller = true,
   mealSets = [],
@@ -129,7 +131,7 @@ function fixture({
   mkdirSync(join(root, 'scripts'), { recursive: true });
   mkdirSync(join(root, 'src', 'data'), { recursive: true });
   copyFileSync(join(repoRoot, 'scripts', 'validate-recipes.mjs'), join(root, 'scripts', 'validate-recipes.mjs'));
-  for (const f of ['sections.js', 'recipe.schema.json', 'techniques.schema.json']) {
+  for (const f of ['sections.js', 'recipe.schema.json', 'techniques.schema.json', 'classes.schema.json']) {
     copyFileSync(join(repoRoot, 'src', 'data', f), join(root, 'src', 'data', f));
   }
   // The tag check imports the controlled list and the auto-tag vocabulary.
@@ -150,6 +152,7 @@ function fixture({
   writeFileSync(join(root, 'src', 'data', 'nutrition', 'lines.json'), JSON.stringify({ recipes: nutritionLines }));
   writeFileSync(join(root, 'src', 'data', 'recipes.json'), JSON.stringify(records, null, 2));
   writeFileSync(join(root, 'src', 'data', 'techniques.json'), JSON.stringify(techniques, null, 2));
+  writeFileSync(join(root, 'src', 'data', 'classes.json'), JSON.stringify(classes, null, 2));
   writeFileSync(join(root, 'src', 'data', 'recipes.ids.json'), JSON.stringify(manifest, null, 2));
   writeFileSync(join(root, 'src', 'data', 'mealSets.json'), JSON.stringify(mealSets, null, 2));
   writeFileSync(join(root, 'src', 'data', 'cookbookBaseline.json'), JSON.stringify({ ids: baseline }, null, 2));
@@ -362,17 +365,28 @@ describe('validate-recipes.mjs', () => {
     id: 'cut-it',
     title: 'Cutting it',
     kicker: 'Knife work',
-    diagram: { src: 'diagrams/cut.svg', alt: 'How to cut it.' },
+    level: 'Start here',
+    minutes: 4,
+    summary: 'One cut.',
+    needs: ['A knife'],
+    intro: 'It is a cut.',
+    diagrams: [{ src: 'diagrams/cut.svg', alt: 'How to cut it.' }],
     how: ['Hold it.', 'Cut it.'],
     why: 'It cooks evenly.',
+    steps: [{ step: 'Hold it', detail: 'Hold it still.', why: 'It moves.' }, { step: 'Cut it', detail: 'Cut down.' }],
+    mistakes: [{ problem: 'It slips', cause: 'It is wet', fix: 'Dry it' }],
+    safety: ['Mind your fingers.'],
+    practice: { recipe: BASE_RECORDS[0].id, why: 'It has one cut.' },
+    sources: [{ name: 'A book' }, { name: 'A page', url: 'https://example.com/cut' }],
     ...over,
   });
   // Runs the validator with the given techniques, and (optionally) a record
   // whose first step references a technique id.
-  const techRun = (techniques, { publicFiles = FILES, stepTechnique } = {}) => {
+  const techRun = (techniques, { publicFiles = FILES, stepTechnique, classes, edit } = {}) => {
     const records = clone(BASE_RECORDS);
+    edit?.(records);
     if (stepTechnique !== undefined) records[0].instructions[0].technique = stepTechnique;
-    return runValidator(fixture({ records, techniques, publicFiles }));
+    return runValidator(fixture({ records, techniques, classes, publicFiles }));
   };
 
   it('passes a valid technique, and a step that references it', () => {
@@ -406,15 +420,18 @@ describe('validate-recipes.mjs', () => {
   });
 
   it('fails an unknown key on a technique and on its diagram', () => {
-    const a = techRun([technique({ extra: 1 })]);
+    const a = techRun([technique({ bonus: 1 })]);
     expect(a.code).not.toBe(0);
-    expect(a.output).toMatch(/technique #0 \("cut-it"\) has unknown field "extra"/);
-    const b = techRun([technique({ diagram: { src: 'diagrams/cut.svg', alt: 'x', width: 4 } })]);
+    expect(a.output).toMatch(/technique #0 \("cut-it"\) has unknown field "bonus"/);
+    const b = techRun([technique({ diagrams: [{ src: 'diagrams/cut.svg', alt: 'x', width: 4 }] })]);
     expect(b.code).not.toBe(0);
-    expect(b.output).toMatch(/diagram has unknown field "width"/);
+    expect(b.output).toMatch(/diagrams #0 has unknown field "width"/);
   });
 
-  it.each(['id', 'title', 'kicker', 'diagram', 'how', 'why'])('fails a technique missing %s', (key) => {
+  it.each([
+    'id', 'title', 'kicker', 'level', 'minutes', 'summary', 'needs', 'intro', 'diagrams', 'how', 'why', 'steps',
+    'mistakes', 'safety', 'practice', 'sources',
+  ])('fails a technique missing %s', (key) => {
     const t = technique();
     delete t[key];
     const { code, output } = techRun([t]);
@@ -429,7 +446,7 @@ describe('validate-recipes.mjs', () => {
   });
 
   it('fails a bad id, an empty title and an empty why', () => {
-    expect(techRun([technique({ id: 'Cut It' })]).output).toMatch(/id must be a string matching/);
+    expect(techRun([technique({ id: 'Cut It' })]).output).toMatch(/id "Cut It" must be a string matching/);
     expect(techRun([technique({ title: ' ' })]).output).toMatch(/title must be a non-empty string/);
     expect(techRun([technique({ why: '' })]).output).toMatch(/why must be a non-empty string/);
   });
@@ -437,21 +454,21 @@ describe('validate-recipes.mjs', () => {
   it.each(['photos/cut.svg', '/diagrams/cut.svg', 'diagrams/Cut.svg', 'diagrams/cut.png', 'diagrams/sub/cut.svg'])(
     'fails a bad diagram src %j',
     (src) => {
-      const { code, output } = techRun([technique({ diagram: { src, alt: 'x' } })]);
+      const { code, output } = techRun([technique({ diagrams: [{ src, alt: 'x' }] })]);
       expect(code).not.toBe(0);
-      expect(output).toMatch(/diagram src .* must match/);
+      expect(output).toMatch(/diagrams #0 src .* must be a string matching/);
     },
   );
 
   it('fails a diagram whose file is missing', () => {
-    const { code, output } = techRun([technique({ diagram: { src: 'diagrams/missing.svg', alt: 'x' } })]);
+    const { code, output } = techRun([technique({ diagrams: [{ src: 'diagrams/missing.svg', alt: 'x' }] })]);
     expect(code).not.toBe(0);
     expect(output).toMatch(/does not exist at public\/diagrams\/missing\.svg/);
   });
 
   it('fails a missing or empty diagram alt', () => {
-    expect(techRun([technique({ diagram: { src: 'diagrams/cut.svg' } })]).output).toMatch(/diagram is missing required field "alt"/);
-    expect(techRun([technique({ diagram: { src: 'diagrams/cut.svg', alt: '  ' } })]).output).toMatch(/diagram alt must be a non-empty string/);
+    expect(techRun([technique({ diagrams: [{ src: 'diagrams/cut.svg' }] })]).output).toMatch(/diagrams #0 is missing required field "alt"/);
+    expect(techRun([technique({ diagrams: [{ src: 'diagrams/cut.svg', alt: '  ' }] })]).output).toMatch(/diagrams #0 alt must be a non-empty string/);
   });
 
   it('fails a diagram with no PNG companion', () => {
@@ -483,6 +500,51 @@ describe('validate-recipes.mjs', () => {
     const { code, output } = techRun([technique()], { publicFiles: { 'diagrams/cut.svg': svg, 'diagrams/cut.png': PNG } });
     expect(code).not.toBe(0);
     expect(output).toMatch(message);
+  });
+
+  it.each([
+    ['a third diagram', { diagrams: Array(3).fill({ src: 'diagrams/cut.svg', alt: 'x' }) }, /diagrams has 3 items, at most 2/],
+    ['no diagram at all', { diagrams: [] }, /diagrams must be a non-empty array/],
+    ['a level that is not on the list', { level: 'Expert' }, /level "Expert" must be one of: Start here/],
+    ['minutes that are not a whole number', { minutes: '4' }, /minutes must be a whole number/],
+    ['a step without its detail', { steps: [{ step: 'Cut' }] }, /steps #0 is missing required field "detail"/],
+    ['an unknown key on a step', { steps: [{ step: 'Cut', detail: 'd', tip: 'x' }] }, /steps #0 has unknown field "tip"/],
+    ['a mistake with an empty fix', { mistakes: [{ problem: 'p', cause: 'c', fix: ' ' }] }, /mistakes #0 fix must be a non-empty string/],
+    ['a source that is not https', { sources: [{ name: 'n', url: 'http://example.com' }] }, /sources #0 url .* must be a string matching/],
+  ])('fails a lesson with %s', (_label, over, message) => {
+    const { code, output } = techRun([technique(over)]);
+    expect(code).not.toBe(0);
+    expect(output).toMatch(message);
+  });
+
+  it('fails a practice recipe that does not exist, is a placeholder, or is a Chef\'s Draft', () => {
+    const id = BASE_RECORDS[0].id;
+    const missing = techRun([technique({ practice: { recipe: 'no-such-recipe', why: 'w' } })]);
+    expect(missing.code).not.toBe(0);
+    expect(missing.output).toMatch(/practice recipe "no-such-recipe" is not a recipe id/);
+    const blank = techRun([technique()], { edit: (records) => { records[0].is_blank = true; } });
+    expect(blank.code).not.toBe(0);
+    expect(blank.output).toContain(`practice recipe "${id}" is a placeholder`);
+    const draft = techRun([technique()], { edit: (records) => { records[0].section = 'CHEFS DRAFTS'; } });
+    expect(draft.code).not.toBe(0);
+    expect(draft.output).toContain(`practice recipe "${id}" is a Chef's Draft`);
+  });
+
+  it('fails a class with an unknown lesson, and a technique in no class or in two', () => {
+    const group = (over = {}) => ({ id: 'knife', title: 'Knife', summary: 'Cuts.', lessons: ['cut-it'], ...over });
+    expect(techRun([technique()], { classes: [group()] }).code).toBe(0);
+    const unknown = techRun([technique()], { classes: [group({ lessons: ['cut-it', 'nope'] })] });
+    expect(unknown.code).not.toBe(0);
+    expect(unknown.output).toMatch(/class #0 \("knife"\) lesson "nope" is not an id in src\/data\/techniques\.json/);
+    const none = techRun([technique()], { classes: [] });
+    expect(none.code).not.toBe(0);
+    expect(none.output).toMatch(/technique "cut-it" is in 0 classes/);
+    const two = techRun([technique()], { classes: [group(), group({ id: 'other' })] });
+    expect(two.code).not.toBe(0);
+    expect(two.output).toMatch(/technique "cut-it" is in 2 classes/);
+    const same = techRun([technique()], { classes: [group(), group({ lessons: [] })] });
+    expect(same.output).toMatch(/duplicate class id "knife"/);
+    expect(same.output).toMatch(/lessons must be a non-empty array/);
   });
 
   it('no longer accepts a recipe-level diagrams field', () => {

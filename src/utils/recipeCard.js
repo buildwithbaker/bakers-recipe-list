@@ -33,18 +33,20 @@ async function fetchFonts() {
 }
 
 // The card's Technique diagrams: those of the techniques the recipe's steps
-// reference (deduplicated, in step order), as PNG companions, captioned with the
-// technique's title. A companion sits beside its SVG (public/diagrams/<name>.png).
+// reference (deduplicated, in step order), as PNG companions. A technique's
+// title captions its first diagram; a second one follows without a caption.
+// A companion sits beside its SVG (public/diagrams/<name>.png).
 // A failed fetch drops that one diagram, loudly: the card is still worth having.
 export async function fetchDiagrams(recipe, all = techniques) {
+  const wanted = techniquesOf(recipe, all)
+    .flatMap((t) => t.diagrams.map((d, i) => ({ d, caption: i === 0 ? t.title : '' })));
   const found = await Promise.all(
-    techniquesOf(recipe, all).map(async (t) => {
-      const d = t.diagram;
+    wanted.map(async ({ d, caption }) => {
       const url = `${BASE_PATH}${String(d.src).replace(/^\/+/, '').replace(/\.svg$/, '.png')}`;
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return { src: d.src, caption: t.title, alt: d.alt, png: new Uint8Array(await res.arrayBuffer()) };
+        return { src: d.src, caption, alt: d.alt, png: new Uint8Array(await res.arrayBuffer()) };
       } catch (err) {
         console.warn(`Recipe card: leaving out diagram ${d.src} (${url}): ${err?.message ?? err}`);
         return null;

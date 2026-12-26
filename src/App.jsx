@@ -14,11 +14,13 @@ import PinnedList from './components/PinnedList/PinnedList.jsx';
 import AboutPage from './components/AboutPage/AboutPage.jsx';
 import DraftsPage from './components/DraftsPage/DraftsPage.jsx';
 import LearningPage from './components/LearningPage/LearningPage.jsx';
+import LessonPage from './components/LessonPage/LessonPage.jsx';
 import SiteMenu from './components/SiteMenu/SiteMenu.jsx';
 import { CookHistoryProvider } from './context/CookHistoryContext.jsx';
 import { useAppNavigation } from './hooks/useAppNavigation.js';
 import { useRecentlyViewed } from './hooks/useRecentlyViewed.js';
 import { useShoppingList } from './hooks/useShoppingList.js';
+import { useLessonsDone } from './hooks/useLessonsDone.js';
 import { useInstallPrompt } from './hooks/useInstallPrompt.js';
 import { useToast } from './hooks/useToast.jsx';
 import { scaleIngredientText } from './utils/scaleIngredient.js';
@@ -69,6 +71,7 @@ function AppInner() {
   const menuButtonRef = useRef(null);
   const [toastNode, toast] = useToast();
   const [canInstall, install] = useInstallPrompt();
+  const [lessonsDone, toggleLessonDone] = useLessonsDone();
   const [recentHistory, addToHistory, clearHistory] = useRecentlyViewed();
   const [listItems, addListItems, toggleListItem, removeListItem, clearChecked, clearAll] = useShoppingList();
 
@@ -89,7 +92,7 @@ function AppInner() {
   }, []);
 
   const {
-    selectedRecipe, fullPage, aboutView, draftsView, learningView, overlays, tab, tabRef,
+    selectedRecipe, fullPage, aboutView, draftsView, learningView, lessonId, overlays, tab, tabRef,
     openOverlay, closeOverlay, goToList, closeRecipe,
     handleViewRecipe, handleViewRelated, handleCloseModal, handleOpenFullPage,
     handleAbout, handleLearn, handleDrafts, handleTab, handleMenuGo, handleMenuRecipe,
@@ -201,8 +204,8 @@ function AppInner() {
   const navProps = { active: activeTab(tab, overlays), onTab: handleTab, listCount: uncheckedCount, offTabs };
   // The view the menu marks as current: a page of its own, or the tab showing.
   const menuCurrent = aboutView ? VIEW_ABOUT
-    : learningView ? VIEW_LEARN
-      : (draftsView || selectedRecipe) ? '' : tab;
+    : (learningView && !lessonId) ? VIEW_LEARN
+      : (learningView || draftsView || selectedRecipe) ? '' : tab;
 
   return (
     <ErrorBoundary>
@@ -224,8 +227,18 @@ function AppInner() {
           <DraftsPage onViewRecipe={handleViewRecipe} />
         </ErrorBoundary>
       ) : learningView ? (
-        <ErrorBoundary key="__learning__">
-          <LearningPage onViewRecipe={handleViewRecipe} />
+        <ErrorBoundary key={`__learning__${lessonId}`}>
+          {lessonId ? (
+            <LessonPage
+              lessonId={lessonId}
+              done={lessonsDone.has(lessonId)}
+              onToggleDone={toggleLessonDone}
+              onLearn={handleLearn}
+              onViewRecipe={handleViewRecipe}
+            />
+          ) : (
+            <LearningPage done={lessonsDone} onLearn={handleLearn} />
+          )}
         </ErrorBoundary>
       ) : fullPage ? (
         // Arrived here from a shared link: there is no list to lay a card over,

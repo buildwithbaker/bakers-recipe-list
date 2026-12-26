@@ -5,14 +5,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { resolveRecipe } from '../data/recipeIndex.js';
 import {
-  aboutPath, draftsPath, isAboutPath, isDraftsPath, isLearningPath, learningPath, recipeKeyFromPath,
+  aboutPath, draftsPath, isAboutPath, isDraftsPath, learningPath, recipeKeyFromPath,
 } from '../utils/recipeRoute.js';
 import {
-  LIST, MENU, TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_DRAFTS, VIEW_LEARN, VIEW_RECIPE,
+  LIST, MENU, TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_DRAFTS, VIEW_LEARN, VIEW_LESSON, VIEW_RECIPE,
   enterView, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay, tabTapAction, withoutMenu,
 } from '../utils/navHistory.js';
 import {
-  currentEntryTab, currentUrl, entryOverlays, initialRoute, isPageEntry, listUrl, searchWithoutRecipe, urlForRecipe,
+  currentEntryTab, currentUrl, entryOverlays, initialRoute, isPageEntry, learningRoute, listUrl, searchWithoutRecipe,
+  settleLearningUrl, urlForRecipe,
 } from '../utils/currentEntry.js';
 import { useLandingHistory } from './useLandingHistory.js';
 
@@ -32,6 +33,11 @@ import { useLandingHistory } from './useLandingHistory.js';
  * /drafts/ (Chef's Drafts) is routed exactly the same way. Its only way in is
  * the footer link under the Recipes list. A draft opened from it opens as a
  * full page, so Back from the draft lands on /drafts/ again.
+ *
+ * /learning-to-cook/ is the class page and /learning-to-cook/<id>/ one lesson,
+ * both routed the same way: going from the class to a lesson, or from one
+ * lesson to the next, is a push. The old address of a technique,
+ * /learning-to-cook/#<id>, is rewritten to its lesson on arrival.
  *
  * Overlay history model
  * ---------------------
@@ -81,8 +87,9 @@ export function useAppNavigation({ addToHistory, onLanded }) {
   const [aboutView, setAboutView] = useState(() => isAboutPath(window.location.pathname));
   // Chef's Drafts: the same, off its own path.
   const [draftsView, setDraftsView] = useState(() => isDraftsPath(window.location.pathname));
-  // Learn to Cook: the same, off its own path.
-  const [learningView, setLearningView] = useState(() => isLearningPath(window.location.pathname));
+  // Learn to Cook: the same, off its own path. `lessonId` is '' on the class page.
+  const [learningView, setLearningView] = useState(() => learningRoute().on);
+  const [lessonId, setLessonId] = useState(() => learningRoute().lessonId);
   const [overlays, setOverlays] = useState(entryOverlays);
   const [tab, setTab] = useState(currentEntryTab);
   // Mirrors `overlays` for use inside callbacks that must not re-create on every change.
@@ -97,6 +104,7 @@ export function useAppNavigation({ addToHistory, onLanded }) {
   const draftsRef = useRef(draftsView);
   // Same, for Learn to Cook.
   const learningRef = useRef(learningView);
+  const lessonRef = useRef(lessonId);
 
   const selectedRecipe = recipeId ? resolveRecipe(recipeId) : null;
   const fullPage = !!selectedRecipe && pageView;
@@ -126,9 +134,11 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     setDraftsView(on);
   }, []);
 
-  const applyLearning = useCallback((on) => {
+  const applyLearning = useCallback((on, lesson = '') => {
     learningRef.current = on;
+    lessonRef.current = lesson;
     setLearningView(on);
+    setLessonId(lesson);
   }, []);
 
   // Opening a layer PUSHES a history entry, so Back pops the layer, not the site.
@@ -260,25 +270,24 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     applyAbout(true);
   }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning]);
 
-  // The technique popup's "All techniques" link, the footer link and the site
-  // menu's Learn to Cook: a real navigation to /learning-to-cook/#<id>, pushed
-  // like About, so Back returns to the recipe.
-  const handleLearn = useCallback((hash = '') => {
-    try {
-      const url = `${learningPath(undefined, hash)}`;
-      if (learningRef.current) window.history.replaceState(window.history.state, '', url);
-      else enterView(window.history, overlaysRef.current, makeEntry([], false, tabRef.current), url);
-    } catch { /* ignore */ }
+  // Learn to Cook: the class page, or one lesson when `id` names it. From the
+  // site menu, the footer link, the technique popup, the class's own list and a
+  // lesson's previous and next links. Pushed like About, so Back returns to
+  // where it was opened from. Already there: only back to the top.
+  const handleLearn = useCallback((id = '') => {
+    const here = learningRef.current && lessonRef.current === id;
+    if (!here) {
+      try {
+        enterView(window.history, overlaysRef.current, makeEntry([], false, tabRef.current), learningPath(undefined, id));
+      } catch { /* ignore */ }
+    }
     applyOverlays([]);
     applyRecipe('');
     applyAbout(false);
     applyDrafts(false);
     setPageView(false);
-    if (learningRef.current) {
-      const target = hash && document.getElementById(hash);
-      if (target) target.scrollIntoView(); else window.scrollTo({ top: 0 });
-    }
-    applyLearning(true);
+    applyLearning(true, id);
+    if (here) window.scrollTo({ top: 0 });
   }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning]);
 
   // The footer link under the Recipes list: a real navigation to /drafts/,
@@ -332,7 +341,7 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     if (recipeIdRef.current) return VIEW_RECIPE;
     if (aboutRef.current) return VIEW_ABOUT;
     if (draftsRef.current) return VIEW_DRAFTS;
-    if (learningRef.current) return VIEW_LEARN;
+    if (learningRef.current) return lessonRef.current ? VIEW_LESSON : VIEW_LEARN;
     return tabRef.current;
   }, []);
 
@@ -372,7 +381,9 @@ export function useAppNavigation({ addToHistory, onLanded }) {
       applyRecipe(recipe ? recipe.id : '');
       applyAbout(isAboutPath(window.location.pathname));
       applyDrafts(isDraftsPath(window.location.pathname));
-      applyLearning(isLearningPath(window.location.pathname));
+      settleLearningUrl();
+      const learning = learningRoute();
+      applyLearning(learning.on, learning.lessonId);
       setPageView(isPageEntry());
       applyTab(currentEntryTab());
       onLanded();
@@ -381,10 +392,12 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     return () => window.removeEventListener('popstate', onPopState);
   }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyTab, onLanded]);
 
+  // Before useLandingHistory, which copies the address onto the entry it pushes.
+  useEffect(settleLearningUrl, []);
   useLandingHistory(landing);
 
   return {
-    selectedRecipe, fullPage, aboutView, draftsView, learningView, overlays, tab, tabRef,
+    selectedRecipe, fullPage, aboutView, draftsView, learningView, lessonId, overlays, tab, tabRef,
     openOverlay, closeOverlay, goToList, closeRecipe,
     handleViewRecipe, handleViewRelated, handleCloseModal, handleOpenFullPage,
     handleAbout, handleLearn, handleDrafts, handleTab, handleMenuGo, handleMenuRecipe,
