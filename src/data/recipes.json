@@ -96,20 +96,6 @@
     "is_blank": true
   },
   {
-    "id": "breakfast-muffins",
-    "name": "Breakfast Muffins",
-    "section": "BREAKFAST",
-    "category": "Breakfast",
-    "source": "Original",
-    "tags": [
-      "#baked",
-      "#breakfast"
-    ],
-    "ingredients": [],
-    "instructions": [],
-    "is_blank": true
-  },
-  {
     "id": "oatmeal",
     "name": "Slow-Cooker Steel-Cut Oatmeal",
     "section": "BREAKFAST",
@@ -1260,20 +1246,6 @@
     "waitTime": "PT4H15M",
     "waitLabel": "rise 3 hr 15 min, then cool 1 hr",
     "recipeYield": "1 loaf (8½x4½)"
-  },
-  {
-    "id": "burger",
-    "name": "Burger",
-    "section": "AMERICAN",
-    "category": "American",
-    "source": "Original",
-    "tags": [
-      "#beef",
-      "#american"
-    ],
-    "ingredients": [],
-    "instructions": [],
-    "is_blank": true
   },
   {
     "id": "baked-bean-casserole",
@@ -5363,20 +5335,6 @@
     "is_blank": true
   },
   {
-    "id": "middle-eastern-chicken",
-    "name": "Middle Eastern Chicken",
-    "section": "MIDDLE EASTERN",
-    "category": "Middle Eastern",
-    "source": "Original",
-    "tags": [
-      "#chicken",
-      "#middle-eastern"
-    ],
-    "ingredients": [],
-    "instructions": [],
-    "is_blank": true
-  },
-  {
     "id": "persian-chicken",
     "name": "Persian Chicken",
     "section": "MIDDLE EASTERN",
@@ -8430,19 +8388,6 @@
     "is_blank": true
   },
   {
-    "id": "smoothies",
-    "name": "Smoothies",
-    "section": "SMOOTHIES",
-    "category": "Smoothies",
-    "source": "Original",
-    "tags": [
-      "#smoothie"
-    ],
-    "ingredients": [],
-    "instructions": [],
-    "is_blank": true
-  },
-  {
     "id": "strawberry-spinach-smoothie",
     "name": "Strawberry Spinach Smoothie",
     "section": "SMOOTHIES",
@@ -8517,20 +8462,6 @@
     "prepTime": "PT5M",
     "cookTime": "PT0M",
     "recipeYield": "1 smoothie (about 16 oz)"
-  },
-  {
-    "id": "bread",
-    "name": "Bread",
-    "section": "BREAD",
-    "category": "Bread",
-    "source": "Original",
-    "tags": [
-      "#baked",
-      "#bread"
-    ],
-    "ingredients": [],
-    "instructions": [],
-    "is_blank": true
   },
   {
     "id": "tandoori-chicken-marinade",
