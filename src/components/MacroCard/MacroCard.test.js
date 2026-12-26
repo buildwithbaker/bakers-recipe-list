@@ -13,7 +13,7 @@ describe('MacroCard title', () => {
     expect(ok()).toContain('Estimated Nutrition (per serving)');
   });
 
-  it.each(['patty', 'sandwich', 'square', 'ball', 'smoothie'])('names the authored unit: per %s', (unit) => {
+  it.each(['patty', 'sandwich', 'square', 'ball', 'smoothie', 'pancake', 'brownie', 'slice'])('names the authored unit: per %s', (unit) => {
     expect(ok({ unit })).toContain(`Estimated Nutrition (per ${unit})`);
   });
 });
