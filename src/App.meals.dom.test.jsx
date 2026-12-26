@@ -185,6 +185,25 @@ describe('one servings control', () => {
     expect(screen.getByText(/^36 rolls/)).toBeTruthy();
   });
 
+  it('Thanksgiving for 16 keeps the 30 rolls as written, everywhere', async () => {
+    mount('/meals/thanksgiving-dinner/');
+    const id = 'soft-pull-apart-dinner-rolls';
+    const rolls = recipesById.get(id);
+    expect(screen.getByText('Serves 16')).toBeTruthy();
+    expect(within(region('Servings for the meal')).getByText('30 rolls, about 2 each (as written)')).toBeTruthy();
+    await within(region('Nutrition per plate')).findByText(/2 rolls of Soft Pull-Apart Dinner Rolls/, {}, { timeout: 10000 });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add the whole meal to the shopping list' }));
+    expect(savedList().filter((i) => i.recipe === id).map((i) => i.text))
+      .toEqual(rolls.ingredients.filter((i) => i.type === 'item').map((i) => i.text));
+    await goBack();
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.click(within(region('The recipes')).getByRole('link', { name: rolls.name }));
+    expect(window.history.state.scale).toBeUndefined();
+    expect(screen.getByText('1 large egg')).toBeTruthy();
+  });
+
   it('game-day snacks: 12 people is 24 egg halves, as written', async () => {
     mount('/meals/game-day-snacks/');
     expect(screen.getByText('Serves 12')).toBeTruthy();

@@ -38,12 +38,41 @@ describe('mealPortion', () => {
   it("scales pieces by the meal's per-person amount, and says how many each", () => {
     const rolls = recipesById.get('soft-pull-apart-dinner-rolls'); // 30 rolls
     const eggs = recipesById.get('wasabi-deviled-eggs'); // 24 halves
-    expect(mealPortion(rolls, 16, 2).scale).toBeCloseTo(32 / 30);
-    expect(portionLine(rolls, 16, 2)).toBe('32 rolls, 2 each (×1.07)');
+    expect(mealPortion(rolls, 18, 2).scale).toBe(1.2);
+    expect(portionLine(rolls, 18, 2)).toBe('36 rolls, 2 each (×1.2)');
     expect(portionLine(rolls, 15, 2)).toBe('30 rolls, 2 each (as written)');
     expect(portionLine(eggs, 12, 2)).toBe('24 halves, 2 each (as written)');
     expect(portionLine(eggs, 2, 2)).toBe('6 halves (×0.25, the smallest amount)');
     expect(portionLine(eggs, 3, 2)).toBe('6 halves, 2 each (×0.25)');
+  });
+
+  it('leaves a recipe counted in pieces as written when the amount needed is within 10 percent of it', () => {
+    const rolls = recipesById.get('soft-pull-apart-dinner-rolls'); // 30 rolls
+    expect(mealPortion(rolls, 16, 2).scale).toBe(1); // 32, 6.7% over
+    expect(portionLine(rolls, 16, 2)).toBe('30 rolls, about 2 each (as written)');
+    expect(portionLine(rolls, 14, 2)).toBe('30 rolls, about 2 each (as written)'); // 28
+
+    // 100 rolls, so one roll is one percent: just inside, at, and just outside.
+    const hundred = { id: 'h', name: 'H', recipeYield: '100 rolls' };
+    for (const n of [91, 109, 90, 110]) {
+      expect(mealPortion(hundred, n).scale, String(n)).toBe(1);
+      expect(portionLine(hundred, n), String(n)).toBe('100 rolls, about 1 each (as written)');
+    }
+    for (const n of [89, 111]) {
+      expect(mealPortion(hundred, n).scale, String(n)).toBe(n / 100);
+      expect(portionLine(hundred, n), String(n)).toBe(`${n} rolls, 1 each (×${n / 100})`);
+    }
+    // At 10 percent on the real recipe too: 27 and 33 of 30.
+    for (const n of [27, 33]) expect(mealPortion(rolls, n).scale, String(n)).toBe(1);
+    for (const n of [26, 34]) expect(mealPortion(rolls, n).scale, String(n)).toBe(n / 30);
+    // And with two each, which moves two rolls at a time: 28 to 32 stay, 26 and 34 do not.
+    expect([13, 14, 15, 16, 17].map((n) => mealPortion(rolls, n, 2).scale)).toEqual([26 / 30, 1, 1, 1, 34 / 30]);
+  });
+
+  it('still scales a recipe counted in servings to exactly that many, however close', () => {
+    const ten = { id: 'ten', name: 'Ten', recipeYield: '10 servings' };
+    expect(mealPortion(ten, 11).scale).toBe(1.1);
+    expect(portionLine(ten, 11)).toBe('11 servings (×1.1)');
   });
 
   it('reads the amount off the meal, 1 when it does not say', () => {

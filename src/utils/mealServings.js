@@ -18,9 +18,10 @@ import { formatQuantity } from './fractions.js';
 export const MIN_SCALE = 0.25;
 // The most, like the recipe page: four times.
 const MAX_SCALE = 4;
-// A yield written as a range or "about" already covers a little either way, so
-// a sixteenth plate from "14-16 servings" does not turn into 1.07 of a recipe.
-const ABOUT_SLACK = 0.1;
+// When the amount needed is this close to the recipe (percent, either way), a
+// recipe counted in pieces, or with a range or "about" yield, stays as written:
+// two rolls each for 16 is the recipe's 30 rolls, not 1.07 of it and 1⅛ eggs.
+const CLOSE_PERCENT = 10;
 
 /** How many of a recipe one person gets: the meal's `perPerson` (mealSets.json), else 1. */
 export const eachOf = (meal, recipeId) => meal?.perPerson?.[recipeId] ?? 1;
@@ -29,9 +30,12 @@ export const eachOf = (meal, recipeId) => meal?.perPerson?.[recipeId] ?? 1;
 export function mealPortion(recipe, people, each = 1) {
   const y = parseAuthoredYield(recipe.recipeYield);
   if (!y) return { scale: 1, known: false, yield: null };
-  const exact = (people * each) / y.count;
+  const needed = people * each;
+  const exact = needed / y.count;
   if (recipe.batch) return { scale: Math.max(1, Math.ceil(exact)), known: true, yield: y };
-  if (y.about && Math.abs(exact - 1) <= ABOUT_SLACK) return { scale: 1, known: true, yield: y };
+  // In whole numbers: 33 / 30 - 1 comes out a hair over 0.1.
+  const close = Math.abs(needed - y.count) * 100 <= y.count * CLOSE_PERCENT;
+  if (close && (y.about || y.unit !== 'serving')) return { scale: 1, known: true, yield: y };
   return { scale: Math.max(MIN_SCALE, exact), known: true, yield: y };
 }
 
@@ -39,7 +43,8 @@ const times = (scale) => `×${Number.isInteger(scale) ? scale : scale.toFixed(2)
 
 /**
  * The words beside a recipe's name under the control, in the recipe page's own
- * form: "8 servings (×1.33)".
+ * form: "8 servings (×1.33)". Pieces say how many each: "32 rolls, 2 each", or
+ * "about 2 each" when the recipe was close enough to leave as written.
  */
 export function portionLine(recipe, people, each = 1) {
   const { scale, known, yield: y } = mealPortion(recipe, people, each);
@@ -53,7 +58,10 @@ export function portionLine(recipe, people, each = 1) {
   const made = Math.round(y.count * scale * 100) / 100;
   const count = Number.isInteger(made) ? String(made) : formatQuantity(made);
   const line = `${y.about ? 'About ' : ''}${count} ${pluralUnit(y.unit, made)}`;
-  const apiece = y.unit !== 'serving' && made === people * each ? `, ${each} each` : '';
+  const needed = people * each;
+  const apiece = y.unit === 'serving' ? ''
+    : made === needed ? `, ${each} each`
+      : scale === 1 ? `, about ${each} each` : '';
   const amount = scale === 1 ? 'as written' : times(scale);
   const least = scale === MIN_SCALE && (people * each) / y.count < MIN_SCALE ? ', the smallest amount' : '';
   return `${line}${apiece} (${amount}${least})`;

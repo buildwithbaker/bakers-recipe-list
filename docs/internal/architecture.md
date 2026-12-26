@@ -570,8 +570,10 @@ the estimate from a recipe's category.
   halves) is one piece each, or as many as the meal's `perPerson` says; the
   servings line, the shopping list, the recipe opened from the meal and the
   plate all use that number (`eachOf`). It never goes under a quarter of the recipe, the
-  least the recipe page offers, and an "about" yield within 10% is left as
-  written.
+  least the recipe page offers. When the amount needed is within 10% of the
+  recipe, a recipe counted in pieces or with an "about" yield is left as
+  written, and pieces then read "30 rolls, about 2 each". The plate still counts
+  the `perPerson` number (2 rolls), whatever the servings.
 - A `batch` recipe is made in whole pans, rounded up.
 - A recipe with no count is made once, as written, and the page says so.
 - It starts at the first recipe counted in servings and stops at four times that
