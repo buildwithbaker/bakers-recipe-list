@@ -2659,6 +2659,26 @@
     "scrambled-eggs": {
       "to": null,
       "note": "Too simple to keep as a recipe (Adam); removed 2026-10-07"
+    },
+    "burger": {
+      "to": "california-burgers-special-sauce",
+      "note": "never going to be written under this name; removed 2026-12-26"
+    },
+    "bread": {
+      "to": null,
+      "note": "never going to be written under this name; removed 2026-12-26"
+    },
+    "smoothies": {
+      "to": null,
+      "note": "never going to be written under this name; removed 2026-12-26"
+    },
+    "middle-eastern-chicken": {
+      "to": null,
+      "note": "never going to be written under this name; removed 2026-12-26"
+    },
+    "breakfast-muffins": {
+      "to": null,
+      "note": "never going to be written under this name; removed 2026-12-26"
     }
   },
   "ids": {
