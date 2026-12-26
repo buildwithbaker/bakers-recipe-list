@@ -61,6 +61,22 @@ export function isDraftsPath(pathname, base = BASE_PATH) {
   return path.startsWith(prefix) && /^drafts\/?$/.test(path.slice(prefix.length));
 }
 
+// Meals live at <base>/meals/ (the list of them) and <base>/meals/<id>/ (one
+// meal, by its id in mealSets.json), routed and prerendered like About.
+export function mealsPath(base = BASE_PATH, id = '') {
+  return `${withTrailingSlash(base)}meals/${id ? `${id}/` : ''}`;
+}
+
+// What a pathname says about meals: null when it is not a meals address, ''
+// for the Meals page, else the id it names (which may be no meal at all).
+export function mealKeyFromPath(pathname, base = BASE_PATH) {
+  const path = String(pathname ?? '');
+  const prefix = withTrailingSlash(base);
+  if (!path.startsWith(prefix)) return null;
+  const m = /^meals(?:\/([^/]*))?\/?$/.exec(path.slice(prefix.length));
+  return m ? m[1] ?? '' : null;
+}
+
 // Learn to Cook lives at <base>/learning-to-cook/, routed and prerendered
 // like About (dist/learning-to-cook/index.html). `hash` is a technique id, so
 // /learning-to-cook/#carrot-roll-cut lands on that technique's card.

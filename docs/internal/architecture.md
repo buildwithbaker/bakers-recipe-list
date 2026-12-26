@@ -29,8 +29,8 @@ there.
 Features: one search (names, ingredients, tags; Name / Ingredient / All) · the Cookbook narrowed by
 category chips (§3a) · a recipe card *and* a full page for every recipe, on
 one URL · serving scaler · USDA macro estimates · shopping list · cook log ·
-pinned + recently viewed · print · cook mode (screen wake lock) · meal sets
-("Make it a meal") · prerendered per-recipe pages with Open Graph metadata, `Recipe`
+pinned + recently viewed · print · cook mode (screen wake lock) · meals (a
+page per meal, §7) · prerendered per-recipe pages with Open Graph metadata, `Recipe`
 JSON-LD, and a no-JavaScript fallback. Light theme only, by decision; the
 colours are role-named tokens so a dark block could be added later.
 
@@ -70,6 +70,7 @@ thing most likely to surprise you if you last read the old docs.
 | `recipeKeyFromPath(pathname)` | pathname → recipe key, or `''` when it is not a recipe route |
 | `aboutPath(base, hash)` / `isAboutPath(pathname)` | the About page at `/bakers-recipe-list/about/` |
 | `draftsPath(base)` / `isDraftsPath(pathname)` | the Chef's Drafts page at `/bakers-recipe-list/drafts/` |
+| `mealsPath(base, id)` / `mealKeyFromPath(pathname)` | the Meals page at `/bakers-recipe-list/meals/` and one meal at `/meals/<id>/` (§7) |
 
 `useAppNavigation` (`src/hooks/`, called once, by `App.jsx`) reads the path on first paint and on every `popstate`, resolves it
 through `resolveRecipe`, and renders. Opening a recipe from the list is a real
@@ -108,7 +109,7 @@ inside it could not rise above the shopping list's scrim. Anything that
 should hide the phone bar (the recipe modal, the Filters sheet, the site menu) marks
 itself `data-hides-tabbar`; `globals.css` also zeroes `--tabbar-space` then.
 
-On About, Learn to Cook and Chef's Drafts **no tab is marked current**:
+On About, Learn to Cook, Chef's Drafts and Meals **no tab is marked current**:
 those pages are none of the three. App passes `offTabs` and `currentTab` in
 `TabBar.jsx` drops the mark (no `aria-current`, so no current styling) on both
 bars. Shopping is still marked while its list is open over one of them. The
@@ -137,7 +138,7 @@ What it lists is fixed in `SiteMenu.jsx` (`menuGroups`), in this order:
 
 | Group | Items |
 |---|---|
-| Browse | All recipes; Surprise me |
+| Browse | All recipes; Surprise me; Meals |
 | Learn | Learn to Cook |
 | My kitchen | Pinned |
 | This site | About; Share this site; Install the app |
@@ -194,6 +195,23 @@ by name (`PLANNED_ROWS` in `catalog.js`), grouped by category. It is the one
 place they show: the Cookbook list does not count them. A planned card is
 plain text, not a link: a blank has no page of its own. The prerendered
 `/drafts/` carries the same list in its `<noscript>`, names only.
+
+### The Meals pages
+
+`/meals/` (`MealsPage`) and `/meals/<id>/` (`MealPage`) are routed like Chef's
+Drafts: a push in, Back out, a list entry put behind a direct load, and a
+prerendered file each (in the sitemap). `useAppNavigation` holds them as one
+value, `mealsView`: `null` (no meals page), `''` (the Meals page) or a meal's
+id. An id that is no meal shows the Meals page at its own address. Ways in: the
+site menu's Meals item (current on the Meals page only), the Meals shelf on the
+home list, "Make it a meal" on a recipe page, and a shared link. What the pages
+do is §7.
+
+A recipe opened from a meal is a full page at the meal's amount. The amount is
+on the history entry (`state.scale`, read by `entryScale`), never in the
+address: Back, Forward and a reload keep it, and a shared recipe link is always
+the recipe as written. `RecipeView` takes it as `startScale`; it can sit between
+the scaler's steps, and the buttons move to the next step from there.
 
 ### The About page
 
@@ -285,7 +303,8 @@ unsupported value goes invalid instead of falling back. `contrast.test.js`
 measures every category colour against the surface, under white text and on
 its own tint.
 
-**Pinned and Recently viewed** shelves show on the unfiltered list only.
+**Pinned, Recently viewed and Meals** shelves show on the unfiltered list only.
+The Meals shelf (`MealShelf`) is one short row that scrolls sideways on a phone.
 
 The category is not persisted. An old `#sec-<SECTION>` link from the retired
 drawer lands on the matching category; one for a removed To Try or For Review
@@ -388,6 +407,8 @@ in `src/photos/`, `dist/og/<id>.jpg` (§13). Plus `dist/sitemap.xml`,
 `dist/about/index.html` (the About page, also in the sitemap),
 `dist/drafts/index.html` (Chef's Drafts, `noindex`; drafts' own pages are
 written but left out of the sitemap),
+`dist/meals/index.html` and `dist/meals/<id>/index.html` (§7, in the sitemap)
+with `dist/og/meals/<id>.jpg`, the meal's collage at 1200x630,
 `dist/robots.txt`, and `dist/404.html` (the shell, so an unknown path lands on
 the app; Pages returns a real 404 for it, which is correct).
 
@@ -450,10 +471,10 @@ found the `innerText` behaviour and want to fix it: don't.
 
 ---
 
-## 7. Meal sets ("Make it a meal")
+## 7. Meals (meal sets, "Make it a meal")
 
 Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
-`{ id, name, recipes: [recipe id, ...] }`. This replaced the ingredient-overlap
+`{ id, name, recipes: [recipe id, ...], note? }`. The id is the meal's address. This replaced the ingredient-overlap
 "More like this" list (removed with `relatedRecipes.js`).
 
 - **Symmetric by construction.** Every recipe in a set links to every other
@@ -464,9 +485,11 @@ Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
 - **Validated at build** by `scripts/validate-recipes.mjs` (tests in
   `validateRecipes.test.js`): a set id must be unique and kebab-case, a set needs
   at least 2 recipes, no repeated recipe id in a set, and every member must exist
-  in `recipes.json` and not be `is_blank`. Failures are errors, never skipped.
+  in `recipes.json`, not be `is_blank` and not be a Chef's Draft (a meal is
+  cooked recipes only). `note` is optional, up to 400 characters; any other field
+  is an error. Failures are errors, never skipped.
 - **`MealSets`** (components/MealSets) renders it on the **full page only**, in
-  RecipePage's footer slot: h2 "Make it a meal", the line "<set name> · N recipes
+  RecipePage's footer slot: h2 "Make it a meal" (a link to the meal's page), the line "<set name> · N recipes
   made to go together", then the other members as `RecipeCard` (`showCategory`),
   real `<a href>` links. The modal does not show it.
 - **Ingredient-line links** (RecipeView, page and modal): an ingredient whose text
@@ -477,6 +500,63 @@ Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
   anchors under "Make it a meal".
 
 To add a set, add an entry to `mealSets.json` and run `npm run validate:recipes`.
+
+### A meal's page
+
+`MealPage` works everything out from the recipes. Four pure modules do it, each
+with its own tests and none importing JSON, so `prerender.mjs` can run them:
+
+| module | does |
+|---|---|
+| `utils/mealServings.js` | how much of each recipe serves N people |
+| `utils/mealPlan.js` | what to start first |
+| `utils/mealPlate.js` | nutrition for one plate |
+| `utils/mealCollage.js` | the photo collage's layout, for the page and the preview image |
+
+**Servings.** One control. Only an authored count (`recipeYield`) is used, never
+the estimate from a recipe's category.
+
+- A counted recipe scales to exactly N, one piece each when it is counted in
+  pieces (rolls, egg halves). It never goes under a quarter of the recipe, the
+  least the recipe page offers, and an "about" yield within 10% is left as
+  written.
+- A `batch` recipe is made in whole pans, rounded up.
+- A recipe with no count is made once, as written, and the page says so.
+- It starts at the first recipe counted in servings and stops at four times that
+  (sooner if a pan recipe would pass four pans). The number is kept for the
+  session (`brl_meal_servings`), so Back from a recipe does not lose it.
+
+**Shopping list.** The button puts every ingredient of every recipe on the
+existing list through the same `addListItems`, one recipe at a time, so adding
+the meal again replaces its lines.
+
+**The plan** is counted back from "ready to eat" out of `prepTime`, `cookTime`,
+`waitTime` and `waitLabel`:
+
+1. A wait of 8 hours or more, or a recipe of 12 hours in all, goes before the
+   day (48 hours: at least 2 days before).
+2. The rest is placed so each recipe is ready when you eat. Hands-on time is
+   lined up one recipe at a time, latest first, so a recipe may be got ready
+   early and never late. Start times round to 5 minutes, away from the meal.
+3. A wait sits before the cooking when the label says "first" or the steps show
+   it (nothing is heated up to the wait, something is after it); otherwise the
+   recipe is one block.
+4. A drain or soak the steps state, longer than the recipe's whole time, is added.
+5. "Do ahead if you like" quotes the recipe's own sentence, for recipes tagged
+   `#make-ahead` that say how far ahead.
+6. Oven temperatures are read from the steps. Two recipes that need different
+   ones at the same time are named; two that share one get "check that the pans
+   fit". The plan never says that anything fits, and does not check burners.
+7. A recipe its steps roast or bake but that gives no cooking time (the turkey)
+   is said to have none, not guessed.
+
+When the times mislead, add a `note` to the meal rather than special-casing a
+recipe in the code.
+
+**Nutrition per plate** adds up one serving of each recipe from the numbers its
+own page shows. The data loads when a meal page opens (`useMealPlate`, through
+`loadNutrition()`), never on the home page or the Meals page. A recipe with no
+number is named with the reason.
 
 ---
 
@@ -549,7 +629,7 @@ consequences follow and are worth knowing before they bite:
    key it writes is `brl_`-prefixed (`brl_cook_log`, `brl_made_v1`,
    `brl_pinned_v1`, `brl_recently_viewed`, `brl_show_why` and
    `brl_step_amounts` (the Display settings, `'0'` when turned off),
-   `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_sw_reloaded`;
+   `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_meal_servings`, `brl_sw_reloaded`;
    cache: `brl-photos`). `brl_dark_mode`, `brl_hide_blanks` and
    `brl_collapsed_sections` are no longer read. Keep it that way; never
    introduce an unprefixed key.
@@ -587,6 +667,8 @@ src/
     RecipeModal/            modal chrome only: backdrop, dialog, close, open-full-page
     RecipePage/             full-page frame: back link, card, meal sets
     MealSets/               "Make it a meal": the hand-picked set members, real <a href> links
+    MealsPage/ MealPage/    /meals/ and /meals/<id>/ (§7)
+    MealShelf/ MealCollage/ the home list's Meals row; a meal's photo collage
     RecipeList/             the browser: category chips, filters, groups
     RecipeCard/ SearchResults/ Highlight/ Icon/
     FiltersSheet/ Shelves/
@@ -599,6 +681,8 @@ src/
     useInstallPrompt.js     keeps the browser's install prompt for the menu's "Install the app"
     useLandingHistory.js    the list entry put behind a direct load
     useWakeLock.js          cook mode (React wrapper over utils/screenLock.js)
+    useMealServings.js      a meal's servings number, kept for the session
+    useMealPlate.js         nutrition per plate; loads the nutrition data on demand (§11)
     useMacroEstimate.js     ★ macros for one recipe; loads the nutrition data on demand (§11)
     useShoppingList / useCookLog / useCookHistory / usePinnedRecipes /
     useRecentlyViewed / useFocusTrap / useIngredientTicks
@@ -628,6 +712,8 @@ src/
     colour.js               tint mixing + WCAG contrast for the category palette
     search.js               one search across the Cookbook + drafts (Name / Ingredient / All)
     mealSets.js             meal-set lookups + ingredient-line links (data: mealSets.json)
+    mealServings / mealPlan / mealPlate / mealCollage.js
+                            the meal page's sums, one job each (§7)
     screenLock.js           wake-lock lifecycle, injectable nav/doc so it is testable
     autoTags.js             derived tags from category + ingredients, and #new from added
     parseIngredient / fractions / scaleIngredient /

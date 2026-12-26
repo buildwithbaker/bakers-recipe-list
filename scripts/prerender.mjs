@@ -8,7 +8,8 @@
 // already on disk before anyone clicks. That is this script.
 //
 // It writes dist/r/<slug>/index.html per recipe, and dist/about/index.html and
-// dist/learning-to-cook/index.html for the About and Learn to Cook pages. GitHub Pages serves <dir>/index.html for <dir>/, so those
+// dist/learning-to-cook/index.html for the About and Learn to Cook pages, plus
+// dist/meals/ (the Meals page and one per meal). GitHub Pages serves <dir>/index.html for <dir>/, so those
 // become clean URLs with no server.
 //
 // SLUG vs ID: a removed record that displayed as versions had derived ids like
@@ -30,10 +31,11 @@ import {
   DRAFT_LABEL, DRAFTS_INTRO, PLANNED_HEADING, PLANNED_INTRO, SECTIONS, isDraft, publicSectionLabel,
 } from '../src/data/sections.js';
 import { idToSlug } from '../src/utils/recipeSlug.js';
-import { ogImageAlt } from '../src/utils/photoCredit.js';
+import { ogImageAlt, photoCredit } from '../src/utils/photoCredit.js';
 import { recipesUsingTechnique } from '../src/utils/techniqueUsage.js';
 import {
-  ABOUT_DOCUMENT_TITLE, DRAFTS_DOCUMENT_TITLE, LEARNING_DOCUMENT_TITLE, SITE_NAME, recipeDocumentTitle,
+  ABOUT_DOCUMENT_TITLE, DRAFTS_DOCUMENT_TITLE, LEARNING_DOCUMENT_TITLE, MEALS_DOCUMENT_TITLE, SITE_NAME,
+  mealDocumentTitle, recipeDocumentTitle,
 } from '../src/utils/siteTitle.js';
 import {
   LEARNING_DESCRIPTION, LEARNING_HEADING, LEARNING_INTRO, LEARNING_USED_IN,
@@ -41,6 +43,14 @@ import {
 import {
   ABOUT_DESCRIPTION, ABOUT_FAQ, ABOUT_FAQ_HEADING, ABOUT_HEADING, ABOUT_INSTALL, ABOUT_INTRO, ABOUT_MAKER,
 } from '../src/components/AboutPage/aboutCopy.js';
+
+import {
+  MEALS_HEADING, MEALS_INTRO, MEAL_RECIPES_HEADING, mealCountLine, mealDescription,
+} from '../src/components/MealsPage/mealsCopy.js';
+import {
+  PLAN_AHEAD, PLAN_DAY, PLAN_EARLY, PLAN_FOOTNOTE, PLAN_HEADING, PLAN_OVEN, PLAN_READY, mealPlan,
+} from '../src/utils/mealPlan.js';
+import { COLLAGE_COLS, COLLAGE_MAX, COLLAGE_ROWS, collageCells } from '../src/utils/mealCollage.js';
 
 // BRL_PRERENDER_ROOT points the script at a fixture tree (dist/ + src/data/)
 // for tests. Unset in every real build.
@@ -220,6 +230,7 @@ function addDurations(a, b) {
 // have little path between them. With them, the same fallback that serves a
 // person with JavaScript off gives a non-rendering crawler a graph to walk.
 
+const mealPath = (id) => `${BASE}meals/${id}/`;
 const fallbackPath = (id) => `${BASE}r/${idToSlug(id)}/`;
 
 // Renders one authored array as a list, starting a fresh list at every
@@ -281,7 +292,7 @@ function noscriptFor(r, related) {
   }
 
   for (const { set, others } of related) {
-    parts.push('<h2>Make it a meal</h2>', `<p>${esc(set.name)} · ${set.recipes.length} recipes made to go together</p>`, '<ul>');
+    parts.push(`<h2><a href="${esc(mealPath(set.id))}">Make it a meal</a></h2>`, `<p>${esc(set.name)} · ${set.recipes.length} recipes made to go together</p>`, '<ul>');
     for (const item of others) {
       parts.push(`<li><a href="${esc(fallbackPath(item.id))}">${esc(item.name)}</a></li>`);
     }
@@ -447,6 +458,115 @@ writeFileSync(
   'utf8',
 );
 
+// --- the Meals page, and a page per meal ----------------------------------
+//
+// /meals/ and /meals/<id>/ are routes in the app like /about/. The preview
+// image is the same collage the page shows (utils/mealCollage.js), and the
+// plan in the <noscript> is worked out by the function the page runs.
+
+const MEALS_URL = `${ORIGIN}meals/`;
+const mealUrl = (id) => `${MEALS_URL}${id}/`;
+const recipeRowById = new Map(displayRecipes.map((r) => [r.id, r]));
+const mealRows = (set) => set.recipes.map((id) => recipeRowById.get(id)).filter((r) => r && r.is_blank === false);
+
+// 1200x630, like every other preview. Null when no recipe in it has a photo.
+async function mealImage(set) {
+  const withPhoto = mealRows(set).filter((r) => photoSources.has(idToSlug(r.id))).slice(0, COLLAGE_MAX);
+  if (!withPhoto.length) return null;
+  const [cw, ch] = [1200 / COLLAGE_COLS, 630 / COLLAGE_ROWS];
+  const tiles = await Promise.all(collageCells(withPhoto.length).map(async (c, i) => ({
+    input: await sharp(photoSources.get(idToSlug(withPhoto[i].id))).rotate()
+      .resize(c.w * cw, c.h * ch, { fit: 'cover' }).toBuffer(),
+    left: c.x * cw,
+    top: c.y * ch,
+  })));
+  mkdirSync(join(dist, 'og', 'meals'), { recursive: true });
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#fffbf5' } })
+    .composite(tiles).jpeg({ quality: 80 }).toFile(join(dist, 'og', 'meals', `${set.id}.jpg`));
+  const ai = withPhoto.some((r) => photoCredit(r.id).ai);
+  return {
+    url: `${ORIGIN}og/meals/${set.id}.jpg`,
+    alt: ai ? `AI-generated images of the recipes in ${set.name}` : `The recipes in ${set.name}`,
+  };
+}
+
+function mealHead({ title, name, desc, url, image }) {
+  return [
+    `<title>${esc(title)}</title>`,
+    `<link rel="canonical" href="${esc(url)}">`,
+    `<meta name="description" content="${esc(desc)}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
+    `<meta property="og:title" content="${esc(name)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:image" content="${esc(image?.url ?? PLACEHOLDER)}">`,
+    ...(image ? [
+      `<meta property="og:image:width" content="1200">`,
+      `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:alt" content="${esc(image.alt)}">`,
+    ] : []),
+    `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`,
+    `<meta name="twitter:title" content="${esc(name)}">`,
+    `<meta name="twitter:description" content="${esc(desc)}">`,
+    `<meta name="twitter:image" content="${esc(image?.url ?? PLACEHOLDER)}">`,
+  ].join('\n    ');
+}
+
+const noscriptOf = (parts) => `<noscript>\n${parts.map((line) => `      ${line}`).join('\n')}\n    </noscript>`;
+const listOf = (lines, tag = 'ul') => [`<${tag}>`, ...lines.map((l) => `  <li>${l}</li>`), `</${tag}>`];
+
+function mealNoscript(set) {
+  const rows = mealRows(set);
+  const plan = mealPlan(rows);
+  const parts = [
+    `<h1>${esc(set.name)}</h1>`,
+    `<p>${esc(mealCountLine(rows.length))}</p>`,
+    `<h2>${esc(MEAL_RECIPES_HEADING)}</h2>`,
+    ...listOf(rows.map((r) => `<a href="${esc(fallbackPath(r.id))}">${esc(r.name)}</a>${r.recipeYield ? ` (${esc(r.recipeYield)})` : ''}`)),
+    `<h2>${esc(PLAN_HEADING)}</h2>`,
+  ];
+  if (set.note) parts.push(`<p>${esc(set.note)}</p>`);
+  const timed = (l) => `<strong>${esc(l.when)}:</strong> ${esc(l.text)}`;
+  if (plan.early.length) parts.push(`<h3>${esc(PLAN_EARLY)}</h3>`, ...listOf(plan.early.map(timed)));
+  if (plan.ahead.length) {
+    parts.push(`<h3>${esc(PLAN_AHEAD)}</h3>`, ...listOf(plan.ahead.map((l) => `<strong>${esc(l.name)}:</strong> ${esc(l.quote)}`)));
+  }
+  parts.push(`<h3>${esc(PLAN_DAY)}</h3>`, ...listOf([...plan.day.map(timed), esc(PLAN_READY)], 'ol'));
+  if (plan.oven.length) parts.push(`<h3>${esc(PLAN_OVEN)}</h3>`, ...listOf(plan.oven.map(esc)));
+  parts.push(`<p>${esc(PLAN_FOOTNOTE)}</p>`, `<p><a href="${esc(`${BASE}meals/`)}">All meals</a></p>`);
+  return noscriptOf(parts);
+}
+
+const mealUrls = [];
+let mealsImage = null;
+for (const set of mealSets) {
+  const image = await mealImage(set);
+  mealsImage ??= image;
+  const url = mealUrl(set.id);
+  mkdirSync(join(dist, 'meals', set.id), { recursive: true });
+  writeFileSync(join(dist, 'meals', set.id, 'index.html'), injectIntoShell(
+    mealHead({
+      title: mealDocumentTitle(set.name),
+      name: set.name,
+      desc: truncate(mealDescription(mealRows(set).map((r) => r.name)), 155),
+      url,
+      image,
+    }),
+    mealNoscript(set),
+  ), 'utf8');
+  mealUrls.push(url);
+}
+mkdirSync(join(dist, 'meals'), { recursive: true });
+writeFileSync(join(dist, 'meals', 'index.html'), injectIntoShell(
+  mealHead({ title: MEALS_DOCUMENT_TITLE, name: MEALS_HEADING, desc: MEALS_INTRO, url: MEALS_URL, image: mealsImage }),
+  noscriptOf([
+    `<h1>${esc(MEALS_HEADING)}</h1>`,
+    `<p>${esc(MEALS_INTRO)}</p>`,
+    ...listOf(mealSets.map((set) => `<a href="${esc(mealPath(set.id))}">${esc(set.name)}</a>: ${esc(mealDescription(mealRows(set).map((r) => r.name)))}`)),
+  ]),
+), 'utf8');
+
 // --- the Chef's Drafts page ------------------------------------------------
 //
 // /drafts/ is a route in the app like /about/, so it gets a real file for a
@@ -564,7 +684,7 @@ writeFileSync(join(dist, '404.html'), shell, 'utf8');
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [ORIGIN, ABOUT_URL, LEARNING_URL, ...urls].map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n') +
+  [ORIGIN, ABOUT_URL, LEARNING_URL, MEALS_URL, ...mealUrls, ...urls].map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(dist, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(
@@ -577,5 +697,5 @@ console.log(
   `✓ prerender - ${published.length} recipe pages from ${displayRecipes.length} display rows ` +
   `(${recipes.length} records, ${displayRecipes.length - published.length} blank/skipped), ` +
   `${ogMade.size} photo preview${ogMade.size === 1 ? '' : 's'}, ` +
-  `${redirects} redirect${redirects === 1 ? '' : 's'}, about page, learning page, drafts page, sitemap + robots.txt + 404.html written`,
+  `${redirects} redirect${redirects === 1 ? '' : 's'}, about page, learning page, ${mealUrls.length} meal page${mealUrls.length === 1 ? '' : 's'}, drafts page, sitemap + robots.txt + 404.html written`,
 );

@@ -18,6 +18,9 @@ _The Cookbook list and a recipe page (Lasagna), at phone size._
 - **Recipe card and full page** themed to the recipe's category: tickable
   ingredients, a numbered method, **cook mode** (keeps the screen awake), a
   **serving scaler**, pin / made, share and print.
+- **Meals** (`/meals/`): recipes that go together, each meal with one servings
+  control, one shopping list, a plan for what to start first and nutrition per
+  plate. The data is `src/data/mealSets.json`.
 - **Photos:** drop `src/photos/<id>.jpg` and the build makes the card, page and
   link-preview sizes (see `docs/internal/adding-a-photo.md`).
 - **Macro & nutrition estimates** per recipe from pinned USDA FoodData Central
@@ -30,8 +33,8 @@ _The Cookbook list and a recipe page (Lasagna), at phone size._
   pins and history persist in `localStorage`.
 - **Navigation:** Recipes / Pinned / Shopping as a bottom tab bar on a phone
   (in the header on wider screens), and a sticky compact header with a
-  **Menu** button on the left. The menu lists All recipes, Surprise me, Learn
-  to Cook (`/learning-to-cook/`), Pinned, About (`/about/`), Share this site
+  **Menu** button on the left. The menu lists All recipes, Surprise me, Meals,
+  Learn to Cook (`/learning-to-cook/`), Pinned, About (`/about/`), Share this site
   and, when the browser offers it, Install the app.
 
 ## Tech stack
@@ -67,7 +70,8 @@ src/
                        RecipeList, RecipeCard, SearchResults,
                        FiltersSheet, Shelves, RecipeView/Modal/Page, MacroCard,
                        ShoppingList, TabBar, SiteMenu, PinnedList, AboutPage,
-                       LearningPage, ErrorBoundary
+                       LearningPage, MealsPage, MealPage, MealShelf,
+                       ErrorBoundary
   hooks/               useShoppingList, useCookLog/useCookHistory,
                        usePinnedRecipes, useRecentlyViewed, useMacroEstimate,
                        useFocusTrap, useInstallPrompt

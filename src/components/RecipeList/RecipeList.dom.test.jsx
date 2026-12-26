@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { allMeals } from '../../utils/mealSets.js';
 import userEvent from '@testing-library/user-event';
 import { CookHistoryProvider } from '../../context/CookHistoryContext.jsx';
 import { LISTED_ROWS } from '../../data/catalog.js';
@@ -34,8 +35,9 @@ function ListWithSearch({ onViewRecipe, onOpenDrafts }) {
   );
 }
 
-// Recipe cards only: the Chef's Drafts footer link is not a card.
-const cardLinks = () => within(screen.getByRole('main')).getAllByRole('link').filter((a) => !a.closest('footer'));
+// Recipe cards only: not the footer links, not the Meals shelf.
+const cardLinks = () => within(screen.getByRole('main')).getAllByRole('link').filter((a) => !a.closest('footer') && !shelf()?.contains(a));
+const shelf = () => screen.queryByRole('region', { name: 'Meals' });
 const drafts = displayRecipes.filter((r) => isDraft(r) && !r.is_blank);
 
 beforeEach(() => localStorage.clear());
@@ -48,6 +50,31 @@ describe('RecipeList', () => {
     expect(links).toHaveLength(LISTED_ROWS.length);
     const lasagna = screen.getByRole('link', { name: 'Lasagna' });
     expect(lasagna.getAttribute('href')).toBe(recipePath('lasagna'));
+  });
+
+  it('shows the Meals shelf on the plain list only: not in a search, a category or a filter', async () => {
+    const user = userEvent.setup();
+    render(<ListWithSearch onViewRecipe={() => {}} />);
+    expect(within(shelf()).getAllByRole('listitem')).toHaveLength(allMeals.length);
+    expect(within(shelf()).getByRole('link', { name: 'Meatloaf supper' }).getAttribute('href')).toBe('/meals/meatloaf-supper/');
+    expect(within(shelf()).getByRole('link', { name: 'See all meals' }).getAttribute('href')).toBe('/meals/');
+
+    const chips = screen.getByRole('group', { name: 'Categories and filters' });
+    const category = chips.querySelector('[data-cat]:not([data-cat=""])');
+    await user.click(category);
+    expect(shelf()).toBeNull();
+    await user.click(category);
+    expect(shelf()).toBeTruthy();
+
+    await user.click(within(chips).getByRole('button', { name: 'Filters' }));
+    await user.click(screen.getByRole('button', { name: 'Pinned only' }));
+    expect(shelf()).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Pinned only' }));
+    expect(shelf()).toBeTruthy();
+
+    await user.type(screen.getByRole('searchbox'), 'meatloaf');
+    await screen.findByText(/results? for/);
+    expect(shelf()).toBeNull();
   });
 
   it('narrows the list as you type in search', async () => {

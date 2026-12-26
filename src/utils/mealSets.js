@@ -5,6 +5,15 @@
 import mealSets from '../data/mealSets.json';
 import { recipesById } from '../data/recipeIndex.js';
 
+/** The meal with this id, or null. */
+export const mealById = (id, sets = mealSets) => sets.find((s) => s.id === id) ?? null;
+
+/** Every meal, in file order. */
+export const allMeals = mealSets;
+
+/** A meal's recipes as rows, in set order. */
+export const mealRecipes = (set, byId = recipesById) => set.recipes.map((id) => byId.get(id)).filter(Boolean);
+
 /** The sets a recipe belongs to, in file order. */
 export function setsOf(recipeId, sets = mealSets) {
   return sets.filter((s) => s.recipes.includes(recipeId));

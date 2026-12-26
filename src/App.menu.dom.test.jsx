@@ -96,7 +96,7 @@ describe('the site menu as a layer', () => {
   it('lists exactly the approved items in order, with no Install item until a prompt is offered', () => {
     mount();
     openMenu();
-    expect(itemLabels()).toEqual(['All recipes', 'Surprise me', 'Learn to Cook', 'Pinned', 'About', 'Share this site']);
+    expect(itemLabels()).toEqual(['All recipes', 'Surprise me', 'Meals', 'Learn to Cook', 'Pinned', 'About', 'Share this site']);
   });
 
   it('Escape closes it by stepping Back: same address, focus back on the Menu button', async () => {
@@ -306,7 +306,7 @@ describe('site menu items', () => {
     act(() => { window.dispatchEvent(offer); });
     expect(offer.defaultPrevented).toBe(true);
     expect(itemLabels()).toEqual([
-      'All recipes', 'Surprise me', 'Learn to Cook', 'Pinned', 'About', 'Share this site', 'Install the app',
+      'All recipes', 'Surprise me', 'Meals', 'Learn to Cook', 'Pinned', 'About', 'Share this site', 'Install the app',
     ]);
 
     fireEvent.click(item('Install the app'));

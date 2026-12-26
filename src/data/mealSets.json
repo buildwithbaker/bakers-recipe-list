@@ -1,5 +1,10 @@
 [
   { "id": "shawarma-wrap-night", "name": "Shawarma wrap night", "recipes": ["sheet-pan-chicken-shawarma-breasts", "quinoa", "smashed-spiced-cucumbers-mint", "quick-pickled-red-onions"] },
   { "id": "blackened-chicken-dinner", "name": "Blackened chicken dinner", "recipes": ["cajun-blackened-chicken-cutlets", "smoky-rice-and-red-beans"] },
-  { "id": "lebanese-kafta-dinner", "name": "Lebanese kafta dinner", "recipes": ["lebanese-kafta-ground-beef-skewers", "lebanese-cucumber-salad", "lebanese-potato-salad"] }
+  { "id": "lebanese-kafta-dinner", "name": "Lebanese kafta dinner", "recipes": ["lebanese-kafta-ground-beef-skewers", "lebanese-cucumber-salad", "lebanese-potato-salad"] },
+  { "id": "thanksgiving-dinner", "name": "Thanksgiving dinner", "recipes": ["citrus-herb-dry-brine-turkey-marinade", "make-ahead-turkey-gravy", "buttery-mashed-potatoes", "cranberry-sage-stuffing", "green-bean-casserole-scratch-sauce", "cranberry-orange-sauce", "soft-pull-apart-dinner-rolls"] },
+  { "id": "meatloaf-supper", "name": "Meatloaf supper", "recipes": ["meatloaf", "mashed-potatoes", "honey-carrots"] },
+  { "id": "persian-chicken-plate", "name": "Persian chicken plate", "recipes": ["persian-chicken", "quinoa", "lebanese-cucumber-salad"] },
+  { "id": "char-siu-night", "name": "Char siu night", "recipes": ["pork-char-siu", "coconut-rice", "asian-spinach-salad"] },
+  { "id": "game-day-snacks", "name": "Game-day snacks", "recipes": ["wasabi-deviled-eggs", "caramelized-french-onion-dip"] }
 ]

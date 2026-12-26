@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { SECTIONS } from '../src/data/sections.js';
+import { SECTIONS, isDraft } from '../src/data/sections.js';
 import { CONTROLLED_TAGS } from '../src/data/tagFacets.js';
 import { AUTO_TAG_VOCABULARY } from '../src/utils/autoTags.js';
 import { validateNutrition } from '../src/utils/nutrition.js';
@@ -625,7 +625,8 @@ if (dups.length) {
 // ---------------------------------------------------------------------------
 // Meal sets (src/data/mealSets.json): hand-picked "goes with" groups. Every
 // failure is loud: a set that is malformed, or that names a recipe which is
-// missing or a blank placeholder, fails the build.
+// missing, a blank placeholder or a Chef's Draft (a meal is cooked and tested
+// recipes only), fails the build. The id is the meal's address (/meals/<id>/).
 // ---------------------------------------------------------------------------
 {
   const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -645,6 +646,12 @@ if (dups.length) {
         seenSetIds.add(set.id);
       }
       if (typeof set.name !== 'string' || !set.name.trim()) errors.push(`${at} name must be a non-empty string`);
+      if (Object.hasOwn(set, 'note') && (typeof set.note !== 'string' || !set.note.trim() || set.note.length > 400)) {
+        errors.push(`${at} note, when present, must be 1 to 400 characters of text`);
+      }
+      for (const key of Object.keys(set)) {
+        if (!['id', 'name', 'recipes', 'note'].includes(key)) errors.push(`${at} has an unknown field "${key}"`);
+      }
       if (!Array.isArray(set.recipes)) { errors.push(`${at} recipes must be an array of recipe ids`); return; }
       if (set.recipes.length < 2) errors.push(`${at} must list at least 2 recipes (has ${set.recipes.length})`);
       const inSet = new Set();
@@ -654,6 +661,7 @@ if (dups.length) {
         const rec = recipeById.get(rid);
         if (!rec) errors.push(`${at} recipe id "${rid}" is not in recipes.json`);
         else if (rec.is_blank) errors.push(`${at} recipe id "${rid}" is a blank placeholder (is_blank)`);
+        else if (isDraft(rec)) errors.push(`${at} recipe id "${rid}" is a Chef's Draft: a meal is cooked recipes only`);
       }
     });
   }
