@@ -1,7 +1,7 @@
 // A technique as a popup card: a bottom sheet on a phone, a centred dialog on a
 // wide screen (the Filters sheet's pattern: scrim, focus trap, Escape, focus
 // back to the opener). Contents in order: kicker, title, diagram, How, Why, and
-// a link to the technique on the Learning to Cook page.
+// a link to the technique on the Learn to Cook page.
 //
 // History is owned by useTechniquePopup (Back closes this and nothing else).
 // Escape is caught in the capture phase and stopped here, so when the popup is
@@ -13,7 +13,7 @@ import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import Icon from '../Icon/Icon.jsx';
 import styles from './TechniqueSheet.module.css';
 
-export const ALL_TECHNIQUES_TEXT = 'All techniques in Learning to Cook';
+export const ALL_TECHNIQUES_TEXT = 'All techniques in Learn to Cook';
 
 export default function TechniqueSheet({ technique, onClose, onLearn, returnFocusRef }) {
   const sheetRef = useRef(null);

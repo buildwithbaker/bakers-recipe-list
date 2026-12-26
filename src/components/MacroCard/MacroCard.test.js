@@ -13,7 +13,7 @@ describe('MacroCard title', () => {
     expect(ok()).toContain('Estimated Nutrition (per serving)');
   });
 
-  it.each(['patty', 'sandwich', 'square', 'ball', 'smoothie'])('names the authored unit: per %s', (unit) => {
+  it.each(['patty', 'sandwich', 'square', 'ball', 'smoothie', 'pancake', 'brownie', 'slice'])('names the authored unit: per %s', (unit) => {
     expect(ok({ unit })).toContain(`Estimated Nutrition (per ${unit})`);
   });
 });
@@ -50,5 +50,16 @@ describe('MacroCard statuses', () => {
 
   it('none renders nothing', () => {
     expect(html({ status: 'none' })).toBe('');
+  });
+
+  it('loading renders nothing: the numbers appear when the data is in', () => {
+    expect(html({ status: 'loading' })).toBe('');
+  });
+
+  it('unavailable says the data did not load, and never shows numbers', () => {
+    const out = html({ status: 'unavailable', perServing });
+    expect(out).toContain('Nutrition unavailable: the nutrition data did not load');
+    expect(out).not.toContain('300');
+    expect(out).not.toContain('not mapped');
   });
 });

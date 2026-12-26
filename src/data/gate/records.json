@@ -30,6 +30,110 @@
       "gate_version": "2.1.2",
       "passed_at": "2026-12-25 07:43 CST",
       "entry_md5": "e4a2bac398c2fa10c18098d1e824ff5d"
+    },
+    "sheet-pan-chicken-shawarma-breasts": {
+      "sha256": "f02bc0b6bba3f1390e7b51cdb42d7f6f3c7d15d482359f9ecf34d9fcb013e0cc",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Sheet Pan Chicken Shawarma Breasts",
+      "from_sha256": "9713b64e74a64983d6305eee3f5f4e2330970e55bdd5c7453e71b3cb9063716b"
+    },
+    "spicy-pork-patties": {
+      "sha256": "dcd3e7d69916ef43f72f9e7ab07e4d9ead89796698cdf0876000ba5df8d736a3",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Spicy Pork Patties",
+      "from_sha256": "93fe3c7e7abd92193c4ded4871318368832c4227383ccec5c47a22993942479f"
+    },
+    "oatmeal": {
+      "sha256": "ca1b166687b13b792d36cbd700eb7cd848b2a71d4154182378d06b460c5751f4",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Oatmeal",
+      "from_sha256": "1dfe16763d45c946fb18877249676588eb3afb86f9a28d149eff44898cc5821a"
+    },
+    "marinated-chicken-drumsticks": {
+      "sha256": "e38724b0b9c3ba0dc193e81cb142605e13b69daf6ded25ca111c83d85371b553",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Marinated Chicken Drumsticks",
+      "from_sha256": "00d6ddd90456ecf3d8951122d2f4c21c586c0f1756ca2aba75261c7518819840"
+    },
+    "citrus-herb-dry-brine-turkey-marinade": {
+      "sha256": "9b20d792dca1e4ce20130c5dff44fe5142c6170e4d897a84b1dc2166e73574d8",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Citrus-Herb Dry-Brine Turkey Marinade with Garlic-Herb Butter",
+      "from_sha256": "a6cd54d0c6098df20ec6acb66a917c6aef82f4360f5b2289466dc7d23aeff24e"
+    },
+    "dirty-rice": {
+      "sha256": "d39743a07b6dc37d00df69f17f407fb69ccada800f971d8db5f27f227130ecfd",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Dirty Rice (No-Liver, One Pan)",
+      "from_sha256": "6a7aa0fb2e3b91cce85813c964563aae1e64a4c2e1cb13505d3efe82b6200d76"
+    },
+    "chicken-marinade-sweet-garlic-lime": {
+      "sha256": "d7463d9946c65ffb248ca6aaa5d3f970160530105cd578909af3edca40d4393f",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Chicken Marinade - Sweet Garlic Lime",
+      "from_sha256": "e533cfc1ea801c13c8ed0ec42959749067dea5714326122f68de8c8b6a84366c"
+    },
+    "chicken-marinade-spicy-maple-mustard": {
+      "sha256": "5f782596df3e0af1dc08fcac177293fd669def8da86a63ec920dab709ef4e334",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Chicken Marinade - Spicy Maple Mustard",
+      "from_sha256": "87d04a6f5594b6189f1e1eb9bdb5a9832b77035d3ed41b9aaf2787218a23308e"
+    },
+    "chicken-marinade-lemon-herb": {
+      "sha256": "802aef0a10577ade0d3958edfa1eff0696612062718271fe2fd5bbbf4614d46e",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Chicken Marinade - Lemon Herb Yogurt",
+      "from_sha256": "277daac6c2429910c0efb71c626dc7f3f16e66ce862edf5980df440cf32a43e5"
+    },
+    "stir-fry-marinade-chicken": {
+      "sha256": "7eec9bb2fa6b7bf450c3bc1304d63c0e6d1cb387617af0185d25d35250d53e21",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Stir-Fry Marinade - Chicken",
+      "from_sha256": "f4a519d70c1c8a525990aef5dd6feab03c089265042ededef7a86f49ef598b58"
+    },
+    "tandoori-chicken-marinade-serious-eats": {
+      "sha256": "11b10344f82dbb4dd976f69341634c679d490d2985f2f9f09aa376aefb50e354",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Tandoori - Chicken Thighs (Grilled)",
+      "from_sha256": "391b05cad10e6a6cad148539a39e57c6cbd6a62f23d49bc0eb67323f421220ad"
+    },
+    "slow-cooker-pork-carnitas": {
+      "sha256": "fc846c240f756b278af9326e7f53b93016b38ea1ff9d0c4afe01146fafa976d6",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Slow Cooker Pork Carnitas",
+      "from_sha256": "2dbddfc06a98a78a6978a7380fb20655e212425c650d852199901aaef0195eec"
+    },
+    "broccoli-chicken-stir-fry": {
+      "sha256": "c358ecb35af9e59e920a1cffc7b0a517719e5a008fc5a87fd4ad5c90e78210f4",
+      "gate_version": "2.1.2",
+      "passed_at": "2026-12-25 08:20 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Broccoli Chicken Stir Fry",
+      "from_sha256": "cf6b429b98ba7448a82a0e13857f3c8be64f5ba452af6fa2857ba040c7ccc772"
     }
   }
 }

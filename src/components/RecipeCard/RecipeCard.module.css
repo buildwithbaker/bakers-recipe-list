@@ -1,6 +1,6 @@
 /* Option A: a column of rows. The head row is the photo slot beside the top
-   row and title; time, Plan ahead, description and chips run full width
-   under it. --cc / --cc-soft / --cc-mid come from the card's category
+   row and title; time, Plan ahead, Mostly hands-off, description and chips run
+   full width under it. --cc / --cc-soft / --cc-mid come from the card's category
    (catalog.js categoryStyle); the fallbacks are the brand navy for anything
    without one. */
 .card {
@@ -168,8 +168,26 @@
   font-weight: 700;
 }
 
-.plan svg {
+.plan svg,
+.wait svg {
   flex: none;
+}
+
+/* Only when the cooking is long and unattended (unattendedMinutes in
+   utils/isoDuration.js). Same shape as Plan ahead, in navy so the two read
+   apart: brand on brand-soft (contrast.test.js). */
+.wait {
+  margin: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--r2);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
 /* Two lines at most. ink-muted on surface (contrast.test.js). */

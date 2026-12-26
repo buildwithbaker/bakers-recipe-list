@@ -5,7 +5,7 @@
 import styles from '../RecipeView/RecipeView.module.css';
 import { batchNote } from '../../utils/batch.js';
 import { hasWhy, stepNumbers } from '../../utils/whyNotes.js';
-import { SCALED_STEPS_NOTE, hasStepAmounts, scaleStepAmounts, stepsScale, stripStepAmounts } from '../../utils/stepAmounts.js';
+import { SCALED_STEPS_NOTE, hasStepAmounts, scaleBareStepAmounts, scaleStepAmounts, stepsScale, stripStepAmounts } from '../../utils/stepAmounts.js';
 import { techniquesById } from '../../data/techniqueIndex.js';
 import DisplaySettings from '../DisplaySettings/DisplaySettings.jsx';
 import Icon from '../Icon/Icon.jsx';
@@ -23,11 +23,12 @@ export default function RecipeMethod({ steps, headingId, Heading, settings, onSe
   // "Amounts in steps" off is a display transform only; the why is never
   // touched by it.
   const text = (t) => (settings.amounts ? t : stripStepAmounts(t));
-  // A step's body scales with the servings while its amounts are shown. A
-  // batch recipe's steps never do: they are for one batch, made again.
+  // A step's body scales with the servings: every amount while they are shown,
+  // and the ones written into the sentence when they are not. A batch recipe's
+  // steps never do: they are for one batch, made again.
   const body = (t) => {
-    if (!settings.amounts) return stripStepAmounts(t);
-    return batch ? t : scaleStepAmounts(t, scale);
+    if (batch) return text(t);
+    return settings.amounts ? scaleStepAmounts(t, scale) : scaleBareStepAmounts(t, scale);
   };
   // The why sits in the step's own paragraph, after a space, as its own
   // element: turning it off removes it and nothing else.
@@ -58,7 +59,7 @@ export default function RecipeMethod({ steps, headingId, Heading, settings, onSe
         )}
       </div>
       {batch && scale > 1 && <p className={styles.scaledHint}>{batchNote(batch, scale)}</p>}
-      {!batch && scale !== 1 && settings.amounts && stepsScale(steps) && (
+      {!batch && scale !== 1 && stepsScale(steps, settings.amounts) && (
         <p className={styles.scaledHint}>{SCALED_STEPS_NOTE}</p>
       )}
       <ol className={styles.steps}>

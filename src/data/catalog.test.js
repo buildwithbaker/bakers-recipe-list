@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { SECTIONS, isDraft } from './sections.js';
 import { cookbookRecipes, displayRecipes } from './recipeIndex.js';
 import {
-  CATEGORIES, CATEGORY_BY_ID, SECTION_CATEGORY, ROWS, LISTED_ROWS, DRAFT_ROWS, PLANNED_BY_CATEGORY,
+  CATEGORIES, CATEGORY_BY_ID, SECTION_CATEGORY, ROWS, LISTED_ROWS, DRAFT_ROWS, PLANNED_ROWS,
   CATALOG_COUNTS, categoryOf, groupByCategory, isWritten,
 } from './catalog.js';
 import { isComingSoon } from '../utils/recipeKinds.js';
@@ -54,11 +54,11 @@ describe('catalog: sections -> categories', () => {
     expect(new Set(CATEGORIES.map((c) => c.id)).size).toBe(CATEGORIES.length);
   });
 
-  it('lists no placeholder and counts every one as planned', () => {
+  it('lists no placeholder, and every placeholder is a planned row', () => {
     expect(LISTED_ROWS.some(isComingSoon)).toBe(false);
-    const planned = [...PLANNED_BY_CATEGORY.values()].reduce((a, b) => a + b, 0);
-    expect(LISTED_ROWS.length + planned).toBe(ROWS.length);
-    expect(planned).toBe(CATALOG_COUNTS.comingSoon);
+    expect(PLANNED_ROWS.every(isComingSoon)).toBe(true);
+    expect(LISTED_ROWS.length + PLANNED_ROWS.length).toBe(ROWS.length);
+    expect(PLANNED_ROWS.length).toBe(CATALOG_COUNTS.comingSoon);
   });
 });
 

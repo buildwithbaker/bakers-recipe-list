@@ -14,19 +14,26 @@ import PinnedList from './components/PinnedList/PinnedList.jsx';
 import AboutPage from './components/AboutPage/AboutPage.jsx';
 import DraftsPage from './components/DraftsPage/DraftsPage.jsx';
 import LearningPage from './components/LearningPage/LearningPage.jsx';
+import SiteMenu from './components/SiteMenu/SiteMenu.jsx';
 import { CookHistoryProvider } from './context/CookHistoryContext.jsx';
 import { useAppNavigation } from './hooks/useAppNavigation.js';
 import { useRecentlyViewed } from './hooks/useRecentlyViewed.js';
 import { useShoppingList } from './hooks/useShoppingList.js';
+import { useInstallPrompt } from './hooks/useInstallPrompt.js';
+import { useToast } from './hooks/useToast.jsx';
 import { scaleIngredientText } from './utils/scaleIngredient.js';
 import { SEARCH_MODES } from './utils/search.js';
-import { LIST, TAB_RECIPES, activeTab } from './utils/navHistory.js';
+import { LIST, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, activeTab } from './utils/navHistory.js';
 import { getParam, setParam } from './utils/currentEntry.js';
+import { BASE_PATH } from './utils/recipeRoute.js';
+import { shareLink } from './utils/shareLink.js';
+import { SITE_NAME } from './utils/siteTitle.js';
+import { pickSurprise } from './utils/surpriseRecipe.js';
 
 // What is on screen (list, tab, card, page) and every history entry behind it
 // live in hooks/useAppNavigation.js, with the routing model written out at the
-// top. This file owns the search, the category and the shopping list, and
-// renders the view.
+// top. This file owns the search, the category, the shopping list and what
+// each site menu item does, and renders the view.
 
 // An old #sec-<SECTION> link from the retired sections drawer lands on the
 // matching category rather than nowhere. A link to a removed To Try or For
@@ -53,6 +60,15 @@ function AppInner() {
   const searchBarRef = useRef(null);
   // Holds a tag search that must be applied after a back navigation lands.
   const pendingSearchRef = useRef(null);
+  // Set when the view should go to its top once a back navigation lands.
+  const pendingTopRef = useRef(false);
+  // Bumped by the menu's "All recipes" to remount the list, which is what
+  // clears the Filters sheet's choices (they are the list's own state).
+  const [listEpoch, setListEpoch] = useState(0);
+  // The masthead's Menu button: the site menu hands focus back to it.
+  const menuButtonRef = useRef(null);
+  const [toastNode, toast] = useToast();
+  const [canInstall, install] = useInstallPrompt();
   const [recentHistory, addToHistory, clearHistory] = useRecentlyViewed();
   const [listItems, addListItems, toggleListItem, removeListItem, clearChecked, clearAll] = useShoppingList();
 
@@ -64,13 +80,19 @@ function AppInner() {
       setSearchQuery(pending);
       setParam('q', pending);
     }
+    if (pendingTopRef.current) {
+      pendingTopRef.current = false;
+      // After the browser has put back the scroll position it saved for the
+      // entry just landed on, which it does once popstate has run.
+      setTimeout(() => window.scrollTo({ top: 0 }), 0);
+    }
   }, []);
 
   const {
     selectedRecipe, fullPage, aboutView, draftsView, learningView, overlays, tab, tabRef,
     openOverlay, closeOverlay, goToList, closeRecipe,
     handleViewRecipe, handleViewRelated, handleCloseModal, handleOpenFullPage,
-    handleAbout, handleLearn, handleDrafts, handleAboutButton, handleTab,
+    handleAbout, handleLearn, handleDrafts, handleTab, handleMenuGo, handleMenuRecipe,
   } = useAppNavigation({ addToHistory, onLanded: applyPendingSearch });
 
   const listOpen = overlays.includes(LIST);
@@ -111,6 +133,52 @@ function AppInner() {
     openOverlay(LIST);
   }, [addListItems, openOverlay]);
 
+  // ---- The site menu (components/SiteMenu). A layer, like the shopping list.
+  const menuOpen = overlays[overlays.length - 1] === MENU;
+  const handleMenuOpen = useCallback(() => { openOverlay(MENU); }, [openOverlay]);
+  const handleMenuClose = useCallback(() => { closeOverlay(MENU); }, [closeOverlay]);
+
+  // A page or tab chosen in the menu. "All recipes" means all of them: the
+  // search, the category and the filters are cleared on the way. A
+  // destination already on screen closes the menu by stepping Back, so what
+  // has to happen on that view waits until the Back lands (applyPendingSearch).
+  const handleMenuGoTo = useCallback((dest) => {
+    const all = dest === TAB_RECIPES;
+    const result = handleMenuGo(dest);
+    if (all) {
+      setSearchMode(SEARCH_MODES.ALL);
+      setCategory('');
+      setListEpoch((n) => n + 1);
+    }
+    if (result === 'closing') {
+      if (all) pendingSearchRef.current = '';
+      pendingTopRef.current = true;
+      return;
+    }
+    if (all) handleSearch('');
+    if (result === 'closed') window.scrollTo({ top: 0 });
+  }, [handleMenuGo, handleSearch]);
+
+  // One random written Cookbook recipe, never the one already open.
+  const openRecipeId = selectedRecipe?.id ?? '';
+  const handleMenuSurprise = useCallback(() => {
+    const recipe = pickSurprise({ exclude: openRecipeId });
+    if (recipe) handleMenuRecipe(recipe);
+    else closeOverlay(MENU);
+  }, [openRecipeId, handleMenuRecipe, closeOverlay]);
+
+  // Always the site home, never the page the menu was opened on. Called in
+  // the tap itself: a share sheet only opens from a user gesture.
+  const handleMenuShare = useCallback(() => {
+    closeOverlay(MENU);
+    shareLink({ title: SITE_NAME, url: `${window.location.origin}${BASE_PATH}`, toast });
+  }, [closeOverlay, toast]);
+
+  const handleMenuInstall = useCallback(() => {
+    closeOverlay(MENU);
+    install();
+  }, [closeOverlay, install]);
+
   // "/" focuses the search bar when nothing is layered over the list.
   useEffect(() => {
     const onKey = (e) => {
@@ -128,18 +196,24 @@ function AppInner() {
   const uncheckedCount = listItems.filter((it) => !it.checked).length;
 
   const pinnedView = tab !== TAB_RECIPES;
-  const navProps = { active: activeTab(tab, overlays), onTab: handleTab, listCount: uncheckedCount };
+  // About, Learn to Cook and Chef's Drafts are none of the three tabs.
+  const offTabs = aboutView || draftsView || learningView;
+  const navProps = { active: activeTab(tab, overlays), onTab: handleTab, listCount: uncheckedCount, offTabs };
+  // The view the menu marks as current: a page of its own, or the tab showing.
+  const menuCurrent = aboutView ? VIEW_ABOUT
+    : learningView ? VIEW_LEARN
+      : (draftsView || selectedRecipe) ? '' : tab;
 
   return (
     <ErrorBoundary>
       <Masthead
         nav={<TabBar placement="header" {...navProps} />}
-        onAbout={handleAboutButton}
-        aboutCurrent={aboutView}
+        onMenu={handleMenuOpen}
+        menuOpen={menuOpen}
+        menuButtonRef={menuButtonRef}
         siteTitleIsHeading={!fullPage && !aboutView && !draftsView && !learningView}
         slim={fullPage || pinnedView || aboutView || draftsView || learningView}
         onHome={fullPage || aboutView || draftsView || learningView ? goToList : undefined}
-        showShare={!fullPage}
       />
       {aboutView ? (
         <ErrorBoundary key="__about__">
@@ -182,6 +256,7 @@ function AppInner() {
               />
               <SearchModeContext.Provider value={searchMode}>
                 <RecipeList
+                  key={listEpoch}
                   onViewRecipe={handleViewRecipe}
                   searchQuery={searchQuery}
                   onSearch={handleSearch}
@@ -218,7 +293,19 @@ function AppInner() {
         onClearChecked={clearChecked}
         onClearAll={clearAll}
       />
+      <SiteMenu
+        open={menuOpen}
+        onClose={handleMenuClose}
+        returnFocusRef={menuButtonRef}
+        current={menuCurrent}
+        onGo={handleMenuGoTo}
+        onSurprise={handleMenuSurprise}
+        onShare={handleMenuShare}
+        canInstall={canInstall}
+        onInstall={handleMenuInstall}
+      />
       <TabBar placement="bottom" {...navProps} />
+      {toastNode}
     </ErrorBoundary>
   );
 }
