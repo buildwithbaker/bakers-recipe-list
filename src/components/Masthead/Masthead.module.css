@@ -102,6 +102,23 @@
   height: 22px;
 }
 
+/* On a wide screen the recipe count sits under the site name, not under the
+   Menu button: the button has a known width and the count starts one row gap
+   (.inner) past it. */
+@media (min-width: 720px) {
+  .masthead,
+  .foot {
+    --menu-width: 100px;
+  }
+  .menu {
+    justify-content: center;
+    min-width: var(--menu-width);
+  }
+  .foot .tagline { /* outranks the padding of the global .wrap */
+    padding-left: calc(var(--s4) + var(--menu-width) + var(--s3));
+  }
+}
+
 @media (max-width: 719px) {
   .tagline {
     display: none;

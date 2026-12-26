@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Which tab the bar marks current. On About, Learning to Cook and Chef's
+// Which tab the bar marks current. On About, Learn to Cook and Chef's
 // Drafts none is: those pages are not one of the three tabs. vitest's BASE_URL
 // is '/', so the paths come from recipeRoute.js rather than being typed here.
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';

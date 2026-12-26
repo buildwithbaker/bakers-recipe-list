@@ -108,7 +108,7 @@ inside it could not rise above the shopping list's scrim. Anything that
 should hide the phone bar (the recipe modal, the Filters sheet, the site menu) marks
 itself `data-hides-tabbar`; `globals.css` also zeroes `--tabbar-space` then.
 
-On About, Learning to Cook and Chef's Drafts **no tab is marked current**:
+On About, Learn to Cook and Chef's Drafts **no tab is marked current**:
 those pages are none of the three. App passes `offTabs` and `currentTab` in
 `TabBar.jsx` drops the mark (no `aria-current`, so no current styling) on both
 bars. Shopping is still marked while its list is open over one of them. The

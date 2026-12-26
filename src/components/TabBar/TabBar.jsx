@@ -10,7 +10,7 @@
 // Taps go to App, which owns history (utils/navHistory.js): every switch is
 // a Back stop, and a tap on the current tab scrolls it to the top.
 //
-// `offTabs` is true on a page that is none of the three (About, Learning to
+// `offTabs` is true on a page that is none of the three (About, Learn to
 // Cook, Chef's Drafts): no tab is marked current there. Shopping still is
 // while its list is open on top, because the list is then what is on screen.
 import { TAB_PINNED, TAB_RECIPES, TAB_SHOPPING } from '../../utils/navHistory.js';
