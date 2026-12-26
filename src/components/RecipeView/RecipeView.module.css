@@ -533,6 +533,14 @@ h2.title {
   padding: 0 0 var(--s5) 56px;
 }
 
+/* A long web address in a step or a note breaks at the edge. `anywhere`, not
+   `break-word`: only `anywhere` also lets the grid column get narrower than
+   the longest word, and that column is what ran off a phone. */
+.step,
+.noteList {
+  overflow-wrap: anywhere;
+}
+
 /* Numbered circle in the category colour, joined to the next by a line. */
 .step::before {
   content: attr(data-n);
