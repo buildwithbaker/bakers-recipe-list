@@ -46,14 +46,14 @@ describe('search mode toggle', () => {
     render(<App />);
     search('onion');
     await screen.findByText(/results? for “onion”$/);
-    // Spicy Pork Patties has onion only as onion powder.
-    expect(resultNames()).toContain('Spicy Pork Patties');
+    // Spicy Breakfast Sausage Patties has onion only as onion powder.
+    expect(resultNames()).toContain('Spicy Breakfast Sausage Patties');
 
     fireEvent.click(modeButton('Ingredient'));
     expect(modeButton('Ingredient').getAttribute('aria-pressed')).toBe('true');
     expect(modeButton('All').getAttribute('aria-pressed')).toBe('false');
     await screen.findByText(/results? for “onion” in ingredients/);
-    expect(resultNames()).not.toContain('Spicy Pork Patties');
+    expect(resultNames()).not.toContain('Spicy Breakfast Sausage Patties');
     expect(resultNames()).toContain('Persian Chicken');
 
     fireEvent.click(modeButton('Name'));
@@ -114,8 +114,8 @@ describe("search results: Chef's Drafts", () => {
       expect(within(card).getByText(DRAFT_LABEL)).toBeTruthy();
     }
     // The rest are Cookbook: Persian Chicken, Quick Pickled Red Onions (graduated
-    // 2026-10-31), and Sheet Pan Chicken Shawarma Breasts (live 2026-11-08).
-    for (const name of ['Persian Chicken', 'Quick Pickled Red Onions', 'Sheet Pan Chicken Shawarma Breasts']) {
+    // 2026-10-31), and Sheet-Pan Chicken Shawarma (Breast) (live 2026-11-08).
+    for (const name of ['Persian Chicken', 'Quick Pickled Red Onions', 'Sheet-Pan Chicken Shawarma \\(Breast\\)']) {
       const card = screen.getByRole('link', { name: new RegExp(name) }).closest('li');
       expect(within(card).queryByText(DRAFT_LABEL)).toBeNull();
     }

@@ -99,7 +99,7 @@ describe('Learning to Cook page', () => {
     const cutlets = document.getElementById('chicken-breast-cutlets');
     expect(within(cutlets).getByRole('heading', { name: 'Used in' })).toBeTruthy();
     const cutletLinks = within(cutlets).getAllByRole('link');
-    expect(cutletLinks.map((a) => a.textContent)).toEqual(['Sheet Pan Chicken Shawarma Breasts']);
+    expect(cutletLinks.map((a) => a.textContent)).toEqual(['Sheet-Pan Chicken Shawarma (Breast)']);
     expect(cutletLinks[0].getAttribute('href')).toBe('/r/sheet-pan-chicken-shawarma-breasts/');
   });
 
@@ -142,7 +142,7 @@ describe('Learning to Cook footer link', () => {
   });
 });
 
-describe('Sheet Pan Chicken Shawarma Breasts', () => {
+describe('Sheet-Pan Chicken Shawarma (Breast)', () => {
   it('has the (i) on step 1, opening the cutlets popup', () => {
     window.history.replaceState({ overlays: [], page: true, tab: 'recipes' }, '', '/r/sheet-pan-chicken-shawarma-breasts/');
     render(<App />);
