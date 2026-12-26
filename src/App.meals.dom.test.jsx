@@ -191,6 +191,17 @@ describe('one shopping list', () => {
 });
 
 describe('the rest of the page', () => {
+  it("puts a meal's note at the top of the plan, before the first time in it", () => {
+    const noted = mealSets.filter((s) => s.note);
+    expect(noted.map((s) => s.id)).toEqual(['blackened-chicken-dinner', 'thanksgiving-dinner', 'char-siu-night']);
+    for (const set of noted) {
+      mount(`/meals/${set.id}/`);
+      const plan = region('What to start first');
+      expect(plan.querySelector('h2 + p').textContent, set.id).toBe(set.note);
+      cleanup();
+    }
+  });
+
   it('shares the meal at its own address', async () => {
     const share = vi.fn().mockResolvedValue();
     vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { share }));
