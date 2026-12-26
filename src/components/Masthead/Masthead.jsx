@@ -1,9 +1,8 @@
-// The navy band across the top of every screen: wordmark, the main
-// destinations (from 720px up; a phone has the bottom TabBar), and an (i)
-// that goes to the About page. The (i) is a real link to /about/, so a
-// modified click opens a new tab and it works with JavaScript off; a plain
-// click goes through onAbout, which opens About, or on About (aboutCurrent)
-// closes it again. On About it is marked current and labelled to say so.
+// The navy band across the top of every screen: the Menu button, the
+// wordmark, and the main destinations (from 720px up; a phone has the bottom
+// TabBar). The Menu button, on the left on a phone and on a desktop, opens the
+// site menu (components/SiteMenu), which is where About and "Share this site"
+// live now; the band no longer carries an (i) or a share icon.
 //
 // Two pieces, so only the compact part sticks:
 //   <header>  the wordmark row, sticky at the top (--masthead-stuck tall)
@@ -17,10 +16,8 @@
 // the page's own title is the h1, so the wordmark steps down to plain text and becomes the way home.
 import { useEffect, useRef, useState } from 'react';
 import { ROWS, isWritten } from '../../data/catalog.js';
-import { BASE_PATH, aboutPath } from '../../utils/recipeRoute.js';
+import { BASE_PATH } from '../../utils/recipeRoute.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
-import { useToast } from '../../hooks/useToast.jsx';
-import { shareLink } from '../../utils/shareLink.js';
 import Icon from '../Icon/Icon.jsx';
 import styles from './Masthead.module.css';
 
@@ -30,13 +27,20 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export const COOKBOOK_COUNT = ROWS.filter(isWritten).length;
 const TAGLINE = plural(COOKBOOK_COUNT, 'recipe');
 
-export default function Masthead({ nav, onAbout, aboutCurrent = false, siteTitleIsHeading = true, slim = false, onHome, showShare = true }) {
+export const MENU_BUTTON_LABEL = 'Menu';
+
+/**
+ * @param nav            the header TabBar
+ * @param onMenu         opens the site menu
+ * @param menuOpen       whether it is open (aria-expanded)
+ * @param menuButtonRef  the Menu button, so the menu can hand focus back to it
+ */
+export default function Masthead({ nav, onMenu, menuOpen = false, menuButtonRef, siteTitleIsHeading = true, slim = false, onHome }) {
   const Title = siteTitleIsHeading ? 'h1' : 'p';
   const word = <>Baker’s <span className={styles.accent}>Recipe</span> List</>;
   const headerRef = useRef(null);
   const footRef = useRef(null);
   const [stuck, setStuck] = useState(false);
-  const [toastNode, toast] = useToast();
 
   // Stuck once the foot is entirely behind the header.
   useEffect(() => {
@@ -55,6 +59,17 @@ export default function Masthead({ nav, onAbout, aboutCurrent = false, siteTitle
     <>
       <header ref={headerRef} className={`${styles.masthead} ${stuck ? styles.stuck : ''}`}>
         <div className={`wrap ${styles.inner}`}>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className={styles.menu}
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            onClick={onMenu}
+          >
+            <Icon name="menu" />
+            <span>{MENU_BUTTON_LABEL}</span>
+          </button>
           <Title className={styles.wordmark}>
             {onHome ? (
               <a
@@ -71,41 +86,11 @@ export default function Masthead({ nav, onAbout, aboutCurrent = false, siteTitle
             ) : word}
           </Title>
           {nav}
-          {showShare && (
-            <button
-              type="button"
-              className={styles.share}
-              aria-label="Share Baker's Recipe List"
-              title="Share Baker's Recipe List"
-              onClick={() => shareLink({
-                title: "Baker's Recipe List",
-                // Always the site home, never the current page (About, Drafts).
-                url: `${window.location.origin}${BASE_PATH}`,
-                toast,
-              })}
-            >
-              <Icon name="share" />
-            </button>
-          )}
-          <a
-            className={styles.about}
-            href={aboutPath()}
-            aria-label={aboutCurrent ? 'Close About page' : 'About this site'}
-            aria-current={aboutCurrent ? 'page' : undefined}
-            onClick={(e) => {
-              if (isModifiedClick(e) || !onAbout) return;
-              e.preventDefault();
-              onAbout();
-            }}
-          >
-            <Icon name="info" />
-          </a>
         </div>
       </header>
       <div ref={footRef} className={`${styles.foot} ${slim ? styles.slim : ''}`}>
         {!slim && <p className={`wrap ${styles.tagline}`}>{TAGLINE}</p>}
       </div>
-      {showShare && toastNode}
     </>
   );
 }

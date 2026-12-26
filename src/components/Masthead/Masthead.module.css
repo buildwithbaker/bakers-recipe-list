@@ -73,39 +73,31 @@
   font-size: var(--t-sm);
 }
 
-.about,
-.share {
+/* The Menu button: the same pill as a header tab (TabBar), icon and word. */
+.menu {
   flex: none;
-  width: 48px;
-  height: 48px;
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s3);
   border: 1px solid rgb(246 231 200 / 0.35);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.08);
   color: var(--band-ink);
+  font: 600 var(--t-sm)/1 var(--sans);
   cursor: pointer;
 }
 
-.about:hover,
-.share:hover {
+.menu:hover {
   border-color: var(--band-accent);
 }
 
-/* On About: the same filled treatment as the current header tab (TabBar). */
-.about[aria-current="page"] {
-  background: var(--band-ink);
-  border-color: var(--band-ink);
-  color: var(--band);
-}
-
-.about:focus-visible,
-.share:focus-visible {
+.menu:focus-visible {
   outline-color: var(--band-accent);
 }
 
-.about svg,
-.share svg {
+.menu svg {
   width: 22px;
   height: 22px;
 }

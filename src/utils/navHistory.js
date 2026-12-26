@@ -9,10 +9,11 @@
 // Back therefore pops exactly one step: a layer, a recipe, or a tab switch.
 
 export const LIST = 'list';     // the shopping list layer
+export const MENU = 'menu';     // the site menu layer (components/SiteMenu)
 // Every layer the app still has. An entry written by an older build can carry
 // a token that no longer exists ('about', before About became a page at
 // /about/); kept, it would be an invisible layer that swallows Back and Escape.
-const LAYERS = [LIST];
+const LAYERS = [LIST, MENU];
 
 export const TAB_RECIPES = 'recipes';
 export const TAB_PINNED = 'pinned';
@@ -24,6 +25,40 @@ export const entryIsPage = (state) => !!state?.page;
 export const entryTab = (state) => (VIEW_TABS.includes(state?.tab) ? state.tab : TAB_RECIPES);
 
 export const makeEntry = (overlays, page, tab) => ({ overlays, page: !!page, tab });
+
+// What can be on screen under the site menu, and where a menu item can go.
+// The two tab views use their tab names (TAB_RECIPES, TAB_PINNED).
+export const VIEW_ABOUT = 'about';
+export const VIEW_LEARN = 'learn';
+export const VIEW_DRAFTS = 'drafts';
+export const VIEW_RECIPE = 'recipe';
+
+const menuOnTop = (stack) => stack[stack.length - 1] === MENU;
+
+/** The layer stack with the site menu taken off the top. */
+export const withoutMenu = (stack) => (menuOnTop(stack) ? stack.slice(0, -1) : stack);
+
+/**
+ * What choosing a destination in the site menu does. Pure: App carries it out.
+ *   close    the destination is already on screen: the menu closes by stepping
+ *            Back and nothing is written
+ *   replace  the menu's own entry becomes the destination's entry, so Back
+ *            from there returns to where the menu was opened, never to the
+ *            menu (the rule a tab tapped over the shopping list follows)
+ */
+export function menuGoAction({ dest, view }) {
+  return { type: dest === view ? 'close' : 'replace' };
+}
+
+/**
+ * Writes the entry for a view the visitor is going to. Normally a push (a real
+ * Back stop). From the site menu it replaces the menu's entry instead: see
+ * menuGoAction.
+ */
+export function enterView(history, stack, entry, url) {
+  if (menuOnTop(stack)) history.replaceState(entry, '', url);
+  else history.pushState(entry, '', url);
+}
 
 /** The tab the bar marks as current: Shopping while its list is the top layer. */
 export function activeTab(tab, overlays) {

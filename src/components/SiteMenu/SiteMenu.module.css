@@ -1,0 +1,144 @@
+/* The site menu: a sheet from the left edge, under the Menu button that opens
+   it. Same layer height as the shopping list (above the masthead at 400 and
+   the recipe modal at 500). It marks itself data-hides-tabbar, so the phone
+   tab bar (650) is gone while it is open. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: var(--scrim);
+}
+
+.panel {
+  position: fixed;
+  z-index: 601;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 86vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 0 var(--r4) var(--r4) 0;
+  box-shadow: var(--shadow-3);
+}
+
+/* The band again, so the sheet reads as part of the masthead it came from. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: max(var(--s3), env(safe-area-inset-top)) var(--s2) var(--s3) var(--s4);
+  border-bottom: 4px solid var(--band-accent);
+  background: var(--band);
+  border-top-right-radius: inherit;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font: 400 var(--t-xl)/1.2 var(--serif);
+  color: var(--band-ink);
+}
+
+.close {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--band-ink);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.close:focus-visible {
+  outline-color: var(--band-accent);
+}
+
+.close svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Scrolls on a short screen; the header stays put. */
+.body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s2) var(--s3) calc(var(--s5) + env(safe-area-inset-bottom));
+}
+
+.group + .group {
+  margin-top: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.groupLabel {
+  margin: var(--s4) var(--s3) var(--s1);
+  font: 700 var(--t-xs)/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* One row, link or button: at least 48px tall and the full width of the
+   sheet, so the whole row is the target. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: var(--r2);
+  background: none;
+  color: var(--ink);
+  font: 400 var(--t-md)/1.3 var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--surface-sunk);
+}
+
+.item svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--ink-muted);
+}
+
+/* The page already on screen: the same navy-on-soft pair as a selected chip. */
+.item[aria-current="page"] {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.item[aria-current="page"] svg {
+  color: inherit;
+}
+
+@media print {
+  .scrim,
+  .panel {
+    display: none;
+  }
+}

@@ -61,7 +61,7 @@ export function isDraftsPath(pathname, base = BASE_PATH) {
   return path.startsWith(prefix) && /^drafts\/?$/.test(path.slice(prefix.length));
 }
 
-// Learning to Cook lives at <base>/learning-to-cook/, routed and prerendered
+// Learn to Cook lives at <base>/learning-to-cook/, routed and prerendered
 // like About (dist/learning-to-cook/index.html). `hash` is a technique id, so
 // /learning-to-cook/#carrot-roll-cut lands on that technique's card.
 export function learningPath(base = BASE_PATH, hash = '') {

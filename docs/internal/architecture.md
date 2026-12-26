@@ -85,7 +85,8 @@ people's messages forever.
 
 ### The overlay model, and what is NOT in it
 
-Only the dismissable *layer* — the shopping list — lives in
+Only the dismissable *layers* (the shopping list, token `list`, and the site
+menu, token `menu`) live in
 `history.state.overlays`. The sections drawer that used to share it was
 removed in the 2026-09 redesign (category chips replaced it), and the About
 sheet became a page at `/about/`; `entryOverlays` drops the retired `about`
@@ -104,7 +105,7 @@ shows as the current tab while it is on top). `TabBar` is a fixed bottom bar
 below 720px and sits in the masthead above it; App renders it twice and CSS
 shows one, because the sticky masthead is its own stacking context and a bar
 inside it could not rise above the shopping list's scrim. Anything that
-should hide the phone bar (the recipe modal, the Filters sheet) marks
+should hide the phone bar (the recipe modal, the Filters sheet, the site menu) marks
 itself `data-hides-tabbar`; `globals.css` also zeroes `--tabbar-space` then.
 
 A tab switch pushes an entry, only from the tap. A tap on the current tab
@@ -114,10 +115,52 @@ where the list was opened. The decisions and the entry shape live in
 `src/utils/navHistory.js`, which takes `history` as an argument and is tested
 against a fake history in `navHistory.test.js`.
 
-The masthead is two siblings: a sticky row (wordmark, header tabs, the (i),
-a real link to `/about/`) and a foot (tagline, the search-box overlap, the double rule) that
+The masthead is two siblings: a sticky row (the Menu button, the wordmark,
+the header tabs) and a foot (tagline, the search-box overlap, the double rule) that
 scrolls away. `--masthead-stuck` is the row's height; `RecipePage` pins its
 bar there and `scroll-padding-top` keeps anchor jumps clear of it.
+
+### The site menu (2026-12)
+
+A **Menu** button (an icon and the word "Menu") sits on the left of the
+masthead on a phone and on a desktop. It opens `SiteMenu`, a sheet from the
+left edge that lists every page that is not a tab. The masthead no longer
+carries an (i) or a share icon: About and "Share this site" live in the menu.
+
+What it lists is fixed in `SiteMenu.jsx` (`menuGroups`), in this order:
+
+| Group | Items |
+|---|---|
+| Browse | All recipes; Surprise me |
+| Learn | Learn to Cook |
+| My kitchen | Pinned |
+| This site | About; Share this site; Install the app |
+
+Only pages that exist. Left out on purpose: Chef's Drafts, the shopping list
+(a tab), recently viewed, search and the categories. The footer links under
+the Recipes list are unchanged.
+
+- **All recipes** lands on the Recipes tab and clears the search, the category
+  and the Filters sheet (App remounts `RecipeList` to drop the filters).
+- **Surprise me** opens one random recipe from `SURPRISE_POOL`
+  (`utils/surpriseRecipe.js`: written Cookbook recipes, so never a placeholder
+  and never a Chef's Draft), never the recipe already open. Over a list it is
+  a card; from any other page it is a full page.
+- **Share this site** is the old masthead share: `shareLink` with the site
+  home, never the current page.
+- **Install the app** shows only while the browser is offering an install
+  prompt (`hooks/useInstallPrompt.js`, the `beforeinstallprompt` event). Safari
+  and Firefox never offer one, so it never shows there.
+
+It is a modal dialog built like the shopping list: focus moves in and is
+trapped, Escape, the scrim or Close shuts it, focus returns to the Menu
+button, and it marks itself `data-hides-tabbar`. It is also a history layer:
+opening pushes an entry at the same address, so Back closes it without
+leaving the page. Choosing a destination does **not** push on top of that
+entry: the menu's entry *becomes* the destination's (`enterView` in
+`navHistory.js`, the same rule as a tab tapped over the shopping list), so
+Back from the destination returns to where the menu was opened. A destination
+already on screen only closes the menu (`menuGoAction`) and scrolls to the top.
 
 ### The Chef's Drafts page
 
@@ -153,9 +196,9 @@ push, so Back returns to whatever was on screen (list, tab, card or page); a
 direct load is a real prerendered file. `AboutPage` renders the copy in
 `aboutCopy.js`, which `prerender.mjs` imports for the head and `<noscript>`, so
 the words live in one place. The AI photo caption on every AI recipe photo
-links to `about/#photos`. On About the masthead (i) is marked current and
-closes the page by stepping Back; every way in leaves an in-site entry behind
-(an in-app push, or the list entry put behind a direct load).
+links to `about/#photos`. The way in from the UI is the site menu's About
+item, marked current while About is showing; every way in leaves an in-site
+entry behind (an in-app push, or the list entry put behind a direct load).
 
 ### Modal vs page: one route, two frames
 
@@ -535,10 +578,12 @@ src/
     RecipeCard/ SearchResults/ Highlight/ Icon/
     FiltersSheet/ Shelves/
     Masthead/ TabBar/ PinnedList/ AboutPage/ AiBadge/
+    SiteMenu/               the Menu button's sheet: pages that are not tabs, Share, Install
     SearchBar/ ShoppingList/ MacroCard/ UsdaKeyNotice/ ErrorBoundary/
 
   hooks/
-    useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs
+    useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs, the site menu
+    useInstallPrompt.js     keeps the browser's install prompt for the menu's "Install the app"
     useLandingHistory.js    the list entry put behind a direct load
     useWakeLock.js          cook mode (React wrapper over utils/screenLock.js)
     useMacroEstimate.js     ★ USDA pipeline for one recipe (useReducer machine)
@@ -564,7 +609,8 @@ src/
     photoCredit.js          AI-photo credits (data/photoCredits.json); also imported by prerender.mjs
     photoCaption.js         the caption under an AI photo (Cookbook adds the tested sentence)
     currentEntry.js         the current URL and history entry, read and written
-    navHistory.js           tab + layer history rules, injectable history (tested)
+    navHistory.js           tab + layer history rules (shopping list, site menu), injectable history (tested)
+    surpriseRecipe.js       the menu's "Surprise me": the pool and the pick
     colour.js               tint mixing + WCAG contrast for the category palette
     search.js               one search across the Cookbook + drafts (Name / Ingredient / All)
     mealSets.js             meal-set lookups + ingredient-line links (data: mealSets.json)
@@ -676,7 +722,8 @@ as a fallback, but a photo in `src/photos/` wins. No record uses it today.
 Separately, **techniques** (how to cut, fold, shape) live in `src/data/techniques.json`
 (contract: `techniques.schema.json`). A recipe step names one with an optional
 `technique` id; the step then shows an (i) that opens a popup (`TechniqueSheet`),
-`/learning-to-cook/` lists them all, and the recipe card prints their diagrams.
+`/learning-to-cook/` (the Learn to Cook page; the label changed in 2026-12, the
+address did not) lists them all, and the recipe card prints their diagrams.
 "Used in" is derived from the steps (`utils/techniqueUsage.js`), never stored.
 Never searched or in the JSON-LD. The popup pushes one history entry
 (`hooks/useTechniquePopup.js`) so Back closes only the popup. See

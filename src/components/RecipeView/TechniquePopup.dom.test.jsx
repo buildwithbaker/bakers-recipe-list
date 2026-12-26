@@ -81,7 +81,7 @@ describe('the popup', () => {
     const img = within(d).getByRole('img', { name: roll.diagram.alt });
     const how = within(d).getByRole('list', { name: 'How' });
     const why = within(d).getByText(roll.why);
-    const link = within(d).getByRole('link', { name: 'All techniques in Learning to Cook' });
+    const link = within(d).getByRole('link', { name: 'All techniques in Learn to Cook' });
 
     const order = [kicker, title, img, how, why, link];
     for (let i = 1; i < order.length; i += 1) {
