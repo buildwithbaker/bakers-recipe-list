@@ -1,0 +1,14 @@
+[
+  {
+    "id": "knife-skills",
+    "title": "Knife skills: the first five cuts",
+    "summary": "Five short lessons, 4 to 5 minutes each. Hold the knife, cut an even dice, dice an onion, roll-cut a carrot, split a chicken breast.",
+    "lessons": [
+      "knife-grip-and-claw",
+      "even-dice",
+      "dice-an-onion",
+      "carrot-roll-cut",
+      "chicken-breast-cutlets"
+    ]
+  }
+]

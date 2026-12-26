@@ -13,11 +13,12 @@ import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { SECTIONS } from '../src/data/sections.js';
+import { SECTIONS, isDraft } from '../src/data/sections.js';
 import { CONTROLLED_TAGS } from '../src/data/tagFacets.js';
 import { AUTO_TAG_VOCABULARY } from '../src/utils/autoTags.js';
 import { validateNutrition } from '../src/utils/nutrition.js';
 import { ingredientLineProblem } from '../src/utils/ingredientLineRule.js';
+import { parseAuthoredYield } from '../src/utils/authoredYield.js';
 
 // The tags a WRITTEN recipe may carry by hand: the controlled list in
 // src/data/tagFacets.js (docs/internal/tag-criteria.md says what earns a place
@@ -57,6 +58,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const schema = JSON.parse(readFileSync(join(root, 'src/data/recipe.schema.json'), 'utf8'));
 const recipes = JSON.parse(readFileSync(join(root, 'src/data/recipes.json'), 'utf8'));
 const techniques = JSON.parse(readFileSync(join(root, 'src/data/techniques.json'), 'utf8'));
+const classes = JSON.parse(readFileSync(join(root, 'src/data/classes.json'), 'utf8'));
 const idManifest = JSON.parse(readFileSync(join(root, 'src/data/recipes.ids.json'), 'utf8'));
 const baselineFile = JSON.parse(readFileSync(join(root, 'src/data/cookbookBaseline.json'), 'utf8'));
 const mealSets = JSON.parse(readFileSync(join(root, 'src/data/mealSets.json'), 'utf8'));
@@ -88,12 +90,8 @@ const isZeroDuration = (s) => !/[1-9]/.test(s);
 const errors = [];
 const props = schema.properties;
 const techniqueSchema = JSON.parse(readFileSync(join(root, 'src/data/techniques.schema.json'), 'utf8'));
-const techniqueProps = techniqueSchema.properties;
-const techniqueKeys = Object.keys(techniqueProps);
-const diagramProps = techniqueProps.diagram.properties;
-const diagramKeys = Object.keys(diagramProps);
-const diagramSrcPattern = new RegExp(diagramProps.src.pattern);
-const techniqueIdPattern = new RegExp(techniqueProps.id.pattern);
+const classSchema = JSON.parse(readFileSync(join(root, 'src/data/classes.schema.json'), 'utf8'));
+const techniqueIdPattern = new RegExp(techniqueSchema.properties.id.pattern);
 const required = schema.required;
 const sectionEnum = props.section.enum;
 const categoryEnum = props.category.enum;
@@ -121,27 +119,52 @@ if (JSON.stringify(secKeys) !== JSON.stringify(schemaSecs)) {
 const seen = new Map();
 const seenIds = new Map();
 
-// A technique's diagram: {src, alt}. The file must be committed, small, free of
-// script, and have its PNG companion (see MAX_DIAGRAM_BYTES).
+// Checks a value against one node of a JSON Schema: the subset that
+// techniques.schema.json and classes.schema.json use (object, array, string,
+// integer, enum, pattern, required, additionalProperties: false).
+function checkShape(at, value, node) {
+  if (node.type === 'object') {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+      errors.push(`${at} must be an object`);
+      return;
+    }
+    Object.keys(value).forEach((k) => {
+      if (!Object.hasOwn(node.properties, k)) errors.push(`${at} has unknown field "${k}"`);
+    });
+    (node.required ?? []).forEach((k) => {
+      if (!Object.hasOwn(value, k)) errors.push(`${at} is missing required field "${k}"`);
+    });
+    for (const [k, child] of Object.entries(node.properties)) {
+      if (Object.hasOwn(value, k)) checkShape(`${at} ${k}`, value[k], child);
+    }
+  } else if (node.type === 'array') {
+    if (!Array.isArray(value) || value.length < (node.minItems ?? 0)) {
+      errors.push(`${at} must be a non-empty array`);
+      return;
+    }
+    if (value.length > (node.maxItems ?? Infinity)) errors.push(`${at} has ${value.length} items, at most ${node.maxItems}`);
+    value.forEach((item, j) => checkShape(`${at} #${j}`, item, node.items));
+  } else if (node.type === 'integer') {
+    if (!Number.isInteger(value) || value < (node.minimum ?? -Infinity)) {
+      errors.push(`${at} must be a whole number of at least ${node.minimum}`);
+    }
+  } else if (node.enum) {
+    if (!node.enum.includes(value)) errors.push(`${at} ${JSON.stringify(value)} must be one of: ${node.enum.join(', ')}`);
+  } else if (node.pattern) {
+    if (typeof value !== 'string' || !new RegExp(node.pattern).test(value)) {
+      errors.push(`${at} ${JSON.stringify(value)} must be a string matching ${node.pattern}`);
+    }
+  } else if (typeof value !== 'string' || value.trim() === '') {
+    errors.push(`${at} must be a non-empty string`);
+  }
+}
+
+const DIAGRAM_SRC = new RegExp(techniqueSchema.properties.diagrams.items.properties.src.pattern);
+
+// A diagram's file (its shape is the schema's job). It must be committed,
+// small, free of script, and have its PNG companion (see MAX_DIAGRAM_BYTES).
 function checkDiagram(at, d) {
-  if (d === null || typeof d !== 'object' || Array.isArray(d)) {
-    errors.push(`${at} must be an object`);
-    return;
-  }
-  Object.keys(d).forEach((k) => {
-    if (!diagramKeys.includes(k)) errors.push(`${at} has unknown field "${k}"`);
-  });
-  techniqueProps.diagram.required.forEach((k) => {
-    if (!(k in d)) errors.push(`${at} is missing required field "${k}"`);
-  });
-  if ('alt' in d && (typeof d.alt !== 'string' || d.alt.trim() === '')) {
-    errors.push(`${at} alt must be a non-empty string`);
-  }
-  if (!('src' in d)) return;
-  if (typeof d.src !== 'string' || !diagramSrcPattern.test(d.src)) {
-    errors.push(`${at} src ${JSON.stringify(d.src)} must match ${diagramProps.src.pattern}`);
-    return;
-  }
+  if (typeof d?.src !== 'string' || !DIAGRAM_SRC.test(d.src)) return;
   const file = join(root, 'public', d.src);
   if (!existsSync(file)) {
     errors.push(`${at} src "${d.src}" does not exist at public/${d.src}`);
@@ -174,51 +197,59 @@ function checkDiagram(at, d) {
   }
 }
 
-// Techniques (src/data/techniques.json, contract: techniques.schema.json).
-// Checked before the records so a step can be resolved against the ids.
+// Techniques, which are the lessons of Learn to Cook (src/data/techniques.json,
+// contract: techniques.schema.json). Checked before the records so a step can
+// be resolved against the ids.
 const techniqueIds = new Set();
 const seenTechniqueIds = new Map();
 if (!Array.isArray(techniques)) {
   errors.push('techniques.json must be a top-level array');
 } else {
+  const recipeById = new Map(recipes.map((r) => [r?.id, r]));
   techniques.forEach((t, i) => {
     const at = `technique #${i}${t && typeof t.id === 'string' ? ` ("${t.id}")` : ''}`;
-    if (t === null || typeof t !== 'object' || Array.isArray(t)) {
-      errors.push(`${at} is not an object`);
-      return;
+    checkShape(at, t, techniqueSchema);
+    if (typeof t?.id === 'string' && techniqueIdPattern.test(t.id)) {
+      techniqueIds.add(t.id);
+      seenTechniqueIds.set(t.id, (seenTechniqueIds.get(t.id) || 0) + 1);
     }
-    Object.keys(t).forEach((k) => {
-      if (!techniqueKeys.includes(k)) errors.push(`${at} has unknown field "${k}"`);
-    });
-    techniqueSchema.required.forEach((k) => {
-      if (!(k in t)) errors.push(`${at} is missing required field "${k}"`);
-    });
-    if ('id' in t) {
-      if (typeof t.id !== 'string' || !techniqueIdPattern.test(t.id)) {
-        errors.push(`${at} id must be a string matching ${techniqueProps.id.pattern}`);
-      } else {
-        techniqueIds.add(t.id);
-        seenTechniqueIds.set(t.id, (seenTechniqueIds.get(t.id) || 0) + 1);
-      }
+    if (Array.isArray(t?.diagrams)) t.diagrams.forEach((d, j) => checkDiagram(`${at} diagrams #${j}`, d));
+    // The practice recipe has to be one a reader can cook from today.
+    const practice = t?.practice?.recipe;
+    if (typeof practice === 'string') {
+      const r = recipeById.get(practice);
+      if (!r) errors.push(`${at} practice recipe "${practice}" is not a recipe id`);
+      else if (r.is_blank) errors.push(`${at} practice recipe "${practice}" is a placeholder, not a written recipe`);
+      else if (isDraft(r)) errors.push(`${at} practice recipe "${practice}" is a Chef's Draft`);
     }
-    ['title', 'kicker', 'why'].forEach((k) => {
-      if (k in t && (typeof t[k] !== 'string' || t[k].trim() === '')) {
-        errors.push(`${at} ${k} must be a non-empty string`);
-      }
-    });
-    if ('how' in t) {
-      if (!Array.isArray(t.how) || t.how.length === 0) {
-        errors.push(`${at} how must be a non-empty array`);
-      } else {
-        t.how.forEach((h, j) => {
-          if (typeof h !== 'string' || h.trim() === '') errors.push(`${at} how #${j} must be a non-empty string`);
-        });
-      }
-    }
-    if ('diagram' in t) checkDiagram(`${at} diagram`, t.diagram);
   });
   for (const [id, count] of seenTechniqueIds) {
     if (count > 1) errors.push(`duplicate technique id "${id}" (×${count})`);
+  }
+}
+
+// Classes (src/data/classes.json, contract: classes.schema.json): every lesson
+// they list exists, and every technique is in exactly one of them, so each
+// lesson page has one place in one reading order.
+if (!Array.isArray(classes)) {
+  errors.push('classes.json must be a top-level array');
+} else {
+  const classIds = new Set();
+  const placed = new Map();
+  classes.forEach((c, i) => {
+    const at = `class #${i}${c && typeof c.id === 'string' ? ` ("${c.id}")` : ''}`;
+    checkShape(at, c, classSchema);
+    if (classIds.has(c?.id)) errors.push(`duplicate class id "${c.id}"`);
+    classIds.add(c?.id);
+    if (!Array.isArray(c?.lessons)) return;
+    c.lessons.forEach((id) => {
+      if (!techniqueIds.has(id)) errors.push(`${at} lesson "${id}" is not an id in src/data/techniques.json`);
+      placed.set(id, (placed.get(id) || 0) + 1);
+    });
+  });
+  for (const id of techniqueIds) {
+    const n = placed.get(id) || 0;
+    if (n !== 1) errors.push(`technique "${id}" is in ${n} classes in src/data/classes.json, it must be in exactly 1`);
   }
 }
 
@@ -420,7 +451,7 @@ recipes.forEach((r, i) => {
       }
       if ('technique' in st) {
         if (typeof st.technique !== 'string' || !techniqueIdPattern.test(st.technique)) {
-          errors.push(`${where} instruction #${j} technique ${JSON.stringify(st.technique)} must be a string matching ${techniqueProps.id.pattern}`);
+          errors.push(`${where} instruction #${j} technique ${JSON.stringify(st.technique)} must be a string matching ${techniqueSchema.properties.id.pattern}`);
         } else if (!techniqueIds.has(st.technique)) {
           errors.push(`${where} instruction #${j} technique "${st.technique}" is not an id in src/data/techniques.json`);
         }
@@ -625,13 +656,14 @@ if (dups.length) {
 // ---------------------------------------------------------------------------
 // Meal sets (src/data/mealSets.json): hand-picked "goes with" groups. Every
 // failure is loud: a set that is malformed, or that names a recipe which is
-// missing or a blank placeholder, fails the build.
+// missing, a blank placeholder or a Chef's Draft (a meal is cooked and tested
+// recipes only), fails the build. The id is the meal's address (/meals/<id>/).
 // ---------------------------------------------------------------------------
 {
   const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
   const recipeById = new Map(recipes.map((r) => [r.id, r]));
   if (!Array.isArray(mealSets)) {
-    errors.push('mealSets.json must be an array of { id, name, recipes }');
+    errors.push('mealSets.json must be an array of { id, name, recipes, perPerson?, note? }');
   } else {
     const seenSetIds = new Set();
     mealSets.forEach((set, i) => {
@@ -645,6 +677,12 @@ if (dups.length) {
         seenSetIds.add(set.id);
       }
       if (typeof set.name !== 'string' || !set.name.trim()) errors.push(`${at} name must be a non-empty string`);
+      if (Object.hasOwn(set, 'note') && (typeof set.note !== 'string' || !set.note.trim() || set.note.length > 400)) {
+        errors.push(`${at} note, when present, must be 1 to 400 characters of text`);
+      }
+      for (const key of Object.keys(set)) {
+        if (!['id', 'name', 'recipes', 'perPerson', 'note'].includes(key)) errors.push(`${at} has an unknown field "${key}"`);
+      }
       if (!Array.isArray(set.recipes)) { errors.push(`${at} recipes must be an array of recipe ids`); return; }
       if (set.recipes.length < 2) errors.push(`${at} must list at least 2 recipes (has ${set.recipes.length})`);
       const inSet = new Set();
@@ -654,6 +692,27 @@ if (dups.length) {
         const rec = recipeById.get(rid);
         if (!rec) errors.push(`${at} recipe id "${rid}" is not in recipes.json`);
         else if (rec.is_blank) errors.push(`${at} recipe id "${rid}" is a blank placeholder (is_blank)`);
+        else if (isDraft(rec)) errors.push(`${at} recipe id "${rid}" is a Chef's Draft: a meal is cooked recipes only`);
+      }
+      // How many pieces of a recipe one person gets (two rolls). Only a recipe
+      // counted in pieces can have one: on any other it would change nothing,
+      // or quietly double the servings.
+      if (Object.hasOwn(set, 'perPerson')) {
+        const each = set.perPerson;
+        if (!each || typeof each !== 'object' || Array.isArray(each) || !Object.keys(each).length) {
+          errors.push(`${at} perPerson, when present, must be an object of recipe id to a whole number`);
+          return;
+        }
+        for (const [rid, n] of Object.entries(each)) {
+          if (!Number.isInteger(n) || n < 1 || n > 6) {
+            errors.push(`${at} perPerson for "${rid}" must be a whole number from 1 to 6`);
+          }
+          if (!inSet.has(rid)) { errors.push(`${at} perPerson names "${rid}", which is not one of its recipes`); continue; }
+          const unit = parseAuthoredYield(recipeById.get(rid)?.recipeYield)?.unit;
+          if (!unit || unit === 'serving') {
+            errors.push(`${at} perPerson names "${rid}", whose recipeYield is not counted in pieces (rolls, halves, ...)`);
+          }
+        }
       }
     });
   }

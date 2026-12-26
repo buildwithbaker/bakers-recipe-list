@@ -37,6 +37,11 @@ const CATEGORY_TAG_MAP = {
   'Doughs':                       ['#dough'],
 };
 
+// The tags above that name a cuisine. The Filters sheet always offers them.
+export const CUISINE_TAGS = [
+  '#american', '#asian', '#greek', '#indian', '#italian', '#mexican', '#middle-eastern',
+];
+
 // Bread above looks dead: no published recipe reaches it, because every record
 // in that category is currently a blank placeholder and getAutoTags returns
 // nothing for a blank. It is NOT dead: fill one of those recipes in and the key

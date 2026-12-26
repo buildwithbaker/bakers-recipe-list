@@ -6,10 +6,12 @@
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { allMeals } from '../../utils/mealSets.js';
 import userEvent from '@testing-library/user-event';
 import { CookHistoryProvider } from '../../context/CookHistoryContext.jsx';
-import { LISTED_ROWS } from '../../data/catalog.js';
+import { LISTED_ROWS, groupByCategory } from '../../data/catalog.js';
 import { displayRecipes } from '../../data/recipeIndex.js';
+import { CUISINE_TAGS, getEffectiveTags } from '../../utils/autoTags.js';
 import { draftsPath, recipePath } from '../../utils/recipeRoute.js';
 import { DRAFT_LABEL, DRAFTS_INTRO, isDraft } from '../../data/sections.js';
 import SearchBar from '../SearchBar/SearchBar.jsx';
@@ -34,8 +36,9 @@ function ListWithSearch({ onViewRecipe, onOpenDrafts }) {
   );
 }
 
-// Recipe cards only: the Chef's Drafts footer link is not a card.
-const cardLinks = () => within(screen.getByRole('main')).getAllByRole('link').filter((a) => !a.closest('footer'));
+// Recipe cards only: not the footer links, not the Meals shelf.
+const cardLinks = () => within(screen.getByRole('main')).getAllByRole('link').filter((a) => !a.closest('footer') && !shelf()?.contains(a));
+const shelf = () => screen.queryByRole('region', { name: 'Meals' });
 const drafts = displayRecipes.filter((r) => isDraft(r) && !r.is_blank);
 
 beforeEach(() => localStorage.clear());
@@ -50,12 +53,77 @@ describe('RecipeList', () => {
     expect(lasagna.getAttribute('href')).toBe(recipePath('lasagna'));
   });
 
+  it('counts on every chip exactly the cards it shows, under one heading', async () => {
+    const user = userEvent.setup();
+    render(<ListWithSearch onViewRecipe={() => {}} />);
+    const row = screen.getByRole('group', { name: 'Categories and filters' });
+    const chips = [...row.querySelectorAll('[data-cat]:not([data-cat=""])')];
+    expect(chips.map((c) => c.dataset.cat)).toEqual(groupByCategory(LISTED_ROWS).map((g) => g.category.id));
+    let total = 0;
+    for (const chip of chips) {
+      await user.click(chip);
+      const n = cardLinks().length;
+      expect(n).toBeGreaterThan(0);
+      const [h, ...more] = within(screen.getByRole('main')).getAllByRole('heading', { level: 2 });
+      expect(more).toEqual([]);
+      expect(h.textContent).toBe(chip.textContent);
+      expect(chip.textContent.replace(/\d+$/, '') + n).toBe(chip.textContent);
+      total += n;
+    }
+    expect(total).toBe(LISTED_ROWS.length);
+  });
+
+  it('shows the Meals shelf on the plain list only: not in a search, a category or a filter', async () => {
+    const user = userEvent.setup();
+    render(<ListWithSearch onViewRecipe={() => {}} />);
+    expect(within(shelf()).getAllByRole('listitem')).toHaveLength(allMeals.length);
+    expect(within(shelf()).getByRole('link', { name: 'Meatloaf supper' }).getAttribute('href')).toBe('/meals/meatloaf-supper/');
+    expect(within(shelf()).getByRole('link', { name: 'See all meals' }).getAttribute('href')).toBe('/meals/');
+
+    const chips = screen.getByRole('group', { name: 'Categories and filters' });
+    const category = chips.querySelector('[data-cat]:not([data-cat=""])');
+    await user.click(category);
+    expect(shelf()).toBeNull();
+    await user.click(category);
+    expect(shelf()).toBeTruthy();
+
+    await user.click(within(chips).getByRole('button', { name: 'Filters' }));
+    await user.click(screen.getByRole('button', { name: 'Pinned only' }));
+    expect(shelf()).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Pinned only' }));
+    expect(shelf()).toBeTruthy();
+
+    await user.type(screen.getByRole('searchbox'), 'meatloaf');
+    await screen.findByText(/results? for/);
+    expect(shelf()).toBeNull();
+  });
+
   it('narrows the list as you type in search', async () => {
     const user = userEvent.setup();
     render(<ListWithSearch onViewRecipe={() => {}} />);
     await user.type(screen.getByRole('searchbox'), 'king ranch');
     await screen.findByText(/1 result for/);
     expect(cardLinks().map((a) => a.textContent)).toEqual(['King Ranch Chicken Casserole']);
+  });
+
+  it('offers every cuisine with a listed recipe in the Filters sheet, on top of the 24 most-used tags, each once', async () => {
+    const user = userEvent.setup();
+    render(<ListWithSearch onViewRecipe={() => {}} />);
+    await user.click(screen.getByRole('button', { name: 'Filters' }));
+    const offered = within(screen.getByRole('group', { name: 'Tags' })).getAllByRole('button')
+      .map((b) => `#${b.textContent.replace(/\d+$/, '')}`);
+    expect(new Set(offered).size).toBe(offered.length);
+    const has = (tag) => LISTED_ROWS.filter((r) => getEffectiveTags(r).includes(tag)).length;
+    // A cuisine with no listed recipe is not offered: it would empty the list.
+    for (const tag of CUISINE_TAGS) expect(offered.includes(tag), tag).toBe(has(tag) > 0);
+    const all = [...new Set(LISTED_ROWS.flatMap(getEffectiveTags))]
+      .sort((a, b) => has(b) - has(a) || a.localeCompare(b));
+    const top = all.filter((t) => has(t) > 1).slice(0, 24);
+    expect(new Set(offered)).toEqual(new Set([...top, ...CUISINE_TAGS.filter(has)]));
+    expect(offered.length).toBeGreaterThan(top.length);
+    const chip = screen.getByRole('button', { name: `indian${has('#indian')}` });
+    await user.click(chip);
+    expect(cardLinks()).toHaveLength(has('#indian'));
   });
 
   it('puts Filters first in the chip row, and it opens the Filters dialog', async () => {

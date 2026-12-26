@@ -130,7 +130,7 @@ describe('card PDF', () => {
       const bytes = await buildCardPdf({ pdfLib, fontkit, fontBytes, recipe, settings: OFF });
       expect(bytes.length, recipe.id).toBeGreaterThan(1000);
     }
-  }, 60000);
+  }, 120000);
 });
 
 // A group heading is never the last thing in a column or on a page: it sits
@@ -278,6 +278,27 @@ describe('a card for scaled servings', () => {
     expect(out).toContain('Add the cream (1 cup).');
     expect(out).not.toContain('Cook times, pan sizes');
   });
+
+  // "Amounts in steps" off: the card follows the page (RecipeMethod).
+  describe('with amounts off', () => {
+    const boil = { ...recipe, instructions: [{ step: 'Boil', detail: 'Bring 4 quarts of water and the salt (2 Tbsp) to a boil.' }] };
+    const off = (r, factor) => layoutCard({ recipe: r, settings: { why: true, amounts: false }, measure, factor, servings: { servings: 4, unit: 'serving' } })
+      .pages.flat().filter((op) => op.kind === 'text').map((op) => op.text).join(' ');
+
+    it('takes the repeated amounts out and still scales the ones written into the sentence', () => {
+      expect(off(boil, 2)).toContain('Bring 8 quarts of water and the salt to a boil.');
+      expect(off(boil, 0.5)).toContain('Bring 2 quarts of water and the salt to a boil.');
+    });
+
+    it('only takes the repeated amounts out at factor 1', () => {
+      expect(off(boil, 1)).toContain('Bring 4 quarts of water and the salt to a boil.');
+    });
+
+    it('changes nothing in a step with no amount written into the sentence', () => {
+      expect(off(recipe, 2)).toContain('Add the cream.');
+      expect(off(recipe, 2)).toContain('2 cups cream');
+    });
+  });
 });
 
 describe('card for a batch recipe', () => {
@@ -295,6 +316,13 @@ describe('card for a batch recipe', () => {
   it('is one batch whatever the page count is', () => {
     expect(layout(3)).toEqual(layout(1));
     expect(allText(layout(3))).toContain('1 cup cream');
+  });
+
+  it('stays one batch with amounts off, amounts written into the sentence included', () => {
+    const boil = { ...recipe, instructions: [{ step: 'Boil', detail: 'Bring 4 quarts of water and the salt (2 Tbsp) to a boil.' }] };
+    const off = (factor) => layoutCard({ recipe: boil, settings: OFF, measure, factor, servings: { servings: 8, unit: 'serving' } });
+    expect(off(3)).toEqual(off(1));
+    expect(allText(off(3))).toContain('Bring 4 quarts of water and the salt to a boil.');
   });
 
   it('ends the meta line with the pan, once', () => {

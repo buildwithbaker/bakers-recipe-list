@@ -1,0 +1,296 @@
+/* One lesson: the About page's frame (a single reading column on a card), a
+   way back above it and the neighbouring lessons below. */
+.page {
+  max-width: calc(44rem + 2 * var(--s4));
+  margin: var(--s3) auto 0;
+  padding: 0 var(--s4) var(--s8);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--tap);
+  color: var(--brand);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.back svg {
+  width: 20px;
+  height: 20px;
+}
+
+.card {
+  padding: var(--s5) var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r4);
+  box-shadow: var(--shadow-1);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.kicker {
+  font: 600 var(--t-xs)/1.4 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.title {
+  margin: var(--s2) 0 var(--s3);
+  font: 400 var(--t-2xl)/1.15 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--brand);
+  text-wrap: balance;
+}
+
+.summary {
+  color: var(--ink-muted);
+  font-size: 1.0625rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+  list-style: none;
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.facts .doneFact {
+  background: var(--made-soft);
+  color: var(--made);
+}
+
+.facts svg {
+  width: 16px;
+  height: 16px;
+}
+
+.card h2 {
+  margin: var(--s6) 0 var(--s3);
+  font: 400 var(--t-xl)/1.2 var(--serif);
+  color: var(--brand);
+}
+
+.list {
+  padding-left: 1.25em;
+}
+
+.list li + li {
+  margin-top: var(--s2);
+}
+
+.intro {
+  margin-top: var(--s4);
+}
+
+/* The drawings are 400 wide with 12.5px labels: never much bigger, and the
+   full width of the card on a phone. */
+.diagram {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: var(--s5) auto 0;
+  border-radius: var(--r2);
+}
+
+.steps {
+  padding-left: 1.75em;
+}
+
+.steps > li {
+  padding-left: var(--s1);
+}
+
+.steps > li + li {
+  margin-top: var(--s4);
+}
+
+.steps > li::marker {
+  color: var(--accent-ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+}
+
+/* Same voice as the why notes in a recipe's method. */
+.why {
+  margin-top: var(--s1);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.para + .para {
+  margin-top: var(--s3);
+}
+
+.mistakes {
+  list-style: none;
+}
+
+.mistakes > li + li {
+  margin-top: var(--s4);
+}
+
+.safety {
+  margin-top: var(--s6);
+  padding: var(--s4);
+  border-radius: var(--r3);
+  background: var(--notice-soft);
+}
+
+.card .safety h2 {
+  margin-top: 0;
+}
+
+.practice {
+  margin-top: var(--s4);
+  list-style: none;
+}
+
+.links {
+  list-style: none;
+  font-size: var(--t-sm);
+}
+
+.links li {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: var(--s1) 0;
+  border-top: 1px solid var(--line);
+}
+
+.links li:first-child {
+  border-top: 0;
+}
+
+.links a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.doneBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: 52px;
+  margin-top: var(--s5);
+  border: 1.5px solid var(--brand);
+  border-radius: var(--r2);
+  background: var(--brand);
+  color: #fff;
+  font: 600 var(--t-md)/1 var(--sans);
+  cursor: pointer;
+}
+
+.doneBtn:hover {
+  background: var(--brand-hover);
+}
+
+.doneBtn[aria-pressed="true"] {
+  border-color: var(--made);
+  background: var(--made-soft);
+  color: var(--made);
+}
+
+.doneBtn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 64px;
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  color: var(--brand);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: var(--brand-soft);
+}
+
+.nav small {
+  display: block;
+  color: var(--ink-muted);
+  font-weight: 400;
+  font-size: var(--t-sm);
+}
+
+.nav svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.nav .next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* The back chevron mirrored into a "go on" arrow. */
+.next svg {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 720px) {
+  .card {
+    padding: var(--s6);
+  }
+  .title {
+    font-size: var(--t-3xl);
+  }
+  .nav {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nav .next {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 0 var(--s2) var(--s7);
+  }
+  .back {
+    margin-left: var(--s2);
+  }
+}

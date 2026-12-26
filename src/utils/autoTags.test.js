@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { NEW_TAG, centralToday, daysSinceAdded, getAutoTags, getEffectiveTags, isNew, setClock } from './autoTags.js';
+import { CUISINE_TAGS, NEW_TAG, centralToday, daysSinceAdded, getAutoTags, getEffectiveTags, isNew, setClock } from './autoTags.js';
 import { rawRecipes } from '../data/recipeIndex.js';
 import cookbookBaseline from '../data/cookbookBaseline.json';
-import { isDraft, publicSectionLabel } from '../data/sections.js';
+import { SECTIONS, isDraft } from '../data/sections.js';
 
 // A written record with one plain ingredient, so only the category tag can fire.
 const rec = (fields) => ({
@@ -25,6 +25,11 @@ describe('auto-tags: cuisine and dish type come from category', () => {
     const tags = getAutoTags(rec({ section: 'AMERICAN', category: 'Mexican' }));
     expect(tags).toContain('#mexican');
     expect(tags).not.toContain('#american');
+  });
+
+  it('names as cuisines only tags a category gives', () => {
+    const given = SECTIONS.flatMap((s) => getAutoTags(rec({ category: s.label })));
+    for (const tag of CUISINE_TAGS) expect(given, tag).toContain(tag);
   });
 
   it('gives no category tag for a category with no entry', () => {
@@ -51,7 +56,7 @@ describe('auto-tags: cuisine and dish type come from category', () => {
   // Where a Cookbook record's category is its section's label (every record on
   // 0007dbe), keying on category gives exactly what keying on section gave.
   it('gives a Cookbook record the tag its section gave', () => {
-    const agreeing = rawRecipes.filter((r) => !isDraft(r) && !r.is_blank && r.category === publicSectionLabel(r.section));
+    const agreeing = rawRecipes.filter((r) => !isDraft(r) && !r.is_blank && r.category === SECTIONS.find((s) => s.key === r.section)?.label);
     expect(agreeing.length).toBeGreaterThan(0);
     const sectionTag = { American: '#american', Asian: '#asian', Snacks: '#snack', Marinades: '#marinade' };
     for (const r of agreeing) {

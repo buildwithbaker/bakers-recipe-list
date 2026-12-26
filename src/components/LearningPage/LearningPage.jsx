@@ -1,86 +1,79 @@
-// Learning to Cook, as a real page at /learning-to-cook/ (routed and
-// prerendered like About). One card per technique, in techniques.json order,
-// each anchored by its id so /learning-to-cook/#<id> lands on it. "Used in" is
-// derived from the recipe steps and left out when no recipe uses the technique.
+// Learn to Cook, as a real page at /learning-to-cook/ (routed and prerendered
+// like About): one card per class (src/data/classes.json) with its lessons in
+// order. Each lesson is a page of its own (LessonPage). A lesson the reader has
+// marked as done shows a tick here; the control is on the lesson.
 //
-// The page intro lives in learningCopy.js, shared with scripts/prerender.mjs.
-// This content is not part of recipe search and not in any recipe JSON-LD.
+// The page's own words live in learningCopy.js, shared with
+// scripts/prerender.mjs. Lessons are not part of recipe search and not in any
+// recipe JSON-LD.
 import { useEffect } from 'react';
-import { techniques, usedIn } from '../../data/techniqueIndex.js';
-import { BASE_PATH, recipePath } from '../../utils/recipeRoute.js';
+import { classes, techniquesById } from '../../data/techniqueIndex.js';
+import { learningPath } from '../../utils/recipeRoute.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import { LEARNING_DOCUMENT_TITLE, SITE_NAME } from '../../utils/siteTitle.js';
-import { LEARNING_HEADING, LEARNING_INTRO, LEARNING_USED_IN } from './learningCopy.js';
+import Icon from '../Icon/Icon.jsx';
+import { LEARNING_HEADING, LEARNING_INTRO, minutesText } from './learningCopy.js';
 import styles from './LearningPage.module.css';
 
-export default function LearningPage({ onViewRecipe }) {
+/**
+ * @param done     Set of lesson ids marked as done
+ * @param onLearn  (lessonId) -> that lesson, in-app
+ */
+export default function LearningPage({ done, onLearn }) {
   useEffect(() => {
     document.title = LEARNING_DOCUMENT_TITLE;
+    window.scrollTo({ top: 0 });
     return () => { document.title = SITE_NAME; };
-  }, []);
-
-  // Arriving on a technique (learning-to-cook/#carrot-roll-cut) lands on its
-  // card; anything else starts at the top. The page renders after the URL
-  // changes, so the browser's own anchor jump has nothing to land on yet.
-  useEffect(() => {
-    let target = null;
-    try {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      target = id ? document.getElementById(id) : null;
-    } catch { /* malformed hash: start at the top */ }
-    if (target) target.scrollIntoView();
-    else window.scrollTo({ top: 0 });
   }, []);
 
   return (
     <main className={styles.page}>
       <h1 id="learning-title" className={styles.title}>{LEARNING_HEADING}</h1>
       <p className={styles.intro}>{LEARNING_INTRO}</p>
-      <div className={styles.cards}>
-        {techniques.map((t) => {
-          const recipes = usedIn(t.id);
-          return (
-            <section key={t.id} id={t.id} className={styles.card} aria-labelledby={`${t.id}-title`}>
-              <span className={styles.kicker}>{t.kicker}</span>
-              <h2 id={`${t.id}-title`} className={styles.cardTitle}>{t.title}</h2>
-              <img
-                className={styles.diagram}
-                src={`${BASE_PATH}${t.diagram.src.replace(/^\/+/, '')}`}
-                alt={t.diagram.alt}
-                loading="lazy"
-                decoding="async"
-              />
-              <h3>How</h3>
-              <ol className={styles.how}>
-                {t.how.map((line) => <li key={line}>{line}</li>)}
-              </ol>
-              <h3>Why</h3>
-              <p className={styles.why}>{t.why}</p>
-              {recipes.length > 0 && (
-                <>
-                  <h3>{LEARNING_USED_IN}</h3>
-                  <ul className={styles.usedIn}>
-                    {recipes.map((r) => (
-                      <li key={r.id}>
+      {classes.map((group) => {
+        const lessons = group.lessons.map((id) => techniquesById.get(id));
+        const doneCount = lessons.filter((l) => done.has(l.id)).length;
+        return (
+          <section key={group.id} className={styles.card} aria-labelledby={`${group.id}-title`}>
+            <h2 id={`${group.id}-title`} className={styles.cardTitle}>{group.title}</h2>
+            <p className={styles.summary}>{group.summary}</p>
+            <p className={styles.progress}>{`${doneCount} of ${lessons.length} lessons done`}</p>
+            <ol className={styles.lessons}>
+              {lessons.map((lesson, i) => {
+                const isDone = done.has(lesson.id);
+                return (
+                  <li key={lesson.id} className={styles.lesson} data-done={isDone || undefined}>
+                    <span className={styles.number} aria-hidden="true">
+                      {isDone ? <Icon name="check" /> : i + 1}
+                    </span>
+                    <div className={styles.text}>
+                      <h3 className={styles.lessonTitle}>
                         <a
-                          href={recipePath(r.id)}
+                          className={styles.link}
+                          href={learningPath(undefined, lesson.id)}
                           onClick={(e) => {
-                            if (isModifiedClick(e) || !onViewRecipe) return;
+                            if (isModifiedClick(e) || !onLearn) return;
                             e.preventDefault();
-                            onViewRecipe(r);
+                            onLearn(lesson.id);
                           }}
                         >
-                          {r.name}
+                          {lesson.title}
                         </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </section>
-          );
-        })}
-      </div>
+                      </h3>
+                      <p className={styles.line}>{lesson.summary}</p>
+                      <p className={styles.meta}>
+                        <Icon name="clock" />
+                        {minutesText(lesson.minutes)}
+                        {isDone && <span className={styles.done}>Done</span>}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
     </main>
   );
 }

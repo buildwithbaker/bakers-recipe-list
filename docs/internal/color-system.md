@@ -5,8 +5,8 @@ warm-cookbook redesign (prototype v2).
 
 - **Tokens:** [`src/styles/tokens.css`](../../src/styles/tokens.css). Components
   reference tokens, never raw hex.
-- **Category colours:** `CATEGORIES` in
-  [`src/data/catalog.js`](../../src/data/catalog.js).
+- **Category colours:** `HEADINGS` in
+  [`src/data/headings.js`](../../src/data/headings.js).
 - **Contrast is tested, not asserted:**
   [`src/styles/contrast.test.js`](../../src/styles/contrast.test.js) reads
   `tokens.css` and the category list and fails the suite below WCAG AA. Change a
@@ -51,22 +51,24 @@ paper; use `--accent-ink` for amber-coloured text.
 
 ## Category colours
 
-Twenty categories share ten colours, per the approved SOW. Neighbours can
-repeat, so the colour is a wayfinding cue and never the only signal: every
-category is also named in text.
+Eleven headings, each with a colour of its own (`catalog.test.js`). The colour
+is a wayfinding cue and never the only signal: every category is also named in
+text. Ten of the colours are from the approved SOW; `#8a2846` was added with the
+course headings on 2026-12-25.
 
-| Colour | Categories |
+| Colour | Category |
 |---|---|
-| `#8a5a00` | Breakfast, Bread |
-| `#8b3a1a` | Slow Cooker, Indian |
-| `#56662a` | Seasonings, Sides |
-| `#9a4a12` | Doughs, Snacks, Thanksgiving |
-| `#1f3a5f` | American |
-| `#a63d24` | Mexican, Italian |
-| `#1d6663` | Asian |
-| `#6b3a5e` | Middle Eastern, Desserts |
-| `#3e4f7a` | Sandwiches, Soups, Greek |
-| `#46644f` | Marinades, Smoothies |
+| `#8a5a00` | Breakfast |
+| `#a63d24` | Mains |
+| `#3e4f7a` | Soups and Stews |
+| `#1d6663` | Sandwiches |
+| `#56662a` | Sides |
+| `#9a4a12` | Snacks |
+| `#6b3a5e` | Desserts |
+| `#46644f` | Smoothies |
+| `#8b3a1a` | Breads and Doughs |
+| `#1f3a5f` | Seasonings and Marinades |
+| `#8a2846` | Thanksgiving |
 
 Each colour gets two tints, **mixed in JavaScript** (`src/utils/colour.js`) and
 set on the element as custom properties by `categoryStyle()`:
