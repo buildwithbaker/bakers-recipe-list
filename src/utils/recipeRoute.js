@@ -61,15 +61,25 @@ export function isDraftsPath(pathname, base = BASE_PATH) {
   return path.startsWith(prefix) && /^drafts\/?$/.test(path.slice(prefix.length));
 }
 
-// Learning to Cook lives at <base>/learning-to-cook/, routed and prerendered
-// like About (dist/learning-to-cook/index.html). `hash` is a technique id, so
-// /learning-to-cook/#carrot-roll-cut lands on that technique's card.
-export function learningPath(base = BASE_PATH, hash = '') {
-  return `${withTrailingSlash(base)}learning-to-cook/${hash ? `#${hash}` : ''}`;
+// Learn to Cook lives at <base>/learning-to-cook/, routed and prerendered
+// like About (dist/learning-to-cook/index.html). Each lesson is a page of its
+// own under it: /learning-to-cook/<lesson id>/.
+export function learningPath(base = BASE_PATH, lessonId = '') {
+  return `${withTrailingSlash(base)}learning-to-cook/${lessonId ? `${lessonId}/` : ''}`;
 }
 
+// The class page only. A lesson's page is lessonKeyFromPath.
 export function isLearningPath(pathname, base = BASE_PATH) {
   const path = String(pathname ?? '');
   const prefix = withTrailingSlash(base);
   return path.startsWith(prefix) && /^learning-to-cook\/?$/.test(path.slice(prefix.length));
+}
+
+// The lesson id a pathname names, or '' when it is not a lesson's address. The
+// caller still has to check that the lesson exists.
+export function lessonKeyFromPath(pathname, base = BASE_PATH) {
+  const path = String(pathname ?? '');
+  const prefix = withTrailingSlash(base);
+  if (!path.startsWith(prefix)) return '';
+  return /^learning-to-cook\/([a-z0-9-]+)\/?$/.exec(path.slice(prefix.length))?.[1] ?? '';
 }

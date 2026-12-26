@@ -25,16 +25,19 @@ afterEach(() => {
 });
 
 describe('recipe card diagrams (browser side)', () => {
-  it('fetches the PNG companion of each referenced technique diagram, captioned with its title', async () => {
+  it('fetches the PNG companion of every diagram of a referenced technique, the first captioned with its title', async () => {
     const seen = [];
     vi.stubGlobal('fetch', async (url) => {
       seen.push(url);
       return { ok: true, status: 200, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
     });
     const out = await fetchDiagrams(honey);
-    expect(seen).toEqual([`${BASE_PATH}diagrams/honey-carrots-roll-cut.png`]);
-    expect(out).toHaveLength(1);
+    expect(seen).toEqual([
+      `${BASE_PATH}diagrams/honey-carrots-roll-cut.png`, `${BASE_PATH}diagrams/carrot-roll-quarter-turn.png`,
+    ]);
+    expect(out).toHaveLength(2);
     expect(out[0]).toMatchObject({ src: 'diagrams/honey-carrots-roll-cut.svg', caption: 'Roll-cutting carrots' });
+    expect(out[1]).toMatchObject({ src: 'diagrams/carrot-roll-quarter-turn.svg', caption: '' });
     expect([...out[0].png]).toEqual([1, 2, 3]);
   });
 
@@ -45,8 +48,8 @@ describe('recipe card diagrams (browser side)', () => {
       return { ok: true, status: 200, arrayBuffer: async () => new Uint8Array([9]).buffer };
     });
     const all = [
-      { id: 'a', title: 'Tech A', diagram: { src: 'diagrams/a.svg', alt: 'A' } },
-      { id: 'b', title: 'Tech B', diagram: { src: 'diagrams/b.svg', alt: 'B' } },
+      { id: 'a', title: 'Tech A', diagrams: [{ src: 'diagrams/a.svg', alt: 'A' }] },
+      { id: 'b', title: 'Tech B', diagrams: [{ src: 'diagrams/b.svg', alt: 'B' }] },
     ];
     const recipe = { instructions: [{ technique: 'b' }, { step: 'x' }, { technique: 'a' }, { technique: 'b' }, { technique: 'gone' }] };
     const out = await fetchDiagrams(recipe, all);
@@ -55,7 +58,7 @@ describe('recipe card diagrams (browser side)', () => {
     expect(await fetchDiagrams({ instructions: [{ step: 'x' }] }, all)).toEqual([]);
   });
 
-  it('still prints the roll-cut diagram on the Honey Carrots card, from the technique on its Cut step', async () => {
+  it('still prints the roll-cut diagrams on the Honey Carrots card, from the technique on its Cut step', async () => {
     let blob;
     const a = { click: vi.fn(), remove: vi.fn() };
     vi.stubGlobal('fetch', fakeFetch(() => ({
@@ -70,7 +73,7 @@ describe('recipe card diagrams (browser side)', () => {
     const images = [...doc.context.enumerateIndirectObjects()]
       .map(([, obj]) => obj)
       .filter((obj) => obj.dict?.get(pdfLib.PDFName.of('Subtype')) === pdfLib.PDFName.of('Image'));
-    expect(images).toHaveLength(1);
+    expect(images).toHaveLength(2);
   }, 30000);
 
   it.each([
@@ -86,7 +89,8 @@ describe('recipe card diagrams (browser side)', () => {
 
     await expect(downloadRecipeCard(honey, { why: true, amounts: true })).resolves.toBeUndefined();
 
-    expect(warn).toHaveBeenCalledTimes(1);
+    // One warning per drawing the lesson has.
+    expect(warn).toHaveBeenCalledTimes(2);
     expect(warn.mock.calls[0][0]).toMatch(/honey-carrots-roll-cut\.svg/);
     expect(a.click).toHaveBeenCalled();
     const doc = await pdfLib.PDFDocument.load(new Uint8Array(await blob.arrayBuffer()));

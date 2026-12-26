@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { techniqueIdsOf, techniquesOf, recipesUsingTechnique } from './techniqueUsage.js';
 import { rawRecipes } from '../data/recipeIndex.js';
-import { techniques, techniquesById, usedIn } from '../data/techniqueIndex.js';
+import { classes, lessonPlace, techniques, techniquesById, usedIn } from '../data/techniqueIndex.js';
 
 const step = (technique) => ({ step: 'S', detail: 'd', ...(technique ? { technique } : {}) });
 const rec = (id, ...techs) => ({ id, name: id, instructions: techs.map(step) });
@@ -52,10 +53,28 @@ describe('the real data', () => {
     }
   });
 
-  it('technique ids are unique and techniques.json keeps its order', () => {
+  it('technique ids are unique, and the class teaches all five in its order', () => {
     const ids = techniques.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toEqual(['chicken-breast-cutlets', 'carrot-roll-cut']);
+    expect(classes.map((c) => c.lessons)).toEqual([
+      ['knife-grip-and-claw', 'even-dice', 'dice-an-onion', 'carrot-roll-cut', 'chicken-breast-cutlets'],
+    ]);
+    expect([...ids].sort()).toEqual([...classes[0].lessons].sort());
+  });
+
+  it('places a lesson in its class, with its neighbours', () => {
+    expect(lessonPlace('knife-grip-and-claw')).toEqual({ group: classes[0], number: 1, total: 5, prevId: '', nextId: 'even-dice' });
+    expect(lessonPlace('chicken-breast-cutlets')).toMatchObject({ number: 5, prevId: 'carrot-roll-cut', nextId: '' });
+    expect(lessonPlace('nope')).toBeNull();
+  });
+
+  it('every drawing carries its own title and description', () => {
+    for (const d of techniques.flatMap((t) => t.diagrams)) {
+      const svg = readFileSync(`public/${d.src}`, 'utf8');
+      expect(svg, d.src).toMatch(/<title id="t">[^<]+<\/title>/);
+      expect(svg, d.src).toMatch(/<desc id="d">[^<]+<\/desc>/);
+      expect(svg, d.src).toMatch(/role="img" aria-labelledby="t d"/);
+    }
   });
 
   it('Honey Carrots no longer carries a diagrams field and names its technique on the Cut step', () => {

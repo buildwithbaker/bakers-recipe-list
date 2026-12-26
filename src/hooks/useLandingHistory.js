@@ -1,7 +1,7 @@
 // Puts the recipe list behind the entry a visitor arrived on, so Back stays on
 // the site. Runs once per arrival; `landing` is initialRoute()'s result.
 import { useEffect, useState } from 'react';
-import { isAboutPath, isDraftsPath, isLearningPath } from '../utils/recipeRoute.js';
+import { isAboutPath, isDraftsPath, isLearningPath, lessonKeyFromPath } from '../utils/recipeRoute.js';
 import { TAB_RECIPES, makeEntry } from '../utils/navHistory.js';
 import { currentUrl, listUrl, urlForRecipe } from '../utils/currentEntry.js';
 
@@ -25,12 +25,14 @@ export function useLandingHistory(landing) {
     } catch { /* ignore */ }
   }, [landing]);
 
-  // The same rule for a direct load of /about/ or /drafts/: the list goes in
+  // The same rule for a direct load of /about/, /drafts/, Learn to Cook or one
+  // of its lessons: the list goes in
   // behind it, so Back lands on the recipes rather than off the site. The URL
   // is kept whole (query and #photos). Same "this entry is ours" marker as
   // above, so a reload or an in-app arrival never adds a second entry.
   const [landedOnPage] = useState(() => (
-    isAboutPath(window.location.pathname) || isDraftsPath(window.location.pathname) || isLearningPath(window.location.pathname)
+    isAboutPath(window.location.pathname) || isDraftsPath(window.location.pathname)
+    || isLearningPath(window.location.pathname) || lessonKeyFromPath(window.location.pathname) !== ''
   ));
   useEffect(() => {
     if (!landedOnPage || window.history.state) return;

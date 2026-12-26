@@ -98,12 +98,29 @@ describe('recipe card: Option A layout', () => {
     expect(html({ ...base, waitTime: 'PT30M', waitLabel: 'chill 30 min' })).toContain('Plan ahead: chill 30 min');
   });
 
+  it('shows Mostly hands-off only when the cooking is long and unattended', () => {
+    // base: 55 min of cooking, under the hour.
+    expect(html(base)).not.toContain('Mostly hands-off');
+    expect(html({ ...base, prepTime: 'PT1H', cookTime: 'PT1H' })).not.toContain('Mostly hands-off');
+    const slow = html({ ...base, prepTime: 'PT20M', cookTime: 'PT7H30M' });
+    expect(text(slow)).toContain('|Mostly hands-off: 7 hr 30 min|');
+    expect(slow).toMatch(/<strong>7 hr 50 min<\/strong>/);
+  });
+
+  it('puts Mostly hands-off after Plan ahead and before the description', () => {
+    const out = html({ ...base, prepTime: 'PT20M', cookTime: 'PT10H30M', waitTime: 'PT8H', waitLabel: 'dry brine overnight' });
+    const order = ['10 hr 50 min', 'Plan ahead: dry brine overnight', 'Mostly hands-off: 10 hr 30 min', base.description];
+    const positions = order.map((s) => at(out, s));
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  });
+
   it('shows no time line without both prepTime and cookTime', () => {
     const { cookTime: _c, ...noCook } = base;
     const { prepTime: _p, ...noPrep } = base;
     for (const r of [noCook, noPrep]) {
       const out = html(r);
       expect(out).not.toContain('hands-on');
+      expect(out).not.toContain('Mostly hands-off');
       expect(out).not.toContain('<strong>');
     }
   });

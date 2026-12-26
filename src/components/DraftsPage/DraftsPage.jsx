@@ -6,9 +6,10 @@
 // carries DRAFT_LABEL.
 //
 // Below the drafts, "Planned" (Adam, 2026-10-31): every coming-soon
-// placeholder by name, grouped by category, so the "N more planned" counts on
-// the Cookbook list can be seen. A planned card is not a link: a placeholder
-// has no page of its own (prerender skips blanks).
+// placeholder by name, grouped by category. This is the one place they show:
+// the Cookbook list no longer counts them on its category headers. A planned
+// card is not a link: a placeholder has no page of its own (prerender skips
+// blanks).
 //
 // A draft opens as a full page, so Back from it returns here.
 import { useEffect } from 'react';

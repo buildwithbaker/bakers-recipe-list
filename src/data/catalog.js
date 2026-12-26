@@ -141,25 +141,14 @@ export function groupByCategory(rows) {
   return [...groups.values()];
 }
 
-// Coming-soon placeholders, per category. The list hides placeholder cards and
-// says "N more planned" on the category header instead.
-export const PLANNED_BY_CATEGORY = (() => {
-  const out = new Map();
-  for (const r of ROWS) {
-    if (!isComingSoon(r)) continue;
-    const id = categoryOf(r)?.id ?? '';
-    out.set(id, (out.get(id) ?? 0) + 1);
-  }
-  return out;
-})();
-
-// What the list shows: the written recipes.
+// What the list shows: the written recipes. Coming-soon placeholders get no
+// card and no count on the list.
 export const LISTED_ROWS = ROWS.filter((r) => !isComingSoon(r));
 
 // The coming-soon placeholders themselves, in SECTIONS order: the "Planned"
-// part of the Chef's Drafts page (Adam, 2026-10-31), so every recipe counted in
-// an "N more planned" header can be seen by name. Never a link - a placeholder
-// has no page of its own (prerender skips blanks).
+// part of the Chef's Drafts page (Adam, 2026-10-31), the one place they are
+// named. Never a link - a placeholder has no page of its own (prerender skips
+// blanks).
 export const PLANNED_ROWS = ROWS.filter(isComingSoon);
 
 // A draft's destination category: every draft is filed under section CHEFS

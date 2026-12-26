@@ -24,7 +24,9 @@ export default defineConfig({
         // they are precached and the list looks right offline. The 800px
         // recipe photos are cached the first time each is viewed instead.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}', '**/*-thumb-*.webp'],
-        globIgnores: ['**/recipeCard-*.js'],
+        // The card's code is fetched when a card is asked for, so the PNG copies
+        // of the lesson drawings, which only the card uses, stay out with it.
+        globIgnores: ['**/recipeCard-*.js', 'diagrams/*.png'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith(`${BASE}assets/`) && /-large-[^/]*\.webp$/.test(url.pathname),

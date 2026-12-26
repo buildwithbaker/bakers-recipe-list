@@ -30,7 +30,7 @@ Features: one search (names, ingredients, tags; Name / Ingredient / All) · the 
 category chips (§3a) · a recipe card *and* a full page for every recipe, on
 one URL · serving scaler · USDA macro estimates · shopping list · cook log ·
 pinned + recently viewed · print · cook mode (screen wake lock) · meal sets
-("Make it a meal") · prerendered per-recipe pages with Open Graph metadata, `Recipe`
+("Make it a meal") · Learn to Cook, a class of five lessons (§13a) · prerendered per-recipe pages with Open Graph metadata, `Recipe`
 JSON-LD, and a no-JavaScript fallback. Light theme only, by decision; the
 colours are role-named tokens so a dark block could be added later.
 
@@ -45,7 +45,7 @@ colours are role-named tokens so a dark block could be added later.
 | Styling | CSS Modules per component; design tokens in `src/styles/tokens.css`; base + print rules in `src/styles/globals.css` |
 | Type | Young Serif (headings, self-hosted via `@fontsource/young-serif`, precached) + the system sans stack |
 | Data | static `src/data/recipes.json`, bundled at build |
-| Nutrition | USDA FoodData Central API |
+| Nutrition | pinned USDA FoodData Central data in `src/data/nutrition/`, loaded on demand (§11); no API call at runtime |
 | Hosting | GitHub Pages via Actions |
 | Node | 22 (see `.nvmrc`) |
 
@@ -70,6 +70,7 @@ thing most likely to surprise you if you last read the old docs.
 | `recipeKeyFromPath(pathname)` | pathname → recipe key, or `''` when it is not a recipe route |
 | `aboutPath(base, hash)` / `isAboutPath(pathname)` | the About page at `/bakers-recipe-list/about/` |
 | `draftsPath(base)` / `isDraftsPath(pathname)` | the Chef's Drafts page at `/bakers-recipe-list/drafts/` |
+| `learningPath(base, id)` / `isLearningPath(pathname)` / `lessonKeyFromPath(pathname)` | Learn to Cook at `/bakers-recipe-list/learning-to-cook/`, and one lesson under it |
 
 `useAppNavigation` (`src/hooks/`, called once, by `App.jsx`) reads the path on first paint and on every `popstate`, resolves it
 through `resolveRecipe`, and renders. Opening a recipe from the list is a real
@@ -85,7 +86,8 @@ people's messages forever.
 
 ### The overlay model, and what is NOT in it
 
-Only the dismissable *layer* — the shopping list — lives in
+Only the dismissable *layers* (the shopping list, token `list`, and the site
+menu, token `menu`) live in
 `history.state.overlays`. The sections drawer that used to share it was
 removed in the 2026-09 redesign (category chips replaced it), and the About
 sheet became a page at `/about/`; `entryOverlays` drops the retired `about`
@@ -104,8 +106,14 @@ shows as the current tab while it is on top). `TabBar` is a fixed bottom bar
 below 720px and sits in the masthead above it; App renders it twice and CSS
 shows one, because the sticky masthead is its own stacking context and a bar
 inside it could not rise above the shopping list's scrim. Anything that
-should hide the phone bar (the recipe modal, the Filters sheet) marks
+should hide the phone bar (the recipe modal, the Filters sheet, the site menu) marks
 itself `data-hides-tabbar`; `globals.css` also zeroes `--tabbar-space` then.
+
+On About, Learn to Cook and Chef's Drafts **no tab is marked current**:
+those pages are none of the three. App passes `offTabs` and `currentTab` in
+`TabBar.jsx` drops the mark (no `aria-current`, so no current styling) on both
+bars. Shopping is still marked while its list is open over one of them. The
+tabs themselves and what a tap does are unchanged.
 
 A tab switch pushes an entry, only from the tap. A tap on the current tab
 scrolls to the top (this replaced the back-to-top button). A tab tapped over
@@ -114,10 +122,52 @@ where the list was opened. The decisions and the entry shape live in
 `src/utils/navHistory.js`, which takes `history` as an argument and is tested
 against a fake history in `navHistory.test.js`.
 
-The masthead is two siblings: a sticky row (wordmark, header tabs, the (i),
-a real link to `/about/`) and a foot (tagline, the search-box overlap, the double rule) that
+The masthead is two siblings: a sticky row (the Menu button, the wordmark,
+the header tabs) and a foot (tagline, the search-box overlap, the double rule) that
 scrolls away. `--masthead-stuck` is the row's height; `RecipePage` pins its
 bar there and `scroll-padding-top` keeps anchor jumps clear of it.
+
+### The site menu (2026-12)
+
+A **Menu** button (an icon and the word "Menu") sits on the left of the
+masthead on a phone and on a desktop. It opens `SiteMenu`, a sheet from the
+left edge that lists every page that is not a tab. The masthead no longer
+carries an (i) or a share icon: About and "Share this site" live in the menu.
+
+What it lists is fixed in `SiteMenu.jsx` (`menuGroups`), in this order:
+
+| Group | Items |
+|---|---|
+| Browse | All recipes; Surprise me |
+| Learn | Learn to Cook |
+| My kitchen | Pinned |
+| This site | About; Share this site; Install the app |
+
+Only pages that exist. Left out on purpose: Chef's Drafts, the shopping list
+(a tab), recently viewed, search and the categories. The footer links under
+the Recipes list are unchanged.
+
+- **All recipes** lands on the Recipes tab and clears the search, the category
+  and the Filters sheet (App remounts `RecipeList` to drop the filters).
+- **Surprise me** opens one random recipe from `SURPRISE_POOL`
+  (`utils/surpriseRecipe.js`: written Cookbook recipes, so never a placeholder
+  and never a Chef's Draft), never the recipe already open. Over a list it is
+  a card; from any other page it is a full page.
+- **Share this site** is the old masthead share: `shareLink` with the site
+  home, never the current page.
+- **Install the app** shows only while the browser is offering an install
+  prompt (`hooks/useInstallPrompt.js`, the `beforeinstallprompt` event). Safari
+  and Firefox never offer one, so it never shows there.
+
+It is a modal dialog built like the shopping list: focus moves in and is
+trapped, Escape, the scrim or Close shuts it, focus returns to the Menu
+button, and it marks itself `data-hides-tabbar`. It is also a history layer:
+opening pushes an entry at the same address, so Back closes it without
+leaving the page. Choosing a destination does **not** push on top of that
+entry: the menu's entry *becomes* the destination's (`enterView` in
+`navHistory.js`, the same rule as a tab tapped over the shopping list), so
+Back from the destination returns to where the menu was opened. A destination
+already on screen only closes the menu (`menuGoAction`) and scrolls to the top.
 
 ### The Chef's Drafts page
 
@@ -141,8 +191,8 @@ Graduating a draft into the Cookbook is a one-field change to its `section`;
 which the validator requires on every new Cookbook recipe; `AGENTS.md`.)
 
 Below the drafts, **Planned** (2026-10-31) lists every coming-soon placeholder
-by name (`PLANNED_ROWS` in `catalog.js`), grouped by category, so each
-"N more planned" count on the Cookbook list can be seen. A planned card is
+by name (`PLANNED_ROWS` in `catalog.js`), grouped by category. It is the one
+place they show: the Cookbook list does not count them. A planned card is
 plain text, not a link: a blank has no page of its own. The prerendered
 `/drafts/` carries the same list in its `<noscript>`, names only.
 
@@ -153,9 +203,26 @@ push, so Back returns to whatever was on screen (list, tab, card or page); a
 direct load is a real prerendered file. `AboutPage` renders the copy in
 `aboutCopy.js`, which `prerender.mjs` imports for the head and `<noscript>`, so
 the words live in one place. The AI photo caption on every AI recipe photo
-links to `about/#photos`. On About the masthead (i) is marked current and
-closes the page by stepping Back; every way in leaves an in-site entry behind
-(an in-app push, or the list entry put behind a direct load).
+links to `about/#photos`. The way in from the UI is the site menu's About
+item, marked current while About is showing; every way in leaves an in-site
+entry behind (an in-app push, or the list entry put behind a direct load).
+
+### Learn to Cook: a class page and a page per lesson
+
+`/learning-to-cook/` (`LearningPage`) lists each class with its lessons in
+order; `/learning-to-cook/<id>/` (`LessonPage`) is one lesson. Both are routed
+like About: a push in, Back out, the recipe list put behind a direct load, a
+prerendered file for each. In `useAppNavigation` they share `learningView`;
+`lessonId` is `''` on the class page. A recipe opened from a lesson opens as a
+full page, so Back returns to the lesson. On a lesson the site menu's Learn to
+Cook item is not marked current, and choosing it goes to the class page.
+
+**Old addresses keep working.** Before the lessons had pages, a technique's
+address was `/learning-to-cook/#<id>`. `learningRoute()` in `currentEntry.js`
+still reads that id as its lesson and `settleLearningUrl()` rewrites the address
+on the same entry. A lesson path that names nothing shows the class page. The
+class page's `<noscript>` keeps the ids as anchors, for a visitor with
+JavaScript off. **Never change a lesson's id once it has been live.**
 
 ### Modal vs page: one route, two frames
 
@@ -174,6 +241,10 @@ is always on screen at 390px) and put their own controls in it: the page's
 "All recipes", the modal's "Open full page" and Close. A photo shows beside the
 title only when one exists; there is no placeholder hero. The modal returns
 focus to the card that opened it when it closes.
+
+On a wide frame (760px and up) the ingredients sit beside the method. The
+ingredient box is as tall as its list: it has no scrollbar of its own and is
+not pinned, so the page (or the modal) scrolls as one.
 
 ---
 
@@ -194,7 +265,9 @@ list of matching cards.
 **Search.** `SearchResults` searches `ROWS` and then `DRAFT_ROWS`, so Chef's
 Drafts are findable and come last, each with its draft pill; coming-soon
 placeholders never are. A Name / Ingredient / All toggle under the box picks
-what the query is matched against. The mode lives in `App.jsx` beside the
+what the query is matched against. The toggle is rendered only while the box
+has text; with an empty box it is not in the page and takes no space, and the
+mode it was left on is kept. The mode lives in `App.jsx` beside the
 query, defaults to All, goes back to All when a tag is clicked (a tag search),
 and stays out of the URL: `?q=` alone is mirrored, so a shared link searches
 everything. `App` provides the mode through `SearchModeContext`
@@ -217,8 +290,9 @@ Each result card gets a `matchedLine` saying why it matched: the first
 matching ingredient line, `tag #x`, `source: x` or `category: x`; a name hit
 has none (`matchRecipe` / `searchMatches`).
 
-**Coming-soon placeholders are never listed.** Each category header says
-"N more planned" instead (`PLANNED_BY_CATEGORY`). They still have a URL and
+**Coming-soon placeholders are never listed**, and the category headers do
+not count them (the "N more planned" text was removed on 2026-12-24). The
+Chef's Drafts page names them under "Planned" (§3). They still have a URL and
 still open in the app if someone has one; they just are not browsable.
 
 **Category colour.** Each category owns one colour (`CATEGORIES[].color`).
@@ -330,6 +404,8 @@ with its site-level `<title>` and description stripped, and per-recipe
 `Recipe` JSON-LD block injected into the head. For every recipe with a photo
 in `src/photos/`, `dist/og/<id>.jpg` (§13). Plus `dist/sitemap.xml`,
 `dist/about/index.html` (the About page, also in the sitemap),
+`dist/learning-to-cook/index.html` and one `dist/learning-to-cook/<id>/index.html`
+per lesson (the whole lesson in `<noscript>`, all in the sitemap),
 `dist/drafts/index.html` (Chef's Drafts, `noindex`; drafts' own pages are
 written but left out of the sitemap),
 `dist/robots.txt`, and `dist/404.html` (the shell, so an unknown path lands on
@@ -491,7 +567,7 @@ consequences follow and are worth knowing before they bite:
    silent. `localStorage` has no path namespace — a generic key like `theme` or
    `settings` written by two apps is one key. This app is already safe: every
    key it writes is `brl_`-prefixed (`brl_cook_log`, `brl_made_v1`,
-   `brl_pinned_v1`, `brl_recently_viewed`, `brl_show_why` and
+   `brl_pinned_v1`, `brl_lessons_done_v1`, `brl_recently_viewed`, `brl_show_why` and
    `brl_step_amounts` (the Display settings, `'0'` when turned off),
    `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_sw_reloaded`;
    cache: `brl-photos`). `brl_dark_mode`, `brl_hide_blanks` and
@@ -535,13 +611,18 @@ src/
     RecipeCard/ SearchResults/ Highlight/ Icon/
     FiltersSheet/ Shelves/
     Masthead/ TabBar/ PinnedList/ AboutPage/ AiBadge/
-    SearchBar/ ShoppingList/ MacroCard/ UsdaKeyNotice/ ErrorBoundary/
+    LearningPage/ LessonPage/ TechniqueSheet/
+                            Learn to Cook: the class page, one lesson, the popup (§13a)
+    SiteMenu/               the Menu button's sheet: pages that are not tabs, Share, Install
+    SearchBar/ ShoppingList/ MacroCard/ ErrorBoundary/
 
   hooks/
-    useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs
+    useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs, the site menu
+    useInstallPrompt.js     keeps the browser's install prompt for the menu's "Install the app"
     useLandingHistory.js    the list entry put behind a direct load
+    useLessonsDone.js       lessons marked as done (localStorage)
     useWakeLock.js          cook mode (React wrapper over utils/screenLock.js)
-    useMacroEstimate.js     ★ USDA pipeline for one recipe (useReducer machine)
+    useMacroEstimate.js     ★ macros for one recipe; loads the nutrition data on demand (§11)
     useShoppingList / useCookLog / useCookHistory / usePinnedRecipes /
     useRecentlyViewed / useFocusTrap / useIngredientTicks
 
@@ -549,12 +630,16 @@ src/
     recipes.json            ★ the content
     recipe.schema.json      ★ the contract — read before editing a recipe
     recipes.ids.json        frozen id manifest + rename allowlist
+    techniques.json         ★ the lessons (contract: techniques.schema.json), §13a
+    classes.json            which lessons a class holds, in order (classes.schema.json)
+    techniqueIndex.js       lookups over both, and "used in"
     recordCount.js          EXPECTED_RECORDS — the ONE hand-authored count
     recipeIndex.js          displayRecipes, lookups, resolveRecipe
     sections.js             SECTIONS + publicSectionLabel
     catalog.js              categories over sections, list rows and counts (§3a)
     stateMigration.js       one-time localStorage name→id migration
-    nutritionOverrides.json per-ingredient USDA overrides
+    nutrition/              pinned nutrition data: foods.json, lines.json, and the
+                            two modules that load them on demand (§11)
 
   utils/
     recipeRoute.js          path ⇄ recipe key
@@ -564,14 +649,16 @@ src/
     photoCredit.js          AI-photo credits (data/photoCredits.json); also imported by prerender.mjs
     photoCaption.js         the caption under an AI photo (Cookbook adds the tested sentence)
     currentEntry.js         the current URL and history entry, read and written
-    navHistory.js           tab + layer history rules, injectable history (tested)
+    navHistory.js           tab + layer history rules (shopping list, site menu), injectable history (tested)
+    surpriseRecipe.js       the menu's "Surprise me": the pool and the pick
     colour.js               tint mixing + WCAG contrast for the category palette
     search.js               one search across the Cookbook + drafts (Name / Ingredient / All)
     mealSets.js             meal-set lookups + ingredient-line links (data: mealSets.json)
     screenLock.js           wake-lock lifecycle, injectable nav/doc so it is testable
     autoTags.js             derived tags from category + ingredients, and #new from added
-    parseIngredient / convertToGrams / fractions / scaleIngredient /
-    estimateServings / estimateMacros / fetchNutrition / swUpdate
+    parseIngredient / fractions / scaleIngredient /
+    nutrition.js            the macro math and the build-time data check (no JSON imports)
+    estimateServings / swUpdate
 
   photos/                   drop folder for recipe photos (generated/ is gitignored)
   styles/tokens.css         design tokens (colour roles, type, space) — light only
@@ -583,33 +670,102 @@ src/
 
 ## 11. The nutrition pipeline
 
+Macros come from **pinned data in the repo**, not from a lookup. There is no
+USDA API call at runtime, no API key and no `sessionStorage` cache. That has
+been true since #174 (2026-11-14); until this section was rewritten on
+2026-12-24 it still described the old live-lookup pipeline (`fetchNutrition`,
+`estimateMacros`, `nutritionOverrides.json`, `VITE_USDA_API_KEY`), none of
+which exist any more.
+
+### The data
+
+Both files live in `src/data/nutrition/` and are maintained by The Chef:
+
+- `foods.json`: each food pinned to one USDA FoodData Central record
+  (`fdcId`), with per-100 g kcal, protein, fat, carbs and fiber.
+- `lines.json`: for every recipe that shows macros, every ingredient line
+  (keyed by its exact text) mapped to `{ food, grams, retain?, fatRetain? }`
+  or `{ exclude: reason }`. A recipe can instead carry `{ skip: reason }`.
+
+`src/utils/nutrition.js` holds the math (`computeMacros`) and the build-time
+check (`validateNutrition`). It has no JSON imports, so plain Node can run it.
+
+### The build fails on an unmapped line
+
+`scripts/validate-recipes.mjs` (the `prebuild` hook) reads both files with
+`fs` and runs `validateNutrition`. A written recipe outside Seasonings and
+Doughs with an ingredient line that has no mapping, a mapping to an unknown
+food, or a mapping for a line the recipe no longer has, fails `npm run build`
+and CI. Editing an ingredient line in `recipes.json` therefore means updating
+its key in `lines.json` in the same change.
+
+`scripts/prerender.mjs` does not read the nutrition data, and no prerendered
+page carries a nutrition number (not in the JSON-LD, not in `<noscript>`): an
+estimate is deliberately not published as fact.
+
+### The data loads when a recipe opens, not with the list
+
 ```
-RecipeView → useMacroEstimate(recipe, servingEstimate)
-               │  useReducer machine: unavailable | loading | done | rate-limited | error
-               ▼
-          estimateMacros(ingredients)
-               │  per ingredient: parseIngredient → fractions → convertToGrams
-               │                  fetchNutrition(name) → per-100g nutrients
-               │                  scale by grams, sum
-               ▼
-          MacroCard renders { status, macros, matchedCount, totalCount }
+RecipeView -> useMacroEstimate(recipe, servingEstimate)
+                |  first recipe that can have an estimate:
+                |    loadNutrition() -> import('./nutritionData.js')   (once, shared)
+                |  status: none | loading | unavailable | skipped | incomplete | ok
+                v
+           computeMacros(recipe, servings, foods, lines)   (synchronous, in the main chunk)
+                v
+           MacroCard renders { status, perServing, excluded, missing, reason }
 ```
 
-`MacroCard` sits in a closed **"Estimated nutrition"** `<details>` after the
-method, and the disclosure is omitted when there is nothing to show. The
-estimate still runs when the recipe opens; only its presentation is folded.
+Before 2026-12-24 `useMacroEstimate` imported the two JSON files statically,
+so the build put all of it (about 290 KB of JSON, 186 KB minified, 34 KB
+gzipped) in the main chunk and every visitor downloaded it with the home page.
+Now:
 
-- `SEASONINGS` and `DOUGHS` are excluded; so are blanks, recipes with no serving
-  estimate, and recipes where nothing matched.
-- `fetchNutrition.js` caches per ingredient in `sessionStorage` and consults
-  `nutritionOverrides.json` first. Nutrient ids: `1008` kcal, `1003` protein,
-  `1004` fat, `1005` carbs, `1079` fibre. Missing energy falls back to Atwater.
-- The USDA key is read from `VITE_USDA_API_KEY` at build time, falling back to
-  `DEMO_KEY` (~30 lookups before 429). **The key is visible in the bundle by
-  design** — USDA keys are free, per-IP rate limited and cannot be domain
-  restricted. Never put a sensitive key here.
-- Fix a bad match by adding to `nutritionOverrides.json`, not by special-casing
-  code.
+- `src/data/nutrition/nutritionData.js` is the **only** module that imports
+  the JSON, and nothing imports it statically. It holds data only, so its
+  chunk (`assets/nutritionData-<hash>.js`) keeps its name across deploys that
+  do not change the data, and a returning visitor does not download it again.
+- `src/data/nutrition/loadNutrition.js` loads it with a dynamic `import()`:
+  `loadNutrition()` returns one shared promise, `loadedNutrition()` returns
+  the data synchronously once it is in. A failed load is not remembered, so
+  the next recipe opened tries again.
+- `useMacroEstimate` starts the load when a recipe that can have an estimate
+  opens, in the card or on the full page. Blanks and Seasonings / Doughs never
+  start it. The first recipe opened waits for the chunk; every recipe after it
+  has its numbers on the first render.
+- `lazyNutrition.test.js` walks the static import graph from `main.jsx` and
+  fails if it reaches `nutritionData.js` or either JSON file. **Do not import
+  the data anywhere else**; ask `loadNutrition()` for it.
+
+What the reader sees:
+
+| status | "Estimated nutrition" section |
+|---|---|
+| `none` (blank, Seasonings / Doughs, no serving estimate) | not rendered |
+| `loading` | the closed disclosure, nothing under it yet |
+| `ok` | the five numbers per serving, and "Not counted (N)" for excluded lines |
+| `skipped` | "Nutrition not estimated" and the reason |
+| `incomplete` | "Nutrition unavailable: N ingredient lines are not mapped" (the build prevents this) |
+| `unavailable` | "Nutrition unavailable: the nutrition data did not load..."; the rest of the recipe works |
+
+A recipe with no serving estimate reports `none` while the data loads, not
+`loading`: the only thing the data can still say about it is "skipped", and a
+section that appears is better than one that vanishes.
+
+`MacroCard` (its own lazy chunk, as before) sits in a closed
+**"Estimated nutrition"** `<details>` after the method.
+
+### Offline
+
+The nutrition chunk is a `.js` file under `assets/`, so the service worker's
+existing `globPatterns` put it in the precache with no config change: an
+installed copy shows macros with no network. That precache fetch is made by
+the worker in the background after the first visit, not by the page. A first
+visit that goes offline before the worker has finished shows the
+`unavailable` line instead of numbers.
+
+To fix a wrong number, correct the mapping in `lines.json` or the record in
+`foods.json`; never special-case code.
 
 ---
 
@@ -673,17 +829,53 @@ record stays valid without them. `recipe.schema.json` is the contract.
 `image` (a path under `public/`) is the older photo mechanism and still works
 as a fallback, but a photo in `src/photos/` wins. No record uses it today.
 
-Separately, **techniques** (how to cut, fold, shape) live in `src/data/techniques.json`
-(contract: `techniques.schema.json`). A recipe step names one with an optional
-`technique` id; the step then shows an (i) that opens a popup (`TechniqueSheet`),
-`/learning-to-cook/` lists them all, and the recipe card prints their diagrams.
-"Used in" is derived from the steps (`utils/techniqueUsage.js`), never stored.
-Never searched or in the JSON-LD. The popup pushes one history entry
-(`hooks/useTechniquePopup.js`) so Back closes only the popup. See
-[`adding-a-diagram.md`](./adding-a-diagram.md).
-
 `prepTime` and `cookTime` must be authored **together**: Google pairs them and
 a lone value reads as missing data.
+
+The card and the recipe header show two time badges, both decided from these
+fields and nothing else. **Plan ahead** shows when `waitTime` is set (its text
+is `waitLabel`). **Mostly hands-off** shows when the cooking is long and
+unattended: `cookTime` (the unattended cooking time) is an hour or more and
+longer than `prepTime` (the hands-on time). The rule and its one threshold
+(`LONG_WAIT_MINUTES`) are `unattendedMinutes` in `utils/isoDuration.js`.
+
+---
+
+## 13a. Learn to Cook: techniques are lessons
+
+A **technique** (how to cut, fold, shape) and a **lesson** are the same item of
+`src/data/techniques.json` (contract: `techniques.schema.json`). There is one
+copy of the content, shown at two lengths:
+
+| where | shows |
+|---|---|
+| the popup (`TechniqueSheet`), from the (i) on a recipe step whose `technique` names the id | title, first diagram, `how`, `why`, links to the full lesson and to Learn to Cook |
+| the lesson page (`LessonPage`) | everything else: needs, intro, diagrams, `steps` with their why, `extra`, mistakes, safety, practice recipe, sources, previous and next |
+| the recipe card PDF | every diagram of the techniques its steps name, the first captioned with the title |
+
+- **Classes** are `src/data/classes.json`: a title, a line, and lesson ids in
+  teaching order. `utils/lessonOrder.js` works out a lesson's number and
+  neighbours for the app and for prerender. There is one class today, so there
+  is no subject level, level filter, A-Z index or Kitchen reference yet.
+- **The validator** (`scripts/validate-recipes.mjs`) walks both schemas and also
+  requires: a practice recipe that exists, is written and is not a Chef's Draft;
+  every class lesson to exist; every technique to be in exactly one class.
+- **"Also used in"** on a lesson is derived from the recipe steps
+  (`utils/techniqueUsage.js`), never stored, and leaves out the practice recipe.
+- **Diagrams are `<img>`**, never inline SVG: every drawing uses the same ids
+  (`t`, `d`) for its title and description, so two on one page would be read out
+  with the wrong words. The `alt` in the data is what a screen reader says.
+- **Done marks** are `hooks/useLessonsDone.js`, a Set of ids in
+  `brl_lessons_done_v1`. App holds it for both pages, so a mark still lasts for
+  the visit when the browser blocks storage.
+- **Never searched, never in a recipe's JSON-LD.**
+- **Offline:** the lesson text is in the main bundle and the SVGs are precached.
+  The PNG copies are not (`globIgnores` in `vite.config.js`): only the recipe
+  card uses them, and the card's own code is not precached either.
+- The popup pushes one history entry (`hooks/useTechniquePopup.js`) so Back
+  closes only the popup.
+
+Adding one: [`adding-a-diagram.md`](./adding-a-diagram.md).
 
 ---
 
@@ -702,6 +894,8 @@ drift.
 `<Name>.module.css`.
 
 **Change the recipe body** → `RecipeView`. Not the modal, not the page.
+
+**Add or change a lesson** → [`adding-a-diagram.md`](./adding-a-diagram.md).
 
 **Add or change a meal set** → `src/data/mealSets.json` only; the validator
 checks it and `prerender.mjs` reads the same file.
@@ -730,7 +924,11 @@ keyed by **id**.
 - **Never render `recipe.category`.** See §8.
 - **`data-print-modal` must stay** on both the modal card and the page article —
   `globals.css` keys its print rules off that attribute.
-- **The USDA key in the bundle is intentional** and low-risk.
+- **There is no USDA key any more.** Nutrition is pinned data (§11); nothing
+  reads `VITE_USDA_API_KEY`.
+- **Never import the nutrition data statically.** `nutritionData.js` is
+  reached only through `loadNutrition()` (§11); a static import puts it back
+  in what the home page downloads, and `lazyNutrition.test.js` fails.
 - **Verifying prerendered output requires killing the service worker first.**
   See §9 and `AGENTS.md`.
 - **Cookbook only.** There are no To Try or For Review sections (removed
@@ -761,7 +959,7 @@ as the required `verify` check. It runs on every PR whatever its base, so a
 stacked PR is checked too, and on pushes to `main`.
 
 **Deploy** (`.github/workflows/deploy.yml`) builds and publishes `dist/` to
-GitHub Pages on merge to `main`, injecting `USDA_API_KEY` as
-`VITE_USDA_API_KEY`.
+GitHub Pages on merge to `main`. It needs no secret: nothing reads a USDA key
+any more (§11).
 
 `main` is protected: branch, PR, green checks, squash merge. Never push to it.

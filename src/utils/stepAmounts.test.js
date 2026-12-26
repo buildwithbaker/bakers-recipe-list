@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import recipes from '../data/recipes.json';
-import { isAmountParenthetical, isStepAmount, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
+import { isAmountParenthetical, isStepAmount, scaleBareStepAmounts, scaleStepAmounts, stepsScale, stripStepAmounts } from './stepAmounts.js';
+import { scaleIngredientText } from './scaleIngredient.js';
 import { stepNumbers } from './whyNotes.js';
 
 const published = recipes.filter((r) => !r.is_blank);
@@ -94,7 +95,11 @@ describe('scaleStepAmounts', () => {
     ['broth (about ½ cup)', 2, 'broth (about 1 cup)'],
     ['mayo (2 Tbsp + 2 tsp)', 2, 'mayo (4 Tbsp + 4 tsp)'],
     ['drumsticks (8, about 2½ lb)', 2, 'drumsticks (16, about 5 lb)'],
-    ['chiles (4 oz can, undrained)', 2, 'chiles (2 × 4 oz can, undrained)'],
+    ['chiles (4 oz can, undrained)', 2, 'chiles (2 (4 oz) cans, undrained)'],
+    ['chiles (4 oz can, undrained)', 0.5, 'chiles (½ (4 oz) can, undrained)'],
+    ['the slaw mix (16 oz bag)', 3, 'the slaw mix (3 (16 oz) bags)'],
+    ['the diced tomatoes (14.5 oz can)', 2, 'the diced tomatoes (2 (14.5 oz) cans)'],
+    ['the tomatoes (about 28 oz can)', 2, 'the tomatoes (about 2 (28 oz) cans)'],
     ['breast (2, about 6 oz each)', 2, 'breast (4, about 6 oz each)'],
     ['beef (1 lb, 80/20)', 2, 'beef (2 lb, 80/20)'],
     ['the onion (1 small onion)', 2, 'the onion (2 small onions)'],
@@ -142,6 +147,21 @@ describe('scaleStepAmounts', () => {
     expect(scaleStepAmounts(input, 2)).toBe(out);
   });
 
+  it('writes a package size the way the ingredient list does', () => {
+    expect(scaleIngredientText('4 oz can diced green chiles', 2)).toBe('2 (4 oz) cans diced green chiles');
+    expect(scaleStepAmounts('green chiles (4 oz can, undrained)', 2)).toBe('green chiles (2 (4 oz) cans, undrained)');
+    // No published step is left with the old "2 × 4 oz can" form.
+    for (const { id, text } of stepTexts) expect(scaleStepAmounts(text, 2), id).not.toMatch(/\d × \d/);
+  });
+
+  it.each([
+    ['broth (8 oz, warmed)', 'broth (16 oz, warmed)'],
+    ['the tomatoes (1 can, 15 oz each)', 'the tomatoes (2 cans, 15 oz each)'],
+    ['cream cheese (4 oz)', 'cream cheese (8 oz)'],
+  ])('a weight that is not a package size scales as before: "%s"', (input, out) => {
+    expect(scaleStepAmounts(input, 2)).toBe(out);
+  });
+
   it('returns every published string unchanged at factor 1', () => {
     for (const { text } of stepTexts) expect(scaleStepAmounts(text, 1)).toBe(text);
   });
@@ -164,5 +184,67 @@ describe('scaleStepAmounts', () => {
     }
     console.log(`Step scaling sweep: ${count} amounts scaled across ${scaledRecipes.size} recipes; ${left.length} left as written:\n${left.join('\n')}`);
     expect(count).toBeGreaterThan(0);
+  });
+});
+
+// "Amounts in steps" off: the repeated amounts are gone, and an amount written
+// into the sentence still follows the servings control.
+describe('scaleBareStepAmounts', () => {
+  it.each([
+    ['Fill a large pot with 4 quarts of water and the salt (1 Tbsp), cover and set it over high heat.', 2,
+      'Fill a large pot with 8 quarts of water and the salt, cover and set it over high heat.'],
+    ['Measure the pot liquid, then add broth to bring the total to 3 cups.', 2,
+      'Measure the pot liquid, then add broth to bring the total to 6 cups.'],
+    ['Whisk in about 1 cup of the hot béchamel (from 5 cups).', 2, 'Whisk in about 2 cups of the hot béchamel.'],
+    ['Strain and keep 1 cup of the poaching liquid.', 0.5, 'Strain and keep ½ cup of the poaching liquid.'],
+    ['Whisk 2 cups into the roux, then whisk in the remaining 6 cups.', 3,
+      'Whisk 6 cups into the roux, then whisk in the remaining 18 cups.'],
+  ])('%s ×%s', (input, factor, out) => {
+    expect(scaleBareStepAmounts(input, factor)).toBe(out);
+  });
+
+  it.each([
+    'Add the cream (1 cup) and the salt (½ tsp).',
+    'Bake at 350°F for 20 minutes in a 9x13-inch dish (3-quart, at least 2 inches deep).',
+    'If the Dutch oven holds 5 quarts or more, use it.',
+    'brown in two batches of 1 lb',
+    'add water 1 Tbsp at a time',
+    'Taste, then add salt in ¼ tsp steps.',
+    'Simmer (45 to 50 minutes total).',
+  ])('changes nothing that amounts-off did not already change: "%s"', (input) => {
+    expect(scaleBareStepAmounts(input, 2)).toBe(stripStepAmounts(input));
+  });
+
+  it('only strips at factor 1', () => {
+    for (const { text } of stepTexts) expect(scaleBareStepAmounts(text, 1)).toBe(stripStepAmounts(text));
+  });
+
+  it('leaves no amount parenthetical behind in any published step', () => {
+    for (const { id, text } of stepTexts) {
+      expect(parentheticals(scaleBareStepAmounts(text, 2)).filter(isStepAmount), id).toEqual([]);
+    }
+  });
+
+  it('scales the same amounts as with the setting on', () => {
+    // Outside the parentheses the two settings must agree, in every published
+    // step. A scaled package size ("2 (4 oz) cans") nests a parenthesis, which
+    // the comparison cannot strip, so those steps are left out.
+    let compared = 0;
+    for (const { id, text } of stepTexts) {
+      const on = scaleStepAmounts(text, 2);
+      if (/\(\S+ \(/.test(on)) continue;
+      expect(scaleBareStepAmounts(text, 2), id).toBe(stripStepAmounts(on));
+      compared += 1;
+    }
+    expect(compared).toBeGreaterThan(stepTexts.length - 10);
+  });
+
+  it('stepsScale knows whether a recipe has anything left to scale with amounts off', () => {
+    const onlyRepeated = [{ step: 'Mix', detail: 'Add the cream (1 cup).' }];
+    const written = [{ step: 'Boil', detail: 'Bring 4 quarts of water to a boil with the salt (2 Tbsp).' }];
+    expect(stepsScale(onlyRepeated)).toBe(true);
+    expect(stepsScale(onlyRepeated, false)).toBe(false);
+    expect(stepsScale(written, false)).toBe(true);
+    expect(stepsScale([{ step: 'Rest', detail: 'Rest 10 minutes.' }], false)).toBe(false);
   });
 });
