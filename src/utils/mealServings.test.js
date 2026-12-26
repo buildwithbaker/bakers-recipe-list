@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import mealSets from '../data/mealSets.json';
 import { recipesById } from '../data/recipeIndex.js';
-import { canScale, defaultPeople, maxPeople, mealPortion, portionLine } from './mealServings.js';
+import { canScale, defaultPeople, eachOf, maxPeople, mealPortion, portionLine } from './mealServings.js';
 
 const four = { id: 'four', name: 'Four', recipeYield: '4 servings' };
 const pan = { id: 'pan', name: 'Pan', recipeYield: '8 servings (one 9x13)', batch: 'one 9x13' };
@@ -35,6 +35,26 @@ describe('mealPortion', () => {
     expect(portionLine(rolls, 16)).toBe('16 rolls, 1 each (×0.53)');
   });
 
+  it("scales pieces by the meal's per-person amount, and says how many each", () => {
+    const rolls = recipesById.get('soft-pull-apart-dinner-rolls'); // 30 rolls
+    const eggs = recipesById.get('wasabi-deviled-eggs'); // 24 halves
+    expect(mealPortion(rolls, 16, 2).scale).toBeCloseTo(32 / 30);
+    expect(portionLine(rolls, 16, 2)).toBe('32 rolls, 2 each (×1.07)');
+    expect(portionLine(rolls, 15, 2)).toBe('30 rolls, 2 each (as written)');
+    expect(portionLine(eggs, 12, 2)).toBe('24 halves, 2 each (as written)');
+    expect(portionLine(eggs, 2, 2)).toBe('6 halves (×0.25, the smallest amount)');
+    expect(portionLine(eggs, 3, 2)).toBe('6 halves, 2 each (×0.25)');
+  });
+
+  it('reads the amount off the meal, 1 when it does not say', () => {
+    const meal = (id) => mealSets.find((s) => s.id === id);
+    expect(eachOf(meal('thanksgiving-dinner'), 'soft-pull-apart-dinner-rolls')).toBe(2);
+    expect(eachOf(meal('game-day-snacks'), 'wasabi-deviled-eggs')).toBe(2);
+    expect(eachOf(meal('thanksgiving-dinner'), 'cranberry-sage-stuffing')).toBe(1);
+    expect(eachOf(meal('meatloaf-supper'), 'meatloaf')).toBe(1);
+    expect(eachOf(undefined, 'meatloaf')).toBe(1);
+  });
+
   it('does not turn an "about" yield into 1.07 of a recipe', () => {
     const beans = recipesById.get('green-bean-casserole-scratch-sauce'); // 14-16 servings
     expect(mealPortion(beans, 16).scale).toBe(1);
@@ -52,12 +72,21 @@ describe('mealPortion', () => {
 
 describe('the control', () => {
   it('starts at the first recipe counted in servings', () => {
-    expect(mealSets.map((s) => defaultPeople(recipesOf(s.id)))).toEqual([2, 4, 6, 16, 8, 4, 4, 12]);
+    expect(mealSets.map((s) => defaultPeople(recipesOf(s.id), s))).toEqual([2, 4, 6, 16, 8, 4, 4, 12]);
   });
 
   it('stops at four times that, and sooner when a pan recipe would need more than four', () => {
     expect(maxPeople([four])).toBe(16);
     expect(maxPeople([{ ...four, recipeYield: '20 servings' }, pan])).toBe(32);
+  });
+
+  it('counts people, not pieces, when everything is made in pieces', () => {
+    const rolls = { id: 'rolls', name: 'Rolls', recipeYield: '12 rolls', batch: 'one 9x13' };
+    const meal = { perPerson: { rolls: 2 } };
+    expect(defaultPeople([rolls])).toBe(12);
+    expect(defaultPeople([rolls], meal)).toBe(6);
+    expect(maxPeople([{ ...four, recipeYield: '20 servings' }, rolls], meal)).toBe(24);
+    expect(mealPortion(rolls, 24, 2).scale).toBe(4);
   });
 
   it('is not offered when nothing has a count', () => {

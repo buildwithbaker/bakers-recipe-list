@@ -1,7 +1,8 @@
 // One servings control for a whole meal: how much of each recipe serves that
 // many people. No JSON and no Vite imports, so plain Node can read it too.
 //
-//   a count ("4 servings", "30 rolls")   scaled to that many, one each
+//   a count ("4 servings", "30 rolls")   scaled to that many, one each, or as
+//                                        many each as the meal's `perPerson` says
 //   a batch recipe ("one 9x13")          whole pans, rounded up: half a pan is
 //                                        not a thing you can bake
 //   no count ("enough for one turkey")   once, as written, and it says so
@@ -21,11 +22,14 @@ const MAX_SCALE = 4;
 // a sixteenth plate from "14-16 servings" does not turn into 1.07 of a recipe.
 const ABOUT_SLACK = 0.1;
 
-/** How much of one recipe serves `people`: { scale, known, yield }. */
-export function mealPortion(recipe, people) {
+/** How many of a recipe one person gets: the meal's `perPerson` (mealSets.json), else 1. */
+export const eachOf = (meal, recipeId) => meal?.perPerson?.[recipeId] ?? 1;
+
+/** How much of one recipe serves `people` at `each` apiece: { scale, known, yield }. */
+export function mealPortion(recipe, people, each = 1) {
   const y = parseAuthoredYield(recipe.recipeYield);
   if (!y) return { scale: 1, known: false, yield: null };
-  const exact = people / y.count;
+  const exact = (people * each) / y.count;
   if (recipe.batch) return { scale: Math.max(1, Math.ceil(exact)), known: true, yield: y };
   if (y.about && Math.abs(exact - 1) <= ABOUT_SLACK) return { scale: 1, known: true, yield: y };
   return { scale: Math.max(MIN_SCALE, exact), known: true, yield: y };
@@ -37,8 +41,8 @@ const times = (scale) => `×${Number.isInteger(scale) ? scale : scale.toFixed(2)
  * The words beside a recipe's name under the control, in the recipe page's own
  * form: "8 servings (×1.33)".
  */
-export function portionLine(recipe, people) {
-  const { scale, known, yield: y } = mealPortion(recipe, people);
+export function portionLine(recipe, people, each = 1) {
+  const { scale, known, yield: y } = mealPortion(recipe, people, each);
   if (!known) {
     const says = recipe.recipeYield ? ` (${recipe.recipeYield})` : '';
     return `Made once, as written${says}. Its recipe has no serving count, so it does not change.`;
@@ -49,26 +53,32 @@ export function portionLine(recipe, people) {
   const made = Math.round(y.count * scale * 100) / 100;
   const count = Number.isInteger(made) ? String(made) : formatQuantity(made);
   const line = `${y.about ? 'About ' : ''}${count} ${pluralUnit(y.unit, made)}`;
-  const each = y.unit !== 'serving' && made === people ? ', 1 each' : '';
+  const apiece = y.unit !== 'serving' && made === people * each ? `, ${each} each` : '';
   const amount = scale === 1 ? 'as written' : times(scale);
-  const least = scale === MIN_SCALE && people / y.count < MIN_SCALE ? ', the smallest amount' : '';
-  return `${line}${each} (${amount}${least})`;
+  const least = scale === MIN_SCALE && (people * each) / y.count < MIN_SCALE ? ', the smallest amount' : '';
+  return `${line}${apiece} (${amount}${least})`;
 }
 
+// How many people `n` of something feeds at `each` apiece; never under one.
+const feeds = (n, each) => Math.max(1, Math.floor(n / each));
+
 /** How many a meal starts at: its first recipe counted in servings, else its first counted at all. */
-export function defaultPeople(recipes) {
-  const yields = recipes.map((r) => parseAuthoredYield(r.recipeYield)).filter(Boolean);
-  return (yields.find((y) => y.unit === 'serving') ?? yields[0])?.count ?? 1;
+export function defaultPeople(recipes, meal) {
+  const counted = recipes
+    .map((r) => ({ y: parseAuthoredYield(r.recipeYield), each: eachOf(meal, r.id) }))
+    .filter(({ y }) => y);
+  const first = counted.find(({ y }) => y.unit === 'serving') ?? counted[0];
+  return first ? feeds(first.y.count, first.each) : 1;
 }
 
 /** The most the control goes to: four times the start, and never past the pans a batch recipe goes to. */
-export function maxPeople(recipes) {
+export function maxPeople(recipes, meal) {
   const pans = recipes
     .filter((r) => r.batch)
-    .map((r) => parseAuthoredYield(r.recipeYield))
-    .filter(Boolean)
-    .map((y) => y.count * BATCH_STEPS.at(-1));
-  return Math.min(defaultPeople(recipes) * MAX_SCALE, ...pans);
+    .map((r) => ({ y: parseAuthoredYield(r.recipeYield), each: eachOf(meal, r.id) }))
+    .filter(({ y }) => y)
+    .map(({ y, each }) => feeds(y.count * BATCH_STEPS.at(-1), each));
+  return Math.min(defaultPeople(recipes, meal) * MAX_SCALE, ...pans);
 }
 
 /** Whether there is anything to scale: a meal of uncounted recipes has no control. */

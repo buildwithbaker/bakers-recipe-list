@@ -141,6 +141,8 @@ function fixture({
   // The nutrition check: the pure module, plus data that skips every fixture
   // recipe that would need a mapping (the nutrition rules have their own tests).
   copyFileSync(join(repoRoot, 'src', 'utils', 'nutrition.js'), join(root, 'src', 'utils', 'nutrition.js'));
+  // What a recipe's yield counts, for a meal's perPerson.
+  copyFileSync(join(repoRoot, 'src', 'utils', 'authoredYield.js'), join(root, 'src', 'utils', 'authoredYield.js'));
   // The one-amount-per-line ingredient rule.
   copyFileSync(join(repoRoot, 'src', 'utils', 'ingredientLineRule.js'), join(root, 'src', 'utils', 'ingredientLineRule.js'));
   mkdirSync(join(root, 'src', 'data', 'nutrition'), { recursive: true });
@@ -977,6 +979,24 @@ describe('validate-recipes.mjs', () => {
       const { code, output } = run([{ ...good, notes: 'typo' }]);
       expect(code).not.toBe(0);
       expect(output).toMatch(/unknown field "notes"/);
+    });
+
+    it('allows a per-person amount from 1 to 6 for a recipe counted in pieces, and fails anything else', () => {
+      const rolls = record('alpha-recipe', 'Alpha Recipe', { recipeYield: '30 rolls' });
+      const plain = record('beta-recipe', 'Beta Recipe', { recipeYield: '4 servings' });
+      const each = (perPerson) => runValidator(fixture({ records: [rolls, plain], mealSets: [{ ...good, perPerson }] }));
+      for (const n of [1, 2, 6]) expect(each({ 'alpha-recipe': n }).code, String(n)).toBe(0);
+      const fails = [
+        ...[0, 7, 1.5, -1, '2', null].map((n) => [{ 'alpha-recipe': n }, /must be a whole number from 1 to 6/]),
+        [{ 'ghost-recipe': 2 }, /"ghost-recipe", which is not one of its recipes/],
+        [{ 'beta-recipe': 2 }, /"beta-recipe", whose recipeYield is not counted in pieces/],
+        ...[{}, [], 2, null].map((v) => [v, /perPerson, when present, must be an object/]),
+      ];
+      for (const [value, why] of fails) {
+        const { code, output } = each(value);
+        expect(code, JSON.stringify(value)).not.toBe(0);
+        expect(output, JSON.stringify(value)).toMatch(why);
+      }
     });
   });
 });

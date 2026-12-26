@@ -159,6 +159,39 @@ describe('one servings control', () => {
     expect(screen.getByText('4 lb ground beef')).toBeTruthy();
   });
 
+  it('two rolls each: the servings line, the shopping list, the recipe and the plate all use it', async () => {
+    mount('/meals/thanksgiving-dinner/');
+    const id = 'soft-pull-apart-dinner-rolls';
+    const rolls = recipesById.get(id);
+    fireEvent.click(screen.getByRole('button', { name: 'Fewer servings' }));
+    expect(screen.getByText('Serves 15')).toBeTruthy();
+    expect(within(region('Servings for the meal')).getByText('30 rolls, 2 each (as written)')).toBeTruthy();
+    more();
+    more();
+    more();
+    expect(screen.getByText('Serves 18')).toBeTruthy();
+    expect(within(region('Servings for the meal')).getByText('36 rolls, 2 each (×1.2)')).toBeTruthy();
+    const plate = region('Nutrition per plate');
+    await within(plate).findByText(/2 rolls of Soft Pull-Apart Dinner Rolls/, {}, { timeout: 10000 });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add the whole meal to the shopping list' }));
+    expect(savedList().filter((i) => i.recipe === id).map((i) => i.text))
+      .toEqual(rolls.ingredients.filter((i) => i.type === 'item').map((i) => scaleIngredientText(i.text, 1.2)));
+    await goBack();
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.click(within(region('The recipes')).getByRole('link', { name: rolls.name }));
+    expect(window.history.state.scale).toBe(1.2);
+    expect(screen.getByText(/^36 rolls/)).toBeTruthy();
+  });
+
+  it('game-day snacks: 12 people is 24 egg halves, as written', async () => {
+    mount('/meals/game-day-snacks/');
+    expect(screen.getByText('Serves 12')).toBeTruthy();
+    expect(amounts()[0]).toBe('24 halves, 2 each (as written)');
+    await within(region('Nutrition per plate')).findByText(/2 halves of Wasabi Deviled Eggs/, {}, { timeout: 10000 });
+  });
+
   it('stops at 1 and at the most', () => {
     mount('/meals/shawarma-wrap-night/');
     fireEvent.click(screen.getByRole('button', { name: 'Fewer servings' }));

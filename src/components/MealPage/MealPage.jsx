@@ -1,7 +1,8 @@
 // One meal at /meals/<id>/: its recipes, one servings control for all of them,
 // one tap to put the lot on the shopping list, what to start first, and the
 // nutrition in one plate. Everything is worked out from the recipes; a meal in
-// mealSets.json is only a name, a list of ids and an optional `note`.
+// mealSets.json is only a name, a list of ids, an optional `note` and, for a
+// recipe counted in pieces, an optional `perPerson` amount.
 import { useEffect, useMemo } from 'react';
 import { mealRecipes } from '../../utils/mealSets.js';
 import { mealsPath, aboutPath } from '../../utils/recipeRoute.js';
@@ -10,7 +11,8 @@ import { recipePhoto } from '../../utils/recipePhoto.js';
 import { SITE_NAME, mealDocumentTitle } from '../../utils/siteTitle.js';
 import { shareLink } from '../../utils/shareLink.js';
 import { CAPTION_LINK_TEXT, TESTED } from '../../utils/photoCaption.js';
-import { canScale, defaultPeople, maxPeople, mealPortion, portionLine } from '../../utils/mealServings.js';
+import { canScale, defaultPeople, eachOf, maxPeople, mealPortion, portionLine } from '../../utils/mealServings.js';
+import { pluralUnit } from '../../utils/authoredYield.js';
 import {
   PLAN_AHEAD, PLAN_DAY, PLAN_EARLY, PLAN_FOOTNOTE, PLAN_HEADING, PLAN_OVEN, PLAN_READY, mealPlan,
 } from '../../utils/mealPlan.js';
@@ -66,8 +68,8 @@ function Plan({ recipes, note }) {
   );
 }
 
-function Plate({ recipes }) {
-  const plate = useMealPlate(recipes);
+function Plate({ recipes, meal }) {
+  const plate = useMealPlate(recipes, meal);
   const unavailable = (
     <p className={styles.small}>
       The nutrition numbers did not load. Check your connection and open this meal again.
@@ -85,7 +87,7 @@ function Plate({ recipes }) {
               <LazyMacroCard status="ok" perServing={plate.perServing} unit="plate" fallback={unavailable} />
               <p className={styles.small}>
                 One plate is {plate.counted.map((c, i) => (
-                  <span key={c.id}>{i > 0 && ', '}1 {c.unit} of {c.name} ({c.calories} cal)</span>
+                  <span key={c.id}>{i > 0 && ', '}{c.each} {pluralUnit(c.unit, c.each)} of {c.name} ({c.calories} cal)</span>
                 ))}.
               </p>
             </>
@@ -113,8 +115,11 @@ function Plate({ recipes }) {
  */
 export default function MealPage({ meal, onOpenMeals, onViewRecipe, onAddToList, onAbout }) {
   const recipes = useMemo(() => mealRecipes(meal), [meal]);
-  const max = maxPeople(recipes);
-  const [people, setPeople] = useMealServings(meal.id, defaultPeople(recipes), max);
+  const max = maxPeople(recipes, meal);
+  const [people, setPeople] = useMealServings(meal.id, defaultPeople(recipes, meal), max);
+  // The amount of one recipe this many people need: the same number for the
+  // shopping list and for the recipe's own page.
+  const scaleOf = (recipe) => mealPortion(recipe, people, eachOf(meal, recipe.id)).scale;
   const [toastNode, toast] = useToast();
   const ai = recipes.some((r) => recipePhoto(r)?.ai);
 
@@ -175,14 +180,14 @@ export default function MealPage({ meal, onOpenMeals, onViewRecipe, onAddToList,
         )}
         <ul className={styles.amounts}>
           {recipes.map((r) => (
-            <li key={r.id}><b>{r.name}</b><span>{portionLine(r, people)}</span></li>
+            <li key={r.id}><b>{r.name}</b><span>{portionLine(r, people, eachOf(meal, r.id))}</span></li>
           ))}
         </ul>
         {onAddToList && (
           <button
             type="button"
             className={`${styles.btn} ${styles.primary}`}
-            onClick={() => onAddToList(recipes.map((recipe) => ({ recipe, scale: mealPortion(recipe, people).scale })))}
+            onClick={() => onAddToList(recipes.map((recipe) => ({ recipe, scale: scaleOf(recipe) })))}
           >
             <Icon name="list" />Add the whole meal to the shopping list
           </button>
@@ -198,14 +203,14 @@ export default function MealPage({ meal, onOpenMeals, onViewRecipe, onAddToList,
             <RecipeCard
               key={r.id}
               recipe={r}
-              onViewRecipe={() => onViewRecipe?.(r, mealPortion(r, people).scale)}
+              onViewRecipe={() => onViewRecipe?.(r, scaleOf(r))}
               showCategory
             />
           ))}
         </ul>
       </section>
 
-      <Plate recipes={recipes} />
+      <Plate recipes={recipes} meal={meal} />
       {toastNode}
     </main>
   );

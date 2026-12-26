@@ -5,23 +5,40 @@ import { foods, lines } from '../data/nutrition/nutritionData.js';
 import { computeMacros } from './nutrition.js';
 import { estimateServings } from './estimateServings.js';
 import { mealPlate } from './mealPlate.js';
+import { eachOf } from './mealServings.js';
 
 const recipesOf = (id) => mealSets.find((s) => s.id === id).recipes.map((r) => recipesById.get(r));
 
 describe('mealPlate', () => {
-  it("adds up exactly what each recipe's own page shows for one serving", () => {
+  it("adds up exactly what each recipe's own page shows for one serving, times the meal's per-person amount", () => {
     for (const set of mealSets) {
       const recipes = recipesOf(set.id);
-      const plate = mealPlate(recipes, foods, lines);
+      const plate = mealPlate(recipes, foods, lines, set);
       const shown = recipes
-        .map((r) => computeMacros(r, estimateServings(r)?.servings, foods, lines))
-        .filter((m) => m.status === 'ok')
-        .map((m) => m.perServing);
+        .map((r) => ({ m: computeMacros(r, estimateServings(r)?.servings, foods, lines), each: eachOf(set, r.id) }))
+        .filter(({ m }) => m.status === 'ok')
+        .map(({ m, each }) => ({ p: m.perServing, each }));
       expect(plate.counted, set.id).toHaveLength(shown.length);
       for (const k of ['calories', 'protein', 'fat', 'carbs', 'fiber']) {
-        expect(plate.perServing[k], `${set.id} ${k}`).toBe(shown.reduce((n, p) => n + p[k], 0));
+        expect(plate.perServing[k], `${set.id} ${k}`).toBe(shown.reduce((n, { p, each }) => n + p[k] * each, 0));
       }
       expect(plate.counted.length + plate.leftOut.length, set.id).toBe(recipes.length);
+    }
+  });
+
+  it('counts two rolls and two egg halves a plate, and says so', () => {
+    for (const [mealId, id, unit] of [
+      ['thanksgiving-dinner', 'soft-pull-apart-dinner-rolls', 'roll'],
+      ['game-day-snacks', 'wasabi-deviled-eggs', 'half'],
+    ]) {
+      const set = mealSets.find((s) => s.id === mealId);
+      const one = mealPlate(recipesOf(mealId), foods, lines);
+      const two = mealPlate(recipesOf(mealId), foods, lines, set);
+      const was = one.counted.find((c) => c.id === id);
+      const now = two.counted.find((c) => c.id === id);
+      expect(was).toMatchObject({ each: 1, unit });
+      expect(now).toMatchObject({ each: 2, unit, calories: was.calories * 2 });
+      expect(two.perServing.calories).toBe(one.perServing.calories + was.calories);
     }
   });
 

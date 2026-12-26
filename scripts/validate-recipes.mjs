@@ -18,6 +18,7 @@ import { CONTROLLED_TAGS } from '../src/data/tagFacets.js';
 import { AUTO_TAG_VOCABULARY } from '../src/utils/autoTags.js';
 import { validateNutrition } from '../src/utils/nutrition.js';
 import { ingredientLineProblem } from '../src/utils/ingredientLineRule.js';
+import { parseAuthoredYield } from '../src/utils/authoredYield.js';
 
 // The tags a WRITTEN recipe may carry by hand: the controlled list in
 // src/data/tagFacets.js (docs/internal/tag-criteria.md says what earns a place
@@ -662,7 +663,7 @@ if (dups.length) {
   const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
   const recipeById = new Map(recipes.map((r) => [r.id, r]));
   if (!Array.isArray(mealSets)) {
-    errors.push('mealSets.json must be an array of { id, name, recipes }');
+    errors.push('mealSets.json must be an array of { id, name, recipes, perPerson?, note? }');
   } else {
     const seenSetIds = new Set();
     mealSets.forEach((set, i) => {
@@ -680,7 +681,7 @@ if (dups.length) {
         errors.push(`${at} note, when present, must be 1 to 400 characters of text`);
       }
       for (const key of Object.keys(set)) {
-        if (!['id', 'name', 'recipes', 'note'].includes(key)) errors.push(`${at} has an unknown field "${key}"`);
+        if (!['id', 'name', 'recipes', 'perPerson', 'note'].includes(key)) errors.push(`${at} has an unknown field "${key}"`);
       }
       if (!Array.isArray(set.recipes)) { errors.push(`${at} recipes must be an array of recipe ids`); return; }
       if (set.recipes.length < 2) errors.push(`${at} must list at least 2 recipes (has ${set.recipes.length})`);
@@ -692,6 +693,26 @@ if (dups.length) {
         if (!rec) errors.push(`${at} recipe id "${rid}" is not in recipes.json`);
         else if (rec.is_blank) errors.push(`${at} recipe id "${rid}" is a blank placeholder (is_blank)`);
         else if (isDraft(rec)) errors.push(`${at} recipe id "${rid}" is a Chef's Draft: a meal is cooked recipes only`);
+      }
+      // How many pieces of a recipe one person gets (two rolls). Only a recipe
+      // counted in pieces can have one: on any other it would change nothing,
+      // or quietly double the servings.
+      if (Object.hasOwn(set, 'perPerson')) {
+        const each = set.perPerson;
+        if (!each || typeof each !== 'object' || Array.isArray(each) || !Object.keys(each).length) {
+          errors.push(`${at} perPerson, when present, must be an object of recipe id to a whole number`);
+          return;
+        }
+        for (const [rid, n] of Object.entries(each)) {
+          if (!Number.isInteger(n) || n < 1 || n > 6) {
+            errors.push(`${at} perPerson for "${rid}" must be a whole number from 1 to 6`);
+          }
+          if (!inSet.has(rid)) { errors.push(`${at} perPerson names "${rid}", which is not one of its recipes`); continue; }
+          const unit = parseAuthoredYield(recipeById.get(rid)?.recipeYield)?.unit;
+          if (!unit || unit === 'serving') {
+            errors.push(`${at} perPerson names "${rid}", whose recipeYield is not counted in pieces (rolls, halves, ...)`);
+          }
+        }
       }
     });
   }

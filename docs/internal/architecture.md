@@ -522,7 +522,7 @@ found the `innerText` behaviour and want to fix it: don't.
 ## 7. Meals (meal sets, "Make it a meal")
 
 Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
-`{ id, name, recipes: [recipe id, ...], note? }`. The id is the meal's address. This replaced the ingredient-overlap
+`{ id, name, recipes: [recipe id, ...], perPerson?, note? }`. The id is the meal's address. This replaced the ingredient-overlap
 "More like this" list (removed with `relatedRecipes.js`).
 
 - **Symmetric by construction.** Every recipe in a set links to every other
@@ -534,8 +534,10 @@ Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
   `validateRecipes.test.js`): a set id must be unique and kebab-case, a set needs
   at least 2 recipes, no repeated recipe id in a set, and every member must exist
   in `recipes.json`, not be `is_blank` and not be a Chef's Draft (a meal is
-  cooked recipes only). `note` is optional, up to 400 characters; any other field
-  is an error. Failures are errors, never skipped.
+  cooked recipes only). `note` is optional, up to 400 characters. `perPerson` is
+  optional, `{ recipe id: n }`: how many pieces one person gets, for a recipe
+  whose yield is counted in pieces (two rolls). The id must be a member, `n` a
+  whole number from 1 to 6. Any other field is an error. Failures are errors, never skipped.
 - **`MealSets`** (components/MealSets) renders it on the **full page only**, in
   RecipePage's footer slot: h2 "Make it a meal" (a link to the meal's page), the line "<set name> · N recipes
   made to go together", then the other members as `RecipeCard` (`showCategory`),
@@ -564,8 +566,10 @@ with its own tests and none importing JSON, so `prerender.mjs` can run them:
 **Servings.** One control. Only an authored count (`recipeYield`) is used, never
 the estimate from a recipe's category.
 
-- A counted recipe scales to exactly N, one piece each when it is counted in
-  pieces (rolls, egg halves). It never goes under a quarter of the recipe, the
+- A counted recipe scales to exactly N. One counted in pieces (rolls, egg
+  halves) is one piece each, or as many as the meal's `perPerson` says; the
+  servings line, the shopping list, the recipe opened from the meal and the
+  plate all use that number (`eachOf`). It never goes under a quarter of the recipe, the
   least the recipe page offers, and an "about" yield within 10% is left as
   written.
 - A `batch` recipe is made in whole pans, rounded up.
@@ -601,7 +605,7 @@ the meal again replaces its lines.
 When the times mislead, add a `note` to the meal rather than special-casing a
 recipe in the code.
 
-**Nutrition per plate** adds up one serving of each recipe from the numbers its
+**Nutrition per plate** adds up one serving of each recipe (or `perPerson` pieces) from the numbers its
 own page shows. The data loads when a meal page opens (`useMealPlate`, through
 `loadNutrition()`), never on the home page or the Meals page. A recipe with no
 number is named with the reason.

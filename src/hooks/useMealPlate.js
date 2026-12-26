@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { loadNutrition, loadedNutrition } from '../data/nutrition/loadNutrition.js';
 import { mealPlate } from '../utils/mealPlate.js';
 
-export function useMealPlate(recipes) {
+export function useMealPlate(recipes, meal) {
   const [data, setData] = useState(loadedNutrition);
   const [failed, setFailed] = useState(false);
 
@@ -23,7 +23,7 @@ export function useMealPlate(recipes) {
   }, [data]);
 
   return useMemo(() => {
-    if (data) return { status: 'ok', ...mealPlate(recipes, data.foods, data.lines) };
+    if (data) return { status: 'ok', ...mealPlate(recipes, data.foods, data.lines, meal) };
     return { status: failed ? 'unavailable' : 'loading' };
-  }, [data, failed, recipes]);
+  }, [data, failed, recipes, meal]);
 }
