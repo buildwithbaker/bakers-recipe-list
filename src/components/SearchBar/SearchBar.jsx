@@ -16,7 +16,8 @@ const MODE_OPTIONS = [
 //
 // Under the box, the Name / Ingredient / All toggle picks what the query is
 // matched against (App owns the mode; utils/search.js has the rules). It is
-// shown only when a mode handler is passed.
+// shown only when a mode handler is passed and the box has text: with an empty
+// box there is nothing to match, so it is not rendered and takes no space.
 const SearchBar = forwardRef(function SearchBar({ value, onChange, mode = SEARCH_MODES.ALL, onModeChange }, ref) {
   const inputRef = useRef(null);
   const inputId = useId();
@@ -24,6 +25,9 @@ const SearchBar = forwardRef(function SearchBar({ value, onChange, mode = SEARCH
   useImperativeHandle(ref, () => ({
     focus() { inputRef.current?.focus(); },
   }), []);
+
+  // The same test the list uses to decide it is searching (RecipeList).
+  const hasText = (value ?? '').trim() !== '';
 
   return (
     <div className={`wrap ${styles.finder}`}>
@@ -53,7 +57,7 @@ const SearchBar = forwardRef(function SearchBar({ value, onChange, mode = SEARCH
           </button>
         )}
       </div>
-      {onModeChange && (
+      {onModeChange && hasText && (
         <div className={styles.modes} role="group" aria-label="Search in">
           {MODE_OPTIONS.map(([key, label]) => (
             <button

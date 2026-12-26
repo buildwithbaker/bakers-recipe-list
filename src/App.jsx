@@ -196,7 +196,9 @@ function AppInner() {
   const uncheckedCount = listItems.filter((it) => !it.checked).length;
 
   const pinnedView = tab !== TAB_RECIPES;
-  const navProps = { active: activeTab(tab, overlays), onTab: handleTab, listCount: uncheckedCount };
+  // About, Learn to Cook and Chef's Drafts are none of the three tabs.
+  const offTabs = aboutView || draftsView || learningView;
+  const navProps = { active: activeTab(tab, overlays), onTab: handleTab, listCount: uncheckedCount, offTabs };
   // The view the menu marks as current: a page of its own, or the tab showing.
   const menuCurrent = aboutView ? VIEW_ABOUT
     : learningView ? VIEW_LEARN
