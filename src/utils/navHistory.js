@@ -29,7 +29,8 @@ export const makeEntry = (overlays, page, tab) => ({ overlays, page: !!page, tab
 // What can be on screen under the site menu, and where a menu item can go.
 // The two tab views use their tab names (TAB_RECIPES, TAB_PINNED).
 export const VIEW_ABOUT = 'about';
-export const VIEW_LEARN = 'learn';
+export const VIEW_LEARN = 'learn';     // the Learn to Cook class page
+export const VIEW_LESSON = 'lesson';   // one lesson: never a menu destination
 export const VIEW_DRAFTS = 'drafts';
 export const VIEW_RECIPE = 'recipe';
 

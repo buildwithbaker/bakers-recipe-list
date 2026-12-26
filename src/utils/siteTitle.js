@@ -16,5 +16,6 @@ export const ABOUT_DOCUMENT_TITLE = recipeDocumentTitle('About');
 
 export const DRAFTS_DOCUMENT_TITLE = recipeDocumentTitle("Chef's Drafts");
 
-// The Learn to Cook page's title, same recipe as About's.
+// The Learn to Cook class page's title, same recipe as About's. A lesson's is
+// recipeDocumentTitle(lesson.title).
 export const LEARNING_DOCUMENT_TITLE = recipeDocumentTitle('Learn to Cook');

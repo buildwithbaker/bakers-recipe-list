@@ -28,6 +28,9 @@ _The Cookbook list and a recipe page (Lasagna), at phone size._
 - **Shopping list** and **cook log / history** with notes.
 - **Pinned recipes** (their own tab), **recently viewed** and print support;
   pins and history persist in `localStorage`.
+- **Learn to Cook** (`/learning-to-cook/`): a knife skills class of five short
+  lessons with drawings and a practice recipe each; lessons marked as done are
+  remembered in the browser.
 - **Navigation:** Recipes / Pinned / Shopping as a bottom tab bar on a phone
   (in the header on wider screens), and a sticky compact header with a
   **Menu** button on the left. The menu lists All recipes, Surprise me, Learn
@@ -67,12 +70,13 @@ src/
                        RecipeList, RecipeCard, SearchResults,
                        FiltersSheet, Shelves, RecipeView/Modal/Page, MacroCard,
                        ShoppingList, TabBar, SiteMenu, PinnedList, AboutPage,
-                       LearningPage, ErrorBoundary
+                       LearningPage, LessonPage, TechniqueSheet, ErrorBoundary
   hooks/               useShoppingList, useCookLog/useCookHistory,
                        usePinnedRecipes, useRecentlyViewed, useMacroEstimate,
                        useFocusTrap, useInstallPrompt
   context/             CookHistoryContext
   data/                recipes.json, recipeIndex, sections, headings, catalog,
+                       techniques.json (the lessons), classes.json,
                        nutrition/ (pinned nutrition data, loaded on demand)
   utils/               ingredient parsing, macro math (nutrition.js), serving
                        estimates, autoTags, fractions, scaleIngredient

@@ -84,7 +84,7 @@ const hourglass = (
  * @param onAbout      (hash) -> the About page in-app; the AI photo caption
  *                     links to about/#photos and falls back to a plain
  *                     navigation without it
- * @param onLearn      (techniqueId) -> the Learn to Cook page in-app; the
+ * @param onLearn      (lessonId) -> that lesson in-app, or Learn to Cook for ''; the
  *                     technique popup's link falls back to a plain navigation
  *                     without it
  */
@@ -398,8 +398,8 @@ export default function RecipeView({
           technique={openTechnique}
           onClose={popup.close}
           onLearn={(id) => {
-            // Strip the Back stop in place, then go: Back from Learning to
-            // Cook lands on this recipe with the popup closed.
+            // Strip the Back stop in place, then go: Back from the lesson
+            // lands on this recipe with the popup closed.
             popup.leave();
             if (onLearn) onLearn(id);
             else window.location.assign(learningPath(undefined, id));

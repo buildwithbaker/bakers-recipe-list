@@ -30,7 +30,7 @@ Features: one search (names, ingredients, tags; Name / Ingredient / All) · the 
 category chips (§3a) · a recipe card *and* a full page for every recipe, on
 one URL · serving scaler · USDA macro estimates · shopping list · cook log ·
 pinned + recently viewed · print · cook mode (screen wake lock) · meal sets
-("Make it a meal") · prerendered per-recipe pages with Open Graph metadata, `Recipe`
+("Make it a meal") · Learn to Cook, a class of five lessons (§13a) · prerendered per-recipe pages with Open Graph metadata, `Recipe`
 JSON-LD, and a no-JavaScript fallback. Light theme only, by decision; the
 colours are role-named tokens so a dark block could be added later.
 
@@ -70,6 +70,7 @@ thing most likely to surprise you if you last read the old docs.
 | `recipeKeyFromPath(pathname)` | pathname → recipe key, or `''` when it is not a recipe route |
 | `aboutPath(base, hash)` / `isAboutPath(pathname)` | the About page at `/bakers-recipe-list/about/` |
 | `draftsPath(base)` / `isDraftsPath(pathname)` | the Chef's Drafts page at `/bakers-recipe-list/drafts/` |
+| `learningPath(base, id)` / `isLearningPath(pathname)` / `lessonKeyFromPath(pathname)` | Learn to Cook at `/bakers-recipe-list/learning-to-cook/`, and one lesson under it |
 
 `useAppNavigation` (`src/hooks/`, called once, by `App.jsx`) reads the path on first paint and on every `popstate`, resolves it
 through `resolveRecipe`, and renders. Opening a recipe from the list is a real
@@ -205,6 +206,23 @@ the words live in one place. The AI photo caption on every AI recipe photo
 links to `about/#photos`. The way in from the UI is the site menu's About
 item, marked current while About is showing; every way in leaves an in-site
 entry behind (an in-app push, or the list entry put behind a direct load).
+
+### Learn to Cook: a class page and a page per lesson
+
+`/learning-to-cook/` (`LearningPage`) lists each class with its lessons in
+order; `/learning-to-cook/<id>/` (`LessonPage`) is one lesson. Both are routed
+like About: a push in, Back out, the recipe list put behind a direct load, a
+prerendered file for each. In `useAppNavigation` they share `learningView`;
+`lessonId` is `''` on the class page. A recipe opened from a lesson opens as a
+full page, so Back returns to the lesson. On a lesson the site menu's Learn to
+Cook item is not marked current, and choosing it goes to the class page.
+
+**Old addresses keep working.** Before the lessons had pages, a technique's
+address was `/learning-to-cook/#<id>`. `learningRoute()` in `currentEntry.js`
+still reads that id as its lesson and `settleLearningUrl()` rewrites the address
+on the same entry. A lesson path that names nothing shows the class page. The
+class page's `<noscript>` keeps the ids as anchors, for a visitor with
+JavaScript off. **Never change a lesson's id once it has been live.**
 
 ### Modal vs page: one route, two frames
 
@@ -413,6 +431,8 @@ with its site-level `<title>` and description stripped, and per-recipe
 `Recipe` JSON-LD block injected into the head. For every recipe with a photo
 in `src/photos/`, `dist/og/<id>.jpg` (§13). Plus `dist/sitemap.xml`,
 `dist/about/index.html` (the About page, also in the sitemap),
+`dist/learning-to-cook/index.html` and one `dist/learning-to-cook/<id>/index.html`
+per lesson (the whole lesson in `<noscript>`, all in the sitemap),
 `dist/drafts/index.html` (Chef's Drafts, `noindex`; drafts' own pages are
 written but left out of the sitemap),
 `dist/robots.txt`, and `dist/404.html` (the shell, so an unknown path lands on
@@ -575,7 +595,7 @@ consequences follow and are worth knowing before they bite:
    silent. `localStorage` has no path namespace — a generic key like `theme` or
    `settings` written by two apps is one key. This app is already safe: every
    key it writes is `brl_`-prefixed (`brl_cook_log`, `brl_made_v1`,
-   `brl_pinned_v1`, `brl_recently_viewed`, `brl_show_why` and
+   `brl_pinned_v1`, `brl_lessons_done_v1`, `brl_recently_viewed`, `brl_show_why` and
    `brl_step_amounts` (the Display settings, `'0'` when turned off),
    `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_sw_reloaded`;
    cache: `brl-photos`). `brl_dark_mode`, `brl_hide_blanks` and
@@ -619,6 +639,8 @@ src/
     RecipeCard/ SearchResults/ Highlight/ Icon/
     FiltersSheet/ Shelves/
     Masthead/ TabBar/ PinnedList/ AboutPage/ AiBadge/
+    LearningPage/ LessonPage/ TechniqueSheet/
+                            Learn to Cook: the class page, one lesson, the popup (§13a)
     SiteMenu/               the Menu button's sheet: pages that are not tabs, Share, Install
     SearchBar/ ShoppingList/ MacroCard/ ErrorBoundary/
 
@@ -626,6 +648,7 @@ src/
     useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs, the site menu
     useInstallPrompt.js     keeps the browser's install prompt for the menu's "Install the app"
     useLandingHistory.js    the list entry put behind a direct load
+    useLessonsDone.js       lessons marked as done (localStorage)
     useWakeLock.js          cook mode (React wrapper over utils/screenLock.js)
     useMacroEstimate.js     ★ macros for one recipe; loads the nutrition data on demand (§11)
     useShoppingList / useCookLog / useCookHistory / usePinnedRecipes /
@@ -635,6 +658,9 @@ src/
     recipes.json            ★ the content
     recipe.schema.json      ★ the contract — read before editing a recipe
     recipes.ids.json        frozen id manifest + rename allowlist
+    techniques.json         ★ the lessons (contract: techniques.schema.json), §13a
+    classes.json            which lessons a class holds, in order (classes.schema.json)
+    techniqueIndex.js       lookups over both, and "used in"
     recordCount.js          EXPECTED_RECORDS — the ONE hand-authored count
     recipeIndex.js          displayRecipes, lookups, resolveRecipe
     sections.js             SECTIONS: where a record is filed
@@ -832,16 +858,6 @@ record stays valid without them. `recipe.schema.json` is the contract.
 `image` (a path under `public/`) is the older photo mechanism and still works
 as a fallback, but a photo in `src/photos/` wins. No record uses it today.
 
-Separately, **techniques** (how to cut, fold, shape) live in `src/data/techniques.json`
-(contract: `techniques.schema.json`). A recipe step names one with an optional
-`technique` id; the step then shows an (i) that opens a popup (`TechniqueSheet`),
-`/learning-to-cook/` (the Learn to Cook page; the label changed in 2026-12, the
-address did not) lists them all, and the recipe card prints their diagrams.
-"Used in" is derived from the steps (`utils/techniqueUsage.js`), never stored.
-Never searched or in the JSON-LD. The popup pushes one history entry
-(`hooks/useTechniquePopup.js`) so Back closes only the popup. See
-[`adding-a-diagram.md`](./adding-a-diagram.md).
-
 `prepTime` and `cookTime` must be authored **together**: Google pairs them and
 a lone value reads as missing data.
 
@@ -851,6 +867,44 @@ is `waitLabel`). **Mostly hands-off** shows when the cooking is long and
 unattended: `cookTime` (the unattended cooking time) is an hour or more and
 longer than `prepTime` (the hands-on time). The rule and its one threshold
 (`LONG_WAIT_MINUTES`) are `unattendedMinutes` in `utils/isoDuration.js`.
+
+---
+
+## 13a. Learn to Cook: techniques are lessons
+
+A **technique** (how to cut, fold, shape) and a **lesson** are the same item of
+`src/data/techniques.json` (contract: `techniques.schema.json`). There is one
+copy of the content, shown at two lengths:
+
+| where | shows |
+|---|---|
+| the popup (`TechniqueSheet`), from the (i) on a recipe step whose `technique` names the id | title, first diagram, `how`, `why`, links to the full lesson and to Learn to Cook |
+| the lesson page (`LessonPage`) | everything else: needs, intro, diagrams, `steps` with their why, `extra`, mistakes, safety, practice recipe, sources, previous and next |
+| the recipe card PDF | every diagram of the techniques its steps name, the first captioned with the title |
+
+- **Classes** are `src/data/classes.json`: a title, a line, and lesson ids in
+  teaching order. `utils/lessonOrder.js` works out a lesson's number and
+  neighbours for the app and for prerender. There is one class today, so there
+  is no subject level, level filter, A-Z index or Kitchen reference yet.
+- **The validator** (`scripts/validate-recipes.mjs`) walks both schemas and also
+  requires: a practice recipe that exists, is written and is not a Chef's Draft;
+  every class lesson to exist; every technique to be in exactly one class.
+- **"Also used in"** on a lesson is derived from the recipe steps
+  (`utils/techniqueUsage.js`), never stored, and leaves out the practice recipe.
+- **Diagrams are `<img>`**, never inline SVG: every drawing uses the same ids
+  (`t`, `d`) for its title and description, so two on one page would be read out
+  with the wrong words. The `alt` in the data is what a screen reader says.
+- **Done marks** are `hooks/useLessonsDone.js`, a Set of ids in
+  `brl_lessons_done_v1`. App holds it for both pages, so a mark still lasts for
+  the visit when the browser blocks storage.
+- **Never searched, never in a recipe's JSON-LD.**
+- **Offline:** the lesson text is in the main bundle and the SVGs are precached.
+  The PNG copies are not (`globIgnores` in `vite.config.js`): only the recipe
+  card uses them, and the card's own code is not precached either.
+- The popup pushes one history entry (`hooks/useTechniquePopup.js`) so Back
+  closes only the popup.
+
+Adding one: [`adding-a-diagram.md`](./adding-a-diagram.md).
 
 ---
 
@@ -869,6 +923,8 @@ drift.
 `<Name>.module.css`.
 
 **Change the recipe body** → `RecipeView`. Not the modal, not the page.
+
+**Add or change a lesson** → [`adding-a-diagram.md`](./adding-a-diagram.md).
 
 **Add or change a meal set** → `src/data/mealSets.json` only; the validator
 checks it and `prerender.mjs` reads the same file.
