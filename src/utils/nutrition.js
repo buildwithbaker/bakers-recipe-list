@@ -1,8 +1,9 @@
 // Per-serving macros from pinned USDA data. Pure arithmetic, no network calls.
 //
 // This module has NO JSON imports so plain Node can run it (the prebuild
-// validator does). Both functions take the data as arguments; the app binds the
-// real files in src/data/nutrition/index.js.
+// validator does). Both functions take the data as arguments; the app loads the
+// real files on demand (src/data/nutrition/loadNutrition.js) and
+// hooks/useMacroEstimate.js passes them in.
 //
 // Data (both maintained by The Chef, validated at build time):
 //   src/data/nutrition/foods.json - each food pinned to one USDA FoodData Central

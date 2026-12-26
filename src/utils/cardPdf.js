@@ -12,7 +12,7 @@
 // lazy chunk (recipeCard.js) hands it over, and tests can run it in Node.
 import { yieldLabel } from './authoredYield.js';
 import { scaleIngredientText } from './scaleIngredient.js';
-import { SCALED_STEPS_NOTE, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
+import { SCALED_STEPS_NOTE, scaleBareStepAmounts, scaleStepAmounts, stripStepAmounts } from './stepAmounts.js';
 import { gatherWhyNotes, stepNumbers } from './whyNotes.js';
 
 export const PAGE = { width: 5 * 72, height: 7 * 72 };
@@ -133,7 +133,7 @@ export function layoutCard({ recipe, settings, measure, servings = null, diagram
   const text = (t, font, size, colour, x, yy = y) => ops.push({ kind: 'text', text: t, font, size, colour, x, y: yy });
 
   const stepText = (t) => (settings.amounts ? clean(t) : clean(stripStepAmounts(t)));
-  const bodyText = (t) => (settings.amounts ? clean(scaleStepAmounts(t, factor)) : clean(stripStepAmounts(t)));
+  const bodyText = (t) => clean(settings.amounts ? scaleStepAmounts(t, factor) : scaleBareStepAmounts(t, factor));
   const lineH = SIZE.body * LEAD;
 
   newPage();

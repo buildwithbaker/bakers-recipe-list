@@ -3,8 +3,9 @@
 // Three modes, picked with the Name / Ingredient / All toggle beside the box:
 //
 //   all         the query appears anywhere in the name, any ingredient line,
-//               any tag (manual or auto-derived), the source, or the category
-//               label. Plain substring matching.
+//               any tag (manual or auto-derived, its hyphens read as spaces
+//               too), the source, or the category label. Plain substring
+//               matching. Cuisine and slow cooker are tags, not categories.
 //   name        the query appears in the recipe name. Substring, as in `all`.
 //   ingredient  the query matches whole words in a `type: "item"` ingredient
 //               line. Plural-tolerant ("tomato" finds "tomatoes", "berries"
@@ -101,7 +102,8 @@ export function matchRecipe(recipe, query, mode = SEARCH_MODES.ALL) {
   if (has(recipe.name)) return { field: 'name' };
   const line = recipe.ingredients?.find((ing) => has(ing.text));
   if (line) return { field: 'ingredient', matchedLine: line.text };
-  const tag = getEffectiveTags(recipe).find(has);
+  // "slow cooker" finds #slow-cooker: a tag is typed with hyphens, a search is not.
+  const tag = getEffectiveTags(recipe).find((t) => has(t) || has(t.replace(/-/g, ' ')));
   if (tag) return { field: 'tag', matchedLine: `tag ${tag}` };
   if (has(recipe.source)) return { field: 'source', matchedLine: `source: ${recipe.source}` };
   const label = categoryOf(recipe)?.label;

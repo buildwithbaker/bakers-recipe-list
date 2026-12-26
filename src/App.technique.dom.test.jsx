@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-// The technique popup and the Learning to Cook page inside the whole app, with
+// The technique popup and the Learn to Cook page inside the whole app, with
 // App's own history handling listening: on the recipe PAGE and over the list
 // (the card). Back must close the popup and leave the reader on the recipe;
-// the popup's link must reach Learning to Cook with Back returning to the
+// the popup's link must reach Learn to Cook with Back returning to the
 // recipe, popup closed. vitest's BASE_URL is '/'.
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -56,13 +56,13 @@ describe.each([
     expect(recipeHeading()).toBeTruthy();
   });
 
-  it('"All techniques" opens Learning to Cook at that technique; Back returns to the recipe, popup closed', async () => {
+  it('"All techniques" opens Learn to Cook at that technique; Back returns to the recipe, popup closed', async () => {
     mount();
     fireEvent.click(trigger());
-    fireEvent.click(within(popup()).getByRole('link', { name: 'All techniques in Learning to Cook' }));
+    fireEvent.click(within(popup()).getByRole('link', { name: 'All techniques in Learn to Cook' }));
     expect(window.location.pathname).toBe('/learning-to-cook/');
     expect(window.location.hash).toBe('#carrot-roll-cut');
-    expect(screen.getByRole('heading', { level: 1, name: 'Learning to Cook' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Learn to Cook' })).toBeTruthy();
     expect(popup()).toBeNull();
 
     await goBack();
@@ -73,7 +73,7 @@ describe.each([
   });
 });
 
-describe('Learning to Cook page', () => {
+describe('Learn to Cook page', () => {
   const mount = (url = '/learning-to-cook/') => {
     window.history.replaceState(null, '', url);
     render(<App />);
@@ -81,13 +81,13 @@ describe('Learning to Cook page', () => {
 
   it('opens on a direct load, with the intro and one card per technique in order', () => {
     mount();
-    expect(screen.getByRole('heading', { level: 1, name: 'Learning to Cook' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Learn to Cook' })).toBeTruthy();
     expect(screen.getByText('The techniques the recipes lean on, each with a diagram, the how and the why.')).toBeTruthy();
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual(['Cutting chicken breasts into cutlets', 'Roll-cutting carrots']);
     expect(document.getElementById('chicken-breast-cutlets')).toBeTruthy();
     expect(document.getElementById('carrot-roll-cut')).toBeTruthy();
-    expect(document.title).toBe("Learning to Cook — Baker's Recipe List");
+    expect(document.title).toBe("Learn to Cook — Baker's Recipe List");
   });
 
   it('lists the recipes that use each technique under Used in, linking to their pages', () => {
@@ -99,7 +99,7 @@ describe('Learning to Cook page', () => {
     const cutlets = document.getElementById('chicken-breast-cutlets');
     expect(within(cutlets).getByRole('heading', { name: 'Used in' })).toBeTruthy();
     const cutletLinks = within(cutlets).getAllByRole('link');
-    expect(cutletLinks.map((a) => a.textContent)).toEqual(['Sheet Pan Chicken Shawarma Breasts']);
+    expect(cutletLinks.map((a) => a.textContent)).toEqual(['Sheet-Pan Chicken Shawarma (Breast)']);
     expect(cutletLinks[0].getAttribute('href')).toBe('/r/sheet-pan-chicken-shawarma-breasts/');
   });
 
@@ -127,22 +127,22 @@ describe('Learning to Cook page', () => {
   });
 });
 
-describe('Learning to Cook footer link', () => {
+describe('Learn to Cook footer link', () => {
   it('sits under the Recipes list and opens the page on a new entry; Back returns to the list', async () => {
     window.history.replaceState({ overlays: [], page: false, tab: 'recipes' }, '', '/');
     render(<App />);
-    const link = screen.getByRole('link', { name: 'Learning to Cook' });
+    const link = screen.getByRole('link', { name: 'Learn to Cook' });
     expect(link.getAttribute('href')).toBe('/learning-to-cook/');
     fireEvent.click(link);
     expect(window.location.pathname).toBe('/learning-to-cook/');
-    expect(screen.getByRole('heading', { level: 1, name: 'Learning to Cook' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Learn to Cook' })).toBeTruthy();
     await goBack();
     await waitFor(() => expect(window.location.pathname).toBe('/'));
-    expect(screen.getByRole('link', { name: 'Learning to Cook' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Learn to Cook' })).toBeTruthy();
   });
 });
 
-describe('Sheet Pan Chicken Shawarma Breasts', () => {
+describe('Sheet-Pan Chicken Shawarma (Breast)', () => {
   it('has the (i) on step 1, opening the cutlets popup', () => {
     window.history.replaceState({ overlays: [], page: true, tab: 'recipes' }, '', '/r/sheet-pan-chicken-shawarma-breasts/');
     render(<App />);

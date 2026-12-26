@@ -1,24 +1,25 @@
 import { describe, it, expect } from 'vitest';
-import { SECTIONS, publicSectionLabel } from './sections.js';
+import { SECTIONS } from './sections.js';
+import { publicHeading } from './headings.js';
 import recipes from './recipes.json';
 import idManifest from './recipes.ids.json';
 import { resolveRecipe } from './recipeIndex.js';
 
-describe('publicSectionLabel', () => {
-  it('gives a real section its label', () => {
-    expect(publicSectionLabel('BREAKFAST')).toBe('Breakfast');
-    expect(publicSectionLabel('SLOW COOKER')).toBe('Slow Cooker');
+describe('publicHeading', () => {
+  it('gives a real section the heading it shows under', () => {
+    expect(publicHeading('BREAKFAST')).toBe('Breakfast');
+    expect(publicHeading('SLOW COOKER')).toBe('Mains');
   });
 
   it('returns null for an unknown key instead of throwing', () => {
-    expect(publicSectionLabel('NOT A SECTION')).toBe(null);
-    expect(publicSectionLabel(undefined)).toBe(null);
+    expect(publicHeading('NOT A SECTION')).toBe(null);
+    expect(publicHeading(undefined)).toBe(null);
   });
 
   // The whole point: no label this function hands out may leak workflow state.
   it('never returns a label containing a staging word', () => {
     const leaks = SECTIONS
-      .map((s) => publicSectionLabel(s.key))
+      .map((s) => publicHeading(s.key))
       .filter((label) => label && /for\s*review|to\s*try/i.test(label));
     expect(leaks).toEqual([]);
   });

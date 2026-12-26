@@ -1,7 +1,7 @@
 [
   {
     "id": "spicy-pork-patties",
-    "name": "Spicy Pork Patties",
+    "name": "Spicy Breakfast Sausage Patties",
     "section": "BREAKFAST",
     "category": "Breakfast",
     "source": "Original",
@@ -111,7 +111,7 @@
   },
   {
     "id": "oatmeal",
-    "name": "Oatmeal",
+    "name": "Slow-Cooker Steel-Cut Oatmeal",
     "section": "BREAKFAST",
     "category": "Breakfast",
     "source": "Original",
@@ -1493,7 +1493,7 @@
   },
   {
     "id": "marinated-chicken-drumsticks",
-    "name": "Marinated Chicken Drumsticks",
+    "name": "Honey-Hoisin Chicken Drumsticks",
     "section": "AMERICAN",
     "category": "American",
     "source": "Original",
@@ -3008,7 +3008,7 @@
   },
   {
     "id": "slow-cooker-pork-carnitas",
-    "name": "Slow Cooker Pork Carnitas",
+    "name": "Slow-Cooker Pork Carnitas",
     "section": "MEXICAN",
     "category": "Mexican",
     "source": "Original",
@@ -3224,7 +3224,7 @@
   },
   {
     "id": "broccoli-chicken-stir-fry",
-    "name": "Broccoli Chicken Stir Fry",
+    "name": "Broccoli Chicken Stir-Fry",
     "section": "ASIAN",
     "category": "Asian",
     "source": "Original",
@@ -5751,7 +5751,7 @@
   },
   {
     "id": "sheet-pan-chicken-shawarma-breasts",
-    "name": "Sheet Pan Chicken Shawarma Breasts",
+    "name": "Sheet-Pan Chicken Shawarma (Breast)",
     "section": "MIDDLE EASTERN",
     "category": "Middle Eastern",
     "source": "Original",
@@ -8105,7 +8105,7 @@
   },
   {
     "id": "chicken-marinade-sweet-garlic-lime",
-    "name": "Chicken Marinade - Sweet Garlic Lime",
+    "name": "Sweet Garlic Lime Chicken Marinade",
     "section": "MARINADES",
     "category": "Marinades",
     "source": "Original",
@@ -8180,7 +8180,7 @@
   },
   {
     "id": "chicken-marinade-spicy-maple-mustard",
-    "name": "Chicken Marinade - Spicy Maple Mustard",
+    "name": "Spicy Maple Mustard Chicken Marinade",
     "section": "MARINADES",
     "category": "Marinades",
     "source": "Original",
@@ -8256,7 +8256,7 @@
   },
   {
     "id": "chicken-marinade-lemon-herb",
-    "name": "Chicken Marinade - Lemon Herb Yogurt",
+    "name": "Lemon Herb Yogurt Chicken Marinade",
     "section": "MARINADES",
     "category": "Marinades",
     "source": "Original",
@@ -8346,7 +8346,7 @@
   },
   {
     "id": "stir-fry-marinade-chicken",
-    "name": "Stir-Fry Marinade - Chicken",
+    "name": "Chicken Stir-Fry Marinade",
     "section": "MARINADES",
     "category": "Marinades",
     "source": "Original",
@@ -8617,7 +8617,7 @@
   },
   {
     "id": "tandoori-chicken-marinade-serious-eats",
-    "name": "Tandoori - Chicken Thighs (Grilled)",
+    "name": "Grilled Tandoori Chicken Thighs",
     "section": "MARINADES",
     "category": "Marinades",
     "source": "Original",
@@ -8707,7 +8707,7 @@
   },
   {
     "id": "dirty-rice",
-    "name": "Dirty Rice (No-Liver, One Pan)",
+    "name": "One-Pan Dirty Rice with Ground Beef",
     "section": "AMERICAN",
     "category": "American",
     "source": "Original",
@@ -13222,7 +13222,7 @@
   },
   {
     "id": "citrus-herb-dry-brine-turkey-marinade",
-    "name": "Citrus-Herb Dry-Brine Turkey Marinade with Garlic-Herb Butter",
+    "name": "Citrus-Herb Dry-Brined Turkey with Garlic-Herb Butter",
     "section": "THANKSGIVING",
     "category": "Thanksgiving",
     "source": "Original",

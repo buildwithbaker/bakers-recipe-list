@@ -8,7 +8,7 @@
 // already on disk before anyone clicks. That is this script.
 //
 // It writes dist/r/<slug>/index.html per recipe, and dist/about/index.html and
-// dist/learning-to-cook/index.html for the About and Learning to Cook pages. GitHub Pages serves <dir>/index.html for <dir>/, so those
+// dist/learning-to-cook/index.html for the About and Learn to Cook pages. GitHub Pages serves <dir>/index.html for <dir>/, so those
 // become clean URLs with no server.
 //
 // SLUG vs ID: a removed record that displayed as versions had derived ids like
@@ -27,8 +27,9 @@ import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
-  DRAFT_LABEL, DRAFTS_INTRO, PLANNED_HEADING, PLANNED_INTRO, SECTIONS, isDraft, publicSectionLabel,
+  DRAFT_LABEL, DRAFTS_INTRO, PLANNED_HEADING, PLANNED_INTRO, SECTIONS, isDraft,
 } from '../src/data/sections.js';
+import { headingRank, publicHeading } from '../src/data/headings.js';
 import { idToSlug } from '../src/utils/recipeSlug.js';
 import { ogImageAlt } from '../src/utils/photoCredit.js';
 import { recipesUsingTechnique } from '../src/utils/techniqueUsage.js';
@@ -78,13 +79,15 @@ const published = displayRecipes.filter((r) => r.is_blank === false);
 // Drafts keep their own pages, but stay out of the sitemap and are listed only
 // on /drafts/.
 const publishedDrafts = published.filter(isDraft);
-// The placeholders, in SECTIONS order: the Planned part of /drafts/ (Adam,
-// 2026-10-31). Names only, never links: a blank has no file of its own.
+// The placeholders, in the app's order (catalog.js): the Planned part of
+// /drafts/ (Adam, 2026-10-31). Names only, never links: a blank has no file of
+// its own.
 const SECTION_INDEX = new Map(SECTIONS.map((sec, i) => [sec.key, i]));
 const plannedRecipes = displayRecipes
   .filter((r) => r.is_blank === true && !isDraft(r))
   .map((r, i) => ({ r, i }))
-  .sort((a, b) => (SECTION_INDEX.get(a.r.section) ?? 1e9) - (SECTION_INDEX.get(b.r.section) ?? 1e9) || a.i - b.i)
+  .sort((a, b) => headingRank(a.r.section) - headingRank(b.r.section)
+    || (SECTION_INDEX.get(a.r.section) ?? 1e9) - (SECTION_INDEX.get(b.r.section) ?? 1e9) || a.i - b.i)
   .map(({ r }) => r);
 
 // --- helpers ---------------------------------------------------------------
@@ -155,9 +158,9 @@ function jsonLd(r, url) {
     url,
     author: { '@type': 'Person', name: 'Adam Baker' },
   };
-  // The section's label, the same subtitle the app shows (publicSectionLabel
-  // in src/data/sections.js); omitted rather than emitted empty.
-  const category = publicSectionLabel(r.section);
+  // The heading the app shows the recipe under (src/data/headings.js); omitted
+  // rather than emitted empty.
+  const category = publicHeading(r.section);
   if (category) ld.recipeCategory = category;
   // Google's guidance is that keywords must not restate recipeCategory.
   const keywords = (r.tags || [])
@@ -386,7 +389,7 @@ const ABOUT_URL = `${ORIGIN}about/`;
 mkdirSync(join(dist, 'about'), { recursive: true });
 writeFileSync(join(dist, 'about', 'index.html'), injectIntoShell(aboutHead(ABOUT_URL), aboutNoscript()), 'utf8');
 
-// --- the Learning to Cook page ---------------------------------------------
+// --- the Learn to Cook page ---------------------------------------------
 //
 // /learning-to-cook/ is a route in the app like /about/. One section per
 // technique, anchored by its id, with "Used in" links to the recipes' own
@@ -473,7 +476,7 @@ function draftsNoscript() {
   if (plannedRecipes.length) {
     parts.push(`<h2>${esc(PLANNED_HEADING)}</h2>`, `<p>${esc(PLANNED_INTRO)}</p>`, '<ul>');
     for (const r of plannedRecipes) {
-      const label = publicSectionLabel(r.section);
+      const label = publicHeading(r.section);
       parts.push(`  <li>${esc(r.name)}${label ? ` (${esc(label)})` : ''}</li>`);
     }
     parts.push('</ul>');

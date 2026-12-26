@@ -1,6 +1,8 @@
-// Ordered list of sections. The `key` matches the `section` field in recipes.json.
-// `label` is the display name shown in the TOC and the section header.
-// `id` is the DOM id used for anchor scrolling, matching the original HTML's hash links.
+// Ordered list of sections: where a record is filed. The `key` matches the
+// `section` field in recipes.json, and `label` is the `category` a Cookbook
+// record in that section carries. Neither is what a reader sees: headings.js
+// says which heading a section shows under.
+// `id` is the hash an old link into the list may still carry (#sec-SOUPS).
 //
 // Cookbook sections, then Chef's Drafts LAST. The To Try and For Review
 // collections were removed on 2026-10-02 (archived outside the repo, and in git
@@ -37,12 +39,6 @@ export const SECTIONS = [
   { key: "CHEFS DRAFTS", label: "Chef's Drafts", id: "sec-CHEFS-DRAFTS" },
 ];
 
-// The subtitle a recipe can safely show to anyone a link was shared with: its
-// section's label, or null for a key that is not a section (callers then
-// render no subtitle). Shared surfaces go through here rather than reading
-// `recipe.category` (architecture.md section 8).
-const SECTION_BY_KEY = new Map(SECTIONS.map((s) => [s.key, s]));
-
 // Chef's Drafts: recipes not cooked yet. Every surface that shows a recipe asks
 // this, so the untested label and the caption can never disagree.
 export const DRAFTS_SECTION = 'CHEFS DRAFTS';
@@ -57,7 +53,3 @@ export const DRAFTS_INTRO = "Recipes my cooking assistant built that I haven't c
 export const PLANNED_HEADING = 'Planned';
 export const PLANNED_INTRO = "On the list but not written yet. Each one gets a full recipe once it's made.";
 export const PLANNED_LABEL = 'Not written yet';
-
-export function publicSectionLabel(sectionKey) {
-  return SECTION_BY_KEY.get(sectionKey)?.label ?? null;
-}

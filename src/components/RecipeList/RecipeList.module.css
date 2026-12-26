@@ -150,14 +150,6 @@
   font: 600 var(--t-sm)/1 var(--sans);
 }
 
-.soon {
-  margin-left: auto;
-  align-self: center;
-  padding-bottom: 4px;
-  color: var(--ink-muted);
-  font-size: var(--t-xs);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
