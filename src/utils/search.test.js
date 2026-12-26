@@ -94,7 +94,7 @@ describe('search: Chef\'s Drafts', () => {
 describe('search: modes', () => {
   const RED_ONION = [
     'Persian Chicken',
-    'Sheet Pan Chicken Shawarma Thighs',
+    'Sheet-Pan Chicken Shawarma (Thigh)',
     'California Burgers with Special Sauce',
     'Quick Pickled Red Onions',
     'Sheet-Pan Chicken Shawarma (Breast)',
