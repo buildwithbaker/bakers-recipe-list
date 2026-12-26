@@ -222,8 +222,11 @@ describe('from a lesson into a meal', () => {
     const heading = async (name) => waitFor(() => expect(h1(name)).toBeTruthy());
     mount('/learning-to-cook/', LIST_STATE);
     fireEvent.click(screen.getByRole('link', { name: 'Cutting chicken breasts into cutlets' }));
+    window.scrollTo.mockClear();
     fireEvent.click(within(screen.getByRole('main')).getByRole('link', { name: 'Sheet-Pan Chicken Shawarma (Breast)' }));
     await heading('Sheet-Pan Chicken Shawarma (Breast)');
+    // The card is near the bottom of the lesson; the recipe opens at its top.
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0 });
     fireEvent.click(screen.getByRole('link', { name: 'Make it a meal: Shawarma wrap night' }));
     await heading('Shawarma wrap night');
     expect(window.location.pathname).toBe('/meals/shawarma-wrap-night/');

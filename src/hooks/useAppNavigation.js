@@ -219,11 +219,13 @@ export function useAppNavigation({ addToHistory, onLanded }) {
   // From the list: a card over the list the visitor is already looking at.
   // From Chef's Drafts there is no list behind it, so the draft opens as a
   // full page and Back returns to the Drafts page.
-  // Same from Learn to Cook: no list behind it, so a full page.
-  const handleViewRecipe = useCallback(
-    (recipe) => openRecipe(recipe, draftsRef.current || learningRef.current),
-    [openRecipe],
-  );
+  // Same from Learn to Cook: no list behind it, so a full page. A full page
+  // starts at its top: the link was well down the page it was on.
+  const handleViewRecipe = useCallback((recipe) => {
+    const asPage = draftsRef.current || learningRef.current;
+    openRecipe(recipe, asPage);
+    if (asPage) window.scrollTo({ top: 0 });
+  }, [openRecipe]);
 
   // From a related link on a full page: another full page. The href on that
   // link points at /r/<slug>/, and someone with JavaScript off lands on the
