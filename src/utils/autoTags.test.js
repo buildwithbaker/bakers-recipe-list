@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { NEW_TAG, centralToday, daysSinceAdded, getAutoTags, getEffectiveTags, isNew, setClock } from './autoTags.js';
+import { CUISINE_TAGS, NEW_TAG, centralToday, daysSinceAdded, getAutoTags, getEffectiveTags, isNew, setClock } from './autoTags.js';
 import { rawRecipes } from '../data/recipeIndex.js';
 import cookbookBaseline from '../data/cookbookBaseline.json';
 import { SECTIONS, isDraft } from '../data/sections.js';
@@ -25,6 +25,11 @@ describe('auto-tags: cuisine and dish type come from category', () => {
     const tags = getAutoTags(rec({ section: 'AMERICAN', category: 'Mexican' }));
     expect(tags).toContain('#mexican');
     expect(tags).not.toContain('#american');
+  });
+
+  it('names as cuisines only tags a category gives', () => {
+    const given = SECTIONS.flatMap((s) => getAutoTags(rec({ category: s.label })));
+    for (const tag of CUISINE_TAGS) expect(given, tag).toContain(tag);
   });
 
   it('gives no category tag for a category with no entry', () => {

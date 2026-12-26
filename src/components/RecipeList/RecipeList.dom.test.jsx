@@ -11,6 +11,7 @@ import userEvent from '@testing-library/user-event';
 import { CookHistoryProvider } from '../../context/CookHistoryContext.jsx';
 import { LISTED_ROWS, groupByCategory } from '../../data/catalog.js';
 import { displayRecipes } from '../../data/recipeIndex.js';
+import { CUISINE_TAGS, getEffectiveTags } from '../../utils/autoTags.js';
 import { draftsPath, recipePath } from '../../utils/recipeRoute.js';
 import { DRAFT_LABEL, DRAFTS_INTRO, isDraft } from '../../data/sections.js';
 import SearchBar from '../SearchBar/SearchBar.jsx';
@@ -103,6 +104,26 @@ describe('RecipeList', () => {
     await user.type(screen.getByRole('searchbox'), 'king ranch');
     await screen.findByText(/1 result for/);
     expect(cardLinks().map((a) => a.textContent)).toEqual(['King Ranch Chicken Casserole']);
+  });
+
+  it('offers every cuisine with a listed recipe in the Filters sheet, on top of the 24 most-used tags, each once', async () => {
+    const user = userEvent.setup();
+    render(<ListWithSearch onViewRecipe={() => {}} />);
+    await user.click(screen.getByRole('button', { name: 'Filters' }));
+    const offered = within(screen.getByRole('group', { name: 'Tags' })).getAllByRole('button')
+      .map((b) => `#${b.textContent.replace(/\d+$/, '')}`);
+    expect(new Set(offered).size).toBe(offered.length);
+    const has = (tag) => LISTED_ROWS.filter((r) => getEffectiveTags(r).includes(tag)).length;
+    // A cuisine with no listed recipe is not offered: it would empty the list.
+    for (const tag of CUISINE_TAGS) expect(offered.includes(tag), tag).toBe(has(tag) > 0);
+    const all = [...new Set(LISTED_ROWS.flatMap(getEffectiveTags))]
+      .sort((a, b) => has(b) - has(a) || a.localeCompare(b));
+    const top = all.filter((t) => has(t) > 1).slice(0, 24);
+    expect(new Set(offered)).toEqual(new Set([...top, ...CUISINE_TAGS.filter(has)]));
+    expect(offered.length).toBeGreaterThan(top.length);
+    const chip = screen.getByRole('button', { name: `indian${has('#indian')}` });
+    await user.click(chip);
+    expect(cardLinks()).toHaveLength(has('#indian'));
   });
 
   it('puts Filters first in the chip row, and it opens the Filters dialog', async () => {

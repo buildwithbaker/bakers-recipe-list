@@ -299,7 +299,8 @@ The headings go by course (Adam, 2026-12-25), in this order:
   the recipe page's pills and the Filters sheet still find a main by cuisine.
 
 The list shows the Cookbook (`LISTED_ROWS`); category chips narrow it and the
-Filters sheet (pinned only, made, top-24 tags) narrows further. **Every chip's
+Filters sheet (pinned only, made, the 24 most-used tags plus every cuisine tag
+with a listed recipe, `CUISINE_TAGS` in `autoTags.js`) narrows further. **Every chip's
 count is counted from the rows that chip would show**, after the filters, so a
 number never promises rows the list does not have. A search
 (`src/utils/search.js`) ignores the chips and the filters and returns one flat
