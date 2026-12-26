@@ -14,6 +14,8 @@ import AboutPage from './components/AboutPage/AboutPage.jsx';
 import DraftsPage from './components/DraftsPage/DraftsPage.jsx';
 import LearningPage from './components/LearningPage/LearningPage.jsx';
 import LessonPage from './components/LessonPage/LessonPage.jsx';
+import MealsPage from './components/MealsPage/MealsPage.jsx';
+import MealPage from './components/MealPage/MealPage.jsx';
 import SiteMenu from './components/SiteMenu/SiteMenu.jsx';
 import { CookHistoryProvider } from './context/CookHistoryContext.jsx';
 import { useAppNavigation } from './hooks/useAppNavigation.js';
@@ -24,11 +26,12 @@ import { useInstallPrompt } from './hooks/useInstallPrompt.js';
 import { useToast } from './hooks/useToast.jsx';
 import { scaleIngredientText } from './utils/scaleIngredient.js';
 import { SEARCH_MODES } from './utils/search.js';
-import { LIST, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, activeTab } from './utils/navHistory.js';
+import { LIST, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MEALS, activeTab } from './utils/navHistory.js';
 import { getParam, setParam } from './utils/currentEntry.js';
 import { BASE_PATH } from './utils/recipeRoute.js';
 import { shareLink } from './utils/shareLink.js';
 import { SITE_NAME } from './utils/siteTitle.js';
+import { mealById } from './utils/mealSets.js';
 import { pickSurprise } from './utils/surpriseRecipe.js';
 
 // What is on screen (list, tab, card, page) and every history entry behind it
@@ -90,10 +93,10 @@ function AppInner() {
   }, []);
 
   const {
-    selectedRecipe, fullPage, aboutView, draftsView, learningView, lessonId, overlays, tab, tabRef,
+    selectedRecipe, fullPage, aboutView, draftsView, learningView, lessonId, mealsView, startScale, overlays, tab, tabRef,
     openOverlay, closeOverlay, goToList, closeRecipe,
     handleViewRecipe, handleViewRelated, handleCloseModal, handleOpenFullPage,
-    handleAbout, handleLearn, handleDrafts, handleTab, handleMenuGo, handleMenuRecipe,
+    handleAbout, handleLearn, handleDrafts, handleMeals, handleMealRecipe, handleTab, handleMenuGo, handleMenuRecipe,
   } = useAppNavigation({ addToHistory, onLanded: applyPendingSearch });
 
   const listOpen = overlays.includes(LIST);
@@ -131,6 +134,17 @@ function AppInner() {
       .filter((ing) => ing.type === 'item')
       .map((ing) => scaleIngredientText(ing.text, scale));
     addListItems(recipeId, texts);
+    openOverlay(LIST);
+  }, [addListItems, openOverlay]);
+
+  // A meal's one button: every recipe in it, each at its own amount, through
+  // the same per-recipe list as above.
+  const handleAddMeal = useCallback((portions) => {
+    for (const { recipe, scale } of portions) {
+      addListItems(recipe.id, recipe.ingredients
+        .filter((ing) => ing.type === 'item')
+        .map((ing) => scaleIngredientText(ing.text, scale)));
+    }
     openOverlay(LIST);
   }, [addListItems, openOverlay]);
 
@@ -197,13 +211,17 @@ function AppInner() {
   const uncheckedCount = listItems.filter((it) => !it.checked).length;
 
   const pinnedView = tab !== TAB_RECIPES;
-  // About, Learn to Cook and Chef's Drafts are none of the three tabs.
-  const offTabs = aboutView || draftsView || learningView;
+  // null: no meals page on screen; '': the Meals page; else a meal's id.
+  const mealsOpen = mealsView !== null;
+  const openMeal = mealsView ? mealById(mealsView) : null;
+  // About, Learn to Cook, Chef's Drafts and Meals are none of the three tabs.
+  const offTabs = aboutView || draftsView || learningView || mealsOpen;
   const navProps = { active: activeTab(tab, overlays), onTab: handleTab, listCount: uncheckedCount, offTabs };
   // The view the menu marks as current: a page of its own, or the tab showing.
   const menuCurrent = aboutView ? VIEW_ABOUT
     : (learningView && !lessonId) ? VIEW_LEARN
-      : (learningView || draftsView || selectedRecipe) ? '' : tab;
+      : mealsView === '' ? VIEW_MEALS
+        : (learningView || draftsView || mealsOpen || selectedRecipe) ? '' : tab;
 
   return (
     <ErrorBoundary>
@@ -212,9 +230,9 @@ function AppInner() {
         onMenu={handleMenuOpen}
         menuOpen={menuOpen}
         menuButtonRef={menuButtonRef}
-        siteTitleIsHeading={!fullPage && !aboutView && !draftsView && !learningView}
-        slim={fullPage || pinnedView || aboutView || draftsView || learningView}
-        onHome={fullPage || aboutView || draftsView || learningView ? goToList : undefined}
+        siteTitleIsHeading={!fullPage && !offTabs}
+        slim={fullPage || pinnedView || offTabs}
+        onHome={fullPage || offTabs ? goToList : undefined}
       />
       {aboutView ? (
         <ErrorBoundary key="__about__">
@@ -238,12 +256,29 @@ function AppInner() {
             <LearningPage done={lessonsDone} onLearn={handleLearn} />
           )}
         </ErrorBoundary>
+      ) : openMeal ? (
+        <ErrorBoundary key={`meal-${openMeal.id}`}>
+          <MealPage
+            key={openMeal.id}
+            meal={openMeal}
+            onOpenMeals={handleMeals}
+            onViewRecipe={handleMealRecipe}
+            onAddToList={handleAddMeal}
+            onAbout={handleAbout}
+          />
+        </ErrorBoundary>
+      ) : mealsOpen ? (
+        <ErrorBoundary key="__meals__">
+          <MealsPage onOpenMeals={handleMeals} />
+        </ErrorBoundary>
       ) : fullPage ? (
         // Arrived here from a shared link: there is no list to lay a card over,
         // so the recipe IS the page. Same URL either way.
         <ErrorBoundary key={selectedRecipe.id}>
           <RecipePage
             recipe={selectedRecipe}
+            startScale={startScale}
+            onOpenMeals={handleMeals}
             onBackToList={handleCloseModal}
             onTagClick={handleTagClick}
             onAddToList={handleAddToList}
@@ -277,6 +312,7 @@ function AppInner() {
                   onClearRecent={clearHistory}
                   onOpenDrafts={handleDrafts}
                   onOpenLearning={() => handleLearn()}
+                  onOpenMeals={handleMeals}
                 />
               </SearchModeContext.Provider>
             </>

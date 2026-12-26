@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   LIST, MENU, TAB_PINNED, TAB_RECIPES, TAB_SHOPPING, VIEW_ABOUT, VIEW_LEARN, VIEW_RECIPE,
-  activeTab, enterView, entryOverlays, entryTab, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay,
+  activeTab, enterView, entryOverlays, entryScale, entryTab, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay,
   tabTapAction, withoutMenu,
 } from './navHistory.js';
 
@@ -195,5 +195,14 @@ describe('the site menu layer', () => {
     expect(h.length).toBe(2);
     enterView(h, [LIST], makeEntry([LIST], false, TAB_RECIPES), '/r/lasagna/');
     expect(h.length).toBe(3);
+  });
+});
+
+describe('the amount kept on an entry', () => {
+  it('is 1 unless a sane one was recorded', () => {
+    expect(entryScale({ scale: 1.5 })).toBe(1.5);
+    for (const state of [null, {}, { scale: 0 }, { scale: -2 }, { scale: 'x' }, { scale: Infinity }]) {
+      expect(entryScale(state)).toBe(1);
+    }
   });
 });

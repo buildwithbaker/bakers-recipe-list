@@ -22,6 +22,7 @@ import RecipeCard from '../RecipeCard/RecipeCard.jsx';
 import SearchResults from '../SearchResults/SearchResults.jsx';
 import FiltersSheet from '../FiltersSheet/FiltersSheet.jsx';
 import Shelves from '../Shelves/Shelves.jsx';
+import MealShelf from '../MealShelf/MealShelf.jsx';
 
 // The Filters sheet offers this many of the most-used tags.
 const TOP_TAGS = 24;
@@ -33,7 +34,7 @@ import styles from './RecipeList.module.css';
 
 export default function RecipeList({
   onViewRecipe, searchQuery, onSearch, category, onCategoryChange,
-  recentHistory = [], onClearRecent, onOpenDrafts, onOpenLearning,
+  recentHistory = [], onClearRecent, onOpenDrafts, onOpenLearning, onOpenMeals,
 }) {
   const deferredQuery = useDeferredValue(searchQuery || '');
   const isFiltering = (searchQuery || '') !== deferredQuery;
@@ -186,6 +187,7 @@ export default function RecipeList({
       {showShelves && (
         <Shelves pinnedIds={pinnedSet} recent={recentHistory} onViewRecipe={onViewRecipe} onClearRecent={onClearRecent} />
       )}
+      {showShelves && <MealShelf onOpenMeals={onOpenMeals} />}
 
       {shownCount === 0 && (
         <div className={styles.empty} role="status">

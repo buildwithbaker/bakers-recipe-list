@@ -216,3 +216,33 @@ describe('search', () => {
     expect(document.querySelector('a[href^="/learning-to-cook/knife"]')).toBeNull();
   });
 });
+
+describe('from a lesson into a meal', () => {
+  it('lesson 5, its practice recipe, the meal it is in, and Back retraces all of it', async () => {
+    const heading = async (name) => waitFor(() => expect(h1(name)).toBeTruthy());
+    mount('/learning-to-cook/', LIST_STATE);
+    fireEvent.click(screen.getByRole('link', { name: 'Cutting chicken breasts into cutlets' }));
+    fireEvent.click(within(screen.getByRole('main')).getByRole('link', { name: 'Sheet-Pan Chicken Shawarma (Breast)' }));
+    await heading('Sheet-Pan Chicken Shawarma (Breast)');
+    fireEvent.click(screen.getByRole('link', { name: 'Make it a meal: Shawarma wrap night' }));
+    await heading('Shawarma wrap night');
+    expect(window.location.pathname).toBe('/meals/shawarma-wrap-night/');
+    await goBack();
+    await heading('Sheet-Pan Chicken Shawarma (Breast)');
+    await goBack();
+    await heading('Cutting chicken breasts into cutlets');
+    await goBack();
+    await heading('Learn to Cook');
+    expect(window.location.pathname).toBe('/learning-to-cook/');
+  });
+
+  it('a recipe opened at a meal\'s amount keeps it through a lesson and Back', async () => {
+    mount('/r/honey-carrots/', { ...LIST_STATE, page: true, scale: 3 });
+    const amount = () => screen.getByText(/^12 servings/).textContent;
+    const before = amount();
+    act(() => { window.history.pushState(LIST_STATE, '', '/learning-to-cook/carrot-roll-cut/'); window.dispatchEvent(new PopStateEvent('popstate')); });
+    expect(h1('Roll-cutting carrots')).toBeTruthy();
+    await goBack();
+    await waitFor(() => expect(amount()).toBe(before));
+  });
+});

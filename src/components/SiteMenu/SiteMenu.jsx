@@ -15,11 +15,12 @@
 // The page items are real links, so a modified click opens a new tab; a plain
 // click is an in-app navigation.
 import { useEffect, useRef } from 'react';
-import { TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN } from '../../utils/navHistory.js';
-import { BASE_PATH, aboutPath, learningPath } from '../../utils/recipeRoute.js';
+import { TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MEALS } from '../../utils/navHistory.js';
+import { BASE_PATH, aboutPath, learningPath, mealsPath } from '../../utils/recipeRoute.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import { useFocusTrap } from '../../hooks/useFocusTrap.js';
 import { LEARNING_HEADING } from '../LearningPage/learningCopy.js';
+import { MEALS_HEADING } from '../MealsPage/mealsCopy.js';
 import Icon from '../Icon/Icon.jsx';
 import styles from './SiteMenu.module.css';
 
@@ -37,6 +38,7 @@ export function menuGroups({ canInstall = false } = {}) {
       items: [
         { id: 'all', label: 'All recipes', icon: 'book', dest: TAB_RECIPES, href: BASE_PATH },
         { id: 'surprise', label: 'Surprise me', icon: 'shuffle', action: 'surprise' },
+        { id: 'meals', label: MEALS_HEADING, icon: 'meal', dest: VIEW_MEALS, href: mealsPath() },
       ],
     },
     {

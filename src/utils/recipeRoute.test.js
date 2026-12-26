@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
-  aboutPath, draftsPath, isAboutPath, isDraftsPath, isLearningPath, learningPath, lessonKeyFromPath, recipePath,
-  recipeKeyFromPath,
+  aboutPath, draftsPath, isAboutPath, isDraftsPath, isLearningPath, learningPath, lessonKeyFromPath, mealKeyFromPath,
+  mealsPath, recipeKeyFromPath, recipePath,
 } from './recipeRoute.js';
 import { rawRecipes, recipesById } from '../data/recipeIndex.js';
 
@@ -123,5 +123,23 @@ describe('learningPath / isLearningPath / lessonKeyFromPath', () => {
     expect(lessonKeyFromPath('/bakers-recipe-list/r/even-dice/', BASE)).toBe('');
     expect(lessonKeyFromPath('/learning-to-cook/even-dice/', BASE)).toBe('');
     expect(recipeKeyFromPath('/bakers-recipe-list/learning-to-cook/even-dice/', BASE)).toBe('');
+  });
+});
+
+describe('meals paths', () => {
+  it('builds the Meals page and one meal', () => {
+    expect(mealsPath(BASE)).toBe('/bakers-recipe-list/meals/');
+    expect(mealsPath(BASE, 'meatloaf-supper')).toBe('/bakers-recipe-list/meals/meatloaf-supper/');
+  });
+
+  it('reads them back: null for no meals address, empty for the page, else the id', () => {
+    expect(mealKeyFromPath('/bakers-recipe-list/meals/', BASE)).toBe('');
+    expect(mealKeyFromPath('/bakers-recipe-list/meals', BASE)).toBe('');
+    expect(mealKeyFromPath('/bakers-recipe-list/meals/meatloaf-supper/', BASE)).toBe('meatloaf-supper');
+    expect(mealKeyFromPath('/bakers-recipe-list/meals/meatloaf-supper', BASE)).toBe('meatloaf-supper');
+    for (const p of ['/bakers-recipe-list/', '/bakers-recipe-list/r/meals/', '/bakers-recipe-list/mealsy/', '/bakers-recipe-list/meals/a/b/', '/meals/', undefined]) {
+      expect(mealKeyFromPath(p, BASE), String(p)).toBeNull();
+    }
+    expect(recipeKeyFromPath('/bakers-recipe-list/meals/meatloaf-supper/', BASE)).toBe('');
   });
 });

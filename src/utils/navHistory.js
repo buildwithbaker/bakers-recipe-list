@@ -24,6 +24,10 @@ export const entryOverlays = (state) => (Array.isArray(state?.overlays) ? state.
 export const entryIsPage = (state) => !!state?.page;
 export const entryTab = (state) => (VIEW_TABS.includes(state?.tab) ? state.tab : TAB_RECIPES);
 
+// The amount a recipe was opened at from a meal page (MealPage), kept on its
+// entry so Back, Forward and a reload bring it back. 1 everywhere else.
+export const entryScale = (state) => (Number.isFinite(state?.scale) && state.scale > 0 ? state.scale : 1);
+
 export const makeEntry = (overlays, page, tab) => ({ overlays, page: !!page, tab });
 
 // What can be on screen under the site menu, and where a menu item can go.
@@ -33,6 +37,8 @@ export const VIEW_LEARN = 'learn';     // the Learn to Cook class page
 export const VIEW_LESSON = 'lesson';   // one lesson: never a menu destination
 export const VIEW_DRAFTS = 'drafts';
 export const VIEW_RECIPE = 'recipe';
+export const VIEW_MEALS = 'meals';   // the Meals page
+export const VIEW_MEAL = 'meal';     // one meal's page: not a menu item
 
 const menuOnTop = (stack) => stack[stack.length - 1] === MENU;
 

@@ -87,12 +87,14 @@ const hourglass = (
  * @param onLearn      (lessonId) -> that lesson in-app, or Learn to Cook for ''; the
  *                     technique popup's link falls back to a plain navigation
  *                     without it
+ * @param startScale   the amount to open at: a meal page's servings, carried
+ *                     over. It can sit between the scaler's own steps
  */
 export default function RecipeView({
   recipe, titleId, headingLevel = 2, barStart = null, barEnd = null,
-  onTagClick, onAddToList, footer = null, onAbout, onLearn, onViewRecipe,
+  onTagClick, onAddToList, footer = null, onAbout, onLearn, onViewRecipe, startScale = 1,
 }) {
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(startScale);
   const [listSelecting, setListSelecting] = useState(false);
   const [stuck, setStuck] = useState(false);
   const [display, setDisplay] = useState(loadDisplaySettings);
@@ -107,7 +109,7 @@ export default function RecipeView({
   const servingEstimate = useMemo(() => (recipe ? estimateServings(recipe) : null), [recipe]);
   const macroState = useMacroEstimate(recipe, servingEstimate);
 
-  useEffect(() => { setScale(1); setListSelecting(false); }, [recipe]);
+  useEffect(() => { setScale(startScale); setListSelecting(false); }, [recipe, startScale]);
 
   // Name the recipe in the browser tab, history and bookmarks. Covers both
   // frames, and matters most for a returning visitor on /r/<slug>/: the service
@@ -158,9 +160,9 @@ export default function RecipeView({
   const hasSource = recipe.source && recipe.source !== 'Original';
 
   const scaleSteps = recipe.batch ? BATCH_STEPS : SCALE_STEPS;
-  const scaleIdx = scaleSteps.indexOf(scale);
-  const scaleDown = () => { if (scaleIdx > 0) setScale(scaleSteps[scaleIdx - 1]); };
-  const scaleUp = () => { if (scaleIdx < scaleSteps.length - 1) setScale(scaleSteps[scaleIdx + 1]); };
+  // The next step below or above, wherever the amount is now.
+  const scaleDown = () => { const next = scaleSteps.findLast((s) => s < scale); if (next) setScale(next); };
+  const scaleUp = () => { const next = scaleSteps.find((s) => s > scale); if (next) setScale(next); };
 
   const changeDisplay = (name, on) => {
     setDisplay((prev) => ({ ...prev, [name]: on }));
