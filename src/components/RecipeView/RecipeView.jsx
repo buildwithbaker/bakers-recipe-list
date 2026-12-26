@@ -28,7 +28,9 @@ import { recipePhoto } from '../../utils/recipePhoto.js';
 import { CAPTION_LINK_TEXT, photoCaptionFor } from '../../utils/photoCaption.js';
 import { DRAFT_LABEL, isDraft } from '../../data/sections.js';
 import { asTag, chipLabel } from '../RecipeCard/cardChips.js';
-import { formatMinutes, isoToMinutes, recipeTimes } from '../../utils/isoDuration.js';
+import {
+  formatMinutes, isoToMinutes, recipeTimes, unattendedMinutes, waitBadgeText,
+} from '../../utils/isoDuration.js';
 import { techniquesById } from '../../data/techniqueIndex.js';
 import { techniqueIdsOf } from '../../utils/techniqueUsage.js';
 import { useTechniquePopup } from '../../hooks/useTechniquePopup.js';
@@ -56,7 +58,7 @@ class MacroErrorBoundary extends Component {
 const SCALE_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4];
 const isUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
 
-// Hourglass for the Plan ahead chip. Decorative: the words carry it.
+// Hourglass for the Plan ahead and Mostly hands-off chips. Decorative: the words carry it.
 const hourglass = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9" />
@@ -82,15 +84,17 @@ const hourglass = (
  * @param onAbout      (hash) -> the About page in-app; the AI photo caption
  *                     links to about/#photos and falls back to a plain
  *                     navigation without it
- * @param onLearn      (techniqueId) -> the Learning to Cook page in-app; the
+ * @param onLearn      (techniqueId) -> the Learn to Cook page in-app; the
  *                     technique popup's link falls back to a plain navigation
  *                     without it
+ * @param startScale   the amount to open at: a meal page's servings, carried
+ *                     over. It can sit between the scaler's own steps
  */
 export default function RecipeView({
   recipe, titleId, headingLevel = 2, barStart = null, barEnd = null,
-  onTagClick, onAddToList, footer = null, onAbout, onLearn, onViewRecipe,
+  onTagClick, onAddToList, footer = null, onAbout, onLearn, onViewRecipe, startScale = 1,
 }) {
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(startScale);
   const [listSelecting, setListSelecting] = useState(false);
   const [stuck, setStuck] = useState(false);
   const [display, setDisplay] = useState(loadDisplaySettings);
@@ -105,7 +109,7 @@ export default function RecipeView({
   const servingEstimate = useMemo(() => (recipe ? estimateServings(recipe) : null), [recipe]);
   const macroState = useMacroEstimate(recipe, servingEstimate);
 
-  useEffect(() => { setScale(1); setListSelecting(false); }, [recipe]);
+  useEffect(() => { setScale(startScale); setListSelecting(false); }, [recipe, startScale]);
 
   // Name the recipe in the browser tab, history and bookmarks. Covers both
   // frames, and matters most for a returning visitor on /r/<slug>/: the service
@@ -152,12 +156,13 @@ export default function RecipeView({
   const tags = getEffectiveTags(recipe).filter((t) => t !== repeat);
   const times = recipeTimes(recipe);
   const wait = isoToMinutes(recipe.waitTime);
+  const unattended = unattendedMinutes(recipe);
   const hasSource = recipe.source && recipe.source !== 'Original';
 
   const scaleSteps = recipe.batch ? BATCH_STEPS : SCALE_STEPS;
-  const scaleIdx = scaleSteps.indexOf(scale);
-  const scaleDown = () => { if (scaleIdx > 0) setScale(scaleSteps[scaleIdx - 1]); };
-  const scaleUp = () => { if (scaleIdx < scaleSteps.length - 1) setScale(scaleSteps[scaleIdx + 1]); };
+  // The next step below or above, wherever the amount is now.
+  const scaleDown = () => { const next = scaleSteps.findLast((s) => s < scale); if (next) setScale(next); };
+  const scaleUp = () => { const next = scaleSteps.find((s) => s > scale); if (next) setScale(next); };
 
   const changeDisplay = (name, on) => {
     setDisplay((prev) => ({ ...prev, [name]: on }));
@@ -255,6 +260,12 @@ export default function RecipeView({
                   <span className={styles.plan}>
                     {hourglass}
                     <span>{`Plan ahead: ${recipe.waitLabel || formatMinutes(wait)}`}</span>
+                  </span>
+                )}
+                {unattended !== null && (
+                  <span className={styles.wait}>
+                    {hourglass}
+                    <span>{waitBadgeText(unattended)}</span>
                   </span>
                 )}
                 <a href={`#${methodId}`} onClick={jumpToMethod} data-print-hide>Jump to method</a>
@@ -364,7 +375,10 @@ export default function RecipeView({
           <div className={styles.extras} data-print-hide>
             {/* Closed by default: an estimate, useful on demand, not the point
                 of the page. Hidden entirely when there is nothing to estimate
-                (MacroCard renders nothing for those states either). */}
+                (MacroCard renders nothing for those states either). The
+                nutrition data loads when the recipe opens; until it is in the
+                disclosure is here with nothing under it, as it is while the
+                MacroCard chunk loads. */}
             {macroState.status !== 'none' && (
               <details className={styles.nutrition}>
                 <summary>Estimated nutrition</summary>

@@ -12,7 +12,7 @@ import RecipeView from '../RecipeView/RecipeView.jsx';
 import MealSets from '../MealSets/MealSets.jsx';
 import Icon from '../Icon/Icon.jsx';
 
-export default function RecipePage({ recipe, onBackToList, onTagClick, onAddToList, onViewRelated, onAbout, onLearn }) {
+export default function RecipePage({ recipe, onBackToList, onTagClick, onAddToList, onViewRelated, onAbout, onLearn, onOpenMeals, startScale }) {
   const titleId = useId();
   if (!recipe) return null;
 
@@ -21,6 +21,7 @@ export default function RecipePage({ recipe, onBackToList, onTagClick, onAddToLi
       <article className={styles.card} aria-labelledby={titleId} data-print-modal>
         <RecipeView
           recipe={recipe}
+          startScale={startScale}
           titleId={titleId}
           headingLevel={1}
           onTagClick={onTagClick}
@@ -33,7 +34,7 @@ export default function RecipePage({ recipe, onBackToList, onTagClick, onAddToLi
               <Icon name="back" />All recipes
             </button>
           }
-          footer={<MealSets recipe={recipe} onNavigate={onViewRelated} />}
+          footer={<MealSets recipe={recipe} onNavigate={onViewRelated} onOpenMeals={onOpenMeals} />}
         />
       </article>
     </main>

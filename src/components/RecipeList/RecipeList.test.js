@@ -36,3 +36,23 @@ describe('category chip row', () => {
     expect(html).not.toMatch(/For Review|To Try/);
   });
 });
+
+describe('category headers', () => {
+  // The header is the category name and its recipe count, nothing else. The
+  // "N more planned" text was removed on 2026-12-24; the Chef's Drafts page
+  // still lists the planned recipes by name (DraftsPage.dom.test.jsx).
+  it('shows the name and the count only', () => {
+    const html = render();
+    const heads = [...html.matchAll(/<div class="[^"]*groupHead[^"]*">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+    expect(heads.length).toBeGreaterThan(0);
+    for (const head of heads) {
+      expect(head).toMatch(/^<h2 id="g-[^"]+">[\s\S]*<\/h2>$/);
+      // Tags to bars: |Name|12| and nothing after the count.
+      expect(head.replace(/<[^>]+>/g, '|').replace(/\|+/g, '|')).toMatch(/^\|[^|]+\|\d+\|$/);
+    }
+  });
+
+  it('says nothing about planned recipes anywhere on the list', () => {
+    expect(render()).not.toMatch(/planned/i);
+  });
+});

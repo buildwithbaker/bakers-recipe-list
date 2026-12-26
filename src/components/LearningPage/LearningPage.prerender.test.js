@@ -68,7 +68,7 @@ const res = spawnSync(process.execPath, [join(repoRoot, 'scripts', 'prerender.mj
 });
 const read = (...p) => readFileSync(join(root, 'dist', ...p), 'utf8');
 
-describe('prerendered Learning to Cook page', () => {
+describe('prerendered Learn to Cook page', () => {
   it('runs cleanly, with the recipe page count unchanged', () => {
     expect(`${res.stdout}${res.stderr}`).toMatch(/✓ prerender - 1 recipe pages/);
     expect(res.status).toBe(0);
@@ -76,8 +76,8 @@ describe('prerendered Learning to Cook page', () => {
 
   it('writes dist/learning-to-cook/index.html with its own title and description, and only those', () => {
     const html = read('learning-to-cook', 'index.html');
-    expect(html).toContain("<title>Learning to Cook — Baker&#39;s Recipe List</title>");
-    expect(html).toContain('<meta property="og:title" content="Learning to Cook — Baker&#39;s Recipe List">');
+    expect(html).toContain("<title>Learn to Cook — Baker&#39;s Recipe List</title>");
+    expect(html).toContain('<meta property="og:title" content="Learn to Cook — Baker&#39;s Recipe List">');
     expect(html).not.toContain('<title>Shell</title>');
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html).toContain(`<meta name="description" content="${LEARNING_DESCRIPTION}">`);
@@ -89,7 +89,7 @@ describe('prerendered Learning to Cook page', () => {
   it('carries the intro and every technique in <noscript>, anchored, in order, escaped', () => {
     const html = read('learning-to-cook', 'index.html');
     const noscript = html.slice(html.indexOf('<noscript>'), html.indexOf('</noscript>'));
-    expect(noscript).toContain('<h1>Learning to Cook</h1>');
+    expect(noscript).toContain('<h1>Learn to Cook</h1>');
     expect(noscript).toContain(`<p>${LEARNING_INTRO}</p>`);
     expect(noscript.indexOf('id="used-one"')).toBeGreaterThan(-1);
     expect(noscript.indexOf('id="unused-one"')).toBeGreaterThan(noscript.indexOf('id="used-one"'));

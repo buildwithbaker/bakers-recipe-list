@@ -11,7 +11,7 @@
 // footer line after the last category is the one way in to their own page.
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  CATEGORY_BY_ID, DRAFT_ROWS, LISTED_ROWS, PLANNED_BY_CATEGORY, categoryStyle, groupByCategory,
+  CATEGORY_BY_ID, DRAFT_ROWS, LISTED_ROWS, categoryStyle, groupByCategory,
 } from '../../data/catalog.js';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { getEffectiveTags } from '../../utils/autoTags.js';
@@ -22,6 +22,7 @@ import RecipeCard from '../RecipeCard/RecipeCard.jsx';
 import SearchResults from '../SearchResults/SearchResults.jsx';
 import FiltersSheet from '../FiltersSheet/FiltersSheet.jsx';
 import Shelves from '../Shelves/Shelves.jsx';
+import MealShelf from '../MealShelf/MealShelf.jsx';
 
 // The Filters sheet offers this many of the most-used tags.
 const TOP_TAGS = 24;
@@ -33,7 +34,7 @@ import styles from './RecipeList.module.css';
 
 export default function RecipeList({
   onViewRecipe, searchQuery, onSearch, category, onCategoryChange,
-  recentHistory = [], onClearRecent, onOpenDrafts, onOpenLearning,
+  recentHistory = [], onClearRecent, onOpenDrafts, onOpenLearning, onOpenMeals,
 }) {
   const deferredQuery = useDeferredValue(searchQuery || '');
   const isFiltering = (searchQuery || '') !== deferredQuery;
@@ -61,9 +62,9 @@ export default function RecipeList({
   }, []);
 
   // The rows after the made / pinned / tag filters. Coming-soon placeholders
-  // are never listed: each category header says how many more are planned
-  // instead. The category chips are counted from THIS list, so each chip's
-  // number is what tapping it shows.
+  // are never listed: the Chef's Drafts page names them under "Planned". The
+  // category chips are counted from THIS list, so each chip's number is what
+  // tapping it shows.
   const base = useMemo(() => {
     let rows = LISTED_ROWS;
     if (madeFilter === 'made') rows = rows.filter((r) => madeSet.has(r.id));
@@ -186,6 +187,7 @@ export default function RecipeList({
       {showShelves && (
         <Shelves pinnedIds={pinnedSet} recent={recentHistory} onViewRecipe={onViewRecipe} onClearRecent={onClearRecent} />
       )}
+      {showShelves && <MealShelf onOpenMeals={onOpenMeals} />}
 
       {shownCount === 0 && (
         <div className={styles.empty} role="status">
@@ -209,9 +211,6 @@ export default function RecipeList({
             <h2 id={`g-${g.category.id}`}>
               {g.category.label}<span className={styles.n}>{g.rows.length}</span>
             </h2>
-            {PLANNED_BY_CATEGORY.get(g.category.id) > 0 && (
-              <span className={styles.soon}>{PLANNED_BY_CATEGORY.get(g.category.id)} more planned</span>
-            )}
           </div>
           <ul className={styles.grid}>
             {g.rows.map((r) => <RecipeCard key={r.id} recipe={r} onViewRecipe={onViewRecipe} />)}
@@ -219,7 +218,7 @@ export default function RecipeList({
         </section>
       ))}
 
-      {/* Footer links: Learning to Cook, and Chef's Drafts (Adam's own
+      {/* Footer links: Learn to Cook, and Chef's Drafts (Adam's own
           reference) when there are any. Small muted lines at the very bottom, not a tab, a chip or a heading. A real link, so it can
           be opened in a new tab; a plain click is an in-app navigation. */}
       <footer className={styles.draftsFooter}>
@@ -231,7 +230,7 @@ export default function RecipeList({
             onOpenLearning();
           }}
         >
-          Learning to Cook
+          Learn to Cook
         </a>
         {DRAFT_ROWS.length > 0 && (
           <a

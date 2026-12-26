@@ -1,14 +1,19 @@
 import { describe, it, expect } from 'vitest';
 import mealSets from '../data/mealSets.json';
 import { recipesById } from '../data/recipeIndex.js';
+import { isDraft } from '../data/sections.js';
 import { linkIngredientText, linkTargetsFor, mealBlocksFor, setsOf } from './mealSets.js';
 
 describe('meal sets data', () => {
-  it('has the three decided sets, in order, and every member is a written recipe', () => {
-    expect(mealSets.map((s) => s.id)).toEqual(['shawarma-wrap-night', 'blackened-chicken-dinner', 'lebanese-kafta-dinner']);
+  it('has the eight approved meals, in order, and every member is a written, cooked recipe', () => {
+    expect(mealSets.map((s) => s.id)).toEqual([
+      'shawarma-wrap-night', 'blackened-chicken-dinner', 'lebanese-kafta-dinner', 'thanksgiving-dinner',
+      'meatloaf-supper', 'persian-chicken-plate', 'char-siu-night', 'game-day-snacks',
+    ]);
     for (const set of mealSets) {
       for (const id of set.recipes) {
         expect(recipesById.get(id)?.is_blank, id).toBe(false);
+        expect(isDraft(recipesById.get(id)), id).toBe(false);
       }
     }
   });

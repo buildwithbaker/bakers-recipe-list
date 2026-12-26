@@ -67,10 +67,25 @@ describe('header facts', () => {
     expect(text).toMatch(/Source:/);
   });
 
+  it('shows the Mostly hands-off chip when the cooking is long and unattended', () => {
+    const r = { ...shawarma, prepTime: 'PT20M', cookTime: 'PT7H30M' };
+    render(<CookHistoryProvider><RecipeView recipe={r} headingLevel={1} /></CookHistoryProvider>);
+    const header = screen.getByRole('heading', { level: 1 }).closest('header');
+    expect(within(header).getByText('Mostly hands-off: 7 hr 30 min')).toBeTruthy();
+    expect(header.textContent).toMatch(/7 hr 50 min · 20 min hands-on/);
+  });
+
+  it('shows no Mostly hands-off chip for a quick recipe', () => {
+    const r = { ...shawarma, prepTime: 'PT20M', cookTime: 'PT20M' };
+    render(<CookHistoryProvider><RecipeView recipe={r} headingLevel={1} /></CookHistoryProvider>);
+    expect(document.body.textContent).toMatch(/hands-on/);
+    expect(document.body.textContent).not.toMatch(/Mostly hands-off/);
+  });
+
   it('shows just Jump to method and Source for a recipe with no times', () => {
     const r = { ...shawarma, prepTime: undefined, cookTime: undefined, waitTime: undefined };
     render(<CookHistoryProvider><RecipeView recipe={r} headingLevel={1} /></CookHistoryProvider>);
-    expect(document.body.textContent).not.toMatch(/hands-on|Plan ahead/);
+    expect(document.body.textContent).not.toMatch(/hands-on|Plan ahead|Mostly hands-off/);
     expect(screen.getByRole('link', { name: 'Jump to method' })).toBeTruthy();
   });
 });
@@ -79,9 +94,11 @@ describe('Make it a meal', () => {
   it('lists the other three members of the shawarma set, in set order', () => {
     page(shawarma);
     const nav = screen.getByRole('navigation', { name: 'Shawarma wrap night' });
-    expect(within(nav).getByRole('heading', { level: 2, name: 'Make it a meal' })).toBeTruthy();
+    expect(within(nav).getByRole('heading', { level: 2, name: 'Make it a meal: Shawarma wrap night' }).textContent).toBe('Make it a meal');
     expect(nav.textContent).toContain('Shawarma wrap night · 4 recipes made to go together');
-    expect(within(nav).getAllByRole('link').map(short)).toEqual([
+    const [heading, ...cards] = within(nav).getAllByRole('link');
+    expect(heading.getAttribute('href')).toBe('/meals/shawarma-wrap-night/');
+    expect(cards.map(short)).toEqual([
       '/r/quinoa/', '/r/smashed-spiced-cucumbers-mint/', '/r/quick-pickled-red-onions/',
     ]);
   });
@@ -90,8 +107,30 @@ describe('Make it a meal', () => {
     const onViewRelated = vi.fn();
     page(shawarma, { onViewRelated });
     const nav = screen.getByRole('navigation', { name: 'Shawarma wrap night' });
-    fireEvent.click(within(nav).getAllByRole('link')[0]);
+    fireEvent.click(within(nav).getAllByRole('link')[1]);
     expect(onViewRelated).toHaveBeenCalledWith(expect.objectContaining({ id: 'quinoa' }));
+  });
+
+  it('opens the meal from its heading, one heading per meal the recipe is in', () => {
+    const onOpenMeals = vi.fn();
+    page(byId('lebanese-cucumber-salad'), { onOpenMeals });
+    const headings = screen.getAllByRole('link', { name: /^Make it a meal: / });
+    expect(headings.map((a) => a.getAttribute('aria-label'))).toEqual([
+      'Make it a meal: Lebanese kafta dinner', 'Make it a meal: Persian chicken plate',
+    ]);
+    fireEvent.click(headings[1]);
+    expect(onOpenMeals).toHaveBeenCalledWith('persian-chicken-plate');
+  });
+
+  it('starts at the amount a meal carried over, and the buttons step to the next size from there', () => {
+    page(byId('soft-pull-apart-dinner-rolls'), { startScale: 16 / 30 });
+    expect(screen.getByText(/^16 rolls/).textContent).toBe('16 rolls (×0.53)');
+    fireEvent.click(screen.getByRole('button', { name: 'Fewer servings' }));
+    expect(screen.getByText(/^15 rolls/).textContent).toBe('15 rolls (×0.50)');
+    cleanup();
+    page(byId('soft-pull-apart-dinner-rolls'), { startScale: 16 / 30 });
+    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+    expect(screen.getByText(/rolls \(×/).textContent).toBe('23 rolls (×0.75)');
   });
 
   it('is absent on a recipe in no set, and in the modal frame', () => {

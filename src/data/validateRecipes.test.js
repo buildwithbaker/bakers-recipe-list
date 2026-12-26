@@ -897,5 +897,24 @@ describe('validate-recipes.mjs', () => {
       expect(code).not.toBe(0);
       expect(output).toMatch(/recipe id "beta-recipe" is a blank placeholder/);
     });
+
+    it("fails a member that is a Chef's Draft", () => {
+      const draft = record('beta-recipe', 'Beta Recipe', { section: 'CHEFS DRAFTS' });
+      const { code, output } = runValidator(fixture({ records: [BASE_RECORDS[0], draft], mealSets: [good] }));
+      expect(code).not.toBe(0);
+      expect(output).toMatch(/recipe id "beta-recipe" is a Chef's Draft/);
+    });
+
+    it('allows a hand note, and fails an empty one, a long one and a field it does not know', () => {
+      expect(run([{ ...good, note: 'Bake the first one first.' }]).code).toBe(0);
+      for (const note of ['', '  ', 7, 'x'.repeat(401)]) {
+        const { code, output } = run([{ ...good, note }]);
+        expect(code, String(note)).not.toBe(0);
+        expect(output, String(note)).toMatch(/note, when present/);
+      }
+      const { code, output } = run([{ ...good, notes: 'typo' }]);
+      expect(code).not.toBe(0);
+      expect(output).toMatch(/unknown field "notes"/);
+    });
   });
 });

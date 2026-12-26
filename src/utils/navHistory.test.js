@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
-  LIST, TAB_PINNED, TAB_RECIPES, TAB_SHOPPING,
-  activeTab, entryOverlays, entryTab, goToTab, makeEntry, popOverlay, pushOverlay, tabTapAction,
+  LIST, MENU, TAB_PINNED, TAB_RECIPES, TAB_SHOPPING, VIEW_ABOUT, VIEW_LEARN, VIEW_RECIPE,
+  activeTab, enterView, entryOverlays, entryScale, entryTab, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay,
+  tabTapAction, withoutMenu,
 } from './navHistory.js';
 
 // A browser history in miniature: a stack of entries and a cursor. back()
@@ -111,5 +112,97 @@ describe('Back through tabs and layers never leaves the site', () => {
   it('ignores a layer token the app no longer has', () => {
     expect(entryOverlays(makeEntry(['about'], false, TAB_RECIPES))).toEqual([]);
     expect(entryOverlays(makeEntry([LIST, 'about'], false, TAB_RECIPES))).toEqual([LIST]);
+  });
+});
+
+describe('the site menu layer', () => {
+  const at = { page: false, tab: TAB_RECIPES, url: '/' };
+
+  it('opens on its own entry at the same address; Back pops only the menu', () => {
+    const h = fakeHistory(makeEntry([], false, TAB_RECIPES), '/r/lasagna/');
+    const stack = pushOverlay(h, [], MENU, { page: true, tab: TAB_RECIPES, url: '/r/lasagna/' });
+    expect(stack).toEqual([MENU]);
+    expect(h.length).toBe(2);
+    expect(h.url).toBe('/r/lasagna/');
+    expect(h.state).toEqual(makeEntry([MENU], true, TAB_RECIPES));
+    expect(pushOverlay(h, stack, MENU, { page: true, tab: TAB_RECIPES, url: '/r/lasagna/' })).toBe(stack); // no double push
+
+    h.back();
+    expect(entryOverlays(h.state)).toEqual([]);
+    expect(h.url).toBe('/r/lasagna/');
+    expect(h.index).toBe(0);
+  });
+
+  it('closes from Escape or Close by stepping Back, like the shopping list', () => {
+    const h = fakeHistory(makeEntry([], false, TAB_PINNED));
+    const stack = pushOverlay(h, [], MENU, { ...at, tab: TAB_PINNED });
+    expect(popOverlay(h, stack, MENU, { ...at, tab: TAB_PINNED })).toEqual({ navigating: true });
+    expect(h.state).toEqual(makeEntry([], false, TAB_PINNED));
+    expect(h.index).toBe(0);
+  });
+
+  it('closes without navigating when the entry lost its state', () => {
+    const h = fakeHistory(null);
+    expect(popOverlay(h, [MENU], MENU, at)).toEqual({ navigating: false, next: [] });
+    expect(h.index).toBe(0);
+  });
+
+  it('is a layer an entry can carry, and never the Shopping tab', () => {
+    expect(entryOverlays(makeEntry([MENU], false, TAB_RECIPES))).toEqual([MENU]);
+    expect(activeTab(TAB_PINNED, [MENU])).toBe(TAB_PINNED);
+    expect(withoutMenu([MENU])).toEqual([]);
+    expect(withoutMenu([LIST])).toEqual([LIST]);
+    const empty = [];
+    expect(withoutMenu(empty)).toBe(empty);
+  });
+
+  it('closes for a destination already on screen and replaces for any other', () => {
+    expect(menuGoAction({ dest: VIEW_ABOUT, view: VIEW_ABOUT })).toEqual({ type: 'close' });
+    expect(menuGoAction({ dest: TAB_RECIPES, view: TAB_RECIPES })).toEqual({ type: 'close' });
+    expect(menuGoAction({ dest: TAB_RECIPES, view: TAB_PINNED })).toEqual({ type: 'replace' });
+    expect(menuGoAction({ dest: VIEW_LEARN, view: VIEW_RECIPE })).toEqual({ type: 'replace' });
+    // A recipe page on the Recipes tab is not the list: All recipes goes there.
+    expect(menuGoAction({ dest: TAB_RECIPES, view: VIEW_RECIPE })).toEqual({ type: 'replace' });
+  });
+
+  it('a destination replaces the menu entry, so Back returns to where the menu was opened', () => {
+    const h = fakeHistory(makeEntry([], false, TAB_RECIPES), '/');
+    const stack = pushOverlay(h, [], MENU, at);
+    enterView(h, stack, makeEntry([], false, TAB_RECIPES), '/about/');
+    expect(h.length).toBe(2);
+    expect(h.url).toBe('/about/');
+    expect(entryOverlays(h.state)).toEqual([]);
+
+    h.back();
+    expect(h.url).toBe('/');
+    expect(entryOverlays(h.state)).toEqual([]);
+    expect(h.index).toBe(0);
+  });
+
+  it('the same for a tab chosen in the menu (Pinned, All recipes)', () => {
+    const h = fakeHistory(makeEntry([], false, TAB_RECIPES), '/about/');
+    pushOverlay(h, [], MENU, { ...at, url: '/about/' });
+    goToTab(h, { type: 'replace', tab: TAB_PINNED }, '/');
+    expect(h.length).toBe(2);
+    expect(h.state).toEqual(makeEntry([], false, TAB_PINNED));
+    h.back();
+    expect(h.url).toBe('/about/');
+  });
+
+  it('with no menu open a view is entered by a push, as before', () => {
+    const h = fakeHistory(makeEntry([], false, TAB_RECIPES), '/');
+    enterView(h, [], makeEntry([], false, TAB_RECIPES), '/about/');
+    expect(h.length).toBe(2);
+    enterView(h, [LIST], makeEntry([LIST], false, TAB_RECIPES), '/r/lasagna/');
+    expect(h.length).toBe(3);
+  });
+});
+
+describe('the amount kept on an entry', () => {
+  it('is 1 unless a sane one was recorded', () => {
+    expect(entryScale({ scale: 1.5 })).toBe(1.5);
+    for (const state of [null, {}, { scale: 0 }, { scale: -2 }, { scale: 'x' }, { scale: Infinity }]) {
+      expect(entryScale(state)).toBe(1);
+    }
   });
 });
