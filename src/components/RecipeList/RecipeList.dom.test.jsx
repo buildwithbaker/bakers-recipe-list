@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CookHistoryProvider } from '../../context/CookHistoryContext.jsx';
-import { LISTED_ROWS } from '../../data/catalog.js';
+import { LISTED_ROWS, groupByCategory } from '../../data/catalog.js';
 import { displayRecipes } from '../../data/recipeIndex.js';
 import { draftsPath, recipePath } from '../../utils/recipeRoute.js';
 import { DRAFT_LABEL, DRAFTS_INTRO, isDraft } from '../../data/sections.js';
@@ -48,6 +48,26 @@ describe('RecipeList', () => {
     expect(links).toHaveLength(LISTED_ROWS.length);
     const lasagna = screen.getByRole('link', { name: 'Lasagna' });
     expect(lasagna.getAttribute('href')).toBe(recipePath('lasagna'));
+  });
+
+  it('counts on every chip exactly the cards it shows, under one heading', async () => {
+    const user = userEvent.setup();
+    render(<ListWithSearch onViewRecipe={() => {}} />);
+    const row = screen.getByRole('group', { name: 'Categories and filters' });
+    const chips = [...row.querySelectorAll('[data-cat]:not([data-cat=""])')];
+    expect(chips.map((c) => c.dataset.cat)).toEqual(groupByCategory(LISTED_ROWS).map((g) => g.category.id));
+    let total = 0;
+    for (const chip of chips) {
+      await user.click(chip);
+      const n = cardLinks().length;
+      expect(n).toBeGreaterThan(0);
+      const [h, ...more] = within(screen.getByRole('main')).getAllByRole('heading', { level: 2 });
+      expect(more).toEqual([]);
+      expect(h.textContent).toBe(chip.textContent);
+      expect(chip.textContent.replace(/\d+$/, '') + n).toBe(chip.textContent);
+      total += n;
+    }
+    expect(total).toBe(LISTED_ROWS.length);
   });
 
   it('narrows the list as you type in search', async () => {

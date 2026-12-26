@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DRAFTS_SECTION, SECTIONS } from './data/sections.js';
-import { SECTION_CATEGORY } from './data/catalog.js';
+import { categoryForHash } from './data/catalog.js';
 import Masthead from './components/Masthead/Masthead.jsx';
 import RecipeList from './components/RecipeList/RecipeList.jsx';
 import RecipeModal from './components/RecipeModal/RecipeModal.jsx';
@@ -36,16 +35,15 @@ import { pickSurprise } from './utils/surpriseRecipe.js';
 // each site menu item does, and renders the view.
 
 // An old #sec-<SECTION> link from the retired sections drawer lands on the
-// matching category rather than nowhere. A link to a removed To Try or For
-// Review section (#sec-TO-TRY-*, #sec-FOR-REVIEW-*) matches nothing and lands
-// on the whole Cookbook list, and so does #sec-CHEFS-DRAFTS: drafts are not a
-// category of the list.
+// heading that section now shows under (#sec-MEXICAN on Mains) rather than
+// nowhere. A link to a removed To Try or For Review section (#sec-TO-TRY-*,
+// #sec-FOR-REVIEW-*) matches nothing and lands on the whole Cookbook list, and
+// so do #sec-CHEFS-DRAFTS (drafts are not a category of the list) and a
+// heading with no written recipe.
 function landingCategory() {
   try {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    const section = id && SECTIONS.find((s) => s.id === id && s.key !== DRAFTS_SECTION);
-    if (section) return SECTION_CATEGORY[section.key] ?? '';
-  } catch { /* fall through */ }
+    return categoryForHash(decodeURIComponent(window.location.hash));
+  } catch { /* a malformed escape */ }
   return '';
 }
 

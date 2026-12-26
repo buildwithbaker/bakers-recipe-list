@@ -232,10 +232,35 @@ not pinned, so the page (or the modal) scrolls as one.
 
 ## 3a. The browsing model — categories
 
-`src/data/catalog.js` lays a reader-facing model over the storage model in
-`sections.js`: each section maps to one **category** (`SECTION_CATEGORY`,
-hand-written). `catalog.test.js` fails if a section is added without a
-category, or a category is declared that no section uses.
+`sections.js` is where a record is filed. `src/data/headings.js` says which
+**heading** shows it (`SECTION_HEADING`, hand-written), and `catalog.js` builds
+the browsing model on that. The code calls a heading a **category**. Several
+sections can share one heading. `catalog.test.js` holds the approved list and
+fails if a section is added without a heading, or a heading is declared that no
+section uses.
+
+The headings go by course (Adam, 2026-12-25), in this order:
+
+| Heading | Sections |
+|---|---|
+| Breakfast | BREAKFAST |
+| Mains | SLOW COOKER, AMERICAN, MEXICAN, ASIAN, INDIAN, ITALIAN, GREEK, MIDDLE EASTERN |
+| Soups and Stews | SOUPS |
+| Sandwiches | SANDWICHES |
+| Sides | SIDES |
+| Snacks | SNACKS |
+| Desserts | DESSERTS |
+| Smoothies | SMOOTHIES |
+| Breads and Doughs | DOUGHS, BREAD |
+| Seasonings and Marinades | SEASONINGS, MARINADES |
+| Thanksgiving | THANKSGIVING |
+
+- A heading with no written recipe does not show: no chip, no group, and an old
+  link to it lands on the whole list.
+- Mains is one list with no sub-headings. Its rows run in `SECTIONS` order.
+- **Cuisine and slow cooker are tags, not headings.** `autoTags.js` derives them
+  from the stored `category`, which a heading change never touches, so search,
+  the recipe page's pills and the Filters sheet still find a main by cuisine.
 
 The list shows the Cookbook (`LISTED_ROWS`); category chips narrow it and the
 Filters sheet (pinned only, made, top-24 tags) narrows further. **Every chip's
@@ -258,7 +283,8 @@ everything. `App` provides the mode through `SearchModeContext`
 
 - **All** is a substring match (case- and accent-insensitive) across the name,
   every ingredient line, the effective tags (manual + auto), the source and the
-  category label.
+  category label. A tag's hyphens also read as spaces, so `slow cooker` finds
+  `#slow-cooker`.
 - **Name** is the same substring match on the name alone.
 - **Ingredient** matches `type: "item"` lines only, on whole words:
   plural-tolerant both ways (`tomato` ⇄ `tomatoes`, `berry` ⇄ `berries`), with
@@ -277,7 +303,7 @@ not count them (the "N more planned" text was removed on 2026-12-24). The
 Chef's Drafts page names them under "Planned" (§3). They still have a URL and
 still open in the app if someone has one; they just are not browsable.
 
-**Category colour.** Each category owns one colour (`CATEGORIES[].color`).
+**Category colour.** Each category owns one colour of its own (`HEADINGS[].color`).
 Its 13% and 30% tints are mixed in JavaScript (`src/utils/colour.js`) and
 passed as `--cc`, `--cc-soft` and `--cc-mid` via `categoryStyle()`, not with
 CSS `color-mix()`: iOS before 16.2 lacks it, and a custom property holding an
@@ -288,9 +314,10 @@ its own tint.
 **Pinned and Recently viewed** shelves show on the unfiltered list only.
 
 The category is not persisted. An old `#sec-<SECTION>` link from the retired
-drawer lands on the matching category; one for a removed To Try or For Review
-section (`#sec-TO-TRY-*`, `#sec-FOR-REVIEW-*`) matches nothing and lands on the
-whole list.
+drawer lands on the heading that section now shows under (`categoryForHash` in
+`catalog.js`), so `#sec-MEXICAN` opens Mains; one for a removed To Try or For
+Review section (`#sec-TO-TRY-*`, `#sec-FOR-REVIEW-*`) matches nothing and lands
+on the whole list.
 
 ---
 
@@ -482,17 +509,18 @@ To add a set, add an entry to `mealSets.json` and run `npm run validate:recipes`
 
 ## 8. The label a shared surface shows
 
-`publicSectionLabel(sectionKey)` in `src/data/sections.js` gives a section's
-label, or `null` for a key that is not a section — callers then render no
-subtitle at all rather than a placeholder that says nothing.
-
-Everything on a **shared** surface goes through it:
+A shared surface shows the recipe's **heading** (§3a): `categoryOf(recipe).label`
+in the app, and `publicHeading(sectionKey)` in `src/data/headings.js` for the
+prerender, which plain Node runs. `publicHeading` gives `null` for a key that is
+not a section, and callers then render no subtitle at all rather than a
+placeholder that says nothing. That covers:
 
 - the meal-set card subtitle in `MealSets`
 - `recipeCategory` in the prerendered `Recipe` JSON-LD, omitted when null
+- the heading beside each name in the prerendered Planned list
 
-**Never render `recipe.category` to a reader.** Use the section's label. Its
-only legitimate runtime use is comparing without displaying. (This rule was written
+**Never render `recipe.category` to a reader.** Use the heading. Its only
+legitimate runtime uses are comparing without displaying and deriving a tag. (This rule was written
 when For Review records carried the staging value "For Review" in `category`;
 that collection was removed on 2026-10-02, and the rule stays.)
 
@@ -609,7 +637,8 @@ src/
     recipes.ids.json        frozen id manifest + rename allowlist
     recordCount.js          EXPECTED_RECORDS — the ONE hand-authored count
     recipeIndex.js          displayRecipes, lookups, resolveRecipe
-    sections.js             SECTIONS + publicSectionLabel
+    sections.js             SECTIONS: where a record is filed
+    headings.js             the headings a reader sees, and the sections under each (§3a)
     catalog.js              categories over sections, list rows and counts (§3a)
     stateMigration.js       one-time localStorage name→id migration
     nutrition/              pinned nutrition data: foods.json, lines.json, and the
@@ -831,8 +860,8 @@ longer than `prepTime` (the hands-on time). The rule and its one threshold
 `recipes.json`, append an id-manifest entry, bump `EXPECTED_RECORDS`, run
 `npm run validate:recipes`. Full rules in [`AGENTS.md`](../../AGENTS.md).
 
-**Add a section** → `{ key, label, id }` in `sections.js`, add its category in
-`catalog.js` `SECTION_CATEGORY`, and
+**Add a section** → `{ key, label, id }` in `sections.js`, put it under a heading in
+`headings.js` `SECTION_HEADING`, and
 mirror the key into the schema's `section.enum` — the validator fails if they
 drift.
 

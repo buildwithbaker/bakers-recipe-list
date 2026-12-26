@@ -48,13 +48,13 @@ describe('recipe card: NEW pill', () => {
   it('puts NEW before the category kicker', () => {
     const out = html({ ...lasagna, added: '2026-10-20' }, { showCategory: true });
     expect(out).toMatch(NEW_PILL);
-    expect(out.search(NEW_PILL)).toBeLessThan(out.indexOf('>Italian</p>'));
+    expect(out.search(NEW_PILL)).toBeLessThan(out.indexOf('>Mains</p>'));
   });
 
   it('shows NEW above the title when there is no kicker', () => {
     const out = html({ ...lasagna, added: '2026-10-26' });
     expect(out).toMatch(NEW_PILL);
-    expect(out).not.toContain('>Italian</p>');
+    expect(out).not.toContain('>Mains</p>');
     expect(out.search(NEW_PILL)).toBeLessThan(out.indexOf('<h3'));
   });
 
@@ -88,7 +88,7 @@ describe('recipe card: Option A layout', () => {
 
   it('orders kicker, title, time, Plan ahead, description, chips', () => {
     const out = html({ ...base, waitTime: 'PT8H', waitLabel: 'marinate 8-12 hr first' }, { showCategory: true });
-    const order = ['Italian', lasagna.name, '1 hr 15 min', 'Plan ahead: marinate 8-12 hr first', base.description, 'Make ahead'];
+    const order = ['Mains', lasagna.name, '1 hr 15 min', 'Plan ahead: marinate 8-12 hr first', base.description, 'Make ahead'];
     const positions = order.map((s) => at(out, s));
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
@@ -138,12 +138,14 @@ describe('recipe card: Option A layout', () => {
     expect(chips).toEqual(['Oven', 'Make ahead', 'Vegetarian']);
   });
 
-  it('never shows a chip that repeats the category label', () => {
+  // The heading says Mains, so the chip is what says Slow cooker
+  // (cardChips.test.js holds the rule that drops a chip repeating the label).
+  it('keeps the Slow cooker chip on a slow cooker recipe', () => {
     const slow = displayRecipes.find((r) => r.section === 'SLOW COOKER' && !r.is_blank);
     const out = html({ ...slow, tags: ['#slow-cooker', '#make-ahead'] }, { showCategory: true });
     const chips = [...out.matchAll(/<li class="[^"]*chip[^"]*">([^<]+)<\/li>/g)].map((m) => m[1]);
     expect(chips).toContain('Make ahead');
-    expect(chips).not.toContain('Slow cooker');
+    expect(chips).toContain('Slow cooker');
   });
 
   it('renders the matched line under the description only when given', () => {

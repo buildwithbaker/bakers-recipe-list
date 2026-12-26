@@ -72,7 +72,7 @@ src/
                        usePinnedRecipes, useRecentlyViewed, useMacroEstimate,
                        useFocusTrap, useInstallPrompt
   context/             CookHistoryContext
-  data/                recipes.json, recipeIndex, sections, catalog,
+  data/                recipes.json, recipeIndex, sections, headings, catalog,
                        nutrition/ (pinned nutrition data, loaded on demand)
   utils/               ingredient parsing, macro math (nutrition.js), serving
                        estimates, autoTags, fractions, scaleIngredient

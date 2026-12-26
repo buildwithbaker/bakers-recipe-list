@@ -13,6 +13,7 @@ import RecipeView from './RecipeView.jsx';
 
 const byId = (id) => displayRecipes.find((r) => r.id === id);
 const shawarma = byId('sheet-pan-chicken-shawarma-breasts');
+const breakfast = displayRecipes.find((r) => r.section === 'BREAKFAST' && !r.is_blank && getEffectiveTags(r).length > 1);
 const short = (a) => a.getAttribute('href').replace(/^.*\/r\//, '/r/');
 
 beforeEach(() => {
@@ -27,17 +28,24 @@ const page = (recipe, props = {}) => render(
 
 describe('tag pills', () => {
   it('puts the category first, then the tags as pills, dropping a tag that repeats the category', () => {
-    page(shawarma);
+    page(breakfast);
     const row = screen.getByRole('group', { name: 'Category and tags' });
-    expect(row.firstElementChild.textContent).toBe(categoryOf(shawarma).label);
+    expect(row.firstElementChild.textContent).toBe(categoryOf(breakfast).label);
     expect(row.firstElementChild.tagName).not.toBe('BUTTON');
-    const effective = getEffectiveTags(shawarma);
-    expect(effective).toContain('#middle-eastern');
+    const effective = getEffectiveTags(breakfast);
+    expect(effective).toContain('#breakfast');
     const buttons = within(row).getAllByRole('button').map((b) => b.textContent);
-    expect(buttons).toEqual(effective.filter((t) => t !== '#middle-eastern').map(chipLabel));
-    expect(buttons).not.toContain('Middle eastern');
+    expect(buttons).toEqual(effective.filter((t) => t !== '#breakfast').map(chipLabel));
+    expect(buttons).not.toContain('Breakfast');
     // The row sits above the title.
     expect(row.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('shows the cuisine as a pill on a main, since the heading no longer says it', () => {
+    page(shawarma);
+    const row = screen.getByRole('group', { name: 'Category and tags' });
+    expect(row.firstElementChild.textContent).toBe('Mains');
+    expect(within(row).getByRole('button', { name: 'Middle eastern' })).toBeTruthy();
   });
 
   it('calls onTagClick with the tag, and has no bottom Tags section', () => {
@@ -46,7 +54,7 @@ describe('tag pills', () => {
     const row = screen.getByRole('group', { name: 'Category and tags' });
     const first = within(row).getAllByRole('button')[0];
     fireEvent.click(first);
-    expect(onTagClick).toHaveBeenCalledWith(getEffectiveTags(shawarma).filter((t) => t !== '#middle-eastern')[0]);
+    expect(onTagClick).toHaveBeenCalledWith(getEffectiveTags(shawarma)[0]);
     expect(first.hasAttribute('data-print-hide')).toBe(true);
     expect(screen.queryByRole('region', { name: 'Tags' })).toBeNull();
   });
