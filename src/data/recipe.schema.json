@@ -120,7 +120,7 @@
           "technique": {
             "type": "string",
             "pattern": "^[a-z0-9-]+$",
-            "description": "OPTIONAL. The id of a technique in src/data/techniques.json (how to cut, fold, shape). The step then shows an (i) button that opens the technique as a popup, and the recipe is listed under that technique on the Learning to Cook page. Must resolve to an existing technique; the build fails otherwise. Never indexed by search and never published in the JSON-LD."
+            "description": "OPTIONAL. The id of a technique in src/data/techniques.json (how to cut, fold, shape). The step then shows an (i) button that opens the technique as a popup, and the recipe is listed under that technique on the Learn to Cook page. Must resolve to an existing technique; the build fails otherwise. Never indexed by search and never published in the JSON-LD."
           }
         }
       }
