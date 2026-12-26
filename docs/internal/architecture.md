@@ -29,8 +29,8 @@ there.
 Features: one search (names, ingredients, tags; Name / Ingredient / All) · the Cookbook narrowed by
 category chips (§3a) · a recipe card *and* a full page for every recipe, on
 one URL · serving scaler · USDA macro estimates · shopping list · cook log ·
-pinned + recently viewed · print · cook mode (screen wake lock) · meal sets
-("Make it a meal") · prerendered per-recipe pages with Open Graph metadata, `Recipe`
+pinned + recently viewed · print · cook mode (screen wake lock) · meals (a
+page per meal, §7) · Learn to Cook, a class of five lessons (§13a) · prerendered per-recipe pages with Open Graph metadata, `Recipe`
 JSON-LD, and a no-JavaScript fallback. Light theme only, by decision; the
 colours are role-named tokens so a dark block could be added later.
 
@@ -70,6 +70,8 @@ thing most likely to surprise you if you last read the old docs.
 | `recipeKeyFromPath(pathname)` | pathname → recipe key, or `''` when it is not a recipe route |
 | `aboutPath(base, hash)` / `isAboutPath(pathname)` | the About page at `/bakers-recipe-list/about/` |
 | `draftsPath(base)` / `isDraftsPath(pathname)` | the Chef's Drafts page at `/bakers-recipe-list/drafts/` |
+| `learningPath(base, id)` / `isLearningPath(pathname)` / `lessonKeyFromPath(pathname)` | Learn to Cook at `/bakers-recipe-list/learning-to-cook/`, and one lesson under it |
+| `mealsPath(base, id)` / `mealKeyFromPath(pathname)` | the Meals page at `/bakers-recipe-list/meals/` and one meal at `/meals/<id>/` (§7) |
 
 `useAppNavigation` (`src/hooks/`, called once, by `App.jsx`) reads the path on first paint and on every `popstate`, resolves it
 through `resolveRecipe`, and renders. Opening a recipe from the list is a real
@@ -108,7 +110,7 @@ inside it could not rise above the shopping list's scrim. Anything that
 should hide the phone bar (the recipe modal, the Filters sheet, the site menu) marks
 itself `data-hides-tabbar`; `globals.css` also zeroes `--tabbar-space` then.
 
-On About, Learn to Cook and Chef's Drafts **no tab is marked current**:
+On About, Learn to Cook, Chef's Drafts and Meals **no tab is marked current**:
 those pages are none of the three. App passes `offTabs` and `currentTab` in
 `TabBar.jsx` drops the mark (no `aria-current`, so no current styling) on both
 bars. Shopping is still marked while its list is open over one of them. The
@@ -137,7 +139,7 @@ What it lists is fixed in `SiteMenu.jsx` (`menuGroups`), in this order:
 
 | Group | Items |
 |---|---|
-| Browse | All recipes; Surprise me |
+| Browse | All recipes; Surprise me; Meals |
 | Learn | Learn to Cook |
 | My kitchen | Pinned |
 | This site | About; Share this site; Install the app |
@@ -195,6 +197,23 @@ place they show: the Cookbook list does not count them. A planned card is
 plain text, not a link: a blank has no page of its own. The prerendered
 `/drafts/` carries the same list in its `<noscript>`, names only.
 
+### The Meals pages
+
+`/meals/` (`MealsPage`) and `/meals/<id>/` (`MealPage`) are routed like Chef's
+Drafts: a push in, Back out, a list entry put behind a direct load, and a
+prerendered file each (in the sitemap). `useAppNavigation` holds them as one
+value, `mealsView`: `null` (no meals page), `''` (the Meals page) or a meal's
+id. An id that is no meal shows the Meals page at its own address. Ways in: the
+site menu's Meals item (current on the Meals page only), the Meals shelf on the
+home list, "Make it a meal" on a recipe page, and a shared link. What the pages
+do is §7.
+
+A recipe opened from a meal is a full page at the meal's amount. The amount is
+on the history entry (`state.scale`, read by `entryScale`), never in the
+address: Back, Forward and a reload keep it, and a shared recipe link is always
+the recipe as written. `RecipeView` takes it as `startScale`; it can sit between
+the scaler's steps, and the buttons move to the next step from there.
+
 ### The About page
 
 `/about/` is the one route besides the list and the recipes. Going there is a
@@ -205,6 +224,23 @@ the words live in one place. The AI photo caption on every AI recipe photo
 links to `about/#photos`. The way in from the UI is the site menu's About
 item, marked current while About is showing; every way in leaves an in-site
 entry behind (an in-app push, or the list entry put behind a direct load).
+
+### Learn to Cook: a class page and a page per lesson
+
+`/learning-to-cook/` (`LearningPage`) lists each class with its lessons in
+order; `/learning-to-cook/<id>/` (`LessonPage`) is one lesson. Both are routed
+like About: a push in, Back out, the recipe list put behind a direct load, a
+prerendered file for each. In `useAppNavigation` they share `learningView`;
+`lessonId` is `''` on the class page. A recipe opened from a lesson opens as a
+full page, so Back returns to the lesson. On a lesson the site menu's Learn to
+Cook item is not marked current, and choosing it goes to the class page.
+
+**Old addresses keep working.** Before the lessons had pages, a technique's
+address was `/learning-to-cook/#<id>`. `learningRoute()` in `currentEntry.js`
+still reads that id as its lesson and `settleLearningUrl()` rewrites the address
+on the same entry. A lesson path that names nothing shows the class page. The
+class page's `<noscript>` keeps the ids as anchors, for a visitor with
+JavaScript off. **Never change a lesson's id once it has been live.**
 
 ### Modal vs page: one route, two frames
 
@@ -232,13 +268,39 @@ not pinned, so the page (or the modal) scrolls as one.
 
 ## 3a. The browsing model — categories
 
-`src/data/catalog.js` lays a reader-facing model over the storage model in
-`sections.js`: each section maps to one **category** (`SECTION_CATEGORY`,
-hand-written). `catalog.test.js` fails if a section is added without a
-category, or a category is declared that no section uses.
+`sections.js` is where a record is filed. `src/data/headings.js` says which
+**heading** shows it (`SECTION_HEADING`, hand-written), and `catalog.js` builds
+the browsing model on that. The code calls a heading a **category**. Several
+sections can share one heading. `catalog.test.js` holds the approved list and
+fails if a section is added without a heading, or a heading is declared that no
+section uses.
+
+The headings go by course (Adam, 2026-12-25), in this order:
+
+| Heading | Sections |
+|---|---|
+| Breakfast | BREAKFAST |
+| Mains | SLOW COOKER, AMERICAN, MEXICAN, ASIAN, INDIAN, ITALIAN, GREEK, MIDDLE EASTERN |
+| Soups and Stews | SOUPS |
+| Sandwiches | SANDWICHES |
+| Sides | SIDES |
+| Snacks | SNACKS |
+| Desserts | DESSERTS |
+| Smoothies | SMOOTHIES |
+| Breads and Doughs | DOUGHS, BREAD |
+| Seasonings and Marinades | SEASONINGS, MARINADES |
+| Thanksgiving | THANKSGIVING |
+
+- A heading with no written recipe does not show: no chip, no group, and an old
+  link to it lands on the whole list.
+- Mains is one list with no sub-headings. Its rows run in `SECTIONS` order.
+- **Cuisine and slow cooker are tags, not headings.** `autoTags.js` derives them
+  from the stored `category`, which a heading change never touches, so search,
+  the recipe page's pills and the Filters sheet still find a main by cuisine.
 
 The list shows the Cookbook (`LISTED_ROWS`); category chips narrow it and the
-Filters sheet (pinned only, made, top-24 tags) narrows further. **Every chip's
+Filters sheet (pinned only, made, the 24 most-used tags plus every cuisine tag
+with a listed recipe, `CUISINE_TAGS` in `autoTags.js`) narrows further. **Every chip's
 count is counted from the rows that chip would show**, after the filters, so a
 number never promises rows the list does not have. A search
 (`src/utils/search.js`) ignores the chips and the filters and returns one flat
@@ -258,7 +320,8 @@ everything. `App` provides the mode through `SearchModeContext`
 
 - **All** is a substring match (case- and accent-insensitive) across the name,
   every ingredient line, the effective tags (manual + auto), the source and the
-  category label.
+  category label. A tag's hyphens also read as spaces, so `slow cooker` finds
+  `#slow-cooker`.
 - **Name** is the same substring match on the name alone.
 - **Ingredient** matches `type: "item"` lines only, on whole words:
   plural-tolerant both ways (`tomato` ⇄ `tomatoes`, `berry` ⇄ `berries`), with
@@ -277,7 +340,7 @@ not count them (the "N more planned" text was removed on 2026-12-24). The
 Chef's Drafts page names them under "Planned" (§3). They still have a URL and
 still open in the app if someone has one; they just are not browsable.
 
-**Category colour.** Each category owns one colour (`CATEGORIES[].color`).
+**Category colour.** Each category owns one colour of its own (`HEADINGS[].color`).
 Its 13% and 30% tints are mixed in JavaScript (`src/utils/colour.js`) and
 passed as `--cc`, `--cc-soft` and `--cc-mid` via `categoryStyle()`, not with
 CSS `color-mix()`: iOS before 16.2 lacks it, and a custom property holding an
@@ -285,12 +348,14 @@ unsupported value goes invalid instead of falling back. `contrast.test.js`
 measures every category colour against the surface, under white text and on
 its own tint.
 
-**Pinned and Recently viewed** shelves show on the unfiltered list only.
+**Pinned, Recently viewed and Meals** shelves show on the unfiltered list only.
+The Meals shelf (`MealShelf`) is one short row that scrolls sideways on a phone.
 
 The category is not persisted. An old `#sec-<SECTION>` link from the retired
-drawer lands on the matching category; one for a removed To Try or For Review
-section (`#sec-TO-TRY-*`, `#sec-FOR-REVIEW-*`) matches nothing and lands on the
-whole list.
+drawer lands on the heading that section now shows under (`categoryForHash` in
+`catalog.js`), so `#sec-MEXICAN` opens Mains; one for a removed To Try or For
+Review section (`#sec-TO-TRY-*`, `#sec-FOR-REVIEW-*`) matches nothing and lands
+on the whole list.
 
 ---
 
@@ -386,8 +451,12 @@ with its site-level `<title>` and description stripped, and per-recipe
 `Recipe` JSON-LD block injected into the head. For every recipe with a photo
 in `src/photos/`, `dist/og/<id>.jpg` (§13). Plus `dist/sitemap.xml`,
 `dist/about/index.html` (the About page, also in the sitemap),
+`dist/learning-to-cook/index.html` and one `dist/learning-to-cook/<id>/index.html`
+per lesson (the whole lesson in `<noscript>`, all in the sitemap),
 `dist/drafts/index.html` (Chef's Drafts, `noindex`; drafts' own pages are
 written but left out of the sitemap),
+`dist/meals/index.html` and `dist/meals/<id>/index.html` (§7, in the sitemap)
+with `dist/og/meals/<id>.jpg`, the meal's collage at 1200x630,
 `dist/robots.txt`, and `dist/404.html` (the shell, so an unknown path lands on
 the app; Pages returns a real 404 for it, which is correct).
 
@@ -450,10 +519,10 @@ found the `innerText` behaviour and want to fix it: don't.
 
 ---
 
-## 7. Meal sets ("Make it a meal")
+## 7. Meals (meal sets, "Make it a meal")
 
 Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
-`{ id, name, recipes: [recipe id, ...] }`. This replaced the ingredient-overlap
+`{ id, name, recipes: [recipe id, ...], perPerson?, note? }`. The id is the meal's address. This replaced the ingredient-overlap
 "More like this" list (removed with `relatedRecipes.js`).
 
 - **Symmetric by construction.** Every recipe in a set links to every other
@@ -464,9 +533,13 @@ Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
 - **Validated at build** by `scripts/validate-recipes.mjs` (tests in
   `validateRecipes.test.js`): a set id must be unique and kebab-case, a set needs
   at least 2 recipes, no repeated recipe id in a set, and every member must exist
-  in `recipes.json` and not be `is_blank`. Failures are errors, never skipped.
+  in `recipes.json`, not be `is_blank` and not be a Chef's Draft (a meal is
+  cooked recipes only). `note` is optional, up to 400 characters. `perPerson` is
+  optional, `{ recipe id: n }`: how many pieces one person gets, for a recipe
+  whose yield is counted in pieces (two rolls). The id must be a member, `n` a
+  whole number from 1 to 6. Any other field is an error. Failures are errors, never skipped.
 - **`MealSets`** (components/MealSets) renders it on the **full page only**, in
-  RecipePage's footer slot: h2 "Make it a meal", the line "<set name> · N recipes
+  RecipePage's footer slot: h2 "Make it a meal" (a link to the meal's page), the line "<set name> · N recipes
   made to go together", then the other members as `RecipeCard` (`showCategory`),
   real `<a href>` links. The modal does not show it.
 - **Ingredient-line links** (RecipeView, page and modal): an ingredient whose text
@@ -478,21 +551,83 @@ Hand-picked "goes with" groups, in `src/data/mealSets.json`: an array of
 
 To add a set, add an entry to `mealSets.json` and run `npm run validate:recipes`.
 
+### A meal's page
+
+`MealPage` works everything out from the recipes. Four pure modules do it, each
+with its own tests and none importing JSON, so `prerender.mjs` can run them:
+
+| module | does |
+|---|---|
+| `utils/mealServings.js` | how much of each recipe serves N people |
+| `utils/mealPlan.js` | what to start first |
+| `utils/mealPlate.js` | nutrition for one plate |
+| `utils/mealCollage.js` | the photo collage's layout, for the page and the preview image |
+
+**Servings.** One control. Only an authored count (`recipeYield`) is used, never
+the estimate from a recipe's category.
+
+- A counted recipe scales to exactly N. One counted in pieces (rolls, egg
+  halves) is one piece each, or as many as the meal's `perPerson` says; the
+  servings line, the shopping list, the recipe opened from the meal and the
+  plate all use that number (`eachOf`). It never goes under a quarter of the recipe, the
+  least the recipe page offers. When the amount needed is within 10% of the
+  recipe, a recipe counted in pieces or with an "about" yield is left as
+  written, and pieces then read "30 rolls, about 2 each". The plate still counts
+  the `perPerson` number (2 rolls), whatever the servings.
+- A `batch` recipe is made in whole pans, rounded up.
+- A recipe with no count is made once, as written, and the page says so.
+- It starts at the first recipe counted in servings and stops at four times that
+  (sooner if a pan recipe would pass four pans). The number is kept for the
+  session (`brl_meal_servings`), so Back from a recipe does not lose it.
+
+**Shopping list.** The button puts every ingredient of every recipe on the
+existing list through the same `addListItems`, one recipe at a time, so adding
+the meal again replaces its lines.
+
+**The plan** is counted back from "ready to eat" out of `prepTime`, `cookTime`,
+`waitTime` and `waitLabel`:
+
+1. A wait of 8 hours or more, or a recipe of 12 hours in all, goes before the
+   day (48 hours: at least 2 days before).
+2. The rest is placed so each recipe is ready when you eat. Hands-on time is
+   lined up one recipe at a time, latest first, so a recipe may be got ready
+   early and never late. Start times round to 5 minutes, away from the meal.
+3. A wait sits before the cooking when the label says "first" or the steps show
+   it (nothing is heated up to the wait, something is after it); otherwise the
+   recipe is one block.
+4. A drain or soak the steps state, longer than the recipe's whole time, is added.
+5. "Do ahead if you like" quotes the recipe's own sentence, for recipes tagged
+   `#make-ahead` that say how far ahead.
+6. Oven temperatures are read from the steps. Two recipes that need different
+   ones at the same time are named; two that share one get "check that the pans
+   fit". The plan never says that anything fits, and does not check burners.
+7. A recipe its steps roast or bake but that gives no cooking time (the turkey)
+   is said to have none, not guessed.
+
+When the times mislead, add a `note` to the meal rather than special-casing a
+recipe in the code.
+
+**Nutrition per plate** adds up one serving of each recipe (or `perPerson` pieces) from the numbers its
+own page shows. The data loads when a meal page opens (`useMealPlate`, through
+`loadNutrition()`), never on the home page or the Meals page. A recipe with no
+number is named with the reason.
+
 ---
 
 ## 8. The label a shared surface shows
 
-`publicSectionLabel(sectionKey)` in `src/data/sections.js` gives a section's
-label, or `null` for a key that is not a section — callers then render no
-subtitle at all rather than a placeholder that says nothing.
-
-Everything on a **shared** surface goes through it:
+A shared surface shows the recipe's **heading** (§3a): `categoryOf(recipe).label`
+in the app, and `publicHeading(sectionKey)` in `src/data/headings.js` for the
+prerender, which plain Node runs. `publicHeading` gives `null` for a key that is
+not a section, and callers then render no subtitle at all rather than a
+placeholder that says nothing. That covers:
 
 - the meal-set card subtitle in `MealSets`
 - `recipeCategory` in the prerendered `Recipe` JSON-LD, omitted when null
+- the heading beside each name in the prerendered Planned list
 
-**Never render `recipe.category` to a reader.** Use the section's label. Its
-only legitimate runtime use is comparing without displaying. (This rule was written
+**Never render `recipe.category` to a reader.** Use the heading. Its only
+legitimate runtime uses are comparing without displaying and deriving a tag. (This rule was written
 when For Review records carried the staging value "For Review" in `category`;
 that collection was removed on 2026-10-02, and the rule stays.)
 
@@ -547,9 +682,9 @@ consequences follow and are worth knowing before they bite:
    silent. `localStorage` has no path namespace — a generic key like `theme` or
    `settings` written by two apps is one key. This app is already safe: every
    key it writes is `brl_`-prefixed (`brl_cook_log`, `brl_made_v1`,
-   `brl_pinned_v1`, `brl_recently_viewed`, `brl_show_why` and
+   `brl_pinned_v1`, `brl_lessons_done_v1`, `brl_recently_viewed`, `brl_show_why` and
    `brl_step_amounts` (the Display settings, `'0'` when turned off),
-   `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_sw_reloaded`;
+   `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_meal_servings`, `brl_sw_reloaded`;
    cache: `brl-photos`). `brl_dark_mode`, `brl_hide_blanks` and
    `brl_collapsed_sections` are no longer read. Keep it that way; never
    introduce an unprefixed key.
@@ -587,10 +722,14 @@ src/
     RecipeModal/            modal chrome only: backdrop, dialog, close, open-full-page
     RecipePage/             full-page frame: back link, card, meal sets
     MealSets/               "Make it a meal": the hand-picked set members, real <a href> links
+    MealsPage/ MealPage/    /meals/ and /meals/<id>/ (§7)
+    MealShelf/ MealCollage/ the home list's Meals row; a meal's photo collage
     RecipeList/             the browser: category chips, filters, groups
     RecipeCard/ SearchResults/ Highlight/ Icon/
     FiltersSheet/ Shelves/
     Masthead/ TabBar/ PinnedList/ AboutPage/ AiBadge/
+    LearningPage/ LessonPage/ TechniqueSheet/
+                            Learn to Cook: the class page, one lesson, the popup (§13a)
     SiteMenu/               the Menu button's sheet: pages that are not tabs, Share, Install
     SearchBar/ ShoppingList/ MacroCard/ ErrorBoundary/
 
@@ -598,7 +737,10 @@ src/
     useAppNavigation.js     ★ routing (path ⇄ recipe), overlay history, modal-vs-page, tabs, the site menu
     useInstallPrompt.js     keeps the browser's install prompt for the menu's "Install the app"
     useLandingHistory.js    the list entry put behind a direct load
+    useLessonsDone.js       lessons marked as done (localStorage)
     useWakeLock.js          cook mode (React wrapper over utils/screenLock.js)
+    useMealServings.js      a meal's servings number, kept for the session
+    useMealPlate.js         nutrition per plate; loads the nutrition data on demand (§11)
     useMacroEstimate.js     ★ macros for one recipe; loads the nutrition data on demand (§11)
     useShoppingList / useCookLog / useCookHistory / usePinnedRecipes /
     useRecentlyViewed / useFocusTrap / useIngredientTicks
@@ -607,9 +749,13 @@ src/
     recipes.json            ★ the content
     recipe.schema.json      ★ the contract — read before editing a recipe
     recipes.ids.json        frozen id manifest + rename allowlist
+    techniques.json         ★ the lessons (contract: techniques.schema.json), §13a
+    classes.json            which lessons a class holds, in order (classes.schema.json)
+    techniqueIndex.js       lookups over both, and "used in"
     recordCount.js          EXPECTED_RECORDS — the ONE hand-authored count
     recipeIndex.js          displayRecipes, lookups, resolveRecipe
-    sections.js             SECTIONS + publicSectionLabel
+    sections.js             SECTIONS: where a record is filed
+    headings.js             the headings a reader sees, and the sections under each (§3a)
     catalog.js              categories over sections, list rows and counts (§3a)
     stateMigration.js       one-time localStorage name→id migration
     nutrition/              pinned nutrition data: foods.json, lines.json, and the
@@ -628,6 +774,8 @@ src/
     colour.js               tint mixing + WCAG contrast for the category palette
     search.js               one search across the Cookbook + drafts (Name / Ingredient / All)
     mealSets.js             meal-set lookups + ingredient-line links (data: mealSets.json)
+    mealServings / mealPlan / mealPlate / mealCollage.js
+                            the meal page's sums, one job each (§7)
     screenLock.js           wake-lock lifecycle, injectable nav/doc so it is testable
     autoTags.js             derived tags from category + ingredients, and #new from added
     parseIngredient / fractions / scaleIngredient /
@@ -803,16 +951,6 @@ record stays valid without them. `recipe.schema.json` is the contract.
 `image` (a path under `public/`) is the older photo mechanism and still works
 as a fallback, but a photo in `src/photos/` wins. No record uses it today.
 
-Separately, **techniques** (how to cut, fold, shape) live in `src/data/techniques.json`
-(contract: `techniques.schema.json`). A recipe step names one with an optional
-`technique` id; the step then shows an (i) that opens a popup (`TechniqueSheet`),
-`/learning-to-cook/` (the Learn to Cook page; the label changed in 2026-12, the
-address did not) lists them all, and the recipe card prints their diagrams.
-"Used in" is derived from the steps (`utils/techniqueUsage.js`), never stored.
-Never searched or in the JSON-LD. The popup pushes one history entry
-(`hooks/useTechniquePopup.js`) so Back closes only the popup. See
-[`adding-a-diagram.md`](./adding-a-diagram.md).
-
 `prepTime` and `cookTime` must be authored **together**: Google pairs them and
 a lone value reads as missing data.
 
@@ -825,14 +963,52 @@ longer than `prepTime` (the hands-on time). The rule and its one threshold
 
 ---
 
+## 13a. Learn to Cook: techniques are lessons
+
+A **technique** (how to cut, fold, shape) and a **lesson** are the same item of
+`src/data/techniques.json` (contract: `techniques.schema.json`). There is one
+copy of the content, shown at two lengths:
+
+| where | shows |
+|---|---|
+| the popup (`TechniqueSheet`), from the (i) on a recipe step whose `technique` names the id | title, first diagram, `how`, `why`, links to the full lesson and to Learn to Cook |
+| the lesson page (`LessonPage`) | everything else: needs, intro, diagrams, `steps` with their why, `extra`, mistakes, safety, practice recipe, sources, previous and next |
+| the recipe card PDF | every diagram of the techniques its steps name, the first captioned with the title |
+
+- **Classes** are `src/data/classes.json`: a title, a line, and lesson ids in
+  teaching order. `utils/lessonOrder.js` works out a lesson's number and
+  neighbours for the app and for prerender. There is one class today, so there
+  is no subject level, level filter, A-Z index or Kitchen reference yet.
+- **The validator** (`scripts/validate-recipes.mjs`) walks both schemas and also
+  requires: a practice recipe that exists, is written and is not a Chef's Draft;
+  every class lesson to exist; every technique to be in exactly one class.
+- **"Also used in"** on a lesson is derived from the recipe steps
+  (`utils/techniqueUsage.js`), never stored, and leaves out the practice recipe.
+- **Diagrams are `<img>`**, never inline SVG: every drawing uses the same ids
+  (`t`, `d`) for its title and description, so two on one page would be read out
+  with the wrong words. The `alt` in the data is what a screen reader says.
+- **Done marks** are `hooks/useLessonsDone.js`, a Set of ids in
+  `brl_lessons_done_v1`. App holds it for both pages, so a mark still lasts for
+  the visit when the browser blocks storage.
+- **Never searched, never in a recipe's JSON-LD.**
+- **Offline:** the lesson text is in the main bundle and the SVGs are precached.
+  The PNG copies are not (`globIgnores` in `vite.config.js`): only the recipe
+  card uses them, and the card's own code is not precached either.
+- The popup pushes one history entry (`hooks/useTechniquePopup.js`) so Back
+  closes only the popup.
+
+Adding one: [`adding-a-diagram.md`](./adding-a-diagram.md).
+
+---
+
 ## 14. How to add or change things
 
 **Add a recipe** → follow `src/data/recipe.schema.json` field by field, add to
 `recipes.json`, append an id-manifest entry, bump `EXPECTED_RECORDS`, run
 `npm run validate:recipes`. Full rules in [`AGENTS.md`](../../AGENTS.md).
 
-**Add a section** → `{ key, label, id }` in `sections.js`, add its category in
-`catalog.js` `SECTION_CATEGORY`, and
+**Add a section** → `{ key, label, id }` in `sections.js`, put it under a heading in
+`headings.js` `SECTION_HEADING`, and
 mirror the key into the schema's `section.enum` — the validator fails if they
 drift.
 
@@ -840,6 +1016,8 @@ drift.
 `<Name>.module.css`.
 
 **Change the recipe body** → `RecipeView`. Not the modal, not the page.
+
+**Add or change a lesson** → [`adding-a-diagram.md`](./adding-a-diagram.md).
 
 **Add or change a meal set** → `src/data/mealSets.json` only; the validator
 checks it and `prerender.mjs` reads the same file.

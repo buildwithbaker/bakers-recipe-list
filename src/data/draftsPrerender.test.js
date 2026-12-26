@@ -37,6 +37,7 @@ mkdirSync(join(root, 'src', 'data'), { recursive: true });
 writeFileSync(join(root, 'dist', 'index.html'), SHELL);
 writeFileSync(join(root, 'src', 'data', 'recipes.json'), JSON.stringify([cookbook, draft, planned]));
 writeFileSync(join(root, 'src', 'data', 'techniques.json'), '[]');
+writeFileSync(join(root, 'src', 'data', 'classes.json'), '[]');
 writeFileSync(join(root, 'src', 'data', 'mealSets.json'), '[]');
 writeFileSync(join(root, 'src', 'data', 'recipes.ids.json'), JSON.stringify({
   ids: { 'a-draft': 'A Draft', 'a-cookbook': 'A Cookbook Recipe', 'a-planned': 'A Planned Dish' }, renamed: {}, removed: {},
@@ -107,11 +108,17 @@ describe("prerendered Chef's Drafts page and sitemap", () => {
     expect(xml).not.toContain('/drafts/');
   });
 
-  it('lists the placeholders under Planned on /drafts/, by name and category, never as links', () => {
+  it('lists the placeholders under Planned on /drafts/, by name and heading, never as links', () => {
     const ns = noscript(drafts());
-    expect(ns).toMatch(/<h2>Planned<\/h2>\s*<p>[^<]+<\/p>\s*<ul>\s*<li>A Planned Dish \(Middle Eastern\)<\/li>/);
+    expect(ns).toMatch(/<h2>Planned<\/h2>\s*<p>[^<]+<\/p>\s*<ul>\s*<li>A Planned Dish \(Mains\)<\/li>/);
     expect(ns).not.toContain('/r/a-planned/');
     expect(sitemap()).not.toContain('a-planned');
+  });
+
+  it('gives a recipe page the heading the app shows as its recipeCategory', () => {
+    const ld = (id) => JSON.parse(page(id).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    expect(ld('a-cookbook').recipeCategory).toBe('Mains');
+    expect(ld('a-draft').recipeCategory).toBe("Chef's Drafts");
   });
 
   it("still writes the draft's own page", () => {

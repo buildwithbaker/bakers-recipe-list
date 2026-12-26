@@ -23,6 +23,7 @@ const PATHS = {
   sliders: <><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></>,
   download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  meal: <><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18" /><path d="M17 21v-7h-2V7c0-2.5 1-4 2-4z" /></>,
   learn: <path d="m2 9 10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" />,
 };
 

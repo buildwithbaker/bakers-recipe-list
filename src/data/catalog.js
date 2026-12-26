@@ -1,8 +1,9 @@
 // How the list is organised for a reader: CATEGORIES, each holding display rows.
 //
 // sections.js is the storage model (a section key per record). This file is the
-// browsing model laid over it. Nothing here edits a record; it only says which
-// category a section belongs to.
+// browsing model laid over it. Nothing here edits a record; headings.js says
+// which heading ("category" in this code) each section shows under, and several
+// sections can share one: Mains holds every cuisine section and Slow Cooker.
 //
 // The site is the Cookbook only. The To Try and For Review collections were
 // removed on 2026-10-02 (archived outside the repo; in git history at d58c4db).
@@ -10,9 +11,10 @@
 // live on their own page (DRAFT_ROWS, components/DraftsPage).
 //
 // Every section must map to a category. catalog.test.js fails the suite when a
-// new section is added to sections.js without a line in SECTION_CATEGORY, so a
+// new section is added to sections.js without a line in SECTION_HEADING, so a
 // new bucket can never silently vanish from the list.
-import { SECTIONS, isDraft } from './sections.js';
+import { DRAFTS_SECTION, SECTIONS, isDraft } from './sections.js';
+import { HEADINGS, SECTION_HEADING, headingRank } from './headings.js';
 import { displayRecipes } from './recipeIndex.js';
 import { isComingSoon } from '../utils/recipeKinds.js';
 import { mix } from '../utils/colour.js';
@@ -20,43 +22,10 @@ import { mix } from '../utils/colour.js';
 // tokens.css --surface. Kept in step by contrast.test.js.
 export const SURFACE = '#fffbf5';
 
-// Reader-facing categories, one per section.
-//
-// Each owns one colour (prototype v2). Twenty categories share ten
-// colours, so neighbours can repeat; the colour is a wayfinding cue, never the only
-// signal. Every colour must clear 4.5:1 as text on the card surface and under
-// white text; contrast.test.js measures each one.
-const RAW_CATEGORIES = [
-  { id: 'breakfast', label: 'Breakfast', color: '#8a5a00' },
-  { id: 'slow-cooker', label: 'Slow Cooker', color: '#8b3a1a' },
-  { id: 'seasonings', label: 'Seasonings', color: '#56662a' },
-  { id: 'doughs', label: 'Doughs', color: '#9a4a12' },
-  { id: 'american', label: 'American', color: '#1f3a5f' },
-  { id: 'mexican', label: 'Mexican', color: '#a63d24' },
-  { id: 'asian', label: 'Asian', color: '#1d6663' },
-  { id: 'indian', label: 'Indian', color: '#8b3a1a' },
-  { id: 'italian', label: 'Italian', color: '#a63d24' },
-  { id: 'greek', label: 'Greek', color: '#3e4f7a' },
-  { id: 'middle-eastern', label: 'Middle Eastern', color: '#6b3a5e' },
-  { id: 'sandwiches', label: 'Sandwiches', color: '#3e4f7a' },
-  { id: 'sides', label: 'Sides', color: '#56662a' },
-  { id: 'snacks', label: 'Snacks', color: '#9a4a12' },
-  { id: 'desserts', label: 'Desserts', color: '#6b3a5e' },
-  { id: 'soups', label: 'Soups', color: '#3e4f7a' },
-  { id: 'marinades', label: 'Marinades', color: '#46644f' },
-  { id: 'smoothies', label: 'Smoothies', color: '#46644f' },
-  { id: 'bread', label: 'Bread', color: '#8a5a00' },
-  { id: 'thanksgiving', label: 'Thanksgiving', color: '#9a4a12' },
-  // Chef's Drafts: the --ink-muted value, so drafts read as set apart from the
-  // cookbook rather than as one more cuisine. Never a chip or a list heading
-  // (ROWS has no drafts); it colours a draft's card and page.
-  { id: 'chefs-drafts', label: "Chef's Drafts", color: '#5f5349' },
-];
-
 // Two tints per category, precomputed (see utils/colour.js for why not
 // color-mix): `soft` 13% for photo slots and the recipe header band, `mid` 30%
 // for borders and rules.
-export const CATEGORIES = RAW_CATEGORIES.map((c) => ({
+export const CATEGORIES = HEADINGS.map((c) => ({
   ...c,
   soft: mix(c.color, SURFACE, 0.13),
   mid: mix(c.color, SURFACE, 0.30),
@@ -70,44 +39,20 @@ export function categoryStyle(category) {
 
 export const CATEGORY_BY_ID = new Map(CATEGORIES.map((c) => [c.id, c]));
 
-// Section key -> category id. Hand-written on purpose: a derived mapping would
-// guess at new buckets, and a wrong guess puts recipes under the wrong heading.
-export const SECTION_CATEGORY = {
-  'BREAKFAST': 'breakfast',
-  'SLOW COOKER': 'slow-cooker',
-  'SEASONINGS': 'seasonings',
-  'DOUGHS': 'doughs',
-  'AMERICAN': 'american',
-  'MEXICAN': 'mexican',
-  'ASIAN': 'asian',
-  'INDIAN': 'indian',
-  'ITALIAN': 'italian',
-  'GREEK': 'greek',
-  'MIDDLE EASTERN': 'middle-eastern',
-  'SANDWICHES': 'sandwiches',
-  'SIDES': 'sides',
-  'SNACKS': 'snacks',
-  'DESSERTS': 'desserts',
-  'SOUPS': 'soups',
-  'MARINADES': 'marinades',
-  'SMOOTHIES': 'smoothies',
-  'BREAD': 'bread',
-  'THANKSGIVING': 'thanksgiving',
-  'CHEFS DRAFTS': 'chefs-drafts',
-};
-
 export function categoryOf(recipe) {
-  return CATEGORY_BY_ID.get(SECTION_CATEGORY[recipe.section]) ?? null;
+  return CATEGORY_BY_ID.get(SECTION_HEADING[recipe.section]) ?? null;
 }
 
 // A written recipe: not a placeholder. Each one has its own page.
 export const isWritten = (r) => !r.is_blank;
 
-// Every display row, in SECTIONS order (the order the list has always used),
-// so groups come out Breakfast, Slow Cooker, ... not file order.
+// Every display row, in heading order, so groups come out Breakfast, Mains, ...
+// not file order. Inside a heading the rows keep SECTIONS order, then file
+// order, so Mains runs cuisine by cuisine.
 const SECTION_ORDER = new Map(SECTIONS.map((s, i) => [s.key, i]));
 const SORTED_ROWS = [...displayRecipes].sort(
-  (a, b) => (SECTION_ORDER.get(a.section) ?? 1e9) - (SECTION_ORDER.get(b.section) ?? 1e9),
+  (a, b) => headingRank(a.section) - headingRank(b.section)
+    || (SECTION_ORDER.get(a.section) ?? 1e9) - (SECTION_ORDER.get(b.section) ?? 1e9),
 );
 
 // The Cookbook: every row except Chef's Drafts. The list, its chips and
@@ -145,22 +90,34 @@ export function groupByCategory(rows) {
 // card and no count on the list.
 export const LISTED_ROWS = ROWS.filter((r) => !isComingSoon(r));
 
-// The coming-soon placeholders themselves, in SECTIONS order: the "Planned"
+// The coming-soon placeholders themselves, in heading order: the "Planned"
 // part of the Chef's Drafts page (Adam, 2026-10-31), the one place they are
 // named. Never a link - a placeholder has no page of its own (prerender skips
 // blanks).
 export const PLANNED_ROWS = ROWS.filter(isComingSoon);
 
+// The category an old #sec-<SECTION> link lands on (App.jsx), or '' for the
+// whole list: a hash that names no section, Chef's Drafts (not a category of
+// the list), or a heading with no written recipe, which the list does not show.
+export function categoryForHash(hash) {
+  const id = String(hash ?? '').replace(/^#/, '');
+  const category = SECTION_HEADING[SECTIONS.find((s) => s.id === id)?.key];
+  return LISTED_ROWS.some((r) => categoryOf(r)?.id === category) ? category : '';
+}
+
 // A draft's destination category: every draft is filed under section CHEFS
 // DRAFTS (so categoryOf gives the drafts colour), but keeps the `category`
-// label of the section it will graduate to. Matched by label; null when no
-// category carries it (draftCategories.test.js fails CI on that).
-const CATEGORY_BY_LABEL = new Map(CATEGORIES.map((c) => [c.label, c]));
-export const draftCategoryOf = (recipe) => CATEGORY_BY_LABEL.get(recipe.category) ?? null;
+// label of the section it will graduate to. That label is a section's, so it is
+// looked up there and then shown under the section's heading; null when no
+// section carries it (draftGroups.test.js fails CI on that).
+const SECTION_BY_LABEL = new Map(SECTIONS.filter((s) => s.key !== DRAFTS_SECTION).map((s) => [s.label, s.key]));
+export const draftCategoryOf = (recipe) => (
+  CATEGORY_BY_ID.get(SECTION_HEADING[SECTION_BY_LABEL.get(recipe.category)]) ?? null
+);
 
-// Drafts grouped by destination category, groups in SECTIONS order (the order
-// of CATEGORIES), rows in the order given. A draft with no matching category
-// goes in a trailing group whose category is null ("Other"): never dropped.
+// Drafts grouped by destination category, groups in the order of CATEGORIES,
+// rows in the order given. A draft with no matching category goes in a trailing
+// group whose category is null ("Other"): never dropped.
 export function groupDraftsByCategory(rows) {
   const groups = new Map();
   for (const r of rows) {

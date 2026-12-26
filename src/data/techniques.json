@@ -1,32 +1,565 @@
 [
   {
-    "id": "chicken-breast-cutlets",
-    "title": "Cutting chicken breasts into cutlets",
-    "kicker": "Knife work · Chicken",
-    "diagram": {
-      "src": "diagrams/chicken-breast-cutlets.svg",
-      "alt": "Cutting chicken breasts into cutlets: lay each breast flat with a hand on top and slice it horizontally through the middle with the knife level, giving two cutlets about three quarters of an inch thick; lay the cutlets on the rack with gaps between them so they roast instead of steaming."
-    },
-    "how": [
-      "Lay the breast flat on the board, thick end toward your knife.",
-      "Press a flat hand on top to hold it still.",
-      "Keep the knife level with the board and slice through the middle, from the thick end to the tail."
+    "id": "knife-grip-and-claw",
+    "title": "Hold the knife, hold the food",
+    "kicker": "Knife work · The basics",
+    "level": "Start here",
+    "minutes": 5,
+    "summary": "Two hand positions that make every later cut straighter and keep your fingertips out of the way.",
+    "needs": [
+      "An 8-inch chef's knife, sharp enough to bite into a tomato skin without a push",
+      "A cutting board and a damp folded towel to go under it",
+      "One onion, or a few carrots to practice on"
     ],
-    "why": "Two even pieces cook at the same rate, so nothing dries out waiting on a thick end, and more edges means more browning."
+    "intro": "Everything else in this class sits on these two hands. One hand steers the knife. The other holds the food, sets how thick the slice is and keeps itself safe. Get them right slowly now and you will not have to think about them in the next four lessons.",
+    "diagrams": [
+      {
+        "src": "diagrams/knife-pinch-grip.svg",
+        "alt": "The pinch grip from the side and from above: the thumb lies flat on one side of the blade and the bent first finger presses on the other side, both just in front of the handle, while the other three fingers wrap the handle."
+      },
+      {
+        "src": "diagrams/claw-guide-hand.svg",
+        "alt": "The claw: fingertips tucked back on top of the food, thumb behind them, and bent knuckles touching the flat side of the blade, so the gap from the blade to the end of the food is the slice thickness. A second drawing shows the mistake, fingers laid flat with a fingertip in the path of the knife."
+      }
+    ],
+    "how": [
+      "Pinch the blade between your thumb and bent first finger, just in front of the handle.",
+      "Curl the other hand into a claw: fingertips tucked back, thumb behind, knuckles forward.",
+      "Slide the flat of the blade against your knuckles and push forward and down.",
+      "Walk the claw back the same distance after every cut."
+    ],
+    "why": "The pinch keeps the blade straight, the knuckles keep the edge off your fingertips, and the step back sets the thickness.",
+    "steps": [
+      {
+        "step": "Pin the board down",
+        "detail": "Wring out a wet towel, fold it flat and set the board on it. Push on each corner. Nothing should move.",
+        "why": "A board that slides takes the food and your hand with it."
+      },
+      {
+        "step": "Pinch the blade",
+        "detail": "Slide your hand forward off the handle. Lay your thumb flat on one side of the blade and the side of your bent first finger on the other, both just in front of the handle.",
+        "why": "With a fist on the handle, the blade swings from your wrist and the tip wanders. Pinched, the knife and your forearm move as one piece."
+      },
+      {
+        "step": "Wrap the other three",
+        "detail": "Curl your last three fingers around the handle. They only support. Test it: the pinch alone should be able to hold the knife up."
+      },
+      {
+        "step": "Make the claw",
+        "detail": "Set your other hand on the food. Curl the fingertips under and press down with them. Tuck the thumb behind the fingers. Your bent knuckles are now the part closest to the knife."
+      },
+      {
+        "step": "Rest the blade on your knuckles",
+        "detail": "Bring the flat of the blade against those knuckles and leave it there while you cut. Keep the edge below knuckle height as you lift.",
+        "why": "The side of the blade slides on knuckle. The edge has no fingertip to reach."
+      },
+      {
+        "step": "Push forward and down",
+        "detail": "Move the blade forward as it drops, so it slices instead of chopping. Let your arm do the work and keep your wrist still."
+      },
+      {
+        "step": "Walk the claw back",
+        "detail": "After each cut, creep your fingers back by one slice and cut again. Move back ⅛ inch and you get a ⅛-inch slice.",
+        "why": "You are not judging thickness by eye. The step your hand takes is the thickness."
+      },
+      {
+        "step": "Go slow on purpose",
+        "detail": "Make one cut, look at both hands, then reset. Do ten like that before you cut dinner. Then stand ten slices on edge and look along the top. A level line means your hand is moving evenly.",
+        "why": "Speed shows up by itself once the hands stop needing attention. Rushing only practices the mistake."
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Slices come out as wedges",
+        "cause": "Your hand has slid back onto the handle and the blade is tipping",
+        "fix": "Stop and pinch the blade again"
+      },
+      {
+        "problem": "A fingertip keeps creeping out",
+        "cause": "Tired fingers go flat, or the thumb drifts up beside them",
+        "fix": "Put the knife down, shake the hand out, make the claw again"
+      },
+      {
+        "problem": "Slices hang together at the bottom",
+        "cause": "You are pressing straight down with a curved blade",
+        "fix": "Add the forward push"
+      },
+      {
+        "problem": "A tomato squashes",
+        "cause": "You are pressing too hard with the holding hand, or the knife is dull",
+        "fix": "Lighten the hand first, then see to the edge"
+      }
+    ],
+    "safety": [
+      "About two out of three knife injuries seen in US emergency rooms are to fingers and thumbs. The claw is there for exactly that.",
+      "Never cut food while it sits in your palm. Put it on the board.",
+      "If a knife falls, step back and let it land. Never leave one in a sink of soapy water."
+    ],
+    "practice": {
+      "recipe": "quick-pickled-red-onions",
+      "why": "One onion, one cut, ⅛-inch slices, and nothing on the stove to hurry you. Uneven slices still taste good. Keep the jar: these go in the wraps at the end of Lesson 5."
+    },
+    "sources": [
+      {
+        "name": "The Culinary Institute of America, The Professional Chef, 9th edition"
+      },
+      {
+        "name": "Jacques Pepin, La Technique"
+      },
+      {
+        "name": "G. A. Smith, knife injuries treated in US emergency departments, Journal of Emergency Medicine, 2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23849364/"
+      },
+      {
+        "name": "America's Test Kitchen, cutting board testing",
+        "url": "https://www.americastestkitchen.com/equipment_reviews/1972-heavy-duty-cutting-boards"
+      }
+    ]
+  },
+  {
+    "id": "even-dice",
+    "title": "Cut an even dice",
+    "kicker": "Knife work · Vegetables",
+    "level": "Start here",
+    "minutes": 4,
+    "summary": "Planks, then sticks, then cubes. Set one number and every piece comes out the same size.",
+    "needs": [
+      "The sharp chef's knife and steady board from Lesson 1",
+      "A vegetable peeler",
+      "Potatoes, the best thing to learn on: big, cheap and the same all the way through"
+    ],
+    "intro": "Good dice do not come from a good eye. They come from three plain cuts in a fixed order: planks, sticks, cubes. You choose one size at the start and repeat it. This lesson uses potatoes at ½ inch, which is what the hash at the end wants.",
+    "diagrams": [
+      {
+        "src": "diagrams/even-dice-potato.svg",
+        "alt": "Dicing a potato in four steps: cut one side flat and sit the potato on it, cut end to end into half inch planks, stack two or three planks and cut half inch sticks, then turn the sticks and cut across every half inch to make even cubes."
+      }
+    ],
+    "how": [
+      "Slice one side flat and sit the potato on it.",
+      "Cut ½-inch planks from end to end.",
+      "Stack two or three planks and cut ½-inch sticks.",
+      "Turn the sticks and cut across every ½ inch."
+    ],
+    "why": "You judge one size, the plank, and the other two cuts copy it. Even pieces finish cooking together.",
+    "steps": [
+      {
+        "step": "Peel against the board",
+        "detail": "Rest the potato on the board and stroke the peeler away from you. Do not peel in the air."
+      },
+      {
+        "step": "Make a flat side",
+        "detail": "Slice a thin piece off one long side. Turn the potato so it sits on that flat.",
+        "why": "A round potato can roll under the knife. A flat one cannot. Do this with anything round, every time."
+      },
+      {
+        "step": "Cut planks",
+        "detail": "With the claw in place, cut the potato end to end into slices ½ inch thick.",
+        "why": "This is the only size you have to judge. The sticks and cubes copy it."
+      },
+      {
+        "step": "Cut sticks",
+        "detail": "Lay two or three planks flat in a stack and cut them lengthwise into ½-inch sticks. Stand a plank on its edge beside the cut if you want a gauge.",
+        "why": "A taller stack slides around."
+      },
+      {
+        "step": "Cut cubes",
+        "detail": "Turn the sticks so they run side to side. Line up the ends, one layer deep, and cut across every ½ inch."
+      },
+      {
+        "step": "Check the pile",
+        "detail": "Spread the dice out and look for strays. Fewer than one odd piece in ten is a good pass for now. Cut the big ones down.",
+        "why": "Big pieces are the real problem. Double the size of a cube and it takes about four times as long to cook through."
+      },
+      {
+        "step": "Hold them if you need to",
+        "detail": "Potatoes turn brown once cut. Keep them covered in cold water in the fridge for up to 24 hours. Dry them well before they go near hot fat.",
+        "why": "Wet potatoes steam before they brown."
+      }
+    ],
+    "extra": {
+      "title": "Other sizes, and when to skip the squaring",
+      "text": [
+        "The order never changes, only the plank. Cut ¼-inch planks for small dice, as in a pot of soup or the carrots in keema. Cut ¾-inch planks for large dice, for roasting and long braises.",
+        "For perfect cubes you would trim all four long sides into a block first. For a hash, a soup or a stew, skip that. You throw away a lot of potato for corners nobody will see. One flat side is the part you never skip."
+      ]
+    },
+    "mistakes": [
+      {
+        "problem": "Dice look like little bricks",
+        "cause": "Planks, sticks and cubes were each cut to a different size",
+        "fix": "Use a plank stood on edge to set the next cut"
+      },
+      {
+        "problem": "Pieces grow as you go",
+        "cause": "Your claw is stepping back farther as you tire",
+        "fix": "Stop every 20 pieces and reset the hand"
+      },
+      {
+        "problem": "Sticks split or skid on the last cut",
+        "cause": "The stack is too tall",
+        "fix": "Cut across one layer at a time"
+      },
+      {
+        "problem": "Some cubes are mush and some are raw",
+        "cause": "Mixed sizes in one pan",
+        "fix": "Recut the big ones before you cook. Too late for that? Lift the small ones out early"
+      }
+    ],
+    "safety": [
+      "Give anything round a flat side before you cut it further. Food that rolls is one of the common ways people get cut at home."
+    ],
+    "practice": {
+      "recipe": "skillet-beef-and-potato-hash-with-fried-eggs",
+      "why": "Two pounds of potatoes in ½-inch dice, the exact size in this lesson. They are boiled first and then crisped, so you will see right away which cubes were too big."
+    },
+    "sources": [
+      {
+        "name": "The Culinary Institute of America, The Professional Chef, 9th edition"
+      },
+      {
+        "name": "Rouxbe Online Culinary School, Types of Knife Cuts",
+        "url": "https://rouxbe.com/tips-techniques/495-types-of-knife-cuts"
+      },
+      {
+        "name": "Harold McGee, On Food and Cooking"
+      }
+    ]
+  },
+  {
+    "id": "dice-an-onion",
+    "title": "Dice an onion",
+    "kicker": "Knife work · Vegetables",
+    "level": "Building skills",
+    "minutes": 5,
+    "summary": "Leave the root on, fan the cuts, and the onion holds itself together until the last pass.",
+    "needs": [
+      "The sharp chef's knife and steady board from Lesson 1",
+      "One yellow onion",
+      "A bowl for the skin and trimmings"
+    ],
+    "intro": "An onion comes already sliced. It is a set of curved layers joined at the root. So you do not need planks and sticks here. Keep the root on, cut toward it, and it will hold the layers still for you.",
+    "diagrams": [
+      {
+        "src": "diagrams/dice-an-onion.svg",
+        "alt": "Dicing an onion in four steps: halve it through the root and lay it flat, make a fan of downward cuts aimed at a point below the board, make one level cut that stops three eighths of an inch short of the root, then cut across at quarter inch spacing so the dice falls away."
+      }
+    ],
+    "how": [
+      "Cut off the stem end, halve through the root, peel, and lay a half flat.",
+      "Make a fan of cuts toward the root, aimed below the board. Stop ⅜ inch short.",
+      "Palm flat on top, make one level cut toward the root. Stop ⅜ inch short.",
+      "Cut across at the same spacing. Stop at the root."
+    ],
+    "why": "The root keeps the layers in place, and aiming below the board gives you even pieces instead of slivers and chunks.",
+    "steps": [
+      {
+        "step": "Trim the stem end only",
+        "detail": "Slice off the pointed, papery end. Leave the hairy root end alone.",
+        "why": "The root is what holds the layers together. Cut it off and they slide apart under the knife."
+      },
+      {
+        "step": "Halve and peel",
+        "detail": "Stand the onion on the end you just cut and slice down through the root. Peel each half. If the first layer under the skin is tough, take that off too."
+      },
+      {
+        "step": "Lay a half flat",
+        "detail": "Cut side down. It will not roll now, and you can turn it to suit each cut."
+      },
+      {
+        "step": "Fan the downward cuts",
+        "detail": "Point the root away from you. Cut from the stem end toward the root and stop about ⅜ inch short of it. Space the cuts ¼ inch apart for small dice. Keep the middle cut upright and lean the knife a little more with each cut toward the sides. Aim every cut at a spot below the board, not at the center of the onion.",
+        "why": "Aim at the center and you get thin slivers in the middle and wide chunks outside. Aiming lower evens them out."
+      },
+      {
+        "step": "Make one level cut",
+        "detail": "Turn the onion so the root faces away from your knife hand. Put your palm flat on top, thumb tucked in and fingertips raised. Hold the blade level with the board and cut from the stem end toward the root. Stop ⅜ inch short again. Go slowly.",
+        "why": "It shortens the long pieces left at the sides."
+      },
+      {
+        "step": "Cut across",
+        "detail": "Go back to the claw. Slice across the onion at the same ¼-inch spacing. The dice falls off the end.",
+        "why": "Three sets of cuts, one spacing, so the pieces match."
+      },
+      {
+        "step": "Stop at the root",
+        "detail": "When you reach the solid knob, stop. Put it in the freezer bag you keep for stock."
+      }
+    ],
+    "extra": {
+      "title": "Which size, and what about the tears",
+      "text": [
+        "¼ inch suits soup, hash and stuffing. Go to ½ inch for casseroles and long braises. If you want it finer, make closer cuts. Do not run the knife back and forth over the pile. That bursts the onion and leaves you with wet pulp that will not brown.",
+        "For the tears, a sharp knife and a slow stroke are the best help. A dull blade squeezes the onion until it sprays. Chilling the onion for 20 to 30 minutes and running the fan help too."
+      ]
+    },
+    "mistakes": [
+      {
+        "problem": "The onion falls into loose curves",
+        "cause": "The root came off, or a cut ran through it",
+        "fix": "Leave about ⅜ inch uncut at the root"
+      },
+      {
+        "problem": "Slivers mixed with chunks",
+        "cause": "Every cut aimed at the center",
+        "fix": "Lean the knife less, so the cuts would meet below the board"
+      },
+      {
+        "problem": "Wet gray mush",
+        "cause": "The pile was chopped again to make it finer",
+        "fix": "Make closer cuts the first time"
+      },
+      {
+        "problem": "Streaming eyes",
+        "cause": "A dull knife, or fast hard strokes",
+        "fix": "Sharpen, slow down, chill the next onion"
+      }
+    ],
+    "safety": [
+      "The level cut is the one to respect. Keep the palm on top, thumb in and fingertips up, and never put a hand in front of the blade. If it feels wrong, leave that cut out. The dice will be a little less even and your hand will be fine."
+    ],
+    "practice": {
+      "recipe": "caramelized-french-onion-dip",
+      "why": "One onion at ¼ inch, and it is the only recipe on the site that gives a size for diced onion. It cooks slowly for 30 to 35 minutes, so stray slivers show up as the first bits to go dark."
+    },
+    "sources": [
+      {
+        "name": "The Pudding, Dicing an Onion, the Mathematically Optimal Way, 2025",
+        "url": "https://pudding.cool/2025/08/onions/"
+      },
+      {
+        "name": "Zhu and others, droplets thrown off by onion cutting, PNAS, 2025",
+        "url": "https://www.pnas.org/doi/10.1073/pnas.2512779122"
+      },
+      {
+        "name": "The Culinary Institute of America, The Professional Chef, 9th edition"
+      }
+    ]
   },
   {
     "id": "carrot-roll-cut",
     "title": "Roll-cutting carrots",
     "kicker": "Knife work · Vegetables",
-    "diagram": {
-      "src": "diagrams/honey-carrots-roll-cut.svg",
-      "alt": "Cutting carrots: trim the stem and halve the thick top third lengthwise; cut on an angle about three-quarters of an inch apart, rolling the carrot a quarter turn between cuts, shorter pieces at the fat end and longer toward the tip; lay the even chunks cut face down on the pan."
-    },
+    "level": "Building skills",
+    "minutes": 4,
+    "summary": "One slanted cut and a quarter turn, repeated, gives you even chunks from an uneven vegetable.",
+    "needs": [
+      "The sharp chef's knife and steady board from Lesson 1",
+      "A peeler",
+      "Carrots, or parsnips once you have the rhythm"
+    ],
+    "intro": "A carrot is fat at one end and thin at the other. Cut plain coins and the big ones are raw while the small ones burn. The roll cut fixes that. It also gives each chunk two slanted faces, and flat faces are what brown.",
+    "diagrams": [
+      {
+        "src": "diagrams/honey-carrots-roll-cut.svg",
+        "alt": "Cutting carrots: trim the stem and halve the thick top third lengthwise; cut on an angle about three-quarters of an inch apart, rolling the carrot a quarter turn between cuts, shorter pieces at the fat end and longer toward the tip; lay the even chunks cut face down on the pan."
+      },
+      {
+        "src": "diagrams/carrot-roll-quarter-turn.svg",
+        "alt": "The quarter turn seen from above: cut across the carrot at about 45 degrees, roll it a quarter turn so the cut face looks up at you, then cut again at the same angle across that face."
+      }
+    ],
     "how": [
       "Trim the stem and halve the thick top third lengthwise.",
       "Cut on an angle about ¾ inch apart, rolling the carrot a quarter turn between cuts.",
       "Cut shorter pieces at the fat end and longer ones toward the tip."
     ],
-    "why": "Same-size pieces finish together, and the angled faces give more flat surface to brown on the pan."
+    "why": "Same-size pieces finish together, and the angled faces give more flat surface to brown on the pan.",
+    "steps": [
+      {
+        "step": "Peel and trim",
+        "detail": "Peel the carrot against the board, stroking away from you. Cut off the stem end."
+      },
+      {
+        "step": "Deal with the fat end",
+        "detail": "If the top third is much thicker than the rest, cut that part off and halve it lengthwise. Lay the halves flat side down and cut them on a slant into chunks the same size as the rest. No rolling needed there, because they already have a flat side."
+      },
+      {
+        "step": "Make the first slant",
+        "detail": "Set the thinner part in front of you. Turn the knife to about 45 degrees across the carrot and cut straight down."
+      },
+      {
+        "step": "Roll a quarter turn",
+        "detail": "Roll the carrot a quarter turn, so the face you just cut looks up at you. Do not move the knife hand.",
+        "why": "The roll is what makes the new cut meet the old one at an angle."
+      },
+      {
+        "step": "Cut and roll again",
+        "detail": "Cut at the same slant, about ¾ inch along. Roll. Cut. Keep the claw on and find a slow, steady beat."
+      },
+      {
+        "step": "Adjust for the taper",
+        "detail": "While the carrot is thick, turn the knife closer to straight across, which gives shorter pieces. As it gets thin, slant the knife more for longer ones.",
+        "why": "You are matching how much carrot is in each piece, not how long it is."
+      },
+      {
+        "step": "Give them room",
+        "detail": "Toss the chunks with oil and lay them on the pan in one layer, a flat face down, with space between them.",
+        "why": "The face touching the metal browns fastest. Crowded pieces steam."
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Pieces look like slanted coins",
+        "cause": "You forgot to roll",
+        "fix": "Say it as you go: cut, roll, cut, roll"
+      },
+      {
+        "problem": "Fat chunks still hard when the thin ones are done",
+        "cause": "Same slant all the way down the carrot",
+        "fix": "Shorter at the fat end, longer at the tip"
+      },
+      {
+        "problem": "The carrot shoots away",
+        "cause": "You let go of the claw to roll it",
+        "fix": "Roll with the fingertips, then set the claw before the next cut"
+      },
+      {
+        "problem": "Pale, soft carrots",
+        "cause": "The pan was crowded",
+        "fix": "Use a second pan, and put a flat face down"
+      }
+    ],
+    "safety": [
+      "The carrot is round for this whole cut, so it can move. Set the claw again after every roll, and only then cut."
+    ],
+    "practice": {
+      "recipe": "honey-carrots",
+      "why": "It asks for this cut, ¾ inch thick, with the fat ends halved first. Two pounds is enough to find the rhythm, and a hot oven shows you which pieces were too big."
+    },
+    "sources": [
+      {
+        "name": "America's Test Kitchen, How to Make a Roll Cut and Why",
+        "url": "https://www.americastestkitchen.com/how_tos/13676-how-to-make-a-roll-cut-and-why"
+      },
+      {
+        "name": "Rouxbe Online Culinary School, What is a Roll Cut",
+        "url": "https://rouxbe.com/tips-techniques/617-what-is-a-roll-cut-oblique-cut"
+      },
+      {
+        "name": "Utah State University Extension, Roasting Vegetables",
+        "url": "https://extension.usu.edu/fscreate/files/handout_roasting_vegetables.pdf"
+      }
+    ]
+  },
+  {
+    "id": "chicken-breast-cutlets",
+    "title": "Cutting chicken breasts into cutlets",
+    "kicker": "Knife work · Chicken",
+    "level": "Building skills",
+    "minutes": 5,
+    "summary": "One level cut turns a lumpy chicken breast into two thin pieces that cook evenly.",
+    "needs": [
+      "The sharp chef's knife from Lesson 1",
+      "A plastic board you keep for raw meat, on a damp folded towel",
+      "Boneless, skinless chicken breasts and paper towels"
+    ],
+    "intro": "A chicken breast is thick at one end and thin at the other, so the tail dries out while the middle catches up. Split it flat and you have two pieces that are thinner and far more even. The knife lies on its side for the whole cut, so take your time.",
+    "diagrams": [
+      {
+        "src": "diagrams/chicken-breast-cutlets.svg",
+        "alt": "Cutting chicken breasts into cutlets: lay each breast flat with a hand on top and slice it horizontally through the middle with the knife level, giving two cutlets about three quarters of an inch thick; lay the cutlets on the rack with gaps between them so they roast instead of steaming."
+      },
+      {
+        "src": "diagrams/chicken-cutlet-hand.svg",
+        "alt": "Looking down at the board: the breast lies flat with its thick end toward the knife, the free hand lies flat on top of the meat with the thumb tucked in beside the first finger, well back from where the knife goes in, and the level blade cuts from the thick end to the thin tail. A level cut gives two even cutlets. A tilted cut gives one thick and one thin, and the blade climbs toward the hand."
+      }
+    ],
+    "how": [
+      "Lay the breast flat on the board, thick end toward your knife.",
+      "Press a flat hand on top to hold it still.",
+      "Keep the knife level with the board and slice through the middle, from the thick end to the tail."
+    ],
+    "why": "Two even pieces cook at the same rate, so nothing dries out waiting on a thick end, and more edges means more browning.",
+    "steps": [
+      {
+        "step": "Get everything else done first",
+        "detail": "Cut your vegetables, measure your spices and set out a clean plate before the chicken comes out of the fridge.",
+        "why": "Once your hands are on raw chicken, you do not want to be opening drawers."
+      },
+      {
+        "step": "Dry it, do not rinse it",
+        "detail": "Pat the breast dry with paper towels.",
+        "why": "A wet breast slides. Rinsing it spreads germs around the sink and does not make it safer."
+      },
+      {
+        "step": "Set it up",
+        "detail": "Lay the breast flat with the thick end toward your knife."
+      },
+      {
+        "step": "Hand flat on top",
+        "detail": "Press down lightly with a flat palm, on top of the meat. Tuck the thumb in beside your first finger and keep the fingertips raised. Keep the whole hand well back from the thick end, where the knife goes in. No claw this time.",
+        "why": "The blade passes underneath your hand. A thumb hanging over the side is in its way."
+      },
+      {
+        "step": "Start halfway up",
+        "detail": "Turn the knife on its side, level with the board. Set the edge against the thick end, halfway between the board and the top."
+      },
+      {
+        "step": "Draw it through",
+        "detail": "Pull the knife through in long, smooth strokes, from the thick end to the tail. Do not saw. Look at the blade every stroke and keep it level.",
+        "why": "If the blade tilts up it climbs toward your hand. If it tilts down you get one thick piece and one thin."
+      },
+      {
+        "step": "Check the pair",
+        "detail": "Set the two cutlets side by side. A thick breast gives you two at about ¾ inch. If one is thicker, start it first or give it longer."
+      }
+    ],
+    "extra": {
+      "title": "When to bother, and how to butterfly",
+      "text": [
+        "Split any breast that is more than 1 inch thick. Cooking time climbs much faster than thickness, so a thinner piece is done sooner and there is less dry meat around the edge.",
+        "To butterfly instead, make the same cut but stop just before the far side, then open the breast like a book. Same hand, same level knife.",
+        "After cooking, rest the cutlets and slice them across the grain, the lines you can see running through the meat. Short fibers are easier to chew."
+      ]
+    },
+    "mistakes": [
+      {
+        "problem": "One thick cutlet, one thin",
+        "cause": "The blade tilted",
+        "fix": "Stop as soon as you see it, level the knife and go on. Cook the two for different times"
+      },
+      {
+        "problem": "Ragged, torn faces",
+        "cause": "Sawing, or a dull knife",
+        "fix": "Long pulls in one direction. Sharpen before the next one"
+      },
+      {
+        "problem": "The breast skids",
+        "cause": "It was wet, or the board moved",
+        "fix": "Dry the chicken and check the towel under the board"
+      },
+      {
+        "problem": "A hole through the thin tail",
+        "cause": "The knife came out early",
+        "fix": "Cook it anyway, and take the small piece off the heat first"
+      }
+    ],
+    "safety": [
+      "Thumb in, hand on top. No part of the hand hangs over the side the knife comes from.",
+      "Raw chicken goes last on the board. Nothing you will eat raw touches that board or knife until both are washed.",
+      "Wash your hands for 20 seconds after the last piece and before you touch the salt, the tap or the fridge door.",
+      "Put the plastic board in the dishwasher. Wash the knife by hand and dry it."
+    ],
+    "practice": {
+      "recipe": "sheet-pan-chicken-shawarma-breasts",
+      "why": "Two breasts, four cutlets at about ¾ inch, just as in this lesson. The recipe roasts them all together, so an even cut pays off. Add the pickled onions from Lesson 1 and you have used the whole class."
+    },
+    "sources": [
+      {
+        "name": "America's Test Kitchen, Crispy Pan-Fried Chicken Cutlets",
+        "url": "https://www.americastestkitchen.com/articles/crispy-pan-fried-chicken-cutlets"
+      },
+      {
+        "name": "USDA, Washing Raw Poultry: Our Science, Your Choice",
+        "url": "https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice"
+      },
+      {
+        "name": "USDA FSIS, Cutting Boards and Food Safety"
+      },
+      {
+        "name": "Harold McGee, On Food and Cooking"
+      }
+    ]
   }
 ]

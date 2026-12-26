@@ -107,7 +107,7 @@
   line-height: 1.45;
 }
 
-.all {
+.lesson {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -120,13 +120,22 @@
   text-decoration: none;
 }
 
-.all:hover {
+.lesson:hover {
   background: var(--brand-soft);
 }
 
 /* The back chevron mirrored into a "go on" arrow. */
-.all svg {
+.lesson svg {
   width: 18px;
   height: 18px;
   transform: scaleX(-1);
+}
+
+.all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  color: var(--brand);
+  font-size: var(--t-sm);
 }

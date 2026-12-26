@@ -1,37 +1,120 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Technique",
-  "description": "The contract for ONE item of src/data/techniques.json, an array of how-to techniques (how to cut, fold, shape) shown in a popup from a recipe step and on the Learning to Cook page. Enforced at build time by scripts/validate-recipes.mjs, which reads the rules below. A recipe step references a technique by id (recipe.schema.json, instructions[].technique). 'Used in' is derived from those references and never stored.",
+  "title": "Technique (a lesson)",
+  "description": "The contract for ONE item of src/data/techniques.json. Every technique is a lesson in Learn to Cook: the short version (how, why, the first diagram) is the popup a recipe step opens, and the rest is the lesson page at /learning-to-cook/<id>/. Enforced at build time by scripts/validate-recipes.mjs, which walks the rules below. A recipe step references a technique by id (recipe.schema.json, instructions[].technique); 'Also used in' is derived from those references and never stored. Which class a lesson is in, and its order there, is src/data/classes.json.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "kicker", "diagram", "how", "why"],
+  "required": [
+    "id", "title", "kicker", "level", "minutes", "summary", "needs", "intro", "diagrams",
+    "how", "why", "steps", "mistakes", "safety", "practice", "sources"
+  ],
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9-]+$",
-      "description": "Stable, unique id. It is the anchor on the Learning to Cook page (/learning-to-cook/#<id>) and what recipe steps reference."
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable, unique id. It is the lesson's address (/learning-to-cook/<id>/) and what recipe steps reference. Never change one that has been live."
     },
-    "title": { "type": "string", "minLength": 1, "description": "The technique's name, e.g. \"Roll-cutting carrots\"." },
+    "title": { "type": "string", "minLength": 1, "description": "The lesson's name, e.g. \"Roll-cutting carrots\"." },
     "kicker": { "type": "string", "minLength": 1, "description": "The small label above the title, e.g. \"Knife work · Vegetables\"." },
-    "diagram": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["src", "alt"],
-      "properties": {
-        "src": {
-          "type": "string",
-          "pattern": "^diagrams/[a-z0-9-]+\\.svg$",
-          "description": "Path to the SVG, relative to public/ with no leading slash. At most 150 KB, no script or event-handler attributes, and a PNG companion beside it (node scripts/rasterize-diagrams.mjs). See docs/internal/adding-a-diagram.md."
-        },
-        "alt": { "type": "string", "minLength": 1, "description": "Text alternative that conveys what the diagram teaches, not just what it shows." }
+    "level": { "type": "string", "enum": ["Start here", "Building skills", "Going further"], "description": "How hard it is." },
+    "minutes": { "type": "integer", "minimum": 1, "description": "Reading time." },
+    "summary": { "type": "string", "minLength": 1, "description": "One line, shown on the class page and as the page description." },
+    "needs": {
+      "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 },
+      "description": "What you need, one item per line."
+    },
+    "intro": { "type": "string", "minLength": 1, "description": "The paragraph before the diagrams." },
+    "diagrams": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "description": "One or two diagrams, all shown on the lesson page and on the recipe card PDF. The first is also the popup's.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["src", "alt"],
+        "properties": {
+          "src": {
+            "type": "string",
+            "pattern": "^diagrams/[a-z0-9-]+\\.svg$",
+            "description": "Path to the SVG, relative to public/ with no leading slash. At most 150 KB, no script or event-handler attributes, and a PNG companion beside it (node scripts/rasterize-diagrams.mjs). See docs/internal/adding-a-diagram.md."
+          },
+          "alt": { "type": "string", "minLength": 1, "description": "Text alternative that conveys what the diagram teaches, not just what it shows." }
+        }
       }
     },
     "how": {
       "type": "array",
       "minItems": 1,
       "items": { "type": "string", "minLength": 1 },
-      "description": "The steps, in order. Shown as an ordered list."
+      "description": "The popup's short steps, in order. The full ones are `steps`."
     },
-    "why": { "type": "string", "minLength": 1, "description": "Why it is done this way, one or two sentences. Shown in muted italic." }
+    "why": { "type": "string", "minLength": 1, "description": "The popup's why, one or two sentences. Shown in muted italic." },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The lesson's steps, in order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "detail"],
+        "properties": {
+          "step": { "type": "string", "minLength": 1, "description": "Short title, no full stop." },
+          "detail": { "type": "string", "minLength": 1 },
+          "why": { "type": "string", "minLength": 1, "description": "Optional reason, shown under the step." }
+        }
+      }
+    },
+    "extra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "text"],
+      "description": "Optional section after the steps.",
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "One string per paragraph." }
+      }
+    },
+    "mistakes": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Common mistakes. No closing full stops: the page adds them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["problem", "cause", "fix"],
+        "properties": {
+          "problem": { "type": "string", "minLength": 1 },
+          "cause": { "type": "string", "minLength": 1 },
+          "fix": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "safety": {
+      "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 },
+      "description": "Stay safe, one point per line."
+    },
+    "practice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recipe", "why"],
+      "properties": {
+        "recipe": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "The id of a written Cookbook recipe: not a placeholder, not a Chef's Draft." },
+        "why": { "type": "string", "minLength": 1, "description": "Why this recipe is good practice." }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://\\S+$" }
+        }
+      }
+    }
   }
 }

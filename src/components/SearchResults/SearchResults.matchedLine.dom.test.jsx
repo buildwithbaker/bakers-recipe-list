@@ -42,6 +42,8 @@ describe('SearchResults: matchedLine', () => {
   it('a tag, source or category hit says which', () => {
     expect([...linesFor('#middle-eastern', SEARCH_MODES.ALL).values()]).toContain('tag #middle-eastern');
     cleanup();
-    expect([...linesFor('slow cooker', SEARCH_MODES.ALL).values()]).toContain('category: Slow Cooker');
+    expect([...linesFor('slow cooker', SEARCH_MODES.ALL).values()]).toContain('tag #slow-cooker');
+    cleanup();
+    expect([...linesFor('soups and stews', SEARCH_MODES.ALL).values()]).toContain('category: Soups and Stews');
   });
 });

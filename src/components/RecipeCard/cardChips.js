@@ -1,13 +1,12 @@
 // The tag chips on a recipe card: at most three, Method > Plan > Diet >
 // Protein (tag criteria, "Card rule"). Cuisine, dish type, dish form,
 // sub-cuisine, collections, #spicy and #new are never chips, and neither is a
-// tag that only repeats the card's category label (#slow-cooker on a Slow
-// Cooker card).
+// tag that only repeats the card's category label.
 import { CARD_FACETS, facetOf } from '../../data/tagFacets.js';
 
 export const MAX_CHIPS = 3;
 
-// "Slow Cooker" -> "#slow-cooker", to compare a label with a tag.
+// "Breakfast" -> "#breakfast", to compare a label with a tag.
 export const asTag = (label) => `#${label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
 /** "#one-pan" -> "One pan". */

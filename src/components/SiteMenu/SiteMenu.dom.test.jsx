@@ -5,19 +5,19 @@
 import { useRef, useState } from 'react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN } from '../../utils/navHistory.js';
+import { TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MEALS } from '../../utils/navHistory.js';
 import SiteMenu, { menuGroups } from './SiteMenu.jsx';
 
 afterEach(cleanup);
 
 const APPROVED = [
-  ['Browse', ['All recipes', 'Surprise me']],
+  ['Browse', ['All recipes', 'Surprise me', 'Meals']],
   ['Learn', ['Learn to Cook']],
   ['My kitchen', ['Pinned']],
   ['This site', ['About', 'Share this site']],
 ];
 const NOT_IN_MENU = [
-  "Chef's Drafts", 'Coming soon', 'Shopping', 'Shopping list', 'Recently viewed', 'Cook history', 'Meals',
+  "Chef's Drafts", 'Coming soon', 'Shopping', 'Shopping list', 'Recently viewed', 'Cook history',
   'Techniques A-Z', 'Kitchen reference',
 ];
 
@@ -68,7 +68,7 @@ describe('SiteMenu', () => {
     expect(within(dialog()).queryByRole('searchbox')).toBeNull();
     expect(within(dialog()).queryByRole('textbox')).toBeNull();
     for (const label of NOT_IN_MENU) expect(within(dialog()).queryByText(label)).toBeNull();
-    expect(within(dialog()).getAllByRole('listitem')).toHaveLength(7);
+    expect(within(dialog()).getAllByRole('listitem')).toHaveLength(8);
   });
 
   it('hides "Install the app" until the browser offers an install prompt, then lists it last', () => {
@@ -118,11 +118,11 @@ describe('SiteMenu', () => {
   it('sends each page item to onGo with its destination', () => {
     const onGo = vi.fn();
     render(<Harness startOpen onGo={onGo} />);
-    for (const name of ['All recipes', 'Learn to Cook', 'About']) {
+    for (const name of ['All recipes', 'Meals', 'Learn to Cook', 'About']) {
       fireEvent.click(within(dialog()).getByRole('link', { name }));
     }
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Pinned' }));
-    expect(onGo.mock.calls.map(([dest]) => dest)).toEqual([TAB_RECIPES, VIEW_LEARN, VIEW_ABOUT, TAB_PINNED]);
+    expect(onGo.mock.calls.map(([dest]) => dest)).toEqual([TAB_RECIPES, VIEW_MEALS, VIEW_LEARN, VIEW_ABOUT, TAB_PINNED]);
   });
 
   it('makes the page items real links, and leaves a modified click to the browser', () => {
@@ -131,7 +131,7 @@ describe('SiteMenu', () => {
     const hrefs = Object.fromEntries(
       within(dialog()).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')]),
     );
-    expect(hrefs).toEqual({ 'All recipes': '/', 'Learn to Cook': '/learning-to-cook/', About: '/about/' });
+    expect(hrefs).toEqual({ 'All recipes': '/', Meals: '/meals/', 'Learn to Cook': '/learning-to-cook/', About: '/about/' });
     const click = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey: true });
     within(dialog()).getByRole('link', { name: 'About' }).dispatchEvent(click);
     expect(click.defaultPrevented).toBe(false);

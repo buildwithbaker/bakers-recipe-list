@@ -33,6 +33,25 @@ describe('search', () => {
     expect(recipeMatchesQuery(row(), 'lasagna')).toBe(false);
   });
 
+  it('reads the hyphens in a tag as spaces too', () => {
+    const r = row({ section: 'SLOW COOKER', category: 'Slow Cooker' });
+    expect(matchRecipe(r, 'Slow Cooker', ALL)).toEqual({ field: 'tag', matchedLine: 'tag #slow-cooker' });
+    expect(matchRecipe(r, 'slow-cooker', ALL)).toEqual({ field: 'tag', matchedLine: 'tag #slow-cooker' });
+  });
+
+  // Cuisine and slow cooker stopped being headings on 2026-12-25. The words
+  // still find every recipe they used to head, through the tag autoTags.js
+  // derives from the stored category.
+  it.each(['Slow Cooker', 'American', 'Mexican', 'Asian', 'Indian', 'Italian', 'Greek', 'Middle Eastern'])(
+    'still finds every %s recipe by that word',
+    (label) => {
+      const want = SEARCHED.filter((r) => !isComingSoon(r) && r.category === label).map((r) => r.id);
+      const got = new Set(searchCatalog(SEARCHED, label).map((r) => r.id));
+      expect(want.length).toBeGreaterThan(0);
+      expect(want.filter((id) => !got.has(id))).toEqual([]);
+    },
+  );
+
   it('returns nothing for a blank query', () => {
     expect(searchCatalog(displayRecipes, '   ')).toEqual([]);
   });

@@ -43,7 +43,7 @@ describe('DraftsPage', () => {
     expect(screen.getAllByText(DRAFT_LABEL)).toHaveLength(drafts.length);
   });
 
-  it('renders one heading per non-empty group, in SECTIONS order, each with its count', () => {
+  it('renders one heading per non-empty group, in heading order, each with its count', () => {
     renderPage();
     const groups = groupDraftsByCategory(DRAFT_ROWS);
     expect(groups.length).toBeGreaterThan(0);

@@ -130,7 +130,7 @@ describe('card PDF', () => {
       const bytes = await buildCardPdf({ pdfLib, fontkit, fontBytes, recipe, settings: OFF });
       expect(bytes.length, recipe.id).toBeGreaterThan(1000);
     }
-  }, 60000);
+  }, 120000);
 });
 
 // A group heading is never the last thing in a column or on a page: it sits

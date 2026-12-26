@@ -1,0 +1,257 @@
+/* One meal: a header with the collage, then cards in one reading column. */
+main.page {
+  padding-top: var(--s2);
+  padding-bottom: var(--s7);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--tap);
+  padding-right: var(--s2);
+  color: var(--brand);
+  font: 600 var(--t-sm)/1 var(--sans);
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.back svg {
+  width: 20px;
+  height: 20px;
+}
+
+.top {
+  display: grid;
+  gap: var(--s4);
+  align-items: center;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--ink-muted);
+  font: 700 var(--t-xs)/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: var(--s1) 0 var(--s2);
+  font: 400 var(--t-2xl)/1.15 var(--serif);
+  color: var(--brand);
+  text-wrap: balance;
+}
+
+.count {
+  margin: 0 0 var(--s3);
+  color: var(--ink-muted);
+}
+
+.figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.photo {
+  aspect-ratio: 1200 / 630;
+  border-radius: var(--r3);
+}
+
+.card {
+  margin-top: var(--s5);
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  box-shadow: var(--shadow-1);
+}
+
+.card h2,
+.heading {
+  margin: 0 0 var(--s3);
+  font: 400 var(--t-xl)/1.2 var(--serif);
+  color: var(--brand);
+}
+
+.heading {
+  margin-top: var(--s6);
+}
+
+.card h3 {
+  margin: var(--s4) 0 var(--s2);
+  font: 700 var(--t-md)/1.3 var(--sans);
+  color: var(--ink);
+}
+
+.small {
+  margin: var(--s3) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+
+.figure .small {
+  margin-top: var(--s2);
+}
+
+/* "Why?" is one short word: the padding makes it a 44px target without
+   moving the line. */
+.figure .small a {
+  display: inline-block;
+  margin: -14px -8px;
+  padding: 14px 8px;
+}
+
+.note {
+  margin: 0;
+  padding: var(--s3);
+  border-radius: var(--r2);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* ---------- Servings ---------- */
+.scaler {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.people {
+  min-width: 6.5em;
+  text-align: center;
+  font: 700 var(--t-lg)/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepBtn {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r2);
+  background: var(--surface);
+  color: var(--brand);
+  font: 600 1.5rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.stepBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.amounts {
+  max-width: 44rem;
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+
+.amounts li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s4);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.amounts b {
+  font-weight: 600;
+}
+
+.amounts span {
+  color: var(--ink-muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r2);
+  background: var(--surface);
+  color: var(--brand);
+  font: 600 var(--t-md)/1.25 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.primary {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--brand-hover);
+}
+
+/* ---------- The plan ---------- */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding: var(--s2) 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+
+.day {
+  padding-left: var(--s4);
+  border-left: 3px solid var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 860px) {
+  .top {
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--s6);
+  }
+
+  .card {
+    padding: var(--s5);
+  }
+
+  .steps li,
+  .small {
+    max-width: 75ch;
+  }
+
+  .amounts li {
+    flex-wrap: nowrap;
+  }
+
+  .amounts span {
+    text-align: right;
+  }
+}

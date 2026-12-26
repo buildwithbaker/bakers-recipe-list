@@ -1,0 +1,98 @@
+/* The Pinned tab's frame, with wider cards: a collage over the meal's name. */
+main.page {
+  padding-top: var(--s5);
+  padding-bottom: var(--s7);
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin: 0 0 var(--s2);
+  font: 400 var(--t-2xl)/1.2 var(--serif);
+  color: var(--brand);
+}
+
+.count {
+  color: var(--ink-muted);
+  font: 600 var(--t-sm)/1 var(--sans);
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0 0 var(--s4);
+  color: var(--ink-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  box-shadow: var(--shadow-1);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-2);
+}
+
+.card:has(a:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.photo {
+  aspect-ratio: 1200 / 630;
+}
+
+.text {
+  padding: var(--s3) var(--s4) var(--s4);
+}
+
+.name {
+  margin: 0;
+  font: 400 var(--t-lg)/1.25 var(--serif);
+}
+
+.name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name a:focus-visible {
+  outline: none;
+}
+
+/* The whole card is the link. */
+.name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.n {
+  margin: var(--s1) 0 var(--s2);
+  color: var(--ink-muted);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.names {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DRAFTS_SECTION, SECTIONS } from './data/sections.js';
-import { SECTION_CATEGORY } from './data/catalog.js';
+import { categoryForHash } from './data/catalog.js';
 import Masthead from './components/Masthead/Masthead.jsx';
 import RecipeList from './components/RecipeList/RecipeList.jsx';
 import RecipeModal from './components/RecipeModal/RecipeModal.jsx';
@@ -14,20 +13,25 @@ import PinnedList from './components/PinnedList/PinnedList.jsx';
 import AboutPage from './components/AboutPage/AboutPage.jsx';
 import DraftsPage from './components/DraftsPage/DraftsPage.jsx';
 import LearningPage from './components/LearningPage/LearningPage.jsx';
+import LessonPage from './components/LessonPage/LessonPage.jsx';
+import MealsPage from './components/MealsPage/MealsPage.jsx';
+import MealPage from './components/MealPage/MealPage.jsx';
 import SiteMenu from './components/SiteMenu/SiteMenu.jsx';
 import { CookHistoryProvider } from './context/CookHistoryContext.jsx';
 import { useAppNavigation } from './hooks/useAppNavigation.js';
 import { useRecentlyViewed } from './hooks/useRecentlyViewed.js';
 import { useShoppingList } from './hooks/useShoppingList.js';
+import { useLessonsDone } from './hooks/useLessonsDone.js';
 import { useInstallPrompt } from './hooks/useInstallPrompt.js';
 import { useToast } from './hooks/useToast.jsx';
 import { scaleIngredientText } from './utils/scaleIngredient.js';
 import { SEARCH_MODES } from './utils/search.js';
-import { LIST, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, activeTab } from './utils/navHistory.js';
+import { LIST, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MEALS, activeTab } from './utils/navHistory.js';
 import { getParam, setParam } from './utils/currentEntry.js';
 import { BASE_PATH } from './utils/recipeRoute.js';
 import { shareLink } from './utils/shareLink.js';
 import { SITE_NAME } from './utils/siteTitle.js';
+import { mealById } from './utils/mealSets.js';
 import { pickSurprise } from './utils/surpriseRecipe.js';
 
 // What is on screen (list, tab, card, page) and every history entry behind it
@@ -36,16 +40,15 @@ import { pickSurprise } from './utils/surpriseRecipe.js';
 // each site menu item does, and renders the view.
 
 // An old #sec-<SECTION> link from the retired sections drawer lands on the
-// matching category rather than nowhere. A link to a removed To Try or For
-// Review section (#sec-TO-TRY-*, #sec-FOR-REVIEW-*) matches nothing and lands
-// on the whole Cookbook list, and so does #sec-CHEFS-DRAFTS: drafts are not a
-// category of the list.
+// heading that section now shows under (#sec-MEXICAN on Mains) rather than
+// nowhere. A link to a removed To Try or For Review section (#sec-TO-TRY-*,
+// #sec-FOR-REVIEW-*) matches nothing and lands on the whole Cookbook list, and
+// so do #sec-CHEFS-DRAFTS (drafts are not a category of the list) and a
+// heading with no written recipe.
 function landingCategory() {
   try {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    const section = id && SECTIONS.find((s) => s.id === id && s.key !== DRAFTS_SECTION);
-    if (section) return SECTION_CATEGORY[section.key] ?? '';
-  } catch { /* fall through */ }
+    return categoryForHash(decodeURIComponent(window.location.hash));
+  } catch { /* a malformed escape */ }
   return '';
 }
 
@@ -69,6 +72,7 @@ function AppInner() {
   const menuButtonRef = useRef(null);
   const [toastNode, toast] = useToast();
   const [canInstall, install] = useInstallPrompt();
+  const [lessonsDone, toggleLessonDone] = useLessonsDone();
   const [recentHistory, addToHistory, clearHistory] = useRecentlyViewed();
   const [listItems, addListItems, toggleListItem, removeListItem, clearChecked, clearAll] = useShoppingList();
 
@@ -89,10 +93,10 @@ function AppInner() {
   }, []);
 
   const {
-    selectedRecipe, fullPage, aboutView, draftsView, learningView, overlays, tab, tabRef,
+    selectedRecipe, fullPage, aboutView, draftsView, learningView, lessonId, mealsView, startScale, overlays, tab, tabRef,
     openOverlay, closeOverlay, goToList, closeRecipe,
     handleViewRecipe, handleViewRelated, handleCloseModal, handleOpenFullPage,
-    handleAbout, handleLearn, handleDrafts, handleTab, handleMenuGo, handleMenuRecipe,
+    handleAbout, handleLearn, handleDrafts, handleMeals, handleMealRecipe, handleTab, handleMenuGo, handleMenuRecipe,
   } = useAppNavigation({ addToHistory, onLanded: applyPendingSearch });
 
   const listOpen = overlays.includes(LIST);
@@ -130,6 +134,17 @@ function AppInner() {
       .filter((ing) => ing.type === 'item')
       .map((ing) => scaleIngredientText(ing.text, scale));
     addListItems(recipeId, texts);
+    openOverlay(LIST);
+  }, [addListItems, openOverlay]);
+
+  // A meal's one button: every recipe in it, each at its own amount, through
+  // the same per-recipe list as above.
+  const handleAddMeal = useCallback((portions) => {
+    for (const { recipe, scale } of portions) {
+      addListItems(recipe.id, recipe.ingredients
+        .filter((ing) => ing.type === 'item')
+        .map((ing) => scaleIngredientText(ing.text, scale)));
+    }
     openOverlay(LIST);
   }, [addListItems, openOverlay]);
 
@@ -196,13 +211,17 @@ function AppInner() {
   const uncheckedCount = listItems.filter((it) => !it.checked).length;
 
   const pinnedView = tab !== TAB_RECIPES;
-  // About, Learn to Cook and Chef's Drafts are none of the three tabs.
-  const offTabs = aboutView || draftsView || learningView;
+  // null: no meals page on screen; '': the Meals page; else a meal's id.
+  const mealsOpen = mealsView !== null;
+  const openMeal = mealsView ? mealById(mealsView) : null;
+  // About, Learn to Cook, Chef's Drafts and Meals are none of the three tabs.
+  const offTabs = aboutView || draftsView || learningView || mealsOpen;
   const navProps = { active: activeTab(tab, overlays), onTab: handleTab, listCount: uncheckedCount, offTabs };
   // The view the menu marks as current: a page of its own, or the tab showing.
   const menuCurrent = aboutView ? VIEW_ABOUT
-    : learningView ? VIEW_LEARN
-      : (draftsView || selectedRecipe) ? '' : tab;
+    : (learningView && !lessonId) ? VIEW_LEARN
+      : mealsView === '' ? VIEW_MEALS
+        : (learningView || draftsView || mealsOpen || selectedRecipe) ? '' : tab;
 
   return (
     <ErrorBoundary>
@@ -211,9 +230,9 @@ function AppInner() {
         onMenu={handleMenuOpen}
         menuOpen={menuOpen}
         menuButtonRef={menuButtonRef}
-        siteTitleIsHeading={!fullPage && !aboutView && !draftsView && !learningView}
-        slim={fullPage || pinnedView || aboutView || draftsView || learningView}
-        onHome={fullPage || aboutView || draftsView || learningView ? goToList : undefined}
+        siteTitleIsHeading={!fullPage && !offTabs}
+        slim={fullPage || pinnedView || offTabs}
+        onHome={fullPage || offTabs ? goToList : undefined}
       />
       {aboutView ? (
         <ErrorBoundary key="__about__">
@@ -224,8 +243,33 @@ function AppInner() {
           <DraftsPage onViewRecipe={handleViewRecipe} />
         </ErrorBoundary>
       ) : learningView ? (
-        <ErrorBoundary key="__learning__">
-          <LearningPage onViewRecipe={handleViewRecipe} />
+        <ErrorBoundary key={`__learning__${lessonId}`}>
+          {lessonId ? (
+            <LessonPage
+              lessonId={lessonId}
+              done={lessonsDone.has(lessonId)}
+              onToggleDone={toggleLessonDone}
+              onLearn={handleLearn}
+              onViewRecipe={handleViewRecipe}
+            />
+          ) : (
+            <LearningPage done={lessonsDone} onLearn={handleLearn} />
+          )}
+        </ErrorBoundary>
+      ) : openMeal ? (
+        <ErrorBoundary key={`meal-${openMeal.id}`}>
+          <MealPage
+            key={openMeal.id}
+            meal={openMeal}
+            onOpenMeals={handleMeals}
+            onViewRecipe={handleMealRecipe}
+            onAddToList={handleAddMeal}
+            onAbout={handleAbout}
+          />
+        </ErrorBoundary>
+      ) : mealsOpen ? (
+        <ErrorBoundary key="__meals__">
+          <MealsPage onOpenMeals={handleMeals} />
         </ErrorBoundary>
       ) : fullPage ? (
         // Arrived here from a shared link: there is no list to lay a card over,
@@ -233,6 +277,8 @@ function AppInner() {
         <ErrorBoundary key={selectedRecipe.id}>
           <RecipePage
             recipe={selectedRecipe}
+            startScale={startScale}
+            onOpenMeals={handleMeals}
             onBackToList={handleCloseModal}
             onTagClick={handleTagClick}
             onAddToList={handleAddToList}
@@ -266,6 +312,7 @@ function AppInner() {
                   onClearRecent={clearHistory}
                   onOpenDrafts={handleDrafts}
                   onOpenLearning={() => handleLearn()}
+                  onOpenMeals={handleMeals}
                 />
               </SearchModeContext.Provider>
             </>

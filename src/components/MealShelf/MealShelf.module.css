@@ -1,0 +1,46 @@
+/* Sits on Shelves.module.css (the row, the heading); this is what differs.
+   Tight above and below: the recipes are what the page is for. */
+.meals {
+  margin-top: var(--s3);
+  margin-bottom: calc(-1 * var(--s3));
+}
+
+.meals ul {
+  padding-bottom: 0;
+}
+
+.meals .all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--brand);
+  font: 600 var(--t-sm)/1 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.meals .meal {
+  padding: 0 var(--s4) 0 0;
+  max-width: 330px;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.photo {
+  flex: none;
+  width: 60px;
+  height: 52px;
+}
+
+/* Wide screens wrap the row (Shelves.module.css): a size down keeps eight
+   meals to two lines. */
+@media (min-width: 720px) {
+  .meals .meal {
+    font-size: 1rem;
+  }
+}
