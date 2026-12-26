@@ -112,12 +112,15 @@
       "from_sha256": "f4a519d70c1c8a525990aef5dd6feab03c089265042ededef7a86f49ef598b58"
     },
     "tandoori-chicken-marinade-serious-eats": {
-      "sha256": "11b10344f82dbb4dd976f69341634c679d490d2985f2f9f09aa376aefb50e354",
-      "gate_version": "2.1.2",
-      "passed_at": "2026-12-25 08:20 CST",
-      "rule": "NAME-ONLY",
-      "from_name": "Tandoori - Chicken Thighs (Grilled)",
-      "from_sha256": "391b05cad10e6a6cad148539a39e57c6cbd6a62f23d49bc0eb67323f421220ad"
+      "sha256": "a07062b67fac204cb056189cc8074e1b3a658a747d8ed8a433525a6c090da08e",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "MARINADES",
+      "to_section": "INDIAN",
+      "from_category": "Marinades",
+      "to_category": "Indian",
+      "from_sha256": "11b10344f82dbb4dd976f69341634c679d490d2985f2f9f09aa376aefb50e354"
     },
     "slow-cooker-pork-carnitas": {
       "sha256": "fc846c240f756b278af9326e7f53b93016b38ea1ff9d0c4afe01146fafa976d6",
@@ -134,6 +137,111 @@
       "rule": "NAME-ONLY",
       "from_name": "Broccoli Chicken Stir Fry",
       "from_sha256": "cf6b429b98ba7448a82a0e13857f3c8be64f5ba452af6fa2857ba040c7ccc772"
+    },
+    "beef-stew": {
+      "sha256": "6eac5d6a96243d67e83b050ba157d23ac2017ab04677c12b01a270a8a6c083de",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "SLOW COOKER",
+      "to_section": "SOUPS",
+      "from_category": "Slow Cooker",
+      "to_category": "Soups",
+      "kept_tag": "#slow-cooker",
+      "from_sha256": "70bd0d6cd5fed8e7eff255c0f319d71cffb4aee26eea658fd5cef7fe2d94a8b0"
+    },
+    "beef-stew-fancy": {
+      "sha256": "51fdfc85d601294822912f7a99ffa3ecfd77396c06781934fecd42d01502fb5d",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "SLOW COOKER",
+      "to_section": "SOUPS",
+      "from_category": "Slow Cooker",
+      "to_category": "Soups",
+      "from_sha256": "a492bf8f4b1705d88658ba4f4b38a11e6b58403f5d4a4bcc6137486855d133a4"
+    },
+    "pork-stew": {
+      "sha256": "c0ae72146a7bedf442dd8b1111cf48c0a88aafaca702435f5a9e0ae4aa54ece6",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "SLOW COOKER",
+      "to_section": "SOUPS",
+      "from_category": "Slow Cooker",
+      "to_category": "Soups",
+      "kept_tag": "#slow-cooker",
+      "from_sha256": "df5484fc20a32a6613dbcdff0bc9643060d7a9b4d9f037e673aa941e5edd22da"
+    },
+    "mexican-coleslaw": {
+      "sha256": "98ea33048f044d87806562608f8cec6959937ca3629f8d4596e96f74f915dd23",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "MEXICAN",
+      "to_section": "SIDES",
+      "from_category": "Mexican",
+      "to_category": "Sides",
+      "kept_tag": "#mexican",
+      "from_sha256": "fa9ef0e68e769bb2e092a28ea4faf79d6178eab22ad9bac9eaa50d253817a645"
+    },
+    "asian-spinach-salad": {
+      "sha256": "127a9dc6b34a668187564cbd15af0e2a8fb025c406a719553614774d8c5da244",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "ASIAN",
+      "to_section": "SIDES",
+      "from_category": "Asian",
+      "to_category": "Sides",
+      "kept_tag": "#asian",
+      "from_sha256": "4519ae56656033ecc0ba651a47d31c31cb6b48b6f3ddb9514bf4d61cf208c21d"
+    },
+    "lebanese-potato-salad": {
+      "sha256": "3617e0f380703da5237ea3f5ad1d4727eb8d0c8cd280c4eab84ac0ef8ac4cb1e",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "MIDDLE EASTERN",
+      "to_section": "SIDES",
+      "from_category": "Middle Eastern",
+      "to_category": "Sides",
+      "kept_tag": "#middle-eastern",
+      "from_sha256": "eb3aea9fffb48b34b7fd89492f4965e37c942096e516b6487bdc6d3f3bc2e571"
+    },
+    "lebanese-cucumber-salad": {
+      "sha256": "e118108fe93a4b36ed290dabe56e318a678c9ff542024a680d10eb985a07e505",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "MIDDLE EASTERN",
+      "to_section": "SIDES",
+      "from_category": "Middle Eastern",
+      "to_category": "Sides",
+      "kept_tag": "#middle-eastern",
+      "from_sha256": "6ab928291a6159cf0fa052bcd557764dbb9ec553cd8dbfa3779ca21b09a1e231"
+    },
+    "greek-yogurt-brownies": {
+      "sha256": "eb92908469e4be7ef5655611df7f4860c0a9bf7b6397106d94534266bdb4816a",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "SNACKS",
+      "to_section": "DESSERTS",
+      "from_category": "Snacks",
+      "to_category": "Desserts",
+      "from_sha256": "6dc05707e37bf3c6a935cde8226ac52e842d0f5c6906526c906ee54d38a45cae"
+    },
+    "tandoori-chicken-marinade": {
+      "sha256": "e9c965e48388e117e2db108f3c8d7d40ff464cd8ea806aae3a1e857d41de5020",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
+      "rule": "FILING-ONLY",
+      "from_section": "MARINADES",
+      "to_section": "INDIAN",
+      "from_category": "Marinades",
+      "to_category": "Indian",
+      "from_sha256": "2542583d372e643219f549819c3e227bd3cde6184747f226eee4f16d3085be99"
     }
   }
 }

@@ -482,11 +482,12 @@
   {
     "id": "beef-stew",
     "name": "Beef Stew",
-    "section": "SLOW COOKER",
-    "category": "Slow Cooker",
+    "section": "SOUPS",
+    "category": "Soups",
     "source": "Original",
     "tags": [
-      "#soup"
+      "#soup",
+      "#slow-cooker"
     ],
     "ingredients": [
       {
@@ -556,8 +557,8 @@
   {
     "id": "beef-stew-fancy",
     "name": "Beef Stew (Fancy)",
-    "section": "SLOW COOKER",
-    "category": "Slow Cooker",
+    "section": "SOUPS",
+    "category": "Soups",
     "source": "Original",
     "tags": [
       "#beef",
@@ -690,11 +691,12 @@
   {
     "id": "pork-stew",
     "name": "Pork Stew",
-    "section": "SLOW COOKER",
-    "category": "Slow Cooker",
+    "section": "SOUPS",
+    "category": "Soups",
     "source": "Original",
     "tags": [
-      "#soup"
+      "#soup",
+      "#slow-cooker"
     ],
     "ingredients": [
       {
@@ -3129,13 +3131,14 @@
   {
     "id": "mexican-coleslaw",
     "name": "Mexican Coleslaw",
-    "section": "MEXICAN",
-    "category": "Mexican",
+    "section": "SIDES",
+    "category": "Sides",
     "source": "Original",
     "tags": [
       "#salad",
       "#no-cook",
-      "#side-dish"
+      "#side-dish",
+      "#mexican"
     ],
     "ingredients": [
       {
@@ -3869,12 +3872,13 @@
   {
     "id": "asian-spinach-salad",
     "name": "Asian Spinach Salad",
-    "section": "ASIAN",
-    "category": "Asian",
+    "section": "SIDES",
+    "category": "Sides",
     "source": "Original",
     "tags": [
       "#salad",
-      "#side-dish"
+      "#side-dish",
+      "#asian"
     ],
     "ingredients": [
       {
@@ -5510,12 +5514,13 @@
   {
     "id": "lebanese-potato-salad",
     "name": "Lebanese Potato Salad",
-    "section": "MIDDLE EASTERN",
-    "category": "Middle Eastern",
+    "section": "SIDES",
+    "category": "Sides",
     "source": "Original",
     "tags": [
       "#salad",
-      "#side-dish"
+      "#side-dish",
+      "#middle-eastern"
     ],
     "ingredients": [
       {
@@ -5698,13 +5703,14 @@
   {
     "id": "lebanese-cucumber-salad",
     "name": "Lebanese Cucumber Salad",
-    "section": "MIDDLE EASTERN",
-    "category": "Middle Eastern",
+    "section": "SIDES",
+    "category": "Sides",
     "source": "Original",
     "tags": [
       "#salad",
       "#no-cook",
-      "#side-dish"
+      "#side-dish",
+      "#middle-eastern"
     ],
     "ingredients": [
       {
@@ -7386,8 +7392,8 @@
   {
     "id": "greek-yogurt-brownies",
     "name": "Greek Yogurt Brownies",
-    "section": "SNACKS",
-    "category": "Snacks",
+    "section": "DESSERTS",
+    "category": "Desserts",
     "source": "Original",
     "tags": [
       "#oven"
@@ -8529,8 +8535,8 @@
   {
     "id": "tandoori-chicken-marinade",
     "name": "Tandoori - Chicken Marinade",
-    "section": "MARINADES",
-    "category": "Marinades",
+    "section": "INDIAN",
+    "category": "Indian",
     "source": "Original",
     "tags": [
       "#sheet-pan",
@@ -8618,8 +8624,8 @@
   {
     "id": "tandoori-chicken-marinade-serious-eats",
     "name": "Grilled Tandoori Chicken Thighs",
-    "section": "MARINADES",
-    "category": "Marinades",
+    "section": "INDIAN",
+    "category": "Indian",
     "source": "Original",
     "tags": [],
     "ingredients": [
