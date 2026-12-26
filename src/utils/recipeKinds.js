@@ -1,6 +1,6 @@
 // A placeholder record (`is_blank: true`) is a recipe that is on the list but
-// not written yet: "coming soon". The list hides it and says "N more planned"
-// on its category header instead; search leaves it out. It still has a URL and
+// not written yet: "coming soon". The list hides it (the Chef's Drafts page
+// names it under "Planned"); search leaves it out. It still has a URL and
 // still opens in the app if someone holds a link to it.
 //
 // (Until 2026-10-02 a blank with a URL source was a different kind: a To Try

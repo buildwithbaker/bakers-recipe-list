@@ -8,7 +8,7 @@
 // already on disk before anyone clicks. That is this script.
 //
 // It writes dist/r/<slug>/index.html per recipe, and dist/about/index.html and
-// dist/learning-to-cook/index.html for the About and Learning to Cook pages. GitHub Pages serves <dir>/index.html for <dir>/, so those
+// dist/learning-to-cook/index.html for the About and Learn to Cook pages. GitHub Pages serves <dir>/index.html for <dir>/, so those
 // become clean URLs with no server.
 //
 // SLUG vs ID: a removed record that displayed as versions had derived ids like
@@ -386,7 +386,7 @@ const ABOUT_URL = `${ORIGIN}about/`;
 mkdirSync(join(dist, 'about'), { recursive: true });
 writeFileSync(join(dist, 'about', 'index.html'), injectIntoShell(aboutHead(ABOUT_URL), aboutNoscript()), 'utf8');
 
-// --- the Learning to Cook page ---------------------------------------------
+// --- the Learn to Cook page ---------------------------------------------
 //
 // /learning-to-cook/ is a route in the app like /about/. One section per
 // technique, anchored by its id, with "Used in" links to the recipes' own

@@ -4,14 +4,15 @@
 // middle-click and long-press-to-share work. A plain click is intercepted and
 // opens the recipe as a card over the list, the same as it always has.
 //
-// Only written recipes get a card. Coming-soon placeholders are counted on
-// their category header instead ("N more planned").
+// Only written recipes get a card. Coming-soon placeholders are named on the
+// Chef's Drafts page instead ("Planned").
 //
 // Layout (Option A, 2026-10-25), top to bottom: photo, the top row (NEW, the
 // category kicker, the draft and Made pills), title and pin; the ready time
 // with the hands-on time beside it; "Plan ahead" when the recipe has a wait;
-// the description, two lines at most; then up to three tag chips. Difficulty
-// and the ingredient/step counts are not on the card.
+// "Mostly hands-off" when the cooking is long and unattended; the description,
+// two lines at most; then up to three tag chips. Difficulty and the
+// ingredient/step counts are not on the card.
 import { memo } from 'react';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { categoryOf, categoryStyle } from '../../data/catalog.js';
@@ -20,13 +21,15 @@ import { photoInitial, recipePhoto } from '../../utils/recipePhoto.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import { recipePath } from '../../utils/recipeRoute.js';
 import { getEffectiveTags, isNew } from '../../utils/autoTags.js';
-import { formatMinutes, isoToMinutes, recipeTimes } from '../../utils/isoDuration.js';
+import {
+  formatMinutes, isoToMinutes, recipeTimes, unattendedMinutes, waitBadgeText,
+} from '../../utils/isoDuration.js';
 import Icon from '../Icon/Icon.jsx';
 import Highlight from '../Highlight/Highlight.jsx';
 import { cardChips, chipLabel } from './cardChips.js';
 import styles from './RecipeCard.module.css';
 
-// Hourglass for the Plan ahead line. Decorative: the words carry it.
+// Hourglass for the Plan ahead and Mostly hands-off lines. Decorative: the words carry it.
 const hourglass = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9" />
@@ -51,6 +54,7 @@ function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = ''
   const draft = isDraft(recipe);
   const times = recipeTimes(recipe);
   const wait = isoToMinutes(recipe.waitTime);
+  const unattended = unattendedMinutes(recipe);
   const chips = cardChips(getEffectiveTags(recipe), category?.label);
 
   return (
@@ -105,6 +109,12 @@ function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = ''
         <p className={styles.plan}>
           {hourglass}
           <span>{`Plan ahead: ${recipe.waitLabel || formatMinutes(wait)}`}</span>
+        </p>
+      )}
+      {unattended !== null && (
+        <p className={styles.wait}>
+          {hourglass}
+          <span>{waitBadgeText(unattended)}</span>
         </p>
       )}
       {recipe.description && <p className={styles.desc}>{recipe.description}</p>}

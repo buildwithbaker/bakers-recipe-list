@@ -78,7 +78,7 @@ describe('search: modes', () => {
     'Sheet Pan Chicken Shawarma Thighs',
     'California Burgers with Special Sauce',
     'Quick Pickled Red Onions',
-    'Sheet Pan Chicken Shawarma Breasts',
+    'Sheet-Pan Chicken Shawarma (Breast)',
   ];
 
   it('"red onion" finds the 5 recipes that use it, 2 of them drafts, in Ingredient and All mode', () => {
@@ -136,7 +136,7 @@ describe('search: modes', () => {
     // A recipe that has onion only as onion powder or onion salt drops out.
     const onionRes = names(searchCatalog(SEARCHED, 'onion', INGREDIENT));
     const powderRes = names(searchCatalog(SEARCHED, 'onion powder', INGREDIENT));
-    for (const name of ['Spicy Pork Patties', 'Rib Rub', 'Classic Coleslaw Dressing']) {
+    for (const name of ['Spicy Breakfast Sausage Patties', 'Rib Rub', 'Classic Coleslaw Dressing']) {
       expect(onionRes).not.toContain(name);
       expect(powderRes).toContain(name);
       expect(names(searchCatalog(SEARCHED, 'onion', ALL))).toContain(name);

@@ -1,4 +1,4 @@
-// Learning to Cook, as a real page at /learning-to-cook/ (routed and
+// Learn to Cook, as a real page at /learning-to-cook/ (routed and
 // prerendered like About). One card per technique, in techniques.json order,
 // each anchored by its id so /learning-to-cook/#<id> lands on it. "Used in" is
 // derived from the recipe steps and left out when no recipe uses the technique.

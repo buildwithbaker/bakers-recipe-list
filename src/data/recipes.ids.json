@@ -21,7 +21,7 @@
     "src/data/recordCount.js, all in the same commit."
   ],
   "renamed": {
-    "dirty-rice": "Completed from placeholder; renamed to \"Dirty Rice (No-Liver, One Pan)\". ids entry stays at \"Dirty Rice\".",
+    "dirty-rice": "Completed from placeholder; renamed to \"Dirty Rice (No-Liver, One Pan)\". ids entry stays at \"Dirty Rice\". Then renamed to \"One-Pan Dirty Rice with Ground Beef\" 2026-12-25.",
     "protein-balls-1": "Renamed to \"Oat Flour Protein Balls\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Protein Balls 1\".",
     "protein-balls-2": "Renamed to \"Honey Butter Oat Protein Balls\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Protein Balls 2\".",
     "protein-balls-3": "Renamed to \"Peanut Butter Flax Protein Balls\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Protein Balls 3\".",
@@ -29,17 +29,27 @@
     "protein-balls-5": "Renamed to \"Peanut Butter Greek Yogurt Protein Balls\" 2026-10-11 (Recipe Why Notes batch F; first renamed 2026-09-27, audit P2-11/P2-12/P2-14). ids entry stays at \"Protein Balls 5\".",
     "pumpkin-protein-balls-1": "Renamed to \"Pumpkin Almond Butter Protein Balls\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Pumpkin Protein Balls 1\".",
     "pumpkin-protein-balls-2": "Renamed to \"Pumpkin Peanut Butter Protein Balls\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Pumpkin Protein Balls 2\".",
-    "chicken-marinade-lemon-herb": "Renamed to \"Chicken Marinade - Lemon Herb Yogurt\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Chicken Marinade - Lemon Herb\".",
+    "chicken-marinade-lemon-herb": "Renamed to \"Chicken Marinade - Lemon Herb Yogurt\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Chicken Marinade - Lemon Herb\". Then renamed to \"Lemon Herb Yogurt Chicken Marinade\" 2026-12-25.",
     "slow-cooker-cuban-mojo-pork-alt": "Renamed to \"Slow Cooker Cuban Mojo Pork (lemonblossoms.com)\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Slow Cooker Cuban Mojo Pork (alt)\".",
     "slow-cooker-honey-garlic-chicken-alt": "Renamed to \"Slow Cooker Honey Garlic Chicken (chefsavvy.com)\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Slow Cooker Honey Garlic Chicken (alt)\".",
     "slow-cooker-thai-peanut-chicken-alt": "Renamed to \"Slow Cooker Thai Peanut Chicken (dinnerthendessert.com)\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Slow Cooker Thai Peanut Chicken (alt)\".",
     "amish-country-casserole-alt": "Renamed to \"Amish Country Casserole (withablast.net)\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Amish Country Casserole (alt)\".",
     "sweet-sour-chicken-alt": "Renamed to \"Sweet & Sour Chicken (dinnerthendessert.com)\" 2026-09-27 (audit P2-11/P2-12/P2-14). ids entry stays at \"Sweet & Sour Chicken (alt)\".",
-    "tandoori-chicken-marinade-serious-eats": "Renamed to \"Tandoori - Chicken Thighs (Grilled)\" 2026-10-11 (Recipe Why Notes batch F). ids entry stays at \"Tandoori - Chicken Marinade (Serious Eats)\".",
+    "tandoori-chicken-marinade-serious-eats": "Renamed to \"Tandoori - Chicken Thighs (Grilled)\" 2026-10-11 (Recipe Why Notes batch F). ids entry stays at \"Tandoori - Chicken Marinade (Serious Eats)\". Then renamed to \"Grilled Tandoori Chicken Thighs\" 2026-12-25.",
     "quinoa": "Completed from placeholder 2026-11-08; renamed to \"Lemon-Herb Quinoa with Feta\" 2026-11-08 (Adam: a bare \"Quinoa\" does not say what the dish is), then to \"Lemon Quinoa with Spinach and Feta\" 2026-11-09 when parsley and green onion gave way to spinach and yellow onion. ids entry stays at \"Quinoa\".",
     "white-enchiladas": "Completed from placeholder 2026-11-14; renamed to \"White Chicken Enchiladas\". ids entry stays at \"White Enchiladas\".",
     "buttery-mashed-potatoes": "Renamed to \"Thanksgiving Mashed Potatoes\" 2026-11-14 (Adam: the everyday \"Mashed Potatoes\" is its own recipe). ids entry stays at \"Buttery Mashed Potatoes\".",
-    "beef-barley-soup": "Completed from placeholder; renamed to \"Vegetable Beef Barley Soup\" 2026-11-29. ids entry stays at \"Beef Barley Soup\"."
+    "beef-barley-soup": "Completed from placeholder; renamed to \"Vegetable Beef Barley Soup\" 2026-11-29. ids entry stays at \"Beef Barley Soup\".",
+    "sheet-pan-chicken-shawarma-breasts": "Renamed to \"Sheet-Pan Chicken Shawarma (Breast)\" 2026-12-25. ids entry stays at \"Sheet Pan Chicken Shawarma Breasts\".",
+    "spicy-pork-patties": "Renamed to \"Spicy Breakfast Sausage Patties\" 2026-12-25. ids entry stays at \"Spicy Pork Patties\".",
+    "oatmeal": "Renamed to \"Slow-Cooker Steel-Cut Oatmeal\" 2026-12-25. ids entry stays at \"Oatmeal\".",
+    "marinated-chicken-drumsticks": "Renamed to \"Honey-Hoisin Chicken Drumsticks\" 2026-12-25. ids entry stays at \"Marinated Chicken Drumsticks\".",
+    "citrus-herb-dry-brine-turkey-marinade": "Renamed to \"Citrus-Herb Dry-Brined Turkey with Garlic-Herb Butter\" 2026-12-25. ids entry stays at \"Citrus-Herb Dry-Brine Turkey Marinade with Garlic-Herb Butter\".",
+    "chicken-marinade-sweet-garlic-lime": "Renamed to \"Sweet Garlic Lime Chicken Marinade\" 2026-12-25. ids entry stays at \"Chicken Marinade - Sweet Garlic Lime\".",
+    "chicken-marinade-spicy-maple-mustard": "Renamed to \"Spicy Maple Mustard Chicken Marinade\" 2026-12-25. ids entry stays at \"Chicken Marinade - Spicy Maple Mustard\".",
+    "stir-fry-marinade-chicken": "Renamed to \"Chicken Stir-Fry Marinade\" 2026-12-25. ids entry stays at \"Stir-Fry Marinade - Chicken\".",
+    "slow-cooker-pork-carnitas": "Renamed to \"Slow-Cooker Pork Carnitas\" 2026-12-25. ids entry stays at \"Slow Cooker Pork Carnitas\".",
+    "broccoli-chicken-stir-fry": "Renamed to \"Broccoli Chicken Stir-Fry\" 2026-12-25. ids entry stays at \"Broccoli Chicken Stir Fry\"."
   },
   "removed": {
     "pork-carnitas-spice-rub": {
