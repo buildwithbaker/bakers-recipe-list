@@ -137,7 +137,7 @@ describe('makeAhead', () => {
   it("quotes the recipe's own words, and only for a recipe tagged make-ahead", () => {
     expect(makeAhead(recipesById.get('cranberry-orange-sauce'))).toEqual({ quote: 'Keeps about 10 days in the fridge.', finished: true });
     expect(makeAhead(recipesById.get('cranberry-sage-stuffing'))).toEqual({
-      quote: 'Assemble up to 1 day ahead and refrigerate if you like.', finished: false,
+      quote: 'Up to 1 day ahead, cook the vegetables, then cool and refrigerate them.', finished: false,
     });
     expect(makeAhead(recipesById.get('meatloaf'))).toBeNull();
     // Tagged, but the recipe never says how far ahead: nothing to quote.
