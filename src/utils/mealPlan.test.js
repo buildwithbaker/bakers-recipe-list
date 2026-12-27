@@ -74,21 +74,32 @@ describe('mealPlan: waits', () => {
   });
 
   it('counts a drain the recipe times leave out, and not one they already cover', () => {
-    const cucumber = recipesById.get('lebanese-cucumber-salad'); // 10 min in all, drains for 15
-    expect(mealPlan([cucumber]).day[0]).toMatchObject({ at: 25, text: expect.stringContaining('plus a wait (its steps say 15 min)') });
+    const drains = recipe('Salad', 'PT10M', 'PT0M', { instructions: [step('Salt the cucumber and let it drain 15 minutes.')] });
+    expect(mealPlan([drains]).day[0]).toMatchObject({ at: 25, text: expect.stringContaining('plus a wait (its steps say 15 min)') });
     const smashed = recipesById.get('smashed-spiced-cucumbers-mint'); // 27 min, drain inside it
     expect(mealPlan([smashed]).day[0].at).toBe(27);
+    const cucumber = recipesById.get('lebanese-cucumber-salad'); // 25 min, drain inside it
+    expect(mealPlan([cucumber]).day[0].at).toBe(25);
+    expect(mealPlan([cucumber]).day[0].text).not.toContain('plus a wait');
   });
 
   it('says so when a recipe is cooked but gives no cooking time', () => {
-    const { early, day, oven } = planOf('thanksgiving-dinner');
-    expect(early[0].text).toMatch(/^Get Citrus-Herb Dry-Brined Turkey/);
+    const bird = recipe('Bird', 'PT20M', 'PT0M', { waitTime: 'PT48H', waitLabel: 'dry-brine 48-72 hr first', instructions: [step('Roast as usual.')] });
+    const { early, day, oven } = mealPlan([bird]);
+    expect(early[0].text).toMatch(/^Get Bird ready/);
     expect(day[0].when).toBe('No time given');
     expect(day[0].text).toMatch(/gives no cooking time, so this plan cannot say when to start it/);
-    expect(day.at(-1)).toMatchObject({ when: 'Last steps', text: expect.stringContaining('steps 4 to 6 come after its wait') });
     expect(oven.join(' ')).toContain('needs the oven too, and its recipe gives no temperature');
     // A dish that is simply not cooked is not flagged.
     expect(planOf('persian-chicken-plate').day.every((l) => l.at !== null)).toBe(true);
+  });
+
+  it('starts the turkey from its own roasting time, and names what its gravy still needs', () => {
+    const { early, day, oven } = planOf('thanksgiving-dinner');
+    expect(early[0].text).toMatch(/^Get Citrus-Herb Dry-Brined Turkey/);
+    expect(day[0]).toMatchObject({ at: 330, when: '5 hr 30 min before', text: expect.stringMatching(/^Start cooking Citrus-Herb Dry-Brined Turkey/) });
+    expect(day.at(-1)).toMatchObject({ when: 'Last steps', text: expect.stringContaining('steps 4 to 6 come after its wait') });
+    expect(oven[0]).toMatch(/^Heat the oven to 325°F before Citrus-Herb Dry-Brined Turkey/);
   });
 });
 

@@ -3017,6 +3017,19 @@
         "carbs": 82.7,
         "fiber": 1.6
       }
+    },
+    "bacon-grease": {
+      "fdcId": 172345,
+      "description": "Animal fat, bacon grease",
+      "dataType": "SR Legacy",
+      "per100g": {
+        "kcal": 897,
+        "protein": 0,
+        "fat": 99.5,
+        "carbs": 0,
+        "fiber": 0
+      },
+      "gPerCup": 205
     }
   }
 }
