@@ -110,7 +110,7 @@ function Plate({ recipes, meal }) {
  * @param meal          a row of mealSets.json
  * @param onOpenMeals   () -> the Meals page
  * @param onViewRecipe  (recipe, scale) -> the recipe's page, at this meal's amount
- * @param onAddToList   ([{ recipe, scale }]) -> the shopping list
+ * @param onAddToList   ([{ recipe, scale }], meal id) -> the shopping list
  * @param onAbout       (hash) -> the About page
  */
 export default function MealPage({ meal, onOpenMeals, onViewRecipe, onAddToList, onAbout }) {
@@ -187,7 +187,7 @@ export default function MealPage({ meal, onOpenMeals, onViewRecipe, onAddToList,
           <button
             type="button"
             className={`${styles.btn} ${styles.primary}`}
-            onClick={() => onAddToList(recipes.map((recipe) => ({ recipe, scale: scaleOf(recipe) })))}
+            onClick={() => onAddToList(recipes.map((recipe) => ({ recipe, scale: scaleOf(recipe) })), meal.id)}
           >
             <Icon name="list" />Add the whole meal to the shopping list
           </button>

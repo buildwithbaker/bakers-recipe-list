@@ -3,7 +3,13 @@
 // items are crossed out but kept
 // until explicitly cleared so the user can shop at their own pace.
 //
-// schema: [{ id, text, recipe (recipe id), checked }]
+// A line also remembers where it came from: `meal` is the id of the meal that
+// added it, and is absent when the recipe's own page did. Two dinners that share
+// a recipe each keep their own lines; adding the same meal, or the same recipe
+// page, again replaces only its own. Lines saved before `meal` existed have
+// none, so they count as the recipe page's.
+//
+// schema: [{ id, text, recipe (recipe id), meal? (meal id), checked }]
 
 import { useCallback, useState } from 'react';
 
@@ -27,15 +33,17 @@ function nextId() { return String(++idCounter); }
 export function useShoppingList() {
   const [items, setItems] = useState(load);
 
-  // Add all ingredients from a recipe (already scaled text).
-  const addItems = useCallback((recipeId, scaledTexts) => {
+  // Add all ingredients from a recipe (already scaled text). `mealId` is the
+  // meal they are for; leave it out for the recipe on its own.
+  const addItems = useCallback((recipeId, scaledTexts, mealId = null) => {
     setItems((prev) => {
-      // Remove existing items from the same recipe so re-adding replaces them.
-      const without = prev.filter((it) => it.recipe !== recipeId);
+      // Same recipe from the same place: re-adding replaces, never doubles.
+      const without = prev.filter((it) => it.recipe !== recipeId || (it.meal ?? null) !== mealId);
       const added = scaledTexts.map((text) => ({
         id: nextId(),
         text,
         recipe: recipeId,
+        ...(mealId && { meal: mealId }),
         checked: false,
       }));
       const next = [...without, ...added];

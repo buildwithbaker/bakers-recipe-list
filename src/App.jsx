@@ -138,12 +138,12 @@ function AppInner() {
   }, [addListItems, openOverlay]);
 
   // A meal's one button: every recipe in it, each at its own amount, through
-  // the same per-recipe list as above.
-  const handleAddMeal = useCallback((portions) => {
+  // the same per-recipe list as above, marked as this meal's.
+  const handleAddMeal = useCallback((portions, mealId) => {
     for (const { recipe, scale } of portions) {
       addListItems(recipe.id, recipe.ingredients
         .filter((ing) => ing.type === 'item')
-        .map((ing) => scaleIngredientText(ing.text, scale)));
+        .map((ing) => scaleIngredientText(ing.text, scale)), mealId);
     }
     openOverlay(LIST);
   }, [addListItems, openOverlay]);

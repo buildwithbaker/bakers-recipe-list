@@ -7,6 +7,7 @@
 // blockers break.
 import { useEffect, useRef } from 'react';
 import { resolveRecipe } from '../../data/recipeIndex.js';
+import { mealById } from '../../utils/mealSets.js';
 import { useFocusTrap } from '../../hooks/useFocusTrap.js';
 import Icon from '../Icon/Icon.jsx';
 import styles from './ShoppingList.module.css';
@@ -18,14 +19,23 @@ function recipeLabel(key) {
   return resolveRecipe(key)?.name ?? key;
 }
 
-// Groups a flat items array by recipe id, preserving insertion order.
-function groupByRecipe(items) {
-  const map = new Map();
+// Groups a flat items array by recipe and the meal it is for, preserving
+// insertion order. A recipe that is there once is headed by its name; one that
+// is there for more than one dinner also says which, so the two can be told
+// apart. The group from the recipe's own page keeps the plain name.
+function groupItems(items) {
+  const groups = new Map();
   for (const item of items) {
-    if (!map.has(item.recipe)) map.set(item.recipe, []);
-    map.get(item.recipe).push(item);
+    const key = JSON.stringify([item.recipe, item.meal ?? null]);
+    if (!groups.has(key)) groups.set(key, { key, recipe: item.recipe, meal: item.meal, items: [] });
+    groups.get(key).items.push(item);
   }
-  return map;
+  const all = [...groups.values()];
+  return all.map((g) => {
+    const name = recipeLabel(g.recipe);
+    const shared = all.some((other) => other !== g && other.recipe === g.recipe);
+    return { ...g, label: g.meal && shared ? `${name}, for ${mealById(g.meal)?.name ?? 'another meal'}` : name };
+  });
 }
 
 export default function ShoppingList({ items, open, onClose, onToggle, onRemove, onClearChecked, onClearAll }) {
@@ -37,7 +47,7 @@ export default function ShoppingList({ items, open, onClose, onToggle, onRemove,
 
   const checkedCount = items.filter((it) => it.checked).length;
   const totalCount = items.length;
-  const groups = groupByRecipe(items);
+  const groups = groupItems(items);
 
   // Focus in on open, back to the opener on close; Escape closes; the page
   // behind does not scroll while the list is up.
@@ -94,11 +104,11 @@ export default function ShoppingList({ items, open, onClose, onToggle, onRemove,
 
         {totalCount > 0 && (
           <div className={styles.body}>
-            {[...groups.entries()].map(([recipe, rItems]) => (
-              <section key={recipe} className={styles.group}>
-                <h3 className={styles.groupLabel}>{recipeLabel(recipe)}</h3>
+            {groups.map((group) => (
+              <section key={group.key} className={styles.group}>
+                <h3 className={styles.groupLabel}>{group.label}</h3>
                 <ul className={styles.itemList}>
-                  {rItems.map((item) => (
+                  {group.items.map((item) => (
                     <li key={item.id} className={`${styles.item} ${item.checked ? styles.itemChecked : ''}`}>
                       {/* The whole row toggles; the box is its visible state. */}
                       <button

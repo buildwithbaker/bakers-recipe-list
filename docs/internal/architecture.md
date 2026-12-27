@@ -581,8 +581,11 @@ the estimate from a recipe's category.
   session (`brl_meal_servings`), so Back from a recipe does not lose it.
 
 **Shopping list.** The button puts every ingredient of every recipe on the
-existing list through the same `addListItems`, one recipe at a time, so adding
-the meal again replaces its lines.
+existing list through the same `addListItems`, one recipe at a time. Each line
+keeps the `meal` id it came from (none from a recipe's own page), and adding
+again replaces only lines with the same recipe and the same source. So two meals
+that share a recipe each keep their own amounts, and the list heads those groups
+"<recipe>, for <meal>". Amounts are not added up.
 
 **The plan** is counted back from "ready to eat" out of `prepTime`, `cookTime`,
 `waitTime` and `waitLabel`:
