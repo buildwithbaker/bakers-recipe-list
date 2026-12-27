@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Printing the shopping list prints the list and nothing else, whatever it was
-// opened over. A page behind it that is only made invisible still takes up its
+// Printing prints the shopping list, or the open recipe, and nothing else: no
+// page behind it and no blank sheets. A page behind it that is only made invisible still takes up its
 // height on paper (blank pages before the list), and an open recipe has its own
 // print rule that shows it. jsdom has no print mode, so the @media print rules
 // of globals.css are applied as ordinary rules. Page counts need a browser.
@@ -98,5 +98,21 @@ describe('printing the shopping list', () => {
     const recipe = document.querySelector('[data-print-modal]');
     expect(hidden(recipe)).toBe(false);
     expect(getComputedStyle(recipe).visibility).toBe('visible');
+  });
+
+  it('nothing under a recipe page adds height, so a short one has no blank sheet after it', () => {
+    visit('/r/meatloaf/', { ...LIST_STATE, page: true });
+    // The on-screen heights, from globals.css and RecipePage.module.css.
+    const screenStyle = document.createElement('style');
+    screenStyle.textContent = 'body { min-height: 100vh; } .page-frame { padding-bottom: 64px; }';
+    document.head.append(screenStyle);
+    const frame = document.querySelector('[data-print-modal]').parentElement;
+    frame.classList.add('page-frame');
+    expect(parseFloat(getComputedStyle(document.body).minHeight)).toBeGreaterThan(0);
+    expect(getComputedStyle(frame).paddingBottom).toBe('64px');
+    document.head.append(style);
+    expect(getComputedStyle(document.body).minHeight).toMatch(/^0(px)?$/);
+    expect(getComputedStyle(frame).paddingBottom).toMatch(/^0(px)?$/);
+    screenStyle.remove();
   });
 });
