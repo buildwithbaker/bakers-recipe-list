@@ -28,8 +28,8 @@ const show = (steps, { amounts = true, scale = 1, batch } = {}) => {
 };
 
 describe('RecipeMethod step text', () => {
-  const pastitsio = recipe('pastitsio').instructions;
-  const boil = 'Heat the oven to 350°F. Bring 4 quarts of water and the pasta-water salt (2 Tbsp) to a boil in a large pot.';
+  const pastitsio = recipe('pastitsio').instructions.slice(1);
+  const boil = 'Bring 4 quarts of water and the pasta-water salt (2 Tbsp) to a boil in a large pot.';
 
   it('is the recipe as written at 1', () => {
     expect(pastitsio[0].detail).toBe(boil);
@@ -39,19 +39,19 @@ describe('RecipeMethod step text', () => {
 
   it('scales every amount with amounts on', () => {
     expect(show(pastitsio, { scale: 2 })[0])
-      .toBe('Heat the oven to 350°F. Bring 8 quarts of water and the pasta-water salt (4 Tbsp) to a boil in a large pot.');
+      .toBe('Bring 8 quarts of water and the pasta-water salt (4 Tbsp) to a boil in a large pot.');
     expect(screen.getByText(SCALED_STEPS_NOTE)).toBeTruthy();
   });
 
   it('with amounts off, takes the repeated amounts out and still scales the ones written into the sentence', () => {
     expect(show(pastitsio, { amounts: false, scale: 2 })[0])
-      .toBe('Heat the oven to 350°F. Bring 8 quarts of water and the pasta-water salt to a boil in a large pot.');
+      .toBe('Bring 8 quarts of water and the pasta-water salt to a boil in a large pot.');
     expect(screen.getByText(SCALED_STEPS_NOTE)).toBeTruthy();
   });
 
   it('with amounts off at 1, only takes the repeated amounts out', () => {
     expect(show(pastitsio, { amounts: false })[0])
-      .toBe('Heat the oven to 350°F. Bring 4 quarts of water and the pasta-water salt to a boil in a large pot.');
+      .toBe('Bring 4 quarts of water and the pasta-water salt to a boil in a large pot.');
     expect(screen.queryByText(SCALED_STEPS_NOTE)).toBeNull();
   });
 

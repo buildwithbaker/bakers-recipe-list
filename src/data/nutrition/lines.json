@@ -977,17 +977,20 @@
     },
     "picadillo": {
       "lines": {
-        "1 lb ground beef": {
+        "1 lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
           "grams": 453.6,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "fatRetain": 0.79,
+          "note": "fat drained 2-3 times (site figure 0.65 for browned and drained ground beef), then about 1 Tbsp (13 g) of it goes back in for the vegetables; an estimate, not a measured figure"
         },
-        "½ cup onion, diced": {
+        "1 Tbsp olive oil, only if the beef fat runs short": {
+          "exclude": "stands in only for beef fat that is missing; the fat that goes back in is counted with the beef"
+        },
+        "½ cup onion, diced small (¼ inch)": {
           "food": "onion",
           "grams": 80.0
         },
-        "1 green bell pepper, diced": {
+        "1 green bell pepper, cut into ½-inch dice": {
           "food": "bell-pepper-green",
           "grams": 120.0
         },
@@ -997,7 +1000,7 @@
         },
         "4 cloves garlic, minced": {
           "food": "garlic",
-          "grams": 20.0
+          "grams": 12.0
         },
         "1 can (8 oz) tomato sauce": {
           "food": "tomato-sauce",
@@ -1026,6 +1029,12 @@
         "1 bay leaf": {
           "food": "bay-leaf",
           "grams": 0.6
+        },
+        "Flour tortillas, for serving": {
+          "exclude": "serving suggestion, no amount"
+        },
+        "Cooked rice, for serving": {
+          "exclude": "serving suggestion, no amount"
         }
       }
     },
@@ -3616,7 +3625,7 @@
           "food": "blueberries-frozen",
           "grams": 38.8
         },
-        "1 whole frozen banana, broken into 3 or 4 pieces": {
+        "1 medium banana, peeled, broken into 3 or 4 pieces and frozen ahead": {
           "food": "banana",
           "grams": 118.0
         },
@@ -3632,7 +3641,7 @@
           "food": "flax-ground",
           "grams": 7.0
         },
-        "1 piece fresh ginger (½ inch), peeled and sliced thin": {
+        "1 piece fresh ginger (½ inch), peeled and sliced thin, or ground ginger": {
           "food": "ginger",
           "grams": 3,
           "note": "½-inch piece of fresh ginger, about 3 g"
@@ -3805,31 +3814,31 @@
           "food": "garlic-powder",
           "grams": 3.1
         },
-        "1½ tsp salt": {
+        "1½ tsp table salt, plus more to taste": {
           "food": "salt",
           "grams": 9.1
         },
         "1 lb ground beef (80/20)": {
           "food": "beef-ground-80-raw",
           "grams": 453.6,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "fatRetain": 0.93,
+          "note": "fat drained 2-3 times (site figure 0.65 for browned and drained ground beef), then about 2 Tbsp (26 g) of it goes back in for the vegetables; an estimate, not a measured figure"
         },
-        "1 medium yellow onion, diced": {
+        "1 medium yellow onion, diced small (¼ inch)": {
           "food": "onion",
           "grams": 160.0
         },
-        "1 green bell pepper, diced": {
+        "1 green bell pepper, diced small (¼ inch)": {
           "food": "bell-pepper-green",
           "grams": 149.0
         },
-        "2 celery stalks, diced": {
+        "2 celery stalks, diced small (¼ inch)": {
           "food": "celery",
           "grams": 75.8
         },
         "4 cloves garlic, minced": {
           "food": "garlic",
-          "grams": 20.0
+          "grams": 12.0
         },
         "1½ cups long-grain white rice": {
           "food": "rice-white-raw",
@@ -3855,7 +3864,7 @@
           "food": "parsley",
           "grams": 15.0
         },
-        "Hot sauce, at the table": {
+        "Hot sauce, for serving": {
           "exclude": "serving suggestion, no amount"
         }
       }
@@ -4702,13 +4711,13 @@
     },
     "pastitsio": {
       "lines": {
-        "2 lb 80/20 ground beef": {
+        "1½ lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
-          "grams": 907.2,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "grams": 680.4,
+          "fatRetain": 0.84,
+          "note": "fat drained 2-3 times per batch (site figure 0.65 for browned and drained ground beef), then 2 Tbsp (26 g) of it goes back in; an estimate, not a measured figure"
         },
-        "1 tsp table salt": {
+        "1 tsp table salt, for the beef": {
           "food": "salt",
           "grams": 6.1
         },
@@ -4718,7 +4727,7 @@
         },
         "1 large yellow onion, diced": {
           "food": "onion",
-          "grams": 110.0
+          "grams": 150.0
         },
         "4 garlic cloves, minced": {
           "food": "garlic",
@@ -4756,41 +4765,49 @@
           "food": "water",
           "grams": 29.6
         },
-        "1 lb ziti": {
+        "8 oz ziti": {
           "food": "pasta-dry",
-          "grams": 453.6
+          "grams": 226.8
         },
         "1 large egg": {
           "food": "egg-whole",
           "grams": 50.0
         },
-        "½ cup grated parmesan cheese": {
+        "½ cup grated parmesan cheese, for the pasta": {
           "food": "parmesan",
           "grams": 50.0
         },
-        "8 Tbsp butter": {
+        "4 Tbsp butter": {
           "food": "butter",
-          "grams": 113.5
+          "grams": 56.8
         },
-        "⅔ cup all-purpose flour": {
+        "6 Tbsp all-purpose flour": {
           "food": "flour-ap",
-          "grams": 83.3
+          "grams": 46.9
         },
-        "5 cups whole milk": {
+        "3 cups whole milk": {
           "food": "milk-whole",
-          "grams": 1220.0
+          "grams": 732.0
+        },
+        "½ tsp table salt, for the béchamel": {
+          "food": "salt",
+          "grams": 3.0
         },
         "¼ tsp nutmeg": {
           "food": "nutmeg",
           "grams": 0.6
         },
-        "¼ cup grated parmesan cheese": {
+        "¼ cup grated parmesan cheese, for the béchamel": {
           "food": "parmesan",
           "grams": 25.0
         },
-        "3 large eggs": {
+        "2 large eggs": {
           "food": "egg-whole",
-          "grams": 150.0
+          "grams": 100.0
+        },
+        "¼ cup grated parmesan cheese, for the top": {
+          "food": "parmesan",
+          "grams": 25.0
         }
       }
     },
@@ -6283,11 +6300,11 @@
         "1 Tbsp unsalted butter, for the pans": {
           "exclude": "greases the pans, little of it is eaten (also left out before this line was split)"
         },
-        "2 large yellow onions, diced": {
+        "2 large yellow onions, diced small (¼ inch)": {
           "food": "onion",
           "grams": 480.0
         },
-        "4 ribs celery, diced": {
+        "4 ribs celery, diced small (¼ inch)": {
           "food": "celery",
           "grams": 202.0
         },
@@ -6299,7 +6316,7 @@
           "food": "sage-ground",
           "grams": 2.0
         },
-        "4 to 5 cups low-sodium chicken broth": {
+        "5 cups low-sodium chicken broth, divided": {
           "food": "broth-chicken-ls",
           "grams": 960.0
         },
@@ -6662,7 +6679,7 @@
           "food": "butter",
           "grams": 42.6
         },
-        "1 medium onion, diced": {
+        "1 medium onion, diced small (¼ inch)": {
           "food": "onion",
           "grams": 110.0
         },
@@ -8035,6 +8052,64 @@
         "1 tsp cider vinegar, plus more to taste": {
           "food": "vinegar-cider",
           "grams": 5
+        }
+      }
+    },
+    "pbj-swirl-banana-bread": {
+      "lines": {
+        "2¼ cups all-purpose flour, spooned and leveled": {
+          "food": "flour-ap",
+          "grams": 281.3
+        },
+        "½ tsp baking soda": {
+          "food": "baking-soda",
+          "grams": 3
+        },
+        "½ tsp baking powder": {
+          "food": "baking-powder",
+          "grams": 2
+        },
+        "½ tsp table salt": {
+          "food": "salt",
+          "grams": 3
+        },
+        "4 very ripe medium bananas, and a spare in case they are small": {
+          "food": "banana",
+          "grams": 450,
+          "note": "the step caps it at 2 cups mashed; USDA gives 225 g per mashed cup"
+        },
+        "⅔ cup packed brown sugar": {
+          "food": "brown-sugar",
+          "grams": 146.7
+        },
+        "⅓ cup natural peanut butter, stirred well, for the batter": {
+          "food": "peanut-butter",
+          "grams": 86
+        },
+        "¼ cup unsalted butter": {
+          "food": "butter",
+          "grams": 56.8
+        },
+        "2 large eggs, at room temperature": {
+          "food": "egg-whole",
+          "grams": 100
+        },
+        "1 tsp vanilla extract": {
+          "food": "vanilla",
+          "grams": 4.3
+        },
+        "1 tsp butter, for the pan": {
+          "food": "butter",
+          "grams": 4.7
+        },
+        "⅓ cup natural peanut butter, stirred well, for the swirl": {
+          "food": "peanut-butter",
+          "grams": 86
+        },
+        "⅓ cup strawberry jam": {
+          "food": "jam",
+          "grams": 106.7,
+          "note": "USDA jams and preserves, 20 g per Tbsp"
         }
       }
     }

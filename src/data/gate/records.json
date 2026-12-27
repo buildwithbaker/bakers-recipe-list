@@ -68,12 +68,10 @@
       "entry_md5": "51443891c3756d97049239339192f45e"
     },
     "dirty-rice": {
-      "sha256": "d39743a07b6dc37d00df69f17f407fb69ccada800f971d8db5f27f227130ecfd",
-      "gate_version": "2.1.2",
-      "passed_at": "2026-12-25 08:20 CST",
-      "rule": "NAME-ONLY",
-      "from_name": "Dirty Rice (No-Liver, One Pan)",
-      "from_sha256": "6a7aa0fb2e3b91cce85813c964563aae1e64a4c2e1cb13505d3efe82b6200d76"
+      "sha256": "f1222f4a9455a6815e796e2013d8146702c20e330b5b43857eee1045ef8e7a7d",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 12:38 CST",
+      "entry_md5": "61d17d91bfe547a4ccbe3891203f0007"
     },
     "chicken-marinade-sweet-garlic-lime": {
       "sha256": "d7463d9946c65ffb248ca6aaa5d3f970160530105cd578909af3edca40d4393f",
@@ -288,6 +286,42 @@
       "gate_version": "2.1.3",
       "passed_at": "2026-12-27 11:51 CST",
       "entry_md5": "adb1c39b4056efde205cfe3ed1a12d33"
+    },
+    "pbj-swirl-banana-bread": {
+      "sha256": "4d63ba100be00ebb14fd2325688dabcb79445e6c1e666e422d91ecfadc6e89e1",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 12:38 CST",
+      "entry_md5": "96fe94616f5d0234d978351a02829441"
+    },
+    "gravy-train": {
+      "sha256": "662a27721e3b247cc3e6eb167d1f68f975c89257e95d685105843deb1f31767d",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 12:38 CST",
+      "entry_md5": "cd4fa97e852211b0dd47c4a893ac4087"
+    },
+    "cranberry-sage-stuffing": {
+      "sha256": "d86eb277a759066b6d513e9e1f617857047267cb12ebf6174477ca0a0072bfd4",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 12:38 CST",
+      "entry_md5": "2dac7bdca99d0e9998661ab6ef88b41b"
+    },
+    "pastitsio": {
+      "sha256": "e000ec98ae8435b983690407a60cf946e0c3d25a5637e7445e51b9c091e9a27c",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 12:38 CST",
+      "entry_md5": "a3867d851291eab120ba6a101e03cc7f"
+    },
+    "picadillo": {
+      "sha256": "42820107cb6143ac168f949efcddde5cffa40a23a66b73a13294e3ee1b5dedae",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 12:38 CST",
+      "entry_md5": "9c78e7be97521d6a8fc84aa32bab40ee"
+    },
+    "strawberry-spinach-smoothie": {
+      "sha256": "70372adc26fb19a83d4378f49a40f7c333a0dfd847dfbd2303227a607416fd6f",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 12:38 CST",
+      "entry_md5": "9bd517ea365e1db0b6afb817d66ad7ba"
     }
   }
 }
