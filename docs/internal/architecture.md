@@ -601,7 +601,7 @@ the meal again replaces its lines.
 6. Oven temperatures are read from the steps. Two recipes that need different
    ones at the same time are named; two that share one get "check that the pans
    fit". The plan never says that anything fits, and does not check burners.
-7. A recipe its steps roast or bake but that gives no cooking time (the turkey)
+7. A recipe its steps roast or bake but that gives no cooking time
    is said to have none, not guessed.
 
 When the times mislead, add a `note` to the meal rather than special-casing a

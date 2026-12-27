@@ -1533,24 +1533,27 @@
     "instructions": [
       {
         "step": "Marinate",
-        "detail": "Combine the honey (2 Tbsp), soy sauce (2 Tbsp), Worcestershire sauce (2 Tbsp), lime juice (1 Tbsp), hoisin sauce (1 Tbsp), olive oil (¼ cup), garlic (5 cloves, minced), onion powder (1 Tbsp), garlic powder (1 Tbsp), table salt (½ tsp) and black pepper (½ tsp). Add chicken drumsticks (2 lb) and marinate for 4-8 hours.",
+        "detail": "In a large bowl, combine the honey (2 Tbsp), soy sauce (2 Tbsp), Worcestershire sauce (2 Tbsp), lime juice (1 Tbsp), hoisin sauce (1 Tbsp), olive oil (¼ cup), garlic (5 cloves, minced), onion powder (1 Tbsp), garlic powder (1 Tbsp), table salt (½ tsp) and black pepper (½ tsp). Add chicken drumsticks (2 lb), turn to coat, cover, and marinate in the refrigerator for 4-8 hours.",
         "why": "The salt in the soy and Worcestershire needs those hours to work its way into the meat, and the lime is too little to turn the surface mushy inside 8 hours."
       },
       {
         "step": "Preheat Oven",
-        "detail": "Preheat oven to 425°F. Line a baking pan with foil and set a wire rack over it.",
+        "detail": "Set one oven rack in the middle and one about 6 inches below the broiler. Preheat oven to 425°F. Line a rimmed metal sheet pan with foil and set a metal wire rack over it. Making a double batch? Read the note first.",
         "why": "The rack keeps the drumsticks above their drippings so the undersides roast instead of simmering, and the foil keeps the honey drippings from baking onto the pan."
       },
       {
         "step": "Roast",
-        "detail": "Lift the drumsticks from the marinade, let the excess drip off, and pat the skin dry with paper towels. Place drumsticks on wire rack. Cook for 30-35 minutes, flipping halfway through, until the thickest part reads 175-185°F away from the bone.",
+        "detail": "Lift the drumsticks from the marinade, let the excess drip off, and pat the skin dry with paper towels. Discard the marinade; do not baste with it or serve it. Place drumsticks on the wire rack in one layer, not touching. Cook on the middle oven rack for 30-35 minutes, flipping halfway through, until the thickest part reads 175-185°F away from the bone. If it reads under 175°F, roast 5 minutes more and check again.",
         "why": "That is where the collagen softens, well past the 165°F safe point."
       },
       {
         "step": "Broil",
-        "detail": "Move the pan to a rack about 6 inches below the broiler and broil 3-5 minutes until the skin is crispy. Stay at the oven door.",
+        "detail": "Switch the oven to broil, then move the metal sheet pan to the oven rack about 6 inches below the broiler. Broil up to 5 minutes, checking every 30 seconds, and pull it as soon as the skin is crisp and darkened in spots. Stay at the oven door.",
         "why": "The honey in the marinade goes from glossy to burnt in well under a minute."
       }
+    ],
+    "notes": [
+      "For a double batch, use two pans, each with its own metal wire rack, one on each oven rack. Swap them when you flip the drumsticks. Go by the temperature, because two pans take longer. Broil one pan at a time, with the other on the stovetop."
     ],
     "is_blank": false,
     "description": "Chicken drumsticks marinated in honey, soy, Worcestershire, hoisin and lime, then roasted on a rack and broiled crisp.",
@@ -2620,7 +2623,7 @@
       },
       {
         "type": "item",
-        "text": "1 medium onion, diced"
+        "text": "1 medium onion, diced small (¼ inch)"
       },
       {
         "type": "item",
@@ -2684,13 +2687,13 @@
       },
       {
         "type": "item",
-        "text": "Chopped cilantro and lime wedges"
+        "text": "Chopped cilantro and lime wedges, for serving"
       }
     ],
     "instructions": [
       {
         "step": "Prep",
-        "detail": "Heat the oven to 375°F. Shred the rotisserie chicken (3½ cups) into bite-size pieces and discard the skin.",
+        "detail": "Heat the oven to 375°F with a rack in the upper third. Shred the rotisserie chicken (3½ cups) into bite-size pieces and discard the skin.",
         "why": "Shreds hold sauce in their fibers better than cubes, and rotisserie meat pulls apart that way anyway."
       },
       {
@@ -2700,7 +2703,7 @@
       },
       {
         "step": "Sweat the Aromatics",
-        "detail": "In a 3-qt saucepan over medium, melt the butter (4 Tbsp). Add the onion (1, diced) and jalapeño (1, minced) and cook 5 minutes until soft but not browned. Add the garlic (3 cloves) and cumin (1 tsp) and stir 30 seconds.",
+        "detail": "In a Dutch oven over medium, melt the butter (4 Tbsp). Add the onion (1, diced) and jalapeño (1, minced) and cook 5 minutes until soft but not browned. Add the garlic (3 cloves) and cumin (1 tsp) and stir 30 seconds.",
         "why": "Cumin's flavor compounds dissolve in fat, so blooming it here gets more out of it."
       },
       {
@@ -2715,27 +2718,27 @@
       },
       {
         "step": "Finish the Sauce",
-        "detail": "Take the pan off the heat and cool 2 minutes. Whisk in the sour cream (1 cup), green chiles (4 oz can, undrained), table salt (½ tsp) and black pepper (½ tsp). Taste and adjust the salt. Makes about 4½ cups. Do not boil it from here on.",
+        "detail": "Take the pot off the heat and cool 2 minutes. Whisk in the sour cream (1 cup), green chiles (4 oz can, undrained), table salt (½ tsp) and black pepper (½ tsp). Taste and adjust the salt. Makes about 4½ cups. Do not boil it from here on.",
         "why": "Full-fat sour cream plus the starch from the roux keeps the sauce from breaking in the oven; low-fat sour cream curdles in hot liquid."
       },
       {
         "step": "Make the Filling",
-        "detail": "Toss the chicken (3½ cups) with sauce (1 cup) and pepper jack (1 cup).",
+        "detail": "Toss the shredded chicken with 1 cup of the sauce and pepper jack (1 cup).",
         "why": "The chicken is already cooked once, and sauce inside keeps it from drying out in the second cook."
       },
       {
         "step": "Assemble",
-        "detail": "Spread sauce (½ cup) over the bottom of a 9x13 dish. Spoon filling (about ½ cup) down the center of each tortilla (10), roll it up and set it seam-side down. Pack them snugly in two rows of five."
+        "detail": "Spread ½ cup of the sauce over the bottom of a 9x13 dish. Spoon about ½ cup of filling down the center of each tortilla, roll it up and set it seam-side down. Pack all ten in one row down the length of the dish, each one running across the 9-inch side, pressed snugly together so they fit."
       },
       {
         "step": "Top",
-        "detail": "Pour the remaining sauce (about 3 cups) over the enchiladas, covering the ends. Scatter the remaining pepper jack (2 cups) on top.",
+        "detail": "Pour the remaining sauce, about 3 cups, over the enchiladas, covering the ends. Scatter the remaining pepper jack (2 cups) on top.",
         "why": "Any tortilla left uncovered bakes into hard, dry edges."
       },
       {
         "step": "Bake",
-        "detail": "Bake uncovered 20 to 25 minutes, until the edges bubble and the cheese has brown spots. For more color, broil 2 to 3 minutes, watching closely.",
-        "why": "A flour-thickened sauce gets thinner the longer it bakes, and nothing in the pan needs more time."
+        "detail": "Set the dish on a rimmed sheet pan. Bake uncovered in the upper third of the oven 20 to 25 minutes, until the edges bubble, the cheese has brown spots and the center reads 165°F. For more color, give it up to 5 minutes more.",
+        "why": "A flour-thickened sauce gets thinner the longer it bakes, and nothing in the pan needs more time, so the color comes from the high rack."
       },
       {
         "step": "Rest and Serve",
@@ -2745,14 +2748,15 @@
     ],
     "notes": [
       "Already-cooked flour tortillas work too: warm them 15 seconds per side instead of cooking them.",
-      "For a lower-lactose pan, swap half the pepper jack for aged sharp cheddar (1½ cups)."
+      "For a lower-lactose pan, swap half the pepper jack for aged sharp cheddar."
     ],
     "is_blank": false,
     "description": "Rotisserie chicken and pepper jack rolled in fresh-cooked flour tortillas, baked under a scratch green chile sour cream sauce.",
     "added": "2026-11-14",
     "prepTime": "PT25M",
-    "cookTime": "PT35M",
-    "recipeYield": "6 servings"
+    "cookTime": "PT55M",
+    "recipeYield": "6 servings",
+    "batch": "one 9x13"
   },
   {
     "id": "spanish-chicken-and-rice",
@@ -3931,6 +3935,10 @@
     ],
     "ingredients": [
       {
+        "type": "header",
+        "text": "Pork and marinade:"
+      },
+      {
         "type": "item",
         "text": "2 lb pork shoulder (Boston butt)"
       },
@@ -3978,7 +3986,7 @@
     "instructions": [
       {
         "step": "Prepare the Pork",
-        "detail": "Slice the pork shoulder (2 lb) into 1-inch strips."
+        "detail": "Slice the pork shoulder (2 lb) into long strips about 1 inch thick."
       },
       {
         "step": "Tenderize the Meat",
@@ -3986,7 +3994,7 @@
       },
       {
         "step": "Make the Marinade",
-        "detail": "In a bowl, combine garlic salt (1 Tbsp), brown sugar (¼ cup), oyster sauce (2 Tbsp), soy sauce (2 Tbsp), hoisin sauce (2 Tbsp), red wine vinegar (2 Tbsp), and mirin (1 Tbsp). Set aside about ¼ cup in the refrigerator for basting before the pork goes in."
+        "detail": "In a bowl, combine garlic salt (1 Tbsp), brown sugar (¼ cup), oyster sauce (2 Tbsp), soy sauce (2 Tbsp), hoisin sauce (2 Tbsp), red wine vinegar (2 Tbsp), and mirin (1 Tbsp). Before any pork touches it, set aside about ¼ cup in the refrigerator for basting."
       },
       {
         "step": "Marinate",
@@ -3995,7 +4003,7 @@
       },
       {
         "step": "Preheat & Prepare Pan",
-        "detail": "Preheat oven to 425°F. Place pork on a wire rack set over a pan with about ¼ cup water (add more water as needed to prevent burning)."
+        "detail": "Preheat oven to 425°F. Place the pork in one layer, not touching, on a wire rack set over a rimmed sheet pan with about ¼ cup water in it (use a second pan if it does not fit). Top up with hot water at each baste so the pan never dries out and burns."
       },
       {
         "step": "Start Cooking & Basting",
@@ -4019,7 +4027,7 @@
     "is_blank": false,
     "description": "Chinese barbecue pork in a sweet glaze of hoisin, oyster sauce, soy, brown sugar and mirin.",
     "prepTime": "PT20M",
-    "cookTime": "PT55M",
+    "cookTime": "PT1H5M",
     "waitTime": "PT8H",
     "waitLabel": "marinate 8-12 hr first",
     "recipeYield": "4 servings"
@@ -5124,7 +5132,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp table salt"
+        "text": "1 tsp table salt, for the beef, plus more to taste"
       },
       {
         "type": "item",
@@ -5192,7 +5200,7 @@
       },
       {
         "type": "item",
-        "text": "¾ cup Parmigiano-Reggiano, finely grated"
+        "text": "¾ cup Parmigiano-Reggiano, finely grated, for the filling"
       },
       {
         "type": "item",
@@ -5208,7 +5216,7 @@
       },
       {
         "type": "item",
-        "text": "½ tsp table salt"
+        "text": "½ tsp table salt, for the filling"
       },
       {
         "type": "header",
@@ -5224,7 +5232,7 @@
       },
       {
         "type": "item",
-        "text": "¾ cup Parmigiano-Reggiano, finely grated"
+        "text": "¾ cup Parmigiano-Reggiano, finely grated, for the top"
       },
       {
         "type": "item",
@@ -5233,25 +5241,29 @@
     ],
     "instructions": [
       {
+        "step": "Start The Pasta",
+        "detail": "The sheets come from the Noodle Dough recipe. Start that dough before the sauce, because it rests about 1½ hours. Have the sheets rolled, blanched, and lying in one layer before you build the lasagna. Using no-boil sheets? Skip this step."
+      },
+      {
         "step": "Drain The Ricotta",
-        "detail": "Set the whole-milk ricotta (15 oz) in a fine-mesh sieve over a bowl and leave it 30 minutes while you build the sauce.",
+        "detail": "Set the whole-milk ricotta (15 oz) in a fine-mesh sieve over a bowl and leave it in the refrigerator while you build the sauce, 30 minutes or more.",
         "why": "Whole-milk ricotta carries enough free water to turn the bottom of the pan to soup, and there is no fixing it after the bake."
       },
       {
         "step": "Season The Raw Meat",
-        "detail": "In a bowl, work the dried oregano (1½ tsp), crushed fennel seed (1 tsp), crushed red pepper (1½ tsp), black pepper (1 tsp), and salt (1 tsp) into the ground beef (1½ lb) with your hands. Leave the Italian sausage (½ lb) unseasoned; it is already salted and spiced."
+        "detail": "In a bowl, work the dried oregano (1½ tsp), crushed fennel seed (1 tsp), crushed red pepper (1½ tsp), black pepper (1 tsp), and salt (1 tsp) into the ground beef (1½ lb) with your hands. Leave the Italian sausage unseasoned; it is already salted and spiced."
       },
       {
         "step": "Brown The Beef",
-        "detail": "Heat a wide heavy skillet over medium-high. Add the seasoned ground beef (1½ lb) and press it flat into one even slab. Leave it undisturbed 3 to 4 minutes, flip, and repeat, flipping two or three times total. Drain the rendered fat into a heatproof cup partway through and again near the end, reserving all of it. Add the fat back a spoonful at a time as the pan goes dry so the beef fries rather than steams. Transfer the beef to a bowl."
+        "detail": "Heat a Dutch oven over medium-high. Add half the seasoned beef, break it up as it cooks, and give it 6 to 8 minutes, until it is browned with no pink left. When liquid pools, tilt the pot and spoon it off into a heatproof cup, 2 to 3 times a batch. It is fat and meat juice, and the beef steams in it instead of browning. If the pot looks dry and the beef sticks, spoon back a little of the fat. Transfer the beef to a clean bowl and brown the other half the same way."
       },
       {
         "step": "Brown The Sausage",
-        "detail": "Add the Italian sausage (½ lb) to the same pan, break it into rough chunks, and brown hard for 5 to 6 minutes. Transfer it to the bowl with the beef. Leave the browned fond on the pan floor."
+        "detail": "Add the Italian sausage (½ lb) to the same pot, break it into rough chunks, and brown hard for 5 to 6 minutes. Transfer it to the bowl with the beef. Leave the browned fond on the pot floor."
       },
       {
         "step": "Build The Soffritto",
-        "detail": "Pour about 3 Tbsp of the reserved beef fat back into the pan, topping up with olive oil (2 Tbsp) if you are short. Drop the heat to medium, add the onion (1½ cups), carrot (¾ cup), and celery (¾ cup), and cook 8 to 10 minutes until the onion is translucent and the edges take color. Add the garlic (6 cloves) for the final 30 seconds."
+        "detail": "Spoon about 3 Tbsp of fat off the top of the cup back into the pot, topping up with olive oil (2 Tbsp) if you are short. Throw out what is left in the cup. Drop the heat to medium, add the onion (1½ cups), carrot (¾ cup), and celery (¾ cup), and cook 8 to 10 minutes until the onion is translucent and the edges take color. Add the garlic (6 cloves) for the final 30 seconds."
       },
       {
         "step": "Bloom The Paste",
@@ -5259,31 +5271,31 @@
       },
       {
         "step": "Deglaze And Reduce",
-        "detail": "Add the dry red wine (1 cup) and scrape the pan floor with a flat wooden spatula while it boils, pushing rather than stirring, until the floor goes bare. Let the wine reduce by half, 4 to 5 minutes.",
+        "detail": "Add the dry red wine (1 cup) and scrape the pot floor with a flat wooden spatula while it boils, pushing rather than stirring, until the floor goes bare. Let the wine reduce by half, 4 to 5 minutes.",
         "why": "Wine that never reduces leaves a sharp boozy edge that 90 minutes of simmering will not remove."
       },
       {
         "step": "Simmer The Sauce",
-        "detail": "Return the beef and sausage with any collected juices. Add the hand-crushed whole tomatoes (28 oz can), crushed tomatoes (15 oz can), whole milk (½ cup), Parmigiano-Reggiano rind (1 piece), and bay leaves (2). Bring it to a full simmer, meaning steady streams of small bubbles breaking the surface roughly one to three per second rather than a boil, then drop to a bare simmer and cook uncovered 1 hour 30 minutes, stirring every 20 minutes. It should reduce to a thick sauce that mounds on a spoon. If it is still loose at 90 minutes, raise the heat and keep going.",
+        "detail": "Return the beef and sausage with any juices in the bowl. Add the crushed tomatoes (15 oz can), the whole peeled tomatoes with their juice (28 oz can), crushed by hand, the whole milk (½ cup), Parmigiano-Reggiano rind (1 piece), and bay leaves (2). Bring it to a full simmer, meaning steady streams of small bubbles breaking the surface roughly one to three per second rather than a boil, then drop to a bare simmer and cook uncovered 1 hour 30 minutes, stirring every 20 minutes. Roll and blanch the pasta sheets while the sauce cooks. Using no-boil sheets instead? Read the note on them now, before the sauce gets thick. The sauce should reduce until it is thick and mounds on a spoon. If it is still loose at 90 minutes, raise the heat a little and keep going, stirring often so the bottom does not scorch. If the sheets are not done when the sauce is, take the sauce off the heat and let it wait.",
         "why": "A wet sauce is the leading cause of a lasagna that will not slice."
       },
       {
         "step": "Finish The Sauce",
-        "detail": "Pull the Parmigiano rind (1 piece) and bay leaves (2). Off heat, stir in the red wine vinegar (2 tsp). Taste and correct the salt now, after the reduction, never before it.",
+        "detail": "Pull the Parmigiano rind and bay leaves. Off heat, stir in the red wine vinegar (2 tsp). Taste and correct the salt now, after the reduction, never before it.",
         "why": "The tomato and wine built depth over the simmer; this late acid is for brightness, and it keeps a long-simmered meat sauce from tasting heavy and flat."
       },
       {
         "step": "Mix The Filling",
-        "detail": "Combine the drained ricotta (15 oz), egg (1), grated Parmigiano-Reggiano (¾ cup), parsley (⅓ cup), black pepper (½ tsp), nutmeg (¼ tsp), and salt (½ tsp).",
+        "detail": "For the filling, combine the drained ricotta, egg (1), grated Parmigiano-Reggiano (¾ cup), parsley (⅓ cup), black pepper (½ tsp), nutmeg (¼ tsp), and salt (½ tsp).",
         "why": "The egg sets in the oven and holds the filling as its own layer instead of letting it slump into the sauce."
       },
       {
         "step": "Assemble",
-        "detail": "Heat the oven to 375°F. Spread about 1 cup of the meat sauce across the bottom of a 9x13 pan. Lay 3 blanched pasta sheets crosswise with the edges just overlapping. Spread a third of the ricotta filling, scatter a quarter of the shredded mozzarella (1 lb total), then about 1½ cups of meat sauce. Repeat that sequence twice more. Finish with a fourth layer of sheets, the remaining meat sauce, the remaining mozzarella, and the grated Parmigiano-Reggiano (¾ cup)."
+        "detail": "Heat the oven to 375°F. Lay out the blanched pasta sheets (12 to 14); the four layers take 12, and the spares patch tears. Spread about 1 cup of the warm meat sauce across the bottom of a 9x13 pan. Lay 3 sheets crosswise with the edges overlapping, trimmed to fit the pan floor. Spread a third of the ricotta filling, scatter a quarter of the shredded mozzarella (1 lb total), then about 1½ cups of meat sauce. Repeat that sequence twice more. Finish with a fourth layer of sheets, about ¾ cup of meat sauce spread to every edge so no pasta shows, the remaining mozzarella, and the grated Parmigiano-Reggiano for the top (¾ cup). Expect a full pan, and about 2 cups of sauce left over for serving."
       },
       {
         "step": "Bake Covered Then Open",
-        "detail": "Tent foil over the pan so it does not touch the cheese and bake 40 minutes. Remove the foil and bake another 20 to 25 minutes, until the top is browned in patches and the edges are bubbling. If it is still pale at 25 minutes, run the broiler 2 to 3 minutes and watch it continuously.",
+        "detail": "Set the pan on a rimmed sheet pan. Tent foil over the top so it does not touch the cheese and bake 40 minutes. Remove the foil and bake another 20 to 25 minutes, until the top is browned in patches, the edges are bubbling, and the center reads 165°F. If it is still pale at 25 minutes, leave it in uncovered 5 to 10 minutes more, until it browns. If the top is brown but the center is under 165°F, put the foil back on and keep baking until it gets there.",
         "why": "Under foil, trapped steam parks the surface at 212°F, and nothing browns at 212°F. Uncovering is the whole browning step."
       },
       {
@@ -5295,17 +5307,18 @@
     "notes": [
       "Shred your own mozzarella. Pre-shredded is dusted with cellulose to stop clumping, and it melts grainy.",
       "Parmigiano goes in the filling and on top for a reason. It is high in protein and low in moisture and breaks if melted into a sauce, so it works as seasoning and a dry crust instead.",
-      "Make the sauce a day ahead to split the work. It is better on day two, since flavor keeps diffusing in the cold. Cool it in containers no deeper than 2 inches, uncovered in an ice bath for 20 minutes, then refrigerate uncovered before lidding. Never put a hot covered pot straight into the refrigerator.",
+      "Make the sauce a day ahead to split the work. It is better on day two, since flavor keeps diffusing in the cold. Cool it in containers no deeper than 2 inches, uncovered in an ice bath for 20 minutes, then refrigerate uncovered before lidding. Never put a hot covered pot straight into the refrigerator. Rewarm it before you assemble; the bake time counts on warm sauce.",
       "Using no-boil sheets? They cook by pulling water out of the sauce. Stop the reduction while the sauce is still a little loose, or stir in ½ cup water, and make sure sauce reaches every edge, or the corners bake up leathery.",
       "No fresh sheets: 12 no-boil dried sheets work in their place."
     ],
     "is_blank": false,
     "description": "Beef and hot Italian sausage lasagna with a whole-milk ricotta layer, built in one 9x13 pan.",
     "prepTime": "PT45M",
-    "cookTime": "PT3H",
+    "cookTime": "PT3H30M",
     "waitTime": "PT30M",
     "waitLabel": "rest 30 min before slicing",
-    "recipeYield": "8 servings (one 9x13)"
+    "recipeYield": "8 servings (one 9x13)",
+    "batch": "one 9x13"
   },
   {
     "id": "stuffed-meatballs",
@@ -5695,7 +5708,7 @@
     "instructions": [
       {
         "step": "Salt the Cucumber",
-        "detail": "Toss the diced cucumber (1 large) with the table salt (½ tsp) in a strainer set over a bowl and let it drain 15 minutes.",
+        "detail": "Toss the finely diced cucumber (1 large) with the table salt (½ tsp) in a strainer set over a bowl and let it drain 15 minutes. Do not rinse it. Pour off the liquid.",
         "why": "The salt pulls the water out before the cucumber meets the yogurt, so the salad keeps its body instead of going soupy, leftovers included."
       },
       {
@@ -5704,12 +5717,12 @@
       },
       {
         "step": "Season & Serve",
-        "detail": "Taste and add a pinch more salt if needed. Serve cold."
+        "detail": "Taste and add a pinch more salt if needed. Serve right away, or keep it in the fridge until you eat."
       }
     ],
     "is_blank": false,
     "description": "Cool yogurt and cucumber salad with garlic and dried mint.",
-    "prepTime": "PT10M",
+    "prepTime": "PT25M",
     "cookTime": "PT0M",
     "recipeYield": "4 servings"
   },
@@ -7745,7 +7758,7 @@
       },
       {
         "type": "item",
-        "text": "1½ tsp table salt"
+        "text": "1½ tsp table salt, for the roast"
       },
       {
         "type": "item",
@@ -7761,7 +7774,7 @@
       },
       {
         "type": "item",
-        "text": "2 medium onions, diced"
+        "text": "2 medium onions, cut into ½-inch dice"
       },
       {
         "type": "item",
@@ -7777,7 +7790,7 @@
       },
       {
         "type": "item",
-        "text": "12 cups low-sodium beef broth"
+        "text": "12 cups low-sodium beef broth, divided"
       },
       {
         "type": "item",
@@ -7805,7 +7818,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp table salt, plus more to taste"
+        "text": "1 tsp table salt, for the soup, plus more to taste"
       },
       {
         "type": "item",
@@ -7833,7 +7846,7 @@
       },
       {
         "step": "Braise the Roast",
-        "detail": "Return the roast and its juices. Add 4 cups of the beef broth (from the 12 cups), the diced tomatoes (14.5 oz can), Worcestershire (2 Tbsp), thyme (1 tsp) and bay leaves (2). The liquid should come about halfway up the roast; add a splash more broth if it doesn't. Cover tightly and braise in the oven 2½ to 3½ hours, turning the roast once halfway, until a skewer slides in and out with no grip.",
+        "detail": "Return the roast and its juices. Add part of the beef broth (4 cups), the diced tomatoes (14.5 oz can), Worcestershire (2 Tbsp), thyme (1 tsp) and bay leaves (2). The liquid should come about halfway up the roast; add a splash more broth if it doesn't. Cover tightly and braise in the oven 2½ to 3½ hours, turning the roast once halfway, until a skewer slides in and out with no grip.",
         "why": "Liquid halfway up keeps the browned crust from washing off; turning it once keeps the exposed top from drying out."
       },
       {
@@ -7854,7 +7867,8 @@
     ],
     "notes": [
       "Barley keeps absorbing liquid in the fridge. Thin leftovers with broth when reheating.",
-      "For more body, bloom unflavored gelatin in a little cold water and stir it in with the broth, up to 1 tsp per cup."
+      "For more body, bloom unflavored gelatin in a little cold water and stir it in with the broth, up to 1 tsp per cup.",
+      "For a double batch, use two Dutch ovens with one roast in each, and split every other ingredient evenly between them."
     ],
     "is_blank": false,
     "description": "Whole chuck tender seared and braised in beef broth with tomatoes, red wine and Worcestershire, then cut up and finished with barley and mixed vegetables.",
@@ -12648,7 +12662,7 @@
       },
       {
         "type": "item",
-        "text": "2 boneless skinless chicken breasts (about 12 oz each)"
+        "text": "2 boneless skinless chicken breasts (12 oz each)"
       },
       {
         "type": "item",
@@ -12688,7 +12702,7 @@
       },
       {
         "type": "item",
-        "text": "2 Tbsp butter, melted"
+        "text": "2 Tbsp butter, melted, divided"
       },
       {
         "type": "item",
@@ -12702,39 +12716,38 @@
     "instructions": [
       {
         "step": "Split the Breasts",
-        "detail": "Lay each breast (2) flat and slice it horizontally into 2 cutlets about ½ inch thick. Pat dry with paper towels, pressing rather than wiping.",
-        "why": "Even ½-inch cutlets cook through before the thin end dries out, and you get twice the crust."
+        "detail": "Lay each breast (2) flat and slice it horizontally into 2 cutlets about ¾ inch thick. Pat dry with paper towels, pressing rather than wiping.",
+        "why": "¾-inch cutlets cook through before the thin end dries out, and you get twice the crust."
       },
       {
         "step": "Rub and Rest",
-        "detail": "Mix the smoked paprika (2 tsp), garlic powder (1 tsp), onion powder (1 tsp), thyme (1 tsp), oregano (½ tsp), black pepper (½ tsp), cayenne (½ tsp) and salt (1 tsp). Coat both sides of every cutlet. Set on a rack over a sheet pan, or on a plate, and refrigerate uncovered 4 to 6 hours.",
+        "detail": "Mix the smoked paprika (2 tsp), garlic powder (1 tsp), onion powder (1 tsp), thyme (1 tsp), oregano (½ tsp), black pepper (½ tsp), cayenne (½ tsp) and salt (1 tsp). Coat both sides of every cutlet, using all of the rub. Set on a rack over a sheet pan, or on a plate, and refrigerate uncovered 4 to 6 hours.",
         "why": "The salt has time to work into the meat, and the uncovered rest dries the surface so it forms a crust instead of steaming."
       },
       {
         "step": "Heat the Pan",
-        "detail": "Turn on the hood and crack a window. Heat a cast iron skillet over medium-high for 8 to 10 minutes. Brush the tops of the cutlets with half the melted butter (1 Tbsp).",
+        "detail": "Turn on the hood and crack a window. Heat a 12-inch cast iron skillet over medium for the full 8 to 10 minutes, then check it: a drop of water should skitter and vanish. While it heats, melt the butter and brush the tops of the cutlets with half the melted butter (1 Tbsp).",
         "why": "Cast iron's mass keeps the pan hot when the cold chicken lands."
       },
       {
         "step": "Sear",
-        "detail": "Add the oil (1 Tbsp) and the rest of the butter (1 Tbsp) to the pan. Lay the cutlets in, buttered side down, and cook 2 to 3 minutes without moving them, until the crust is dark mahogany and they release. Flip and cook 2 minutes more. Pull at 155°F in the thickest part.",
-        "why": "The oil keeps the butter's milk solids from burning while the butter fat carries the spice flavor; if the spices go fully black in under 90 seconds, the pan is too hot and they turn bitter."
+        "detail": "Cook the cutlets in batches, in one layer without touching. For each batch, film the pan with a share of the oil (1 Tbsp in all) and lay the cutlets in, buttered side down. After 90 seconds lift one corner: if the spices are already black, turn the heat to medium-low. Leave them alone after that, 4 to 5 minutes in all on the first side, until the crust is dark mahogany and they release. Brush the tops with a share of the rest of the melted butter (1 Tbsp in all), flip and cook 4 to 5 minutes more. Pull at 155°F in the thickest part and let them wait on a plate. Before the next batch, wipe out any burnt spice and bring the heat back to medium.",
+        "why": "Medium heat gives a ¾-inch cutlet time to cook through before the spices burn and turn bitter. The butter goes on the chicken, not in the empty pan, where its milk solids would scorch."
       },
       {
         "step": "Rest and Serve",
-        "detail": "Rest 5 minutes, then serve with the lemon wedges (1 lemon) if using.",
+        "detail": "Rest the last batch 5 minutes, then serve with the lemon wedges (1 lemon) if using.",
         "why": "Carryover brings the center to about 160°F, which is as safe as 165°F when held for 15 seconds."
       }
     ],
     "notes": [
-      "No wet marinade on purpose: liquid would wash the rub off and leave the surface too wet to blacken.",
-      "If the cutlets need two batches, wipe the burnt spice out of the pan between them and split the butter and oil."
+      "No wet marinade on purpose: liquid would wash the rub off and leave the surface too wet to blacken."
     ],
     "is_blank": false,
     "description": "Chicken breast cutlets dry-brined in a smoky Cajun spice rub, then blackened in cast iron with butter and oil.",
     "added": "2026-10-31",
     "prepTime": "PT10M",
-    "cookTime": "PT10M",
+    "cookTime": "PT35M",
     "waitTime": "PT4H",
     "waitLabel": "dry-brine 4-6 hr first",
     "recipeYield": "4 servings"
@@ -12769,7 +12782,7 @@
       },
       {
         "type": "item",
-        "text": "1 medium onion, diced"
+        "text": "1 medium onion, diced small (¼ inch)"
       },
       {
         "type": "item",
@@ -12843,22 +12856,22 @@
     "instructions": [
       {
         "step": "Start the Potatoes",
-        "detail": "Heat the oven to 400°F. Peel the potatoes (3 lb) and cut them into even 2-inch chunks. Cover with cold water by 1 inch in a large pot, add the salt (1 Tbsp), bring to a boil and simmer 15 to 20 minutes, until a knife slides in with no resistance.",
+        "detail": "Heat the oven to 400°F. Peel the potatoes (3 lb) and cut them into even 2-inch chunks. Cover with cold water by 1 inch in a large pot, add the salt (1 Tbsp), bring to a boil and simmer 15 to 20 minutes, until a knife slides in with no resistance. As soon as they are tender, drain them, return them to the empty pot, cover it and leave it off the heat until you make the topping. If the skillet in the next steps is on when they are ready, slide it off the heat while you drain.",
         "why": "Salting the water is the only way to season the inside of the potatoes."
       },
       {
         "step": "Brown the Beef",
-        "detail": "While they cook, brown the beef (2 lb) in two batches of 1 lb in a 12-inch skillet over medium-high, breaking it up, 6 to 8 minutes per batch, until browned with no pink left. Drain off the fat 2 to 3 times per batch as it collects. Return all the beef to the pan and sprinkle with the salt (½ tsp).",
+        "detail": "While they cook, brown the beef (2 lb) in two batches of 1 lb in a 12-inch skillet over medium-high, breaking it up, 6 to 8 minutes per batch, until browned with no pink left. Drain the fat 2 to 3 times per batch as it collects: tilt the skillet and spoon it into a heatproof bowl. Move the first batch to a second bowl before the second batch goes in. When the second batch is done, return the first to the pan and sprinkle all the beef with the salt (½ tsp). Save 2 Tbsp of the drained fat and throw out the rest.",
         "why": "A 12-inch skillet browns about 1 lb at a time; any more, or a pan of rendered liquid, and the beef steams instead of browning."
       },
       {
         "step": "Cook the Onion",
-        "detail": "Add the butter (2 Tbsp) and onion (1, diced) to the beef and cook 5 to 6 minutes, until the onion is golden. Add the tomato paste (2 Tbsp) and stir 1½ minutes, until it darkens, then add the garlic (3 cloves) and stir 30 seconds.",
-        "why": "Draining takes out most of the fat, and the flour in the next step needs about as much fat as flour to coat it without lumps."
+        "detail": "Turn the heat down to medium. Add the butter (2 Tbsp), the 2 Tbsp of saved beef fat and the onion (1, diced) to the beef and cook 5 to 6 minutes, stirring, until the onion is soft and translucent. Add the tomato paste (2 Tbsp) and stir 1½ minutes, until it darkens, then add the garlic (3 cloves) and stir 30 seconds.",
+        "why": "Draining takes out most of the fat, so a little goes back in: the flour in the next step needs about as much fat as flour to coat it without lumps."
       },
       {
         "step": "Thicken the Filling",
-        "detail": "Sprinkle in the flour (¼ cup) and stir 1 minute. Stir in the beef broth (1½ cups) a little at a time, then the Worcestershire (1 Tbsp), thyme (1 tsp) and pepper (½ tsp), scraping the bottom of the pan. Simmer 5 minutes, until thick and no liquid pools. Take it off the heat.",
+        "detail": "Sprinkle in the flour (¼ cup) and stir 1 minute. Stir in the beef broth (1½ cups) a little at a time, then the Worcestershire (1 Tbsp), thyme (1 tsp) and pepper (½ tsp), scraping the bottom of the pan. Turn the heat down to medium-low and simmer 5 minutes, stirring often, until thick and no liquid pools. Take it off the heat.",
         "why": "A loose filling boils up through the potatoes in the oven."
       },
       {
@@ -12868,18 +12881,18 @@
       },
       {
         "step": "Fill the Dish",
-        "detail": "Spread the filling in an even layer in a 9x13 baking dish. Spread the cream of mushroom soup (1 can, straight from the can, not diluted) over the top.",
+        "detail": "Spread the filling in an even layer in a 9x13 baking dish. Dollop the cream of mushroom soup (1 can, straight from the can, not diluted) all over the top, then spread it gently.",
         "why": "Undiluted, the soup bakes into a creamy layer instead of thinning the filling."
       },
       {
         "step": "Make the Topping",
-        "detail": "Warm the butter (6 Tbsp) and milk (¾ cup) until the butter melts. Drain the potatoes, return them to the hot pot over low heat and stir 1 to 2 minutes until the steam stops. Mash by hand, folding in the butter and milk, then the mayonnaise (2 Tbsp) and celery salt (1 tsp).",
+        "detail": "Warm the butter (6 Tbsp) and milk (¾ cup) until the butter melts. Uncover the pot of drained potatoes, set it over low heat and stir 1 to 2 minutes until the steam stops. Mash by hand, folding in the butter and milk, then the mayonnaise (2 Tbsp) and celery salt (1 tsp).",
         "why": "Less milk than a side-dish mash keeps the topping stiff enough to sit on the filling and hold ridges."
       },
       {
         "step": "Top and Bake",
-        "detail": "Drop the potatoes over the soup in spoonfuls, spread them to the edges of the dish and rough up the surface with a fork. Scatter the cheddar (1½ cups) over the top. Bake 25 minutes, until the filling bubbles at the edges, then broil 1 to 2 minutes, watching closely, until the cheese browns in spots.",
-        "why": "Sealing the potatoes to the edges keeps the filling from bubbling up over them; cheese browns fast, so the broil is shorter than for bare potatoes."
+        "detail": "Set the dish on a rimmed sheet pan. Drop the potatoes over the soup in spoonfuls set close together, edges first. Join them with light strokes of a fork, out to the edges of the dish, and rough up the surface. Bake uncovered 20 minutes, until the filling bubbles at the edges. Scatter the cheddar (1½ cups) over the top and bake 10 to 15 minutes more, until the cheese browns in spots and the center reads 165°F.",
+        "why": "Sealing the potatoes to the edges keeps the filling from bubbling up over them; the cheddar goes on late because it browns in the last 10 to 15 minutes and turns oily if it bakes longer."
       },
       {
         "step": "Rest",
@@ -12889,14 +12902,15 @@
     ],
     "notes": [
       "Ground lamb in place of the beef makes the traditional British version.",
-      "To make ahead, assemble, cover and refrigerate up to a day. Bake 40 to 45 minutes from cold, then broil."
+      "To make ahead, assemble without the cheese, cover and refrigerate up to a day. Let the dish stand on the counter 30 minutes while the oven heats to 400°F. Bake uncovered on a rimmed sheet pan 35 minutes, add the cheese, and bake 10 to 15 minutes more, to 165°F in the center."
     ],
     "is_blank": false,
     "description": "Ground beef and mixed vegetables in a thick gravy, a layer of cream of mushroom, and a buttery mashed potato topping baked under cheddar.",
     "added": "2026-11-14",
     "prepTime": "PT30M",
-    "cookTime": "PT1H",
-    "recipeYield": "8 servings"
+    "cookTime": "PT1H25M",
+    "recipeYield": "8 servings",
+    "batch": "one 9x13"
   },
   {
     "id": "gravy-train",
@@ -13058,7 +13072,7 @@
       },
       {
         "type": "item",
-        "text": "1 small yellow onion, diced"
+        "text": "1 small yellow onion, diced small (¼ inch)"
       },
       {
         "type": "item",
@@ -13148,7 +13162,8 @@
       }
     ],
     "notes": [
-      "Low-sodium broth keeps the salt in your hands; with regular broth, cut the salt to ¼ tsp."
+      "Low-sodium broth keeps the salt in your hands; with regular broth, cut the salt to a third of what is listed.",
+      "For a double batch, use the Dutch oven and give the vegetables 8 to 10 minutes."
     ],
     "is_blank": false,
     "description": "Long-grain rice and red kidney beans simmered in one pot with onion, pepper, celery, smoked paprika and thyme.",
@@ -13202,7 +13217,7 @@
       },
       {
         "type": "item",
-        "text": "2 oranges, zested (keep the oranges)"
+        "text": "2 oranges, zested, then quartered for the cavity"
       },
       {
         "type": "header",
@@ -13229,10 +13244,6 @@
         "text": "1 medium yellow onion, quartered"
       },
       {
-        "type": "item",
-        "text": "The zested oranges, quartered"
-      },
-      {
         "type": "header",
         "text": "Turkey:"
       },
@@ -13244,17 +13255,17 @@
     "instructions": [
       {
         "step": "Check the Label",
-        "detail": "If the turkey (18-22 lb) says enhanced, self-basting, kosher, or \"contains up to X% of a solution,\" cut the salt to 1 Tbsp and keep everything else.",
+        "detail": "If the turkey label says enhanced, self-basting, kosher, or \"contains up to X% of a solution,\" cut the salt to 1 Tbsp and keep everything else.",
         "why": "Those birds are already salted; a full dry brine on top makes them salty."
       },
       {
         "step": "Mix the Rub",
-        "detail": "Stir together the salt (3 Tbsp + 1 tsp), brown sugar (1 Tbsp), pepper (1 Tbsp), baking powder (2 tsp), sage (2 tsp), thyme (2 tsp), rosemary (1 tsp) and orange zest (from 2 oranges).",
-        "why": "Baking powder raises the skin's surface pH, which speeds browning."
+        "detail": "Stir together the salt (3⅓ Tbsp, or the smaller amount from step 1), brown sugar (1 Tbsp), pepper (1 Tbsp), baking powder (2 tsp), dried sage (2 tsp), dried thyme (2 tsp), dried rosemary (1 tsp) and orange zest (from 2 oranges). Wrap the zested oranges and refrigerate them for roasting day.",
+        "why": "A third of a tablespoon is 1 tsp. Baking powder raises the skin's surface pH, which speeds browning."
       },
       {
         "step": "Apply 2-3 Days Ahead",
-        "detail": "Pull the neck and giblet bag from the turkey (18-22 lb) and pat it dry. Work your fingers under the skin over the breast and thighs. Rub about half the rub directly on the meat under the skin and the rest over the outside and inside the cavity.",
+        "detail": "Pull the neck and giblet bag from the whole turkey (1) and pat the turkey dry. Work your fingers under the skin over the breast and thighs. Rub about half the rub directly on the meat under the skin and the rest over the outside and inside the cavity.",
         "why": "Skin blocks salt, so the half under it does most of the seasoning."
       },
       {
@@ -13264,17 +13275,22 @@
       },
       {
         "step": "Make the Butter",
-        "detail": "On roasting day, mash the butter (½ cup), garlic (6 cloves), fresh sage (2 Tbsp) and thyme (1 Tbsp)."
+        "detail": "On roasting day, set an oven rack low enough that the turkey will sit in the middle of the oven and heat the oven to 325°F. Keep 1 Tbsp of the softened butter (½ cup) plain for the skin and mash the rest with the garlic (6 cloves), fresh sage (2 Tbsp) and fresh thyme leaves (1 Tbsp)."
       },
       {
         "step": "Butter and Stuff",
-        "detail": "Do not rinse the bird. Pat it dry. Push most of the butter (½ cup) under the skin over the breast and thighs and smear the rest thinly over the outside. Put the onion (1, quartered) and oranges (2, quartered) loosely in the cavity.",
+        "detail": "Do not rinse the bird. Pat it dry. Lift the rack with the turkey on it out of the pan, pour off any liquid and set the rack back. Push the garlic-herb butter under the skin over the breast and thighs and smear the plain butter thinly over the outside. Put the onion (1, quartered) and oranges (2, quartered) loosely in the cavity.",
         "why": "Butter under the skin bastes the breast from the inside, where spooning juices on the outside never reaches. The raw garlic stays under the skin so it can't scorch."
       },
       {
         "step": "Roast",
-        "detail": "Roast as usual. Pull when the thickest part of the breast reads 155-157°F and the thigh reads at least 175°F, then rest 30-40 minutes.",
-        "why": "The breast climbs another 8-12°F while it rests."
+        "detail": "Roast the turkey on its rack over the rimmed pan at 325°F, breast up and uncovered: about 4¼ hours for an 18-lb bird, up to 5 hours for a 22-lb bird. Start checking the temperature an hour before the time for your bird. The breast decides when it comes out: pull the turkey when the thickest part of the breast reads 160°F. It is not done yet, so leave the oven on.",
+        "why": "Those times are the federal chart for an unstuffed turkey, which cooks the breast to 165°F in the oven, so a bird pulled at 160°F can be ready a little sooner."
+      },
+      {
+        "step": "Rest and Check Before You Carve",
+        "detail": "Rest the turkey on its rack 30-40 minutes. Starting 15 minutes in, check the thickest part of the breast every 5 minutes. Do not carve until the breast reads at least 165°F. If it stops climbing short of that, put the turkey back in the 325°F oven until it reads 165°F. The thigh is done when it reads 175°F. If it is short of that, cut the legs off and roast them on a sheet pan at 325°F until they get there.",
+        "why": "The breast climbs only a little after a 325°F oven, then starts to cool, so check it instead of counting on the climb. The legs need more heat than the breast to turn tender."
       }
     ],
     "notes": [
@@ -13285,10 +13301,11 @@
     "description": "Salt, herbs and orange zest rubbed under the skin 2-3 days ahead, then garlic-herb butter under the skin on roasting day, for a seasoned bird with crisp skin.",
     "added": "2026-11-07",
     "prepTime": "PT20M",
-    "cookTime": "PT0M",
+    "cookTime": "PT5H30M",
     "waitTime": "PT48H",
     "waitLabel": "dry-brine 48-72 hr first",
-    "recipeYield": "enough for one 18-22 lb turkey"
+    "recipeYield": "1 whole turkey, 18-22 lb",
+    "batch": "one turkey"
   },
   {
     "id": "make-ahead-turkey-gravy",
@@ -15990,5 +16007,127 @@
     "cookTime": "PT1H25M",
     "recipeYield": "12 slices",
     "batch": "one 8½x4½ loaf pan"
+  },
+  {
+    "id": "creamy-potato-soup-with-bacon",
+    "name": "Creamy Potato Soup with Bacon",
+    "section": "CHEFS DRAFTS",
+    "category": "Soups",
+    "source": "Original",
+    "tags": [
+      "#pork"
+    ],
+    "ingredients": [
+      {
+        "type": "item",
+        "text": "12 oz bacon, cut into ½-inch pieces"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp bacon fat, saved from cooking the bacon"
+      },
+      {
+        "type": "item",
+        "text": "1 large yellow onion, diced"
+      },
+      {
+        "type": "item",
+        "text": "2 celery ribs, diced small"
+      },
+      {
+        "type": "item",
+        "text": "1 medium carrot, diced small"
+      },
+      {
+        "type": "item",
+        "text": "4 garlic cloves, minced"
+      },
+      {
+        "type": "item",
+        "text": "1 lb russet potatoes, peeled and cut into ½-inch cubes"
+      },
+      {
+        "type": "item",
+        "text": "1 lb Yukon Gold potatoes, peeled and cut into ¾-inch cubes"
+      },
+      {
+        "type": "item",
+        "text": "4 cups reduced-sodium chicken broth"
+      },
+      {
+        "type": "item",
+        "text": "1 Tbsp Worcestershire sauce"
+      },
+      {
+        "type": "item",
+        "text": "¾ tsp celery salt"
+      },
+      {
+        "type": "item",
+        "text": "¾ tsp table salt, plus more to taste"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp dried thyme"
+      },
+      {
+        "type": "item",
+        "text": "½ tsp black pepper"
+      },
+      {
+        "type": "item",
+        "text": "1 cup heavy cream"
+      },
+      {
+        "type": "item",
+        "text": "1 tsp cider vinegar, plus more to taste"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Cook the Bacon",
+        "detail": "Have the bacon, onion, celery, carrot and garlic cut before you start. Put the bacon (12 oz) in a cold, heavy 5-quart or larger soup pot or Dutch oven (a double batch needs an 8-quart pot). Overlapping pieces are fine. Set it over medium heat and cook 12 to 15 minutes, stirring every couple of minutes, until browned and crisp. Go by the color, not the clock; a fuller pot takes longer. While it cooks, peel the potatoes and cut the russets into ½-inch cubes and the Yukon Golds into ¾-inch cubes. Don't rinse them; a little darkening while they wait is fine. If the bits on the bottom of the pot start to go past dark brown, turn the heat down. When the bacon is done, take the pot off the heat and lift the bacon out with a slotted spoon onto paper towels.",
+        "why": "The starch on the cut potatoes helps thicken the soup, so rinsing washes away body."
+      },
+      {
+        "step": "Brown the Onion",
+        "detail": "Pour the bacon fat into a heatproof cup, leaving the brown bits that are stuck to the pot, then spoon bacon fat (2 Tbsp) back in. Save or discard the rest. Return the pot to medium heat and add only the onion (1 large). Cook 8 to 10 minutes, stirring often and scraping up the brown bits, until the onion is soft and golden at the edges. Go by the color; a bigger batch takes longer. If the bottom gets dark before the onion does, add a splash of water and scrape.",
+        "why": "The onion goes in alone because the celery and carrot give off water that would keep it from browning, and the browning is where the depth comes from."
+      },
+      {
+        "step": "Add the Vegetables",
+        "detail": "Add the celery (2 ribs) and carrot (1 medium) and cook 4 minutes, stirring now and then, until the celery starts to soften. Make sure the potatoes are cut before you go on; if they aren't, take the pot off the heat until they are. Add the garlic (4 cloves) and stir 1 minute, until you can smell it."
+      },
+      {
+        "step": "Simmer the Potatoes",
+        "detail": "Pour in the chicken broth (4 cups) and scrape the bottom clean. Add the Worcestershire (1 Tbsp), celery salt (¾ tsp), table salt (¾ tsp), dried thyme (½ tsp), black pepper (½ tsp), russets (1 lb) and Yukon Golds (1 lb). The broth should just about cover the potatoes; press down any that stick up, and if it falls short, add water until they are just covered. Bring it to a boil over medium-high heat, then turn it down to a steady simmer and set the lid on slightly ajar. Cook 15 to 20 minutes, stirring the bottom every 5 minutes, until a russet cube crushes easily against the side of the pot and a knife slides into a Yukon Gold cube with no resistance.",
+        "why": "Potatoes only take in salt while they cook, so the salt goes in now instead of at the end."
+      },
+      {
+        "step": "Mash Part of It",
+        "detail": "Take the pot off the heat. Press a potato masher straight down in different spots around the pot, stirring once or twice to check, and stop when the broth looks thick and creamy and about half of the potatoes are still in chunks. With no masher, crush potatoes against the side of the pot with the back of a big spoon.",
+        "why": "The mashed russets do the thickening, so there is no flour. Potatoes worked too long, or put in a blender, turn gluey."
+      },
+      {
+        "step": "Add Cream and Bacon",
+        "detail": "Set the pot over low heat. Stir in the heavy cream (1 cup) and about half of the cooked bacon, and heat 3 to 5 minutes, stirring, until it is hot all the way through and just starting to bubble at the edge. Don't boil it hard. If it is thicker than you like, thin it with a splash of water."
+      },
+      {
+        "step": "Finish and Serve",
+        "detail": "Take the pot off the heat and stir in the cider vinegar (1 tsp). Let a spoonful cool for a minute and taste it. If it tastes flat, add a pinch of table salt first, then a few drops more vinegar. Ladle into bowls and top with the rest of the bacon.",
+        "why": "Vinegar added at the end keeps its brightness. Soup seasoned while it is piping hot can taste flat by the time you eat it, so taste a cooled spoonful."
+      }
+    ],
+    "notes": [
+      "The salt is set for reduced-sodium broth. With regular broth, leave the table salt out of the simmer and add it to taste at the end.",
+      "The soup keeps thickening as it sits. Thin leftovers with water, or broth if you have some, when you reheat them.",
+      "For leftovers, keep any extra bacon in its own container in the fridge and crisp it again in a dry pan.",
+      "To freeze, stop after mashing and freeze the soup and the cooked bacon separately. After reheating, add the cream, bacon and vinegar as written. The potato chunks will be softer."
+    ],
+    "is_blank": false,
+    "description": "Chunky potato soup with bacon, browned onion, garlic and thyme, thickened with its own russet potatoes and finished with heavy cream.",
+    "prepTime": "PT20M",
+    "cookTime": "PT1H",
+    "recipeYield": "6 servings"
   }
 ]
