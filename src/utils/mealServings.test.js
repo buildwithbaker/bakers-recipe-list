@@ -25,7 +25,7 @@ describe('mealPortion', () => {
   it('leaves a recipe with no serving count at one, whatever the number, and says so', () => {
     for (const n of [1, 16, 40]) expect(mealPortion(turkey, n)).toEqual({ scale: 1, known: false, yield: null });
     expect(portionLine(turkey, 30)).toBe(
-      'Made once, as written (enough for one 18-22 lb turkey). Its recipe has no serving count, so it does not change.',
+      'Made once, as written (1 whole turkey, 18-22 lb). Its recipe has no serving count, so it does not change.',
     );
   });
 
