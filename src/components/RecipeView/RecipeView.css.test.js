@@ -67,3 +67,10 @@ describe('long words in the recipe body', () => {
     });
   }
 });
+
+describe('print', () => {
+  it('leaves no room under the recipe, which could spill onto a blank sheet', () => {
+    const print = CSS.slice(CSS.indexOf('@media print'));
+    expect(print).toMatch(/\.body\s*\{[^}]*padding-bottom:\s*0;/);
+  });
+});
