@@ -39,6 +39,7 @@
             "pattern": "^diagrams/[a-z0-9-]+\\.svg$",
             "description": "Path to the SVG, relative to public/ with no leading slash. At most 150 KB, no script or event-handler attributes, and a PNG companion beside it (node scripts/rasterize-diagrams.mjs). See docs/internal/adding-a-diagram.md."
           },
+          "height": { "type": "integer", "minimum": 1, "description": "The SVG's own height. Every drawing is 400 wide, so this gives the page its shape before the file arrives. diagramSizes.test.js checks it against the file." },
           "alt": { "type": "string", "minLength": 1, "description": "Text alternative that conveys what the diagram teaches, not just what it shows." }
         }
       }

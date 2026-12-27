@@ -70,10 +70,16 @@
   cursor: pointer;
 }
 
-/* Its centring transform outranks the global pressed dip (globals.css), so
-   it dips here, on top of the centring. */
-.clear:active {
-  transform: translateY(-50%) scale(0.92);
+/* The global pressed dip (globals.css) would replace the centring transform
+   and drop the button 23px, out from under the pointer, so the click missed.
+   `.search` makes this rule the stronger one. Only the icon shrinks: the
+   button keeps its full size, so a press near its edge still lands. */
+.search .clear:active {
+  transform: translateY(-50%);
+}
+
+.clear:active svg {
+  transform: scale(0.8);
 }
 
 .clear:hover {

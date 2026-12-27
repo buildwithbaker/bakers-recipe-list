@@ -4,14 +4,11 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+/* No scroll-behavior here, on purpose. Set on the page it also animates every
+   "start at the top" and every Back: Safari's engine then leaves some pages
+   part-way down, and a quick Back lands in the wrong place. The two scrolls
+   that should glide ask for it themselves (utils/glide.js). */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *, *::before, *::after {
     transition: none !important;
     animation: none !important;
@@ -71,9 +68,9 @@ a, button, input, select, textarea, summary, label, [role="button"] {
 
 /* Pressed state: a control dips while it is held. A transform, not a colour,
    so no text/background pair changes and contrast.test.js has nothing new to
-   measure. :where() keeps it at zero specificity: a control that already
-   positions itself with a transform sets its own pressed state instead
-   (SearchBar's clear button). An inline text link cannot transform, so it
+   measure. :where() drops the element names, but :not() and :active still
+   count: a control that already positions itself with a transform needs a
+   stronger rule of its own (SearchBar's clear button). An inline text link cannot transform, so it
    thickens its underline. */
 :where(a, button, summary, [role="button"], input[type="checkbox"], input[type="radio"]):not(:disabled):active {
   transform: scale(0.96);

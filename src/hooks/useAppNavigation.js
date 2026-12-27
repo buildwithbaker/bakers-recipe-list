@@ -2,7 +2,7 @@
 // renders what this returns; nothing else writes a history entry for a view.
 // (Exceptions: useLandingHistory, for the entry the visitor arrived on, and
 // useTechniquePopup, for its own popup.)
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { resolveRecipe } from '../data/recipeIndex.js';
 import { mealById } from '../utils/mealSets.js';
 import {
@@ -17,6 +17,7 @@ import {
   currentEntryTab, currentUrl, entryOverlays, initialRoute, isPageEntry, learningRoute, listUrl, searchWithoutRecipe,
   settleLearningUrl, urlForRecipe,
 } from '../utils/currentEntry.js';
+import { glide } from '../utils/glide.js';
 import { useLandingHistory } from './useLandingHistory.js';
 
 /*
@@ -391,7 +392,7 @@ export function useAppNavigation({ addToHistory, onLanded }) {
       // the current one too.
       onRecipePage: !!recipeIdRef.current || aboutRef.current || draftsRef.current || learningRef.current || mealsRef.current !== null,
     });
-    if (action.type === 'scrollTop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (action.type === 'scrollTop') { window.scrollTo({ top: 0, behavior: glide() }); return; }
     if (action.type === 'openList') { openOverlay(LIST); return; }
     if (action.type === 'closeList') { closeOverlay(LIST); return; }
     landOnTab(action);
@@ -458,6 +459,14 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyMeals, applyTab, onLanded]);
+
+  // On Back the browser puts the old scroll position back right after the new
+  // view is drawn. Firefox checks it against the length of the page being left
+  // unless the new one has been measured, and stops short on a longer page.
+  // Reading the height measures it.
+  useLayoutEffect(() => {
+    void document.documentElement.scrollHeight;
+  }, [recipeId, pageView, aboutView, draftsView, learningView, lessonId, mealsView, tab]);
 
   // Before useLandingHistory, which copies the address onto the entry it pushes.
   useEffect(settleLearningUrl, []);
