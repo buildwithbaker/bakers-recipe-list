@@ -36,9 +36,14 @@ function ListWithSearch({ onViewRecipe, onOpenDrafts }) {
   );
 }
 
-// Recipe cards only: not the footer links, not the Meals shelf.
-const cardLinks = () => within(screen.getByRole('main')).getAllByRole('link').filter((a) => !a.closest('footer') && !shelf()?.contains(a));
 const shelf = () => screen.queryByRole('region', { name: 'Meals' });
+// Recipe cards only: not the footer links, not the Meals shelf. The shelf is
+// looked up once, not once per link: a role query walks the whole page, and
+// that made these tests grow with the number of recipes and time out.
+const cardLinks = () => {
+  const meals = shelf();
+  return within(screen.getByRole('main')).getAllByRole('link').filter((a) => !a.closest('footer') && !meals?.contains(a));
+};
 const drafts = displayRecipes.filter((r) => isDraft(r) && !r.is_blank);
 
 beforeEach(() => localStorage.clear());
@@ -49,9 +54,12 @@ describe('RecipeList', () => {
     render(<ListWithSearch onViewRecipe={() => {}} />);
     const links = cardLinks();
     expect(links).toHaveLength(LISTED_ROWS.length);
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')]))
+      .toEqual(LISTED_ROWS.map((r) => [r.name, recipePath(r.id)]));
     const lasagna = screen.getByRole('link', { name: 'Lasagna' });
     expect(lasagna.getAttribute('href')).toBe(recipePath('lasagna'));
-  });
+  // First render in the file, so it also pays the start-up cost: room for a busy PC.
+  }, 30000);
 
   it('counts on every chip exactly the cards it shows, under one heading', async () => {
     const user = userEvent.setup();
