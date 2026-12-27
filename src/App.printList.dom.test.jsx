@@ -76,7 +76,23 @@ describe('printing the shopping list', () => {
     }
   });
 
-  it('with the list closed, a recipe still prints', () => {
+  it('with the list closed, a recipe card prints alone, in the normal flow of the page', () => {
+    visit('/r/meatloaf/');
+    document.head.append(style);
+    const card = document.querySelector('[role="dialog"][data-print-modal]');
+    expect(hidden(card)).toBe(false);
+    expect(getComputedStyle(card).visibility).toBe('visible');
+    // Anything fixed, or scrolling by itself, prints one page over and over.
+    const backdrop = card.parentElement;
+    Object.assign(backdrop.style, { position: 'fixed', overflow: 'auto' });   // its on-screen look, from RecipeModal.module.css
+    expect(getComputedStyle(backdrop).position).toBe('static');
+    expect(getComputedStyle(backdrop).overflow).toBe('visible');
+    const behind = [...backdrop.parentElement.children].filter((el) => el !== backdrop);
+    expect(behind.length).toBeGreaterThan(1);
+    expect(behind.filter((el) => !hidden(el)).map((el) => el.outerHTML.slice(0, 80))).toEqual([]);
+  });
+
+  it('with the list closed, a recipe page still prints', () => {
     visit('/r/meatloaf/', { ...LIST_STATE, page: true });
     document.head.append(style);
     const recipe = document.querySelector('[data-print-modal]');
