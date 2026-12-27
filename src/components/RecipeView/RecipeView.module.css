@@ -803,6 +803,9 @@ h2.title {
   .view {
     container-type: normal;
   }
+  .body {
+    padding-bottom: 0;   /* or it can spill onto a blank sheet */
+  }
   .top {
     background: none;
     border-bottom: 1px solid #000;

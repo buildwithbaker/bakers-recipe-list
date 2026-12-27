@@ -130,11 +130,29 @@ main {
     max-width: 100% !important;
   }
 
-  /* Same visibility trick for the shopping list, keyed on [data-print-list].
-     Prints a clean checklist (recipe groups + checkbox items) and strips the
-     interactive chrome (header buttons, remove ×, footer actions). */
-  body:has([data-print-list]) * {
-    visibility: hidden;
+  /* A recipe card open over the list, keyed on its backdrop [data-print-card].
+     On screen the backdrop is fixed and scrolls by itself; on paper that
+     repeats its first page and loses the rest. So it prints in the normal flow
+     with the full page's margins, and what is behind it is taken out. The
+     shopping list is left alone: opened over a card, it prints instead. */
+  [data-print-card] {
+    position: static !important;
+    display: block !important;
+    padding: var(--s4) var(--s4) 0 !important;
+    overflow: visible !important;
+  }
+
+  :has(> [data-print-card]) > :not([data-print-card], [data-print-list]) {
+    display: none !important;
+  }
+
+  /* The shopping list, keyed on [data-print-list]. Prints a clean checklist
+     (recipe groups + checkbox items) and strips the interactive chrome (header
+     buttons, remove ×, footer actions). Everything beside it is taken out, not
+     made invisible: an invisible page keeps its height, which printed blank
+     pages before the list, and an open recipe would show itself again. */
+  :has(> [data-print-list]) > :not([data-print-list]) {
+    display: none !important;
   }
 
   [data-print-list],
@@ -154,6 +172,19 @@ main {
   [data-print-list] [data-print-hide],
   [data-print-modal] [data-print-hide] {
     display: none !important;
+  }
+
+  /* No blank sheet after a recipe that fits on one. On screen the body is at
+     least one screen tall; on paper that is a whole sheet, and the gap above
+     the recipe pushed it just past the end. */
+  body:has([data-print-modal]) {
+    min-height: 0;
+  }
+
+  /* Nor after one that ends close to the edge of a sheet: the room the page
+     leaves at the bottom on screen is not needed on paper. */
+  main:has(> [data-print-modal]) {
+    padding-bottom: 0;
   }
 
   /* The recipe prints on white, whatever the screen shows. */
