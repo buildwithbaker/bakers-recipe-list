@@ -19,6 +19,7 @@ import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { getEffectiveTags } from '../../utils/autoTags.js';
 import { useToast } from '../../hooks/useToast.jsx';
 import { shareLink } from '../../utils/shareLink.js';
+import { glide } from '../../utils/glide.js';
 import { useWakeLock } from '../../hooks/useWakeLock.js';
 import { cookModeMessage } from '../../utils/screenLock.js';
 import { aboutPath, learningPath, recipePath } from '../../utils/recipeRoute.js';
@@ -198,7 +199,7 @@ export default function RecipeView({
   const jumpToMethod = (e) => {
     e.preventDefault();
     const target = document.getElementById(methodId);
-    target?.scrollIntoView({ block: 'start' });
+    target?.scrollIntoView({ block: 'start', behavior: glide() });
     target?.focus({ preventScroll: true });
   };
 

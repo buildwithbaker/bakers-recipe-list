@@ -70,9 +70,11 @@ export default function LessonPage({ lessonId, done, onToggleDone, onLearn, onVi
         <p className={styles.intro}>{lesson.intro}</p>
 
         {/* An <img>, not inline SVG: every drawing uses the same two ids for
-            its title and description, so two on one page would mix them up. */}
+            its title and description, so two on one page would mix them up.
+            The size holds its place: a drawing that arrived late pushed the
+            page down and Back landed below where you were. */}
         {lesson.diagrams.map((d) => (
-          <img key={d.src} className={styles.diagram} src={`${BASE_PATH}${d.src}`} alt={d.alt} decoding="async" />
+          <img key={d.src} className={styles.diagram} src={`${BASE_PATH}${d.src}`} alt={d.alt} width="400" height={d.height} decoding="async" />
         ))}
 
         <h2>{LESSON_STEPS}</h2>

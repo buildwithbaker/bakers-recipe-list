@@ -15,10 +15,12 @@
     "diagrams": [
       {
         "src": "diagrams/knife-pinch-grip.svg",
+        "height": 346,
         "alt": "The pinch grip from the side and from above: the thumb lies flat on one side of the blade and the bent first finger presses on the other side, both just in front of the handle, while the other three fingers wrap the handle."
       },
       {
         "src": "diagrams/claw-guide-hand.svg",
+        "height": 488,
         "alt": "The claw: fingertips tucked back on top of the food, thumb behind them, and bent knuckles touching the flat side of the blade, so the gap from the blade to the end of the food is the slice thickness. A second drawing shows the mistake, fingers laid flat with a fingertip in the path of the knife."
       }
     ],
@@ -132,6 +134,7 @@
     "diagrams": [
       {
         "src": "diagrams/even-dice-potato.svg",
+        "height": 600,
         "alt": "Dicing a potato in four steps: cut one side flat and sit the potato on it, cut end to end into half inch planks, stack two or three planks and cut half inch sticks, then turn the sticks and cut across every half inch to make even cubes."
       }
     ],
@@ -242,6 +245,7 @@
     "diagrams": [
       {
         "src": "diagrams/dice-an-onion.svg",
+        "height": 790,
         "alt": "Dicing an onion in four steps: halve it through the root and lay it flat, make a fan of downward cuts aimed at a point below the board, make one level cut that stops three eighths of an inch short of the root, then cut across at quarter inch spacing so the dice falls away."
       }
     ],
@@ -352,10 +356,12 @@
     "diagrams": [
       {
         "src": "diagrams/honey-carrots-roll-cut.svg",
+        "height": 395,
         "alt": "Cutting carrots: trim the stem and halve the thick top third lengthwise; cut on an angle about three-quarters of an inch apart, rolling the carrot a quarter turn between cuts, shorter pieces at the fat end and longer toward the tip; lay the even chunks cut face down on the pan."
       },
       {
         "src": "diagrams/carrot-roll-quarter-turn.svg",
+        "height": 400,
         "alt": "The quarter turn seen from above: cut across the carrot at about 45 degrees, roll it a quarter turn so the cut face looks up at you, then cut again at the same angle across that face."
       }
     ],
@@ -458,10 +464,12 @@
     "diagrams": [
       {
         "src": "diagrams/chicken-breast-cutlets.svg",
+        "height": 412,
         "alt": "Cutting chicken breasts into cutlets: lay each breast flat with a hand on top and slice it horizontally through the middle with the knife level, giving two cutlets about three quarters of an inch thick; lay the cutlets on the rack with gaps between them so they roast instead of steaming."
       },
       {
         "src": "diagrams/chicken-cutlet-hand.svg",
+        "height": 496,
         "alt": "Looking down at the board: the breast lies flat with its thick end toward the knife, the free hand lies flat on top of the meat with the thumb tucked in beside the first finger, well back from where the knife goes in, and the level blade cuts from the thick end to the thin tail. A level cut gives two even cutlets. A tilted cut gives one thick and one thin, and the blade climbs toward the hand."
       }
     ],
@@ -548,7 +556,7 @@
     "sources": [
       {
         "name": "America's Test Kitchen, Crispy Pan-Fried Chicken Cutlets",
-        "url": "https://www.americastestkitchen.com/articles/crispy-pan-fried-chicken-cutlets"
+        "url": "https://www.americastestkitchen.com/articles/511-crispy-pan-fried-chicken-cutlets"
       },
       {
         "name": "USDA, Washing Raw Poultry: Our Science, Your Choice",

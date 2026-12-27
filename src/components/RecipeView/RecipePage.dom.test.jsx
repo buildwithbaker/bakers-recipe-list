@@ -98,6 +98,25 @@ describe('header facts', () => {
   });
 });
 
+describe('Jump to method', () => {
+  // The page itself has no smooth scrolling (globals.css), so this asks for its own.
+  it.each([[false, 'smooth'], [true, 'auto']])('with reduced motion %s it moves with %s', (calm, behavior) => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: calm })));
+    const scrolled = vi.fn();
+    Element.prototype.scrollIntoView = scrolled;
+    try {
+      page(shawarma);
+      scrolled.mockClear();
+      fireEvent.click(screen.getByRole('link', { name: 'Jump to method' }));
+      expect(scrolled).toHaveBeenCalledTimes(1);
+      expect(scrolled).toHaveBeenCalledWith({ block: 'start', behavior });
+      expect(scrolled.mock.instances[0].textContent).toMatch(/^Method/);
+    } finally {
+      delete Element.prototype.scrollIntoView;
+    }
+  });
+});
+
 describe('Make it a meal', () => {
   it('lists the other three members of the shawarma set, in set order', () => {
     page(shawarma);

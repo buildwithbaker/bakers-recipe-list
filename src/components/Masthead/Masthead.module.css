@@ -134,3 +134,11 @@
     display: none;
   }
 }
+
+/* The narrowest phones: at full size the name was cut off and pushed the whole
+   page 35px wider than the screen. */
+@media (max-width: 359.98px) {
+  .wordmark {
+    font-size: var(--t-lg);
+  }
+}
