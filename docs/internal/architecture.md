@@ -579,6 +579,7 @@ the estimate from a recipe's category.
 - It starts at the first recipe counted in servings and stops at four times that
   (sooner if a pan recipe would pass four pans). The number is kept for the
   session (`brl_meal_servings`), so Back from a recipe does not lose it.
+  `ServingsControl` is the control, here and on a ticked card below.
 
 **Shopping list.** The button puts every ingredient of every recipe on the
 existing list through the same `addListItems`, one recipe at a time. Each line
@@ -586,6 +587,24 @@ keeps the `meal` id it came from (none from a recipe's own page), and adding
 again replaces only lines with the same recipe and the same source. So two meals
 that share a recipe each keep their own amounts, and the list heads those groups
 "<recipe>, for <meal>". Amounts are not added up.
+
+**This week** (2026-12, `MealsPage`). A weeknight dinner's card has a tick box
+and, once ticked, the servings control; a bar counts the ticks and its button
+puts every ticked dinner on the list (`handleAddMeals`, the same path as one
+meal). A pile for the week, no days. Every meal can be ticked except
+`NOT_WEEKLY` in `utils/weekPicks.js`.
+
+- Kept on the device as `brl_week_picks`, `{ mealId: people }`. Read through
+  `readWeek`, which skips meals that are gone and numbers that are not a count.
+  `weekPicks.js` also owns the session number, so a ticked dinner and its own
+  page always show the same servings.
+- Unticking never touches the shopping list. The card compares the meal's lines
+  on the list with what it would add now and says: on the list, other amounts,
+  or not ticked but still on the list (that one is also read out).
+- The bar is sticky, not fixed: it rests under the last card at the end of the
+  page, sits on the phone tab bar, and hides with it under `data-hides-tabbar`.
+- None of it prints, and the prerendered page does not have it (it needs
+  JavaScript). The fridge times are FoodSafety.gov's cold storage chart.
 
 **The plan** is counted back from "ready to eat" out of `prepTime`, `cookTime`,
 `waitTime` and `waitLabel`:
@@ -685,7 +704,7 @@ consequences follow and are worth knowing before they bite:
    silent. `localStorage` has no path namespace — a generic key like `theme` or
    `settings` written by two apps is one key. This app is already safe: every
    key it writes is `brl_`-prefixed (`brl_cook_log`, `brl_made_v1`,
-   `brl_pinned_v1`, `brl_lessons_done_v1`, `brl_recently_viewed`, `brl_show_why` and
+   `brl_pinned_v1`, `brl_week_picks`, `brl_lessons_done_v1`, `brl_recently_viewed`, `brl_show_why` and
    `brl_step_amounts` (the Display settings, `'0'` when turned off),
    `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_meal_servings`, `brl_sw_reloaded`;
    cache: `brl-photos`). `brl_dark_mode`, `brl_hide_blanks` and
@@ -725,7 +744,7 @@ src/
     RecipeModal/            modal chrome only: backdrop, dialog, close, open-full-page
     RecipePage/             full-page frame: back link, card, meal sets
     MealSets/               "Make it a meal": the hand-picked set members, real <a href> links
-    MealsPage/ MealPage/    /meals/ and /meals/<id>/ (§7)
+    MealsPage/ MealPage/    /meals/ and /meals/<id>/ (§7), with ServingsControl/ shared
     MealShelf/ MealCollage/ the home list's Meals row; a meal's photo collage
     RecipeList/             the browser: category chips, filters, groups
     RecipeCard/ SearchResults/ Highlight/ Icon/
