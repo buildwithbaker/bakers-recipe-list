@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 // Printing prints the shopping list, or the open recipe, and nothing else: no
-// page behind it and no blank sheets. A page behind it that is only made invisible still takes up its
-// height on paper (blank pages before the list), and an open recipe has its own
-// print rule that shows it. jsdom has no print mode, so the @media print rules
-// of globals.css are applied as ordinary rules. Page counts need a browser.
+// page behind it and no blank sheets. A page that is only made invisible still
+// takes up its height on paper (blank pages before the list), and an open
+// recipe has its own print rule that shows it. jsdom has no print mode, so the
+// @media print rules of globals.css are applied as ordinary rules. Page counts
+// need a browser.
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -100,19 +101,15 @@ describe('printing the shopping list', () => {
     expect(getComputedStyle(recipe).visibility).toBe('visible');
   });
 
-  it('nothing under a recipe page adds height, so a short one has no blank sheet after it', () => {
+  it('a recipe page is not stretched to a full sheet, so a short one has no blank sheet after it', () => {
     visit('/r/meatloaf/', { ...LIST_STATE, page: true });
-    // The on-screen heights, from globals.css and RecipePage.module.css.
+    // The on-screen height, from the base styles in globals.css.
     const screenStyle = document.createElement('style');
-    screenStyle.textContent = 'body { min-height: 100vh; } .page-frame { padding-bottom: 64px; }';
+    screenStyle.textContent = 'body { min-height: 100vh; }';
     document.head.append(screenStyle);
-    const frame = document.querySelector('[data-print-modal]').parentElement;
-    frame.classList.add('page-frame');
     expect(parseFloat(getComputedStyle(document.body).minHeight)).toBeGreaterThan(0);
-    expect(getComputedStyle(frame).paddingBottom).toBe('64px');
     document.head.append(style);
     expect(getComputedStyle(document.body).minHeight).toMatch(/^0(px)?$/);
-    expect(getComputedStyle(frame).paddingBottom).toMatch(/^0(px)?$/);
     screenStyle.remove();
   });
 });

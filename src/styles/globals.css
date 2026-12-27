@@ -174,15 +174,11 @@ main {
     display: none !important;
   }
 
-  /* No blank page after a recipe. On screen the body is at least one screen
-     tall and the page leaves room at the bottom; on paper that runs just past
-     the last sheet of a recipe that ends close to its edge. */
+  /* No blank sheet after a recipe that fits on one. On screen the body is at
+     least one screen tall; on paper that is a whole sheet, and the gap above
+     the recipe pushed it just past the end. */
   body:has([data-print-modal]) {
     min-height: 0;
-  }
-
-  main:has(> [data-print-modal]) {
-    padding-bottom: 0;
   }
 
   /* The recipe prints on white, whatever the screen shows. */
