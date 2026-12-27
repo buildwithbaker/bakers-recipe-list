@@ -86,26 +86,32 @@
   outline-color: var(--band-accent);
 }
 
+/* The count sits on the tab's corner: beside the icon it covered the first
+   letter of "Shopping". The phone bar keeps its count on the icon. */
+.header .tab {
+  position: relative;
+}
+
+.header .icon {
+  position: static;
+}
+
+.header .badge {
+  top: -6px;
+  right: -4px;
+  left: auto;
+}
+
 /* The site name, the Menu button and three full tabs do not fit side by side
    until about 800px, and the name ran under the first tab. Below that the tabs
    are words only. The range ends a little higher because a desktop scrollbar
-   takes 15px that a media query does not see. The count on Shopping moves to
-   the tab's corner, where it takes no width. */
+   takes 15px that a media query does not see. */
 @media (min-width: 720px) and (max-width: 839.98px) {
   .header .tab {
-    position: relative;
     gap: 0;
-  }
-  .header .icon {
-    position: static;
   }
   .header .icon svg {
     display: none;
-  }
-  .header .badge {
-    top: -6px;
-    right: -4px;
-    left: auto;
   }
 }
 

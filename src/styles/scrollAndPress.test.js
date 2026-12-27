@@ -40,6 +40,15 @@ describe('the masthead fits its width', () => {
     expect(css).toMatch(/@media \(min-width: 720px\) and \(max-width: 839\.98px\)\s*\{[\s\S]*?\.header \.icon svg\s*\{\s*display:\s*none;/);
   });
 
+  // Beside the icon it covered the "S" of "Shopping". The phone bar is not .header.
+  it('the shopping count sits on the corner of a header tab', () => {
+    const css = read('src/components/TabBar/TabBar.module.css');
+    const rules = css.slice(0, css.indexOf('@media (min-width: 720px) and'));
+    expect(rules).toMatch(/\.header \.tab\s*\{\s*position:\s*relative;/);
+    expect(rules).toMatch(/\.header \.icon\s*\{\s*position:\s*static;/);
+    expect(rules).toMatch(/\.header \.badge\s*\{\s*top:\s*-6px;\s*right:\s*-4px;\s*left:\s*auto;/);
+  });
+
   it('the name is smaller on the narrowest phones', () => {
     const css = read('src/components/Masthead/Masthead.module.css');
     expect(css).toMatch(/@media \(max-width: 359\.98px\)\s*\{\s*\.wordmark\s*\{\s*font-size:\s*var\(--t-lg\);/);
