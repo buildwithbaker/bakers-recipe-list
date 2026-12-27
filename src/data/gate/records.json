@@ -221,15 +221,12 @@
       "from_sha256": "6dc05707e37bf3c6a935cde8226ac52e842d0f5c6906526c906ee54d38a45cae"
     },
     "tandoori-chicken-marinade": {
-      "sha256": "e9c965e48388e117e2db108f3c8d7d40ff464cd8ea806aae3a1e857d41de5020",
+      "sha256": "24e4b66350763c1d3d3bd539de4ebd08dfe0c3d6c7b2654fe21c57a8bdefddde",
       "gate_version": "2.1.3",
-      "passed_at": "2026-12-26 21:09 UTC (Central zone unavailable)",
-      "rule": "FILING-ONLY",
-      "from_section": "MARINADES",
-      "to_section": "INDIAN",
-      "from_category": "Marinades",
-      "to_category": "Indian",
-      "from_sha256": "2542583d372e643219f549819c3e227bd3cde6184747f226eee4f16d3085be99"
+      "passed_at": "2026-12-27 15:37 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Tandoori - Chicken Marinade",
+      "from_sha256": "e9c965e48388e117e2db108f3c8d7d40ff464cd8ea806aae3a1e857d41de5020"
     },
     "sheet-pan-chicken-shawarma-thighs": {
       "sha256": "602fd171a6b51d3637cfbe6d8cf154ac5ea7e31067b40729de2d0748cef814c4",
@@ -322,6 +319,26 @@
       "gate_version": "2.1.3",
       "passed_at": "2026-12-27 12:38 CST",
       "entry_md5": "9bd517ea365e1db0b6afb817d66ad7ba"
+    },
+    "noodle-dough": {
+      "sha256": "5ef83a8d37bc93c1875bc660bd0a79ce0b8aa9538e6c9e67786f8d58e7208461",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 15:37 CST",
+      "rule": "NAME-ONLY",
+      "from_name": "Noodle Dough",
+      "from_sha256": "d49c13d05dfe0e74ee02d7a197d1e9e0896722d5700a9239b4fb8b2c88d62ec1"
+    },
+    "greek-yogurt-cookie-dough": {
+      "sha256": "6a9c08dee34591cb86d1f0812afd67044a0faf4ca249ec4a184197e4d94bd076",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 15:37 CST",
+      "rule": "FILING-ONLY",
+      "from_section": "SNACKS",
+      "to_section": "DESSERTS",
+      "from_category": "Snacks",
+      "to_category": "Desserts",
+      "kept_tag": "#snack",
+      "from_sha256": "963277175b1605b9817ffbf04785d7b889cf45aacce9b8d9bf93e09fe4f8f812"
     }
   }
 }

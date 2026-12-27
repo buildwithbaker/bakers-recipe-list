@@ -1003,7 +1003,7 @@
   },
   {
     "id": "noodle-dough",
-    "name": "Noodle Dough",
+    "name": "Fresh Egg Noodle Dough",
     "section": "DOUGHS",
     "category": "Doughs",
     "source": "Original",
@@ -7446,12 +7446,13 @@
   {
     "id": "greek-yogurt-cookie-dough",
     "name": "Greek Yogurt Cookie Dough",
-    "section": "SNACKS",
-    "category": "Snacks",
+    "section": "DESSERTS",
+    "category": "Desserts",
     "source": "Original",
     "tags": [
       "#no-bake",
-      "#make-ahead"
+      "#make-ahead",
+      "#snack"
     ],
     "ingredients": [
       {
@@ -8494,7 +8495,7 @@
   },
   {
     "id": "tandoori-chicken-marinade",
-    "name": "Tandoori - Chicken Marinade",
+    "name": "Roasted Tandoori Chicken Drumsticks",
     "section": "INDIAN",
     "category": "Indian",
     "source": "Original",
