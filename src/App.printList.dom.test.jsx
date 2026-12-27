@@ -112,4 +112,18 @@ describe('printing the shopping list', () => {
     expect(getComputedStyle(document.body).minHeight).toMatch(/^0(px)?$/);
     screenStyle.remove();
   });
+
+  it('a recipe page leaves no room under the recipe, which could spill onto a blank sheet', () => {
+    visit('/r/meatloaf/', { ...LIST_STATE, page: true });
+    const frame = document.querySelector('[data-print-modal]').parentElement;
+    // The on-screen room, from RecipePage.module.css.
+    const screenStyle = document.createElement('style');
+    screenStyle.textContent = '.page-frame { padding-bottom: 64px; }';
+    frame.classList.add('page-frame');
+    document.head.append(screenStyle);
+    expect(getComputedStyle(frame).paddingBottom).toBe('64px');
+    document.head.append(style);
+    expect(getComputedStyle(frame).paddingBottom).toMatch(/^0(px)?$/);
+    screenStyle.remove();
+  });
 });

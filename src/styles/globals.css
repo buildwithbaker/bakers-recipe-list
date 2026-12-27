@@ -181,6 +181,12 @@ main {
     min-height: 0;
   }
 
+  /* Nor after one that ends close to the edge of a sheet: the room the page
+     leaves at the bottom on screen is not needed on paper. */
+  main:has(> [data-print-modal]) {
+    padding-bottom: 0;
+  }
+
   /* The recipe prints on white, whatever the screen shows. */
   body:has([data-print-modal]),
   [data-print-modal] {
