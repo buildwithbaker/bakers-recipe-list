@@ -339,6 +339,24 @@
       "to_category": "Desserts",
       "kept_tag": "#snack",
       "from_sha256": "963277175b1605b9817ffbf04785d7b889cf45aacce9b8d9bf93e09fe4f8f812"
+    },
+    "keema-aloo-bhuna-with-peas-carrot-and-spinach": {
+      "sha256": "f1753fde36fb36cd5cda33b07230c1c02b7bc79bd382a1ee5d8bf303341a8414",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 19:27 CST",
+      "entry_md5": "d5e47d3ad690ce0a78c5658b36c01f83"
+    },
+    "skillet-beef-and-potato-hash-with-fried-eggs": {
+      "sha256": "64d240eeeda3dfb3d07763e80cc0222d4e38658cef3369a88609151969be3740",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 19:27 CST",
+      "entry_md5": "1e87be40bfd465d9a5a58cea593b428d"
+    },
+    "sesame-beef-and-noodles": {
+      "sha256": "e7711aae7a8553926155cfde3b126821d2994725efb4c1a6a1790dac83d95025",
+      "gate_version": "2.1.3",
+      "passed_at": "2026-12-27 19:27 CST",
+      "entry_md5": "128e5d1aa2231b763a5b4df0c95efcbd"
     }
   }
 }

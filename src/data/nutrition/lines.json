@@ -730,31 +730,31 @@
           "food": "beef-ground-80-raw",
           "grams": 453.6
         },
-        "1½ tsp paprika": {
+        "1½ tsp paprika, for the beef": {
           "food": "paprika",
           "grams": 3.4
         },
-        "1 tsp garlic powder": {
+        "1 tsp garlic powder, for the beef": {
           "food": "garlic-powder",
           "grams": 3.1
         },
-        "1 tsp onion powder": {
+        "1 tsp onion powder, for the beef": {
           "food": "onion-powder",
           "grams": 2.3
         },
-        "½ tsp chili powder": {
+        "½ tsp chili powder, for the beef": {
           "food": "chili-powder",
           "grams": 1.3
         },
-        "½ tsp ground cumin": {
+        "½ tsp ground cumin, for the beef": {
           "food": "cumin",
           "grams": 1.0
         },
-        "1 tsp table salt": {
+        "1 tsp table salt, for the beef": {
           "food": "salt",
           "grams": 6.1
         },
-        "½ tsp black pepper": {
+        "½ tsp black pepper, for the beef": {
           "food": "black-pepper",
           "grams": 1.1
         },
@@ -762,16 +762,37 @@
           "food": "potato-raw",
           "grams": 907.2
         },
-        "1 large yellow onion, sliced": {
+        "1 Tbsp table salt, for the potato water": {
+          "exclude": "drained off with the potato water"
+        },
+        "1 large yellow onion, sliced ¼ inch thick": {
           "food": "onion",
           "grams": 110.0
         },
-        "1 Tbsp paprika": {
+        "1 Tbsp paprika, for the potatoes": {
           "food": "paprika",
           "grams": 6.9
         },
-        "¼ cup reserved rendered beef fat (drained from the beef)": {
-          "exclude": "this fat came from the ground beef, which is already counted at full fat"
+        "1 tsp garlic powder, for the potatoes": {
+          "food": "garlic-powder",
+          "grams": 3.1
+        },
+        "1 tsp onion powder, for the potatoes": {
+          "food": "onion-powder",
+          "grams": 2.3
+        },
+        "1 tsp table salt, for the potatoes": {
+          "food": "salt",
+          "grams": 6.1
+        },
+        "½ tsp black pepper, for the potatoes": {
+          "food": "black-pepper",
+          "grams": 1.1
+        },
+        "2 Tbsp neutral oil, divided": {
+          "food": "canola-oil",
+          "grams": 27.2,
+          "note": "counted in full, because a pound of beef gives about 3 Tbsp of fat and the steps use about that much before the oil comes in"
         },
         "½ cup shredded sharp cheddar": {
           "food": "cheddar",
@@ -781,11 +802,11 @@
           "food": "egg-whole",
           "grams": 200.0
         },
-        "Salt, black pepper, and paprika, for the eggs": {
+        "Table salt, black pepper, and paprika, to taste, for the eggs": {
           "exclude": "to taste, no amount"
         },
         "Steak sauce, ketchup, or barbecue sauce, for serving": {
-          "exclude": "serving suggestion"
+          "exclude": "serving suggestion, no amount"
         }
       }
     },
@@ -1632,18 +1653,18 @@
         "1 lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
           "grams": 453.6,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "fatRetain": 0.79,
+          "note": "fat drained 2-3 times (site figure 0.65 for browned and drained ground beef), then about 1 Tbsp (13 g) of it goes back in for the vegetables; an estimate, not a measured figure"
         },
         "3 cups fresh spinach": {
           "food": "spinach",
           "grams": 90.0
         },
-        "1 medium onion, sliced": {
+        "1 medium onion, sliced ¼ inch thick": {
           "food": "onion",
           "grams": 110.0
         },
-        "3 carrots, sliced into strips": {
+        "3 carrots, cut into ¼-inch strips": {
           "food": "carrot",
           "grams": 183.0
         },
@@ -1675,13 +1696,14 @@
           "food": "oyster-sauce",
           "grams": 36.0
         },
-        "1 Tbsp chili sauce": {
-          "food": "chili-sauce",
-          "grams": 17.0
+        "1 Tbsp chili garlic sauce": {
+          "food": "sriracha",
+          "grams": 16.9,
+          "note": "no chili garlic sauce record is pinned on the site; USDA sriracha (a chile, garlic, vinegar and salt sauce) is the closest and stands in"
         },
         "4 cloves garlic, minced": {
           "food": "garlic",
-          "grams": 20.0
+          "grams": 12.0
         },
         "1 tsp ground ginger": {
           "food": "ginger-ground",
@@ -1807,10 +1829,10 @@
         "1 lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
           "grams": 453.6,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "fatRetain": 1,
+          "note": "the drained fat all goes back in, 2 Tbsp for the onion and the rest for the potatoes; an estimate, not a measured figure"
         },
-        "1 tsp table salt": {
+        "1 tsp table salt, plus more to taste": {
           "food": "salt",
           "grams": 6.1
         },
@@ -1839,8 +1861,7 @@
           "grams": 453.6
         },
         "1 Tbsp table salt, for the potato water": {
-          "food": "water",
-          "grams": 14.8
+          "exclude": "drained off with the potato water"
         },
         "1 large yellow onion, halved and sliced thin": {
           "food": "onion",
@@ -1848,7 +1869,7 @@
         },
         "5 cloves garlic, minced": {
           "food": "garlic",
-          "grams": 25.0
+          "grams": 15.0
         },
         "1 Tbsp fresh ginger, grated": {
           "food": "ginger",
@@ -1879,8 +1900,9 @@
           "grams": 141.8
         },
         "1½ tsp garam masala": {
-          "food": "masa-harina",
-          "grams": 3.6
+          "food": "cumin",
+          "grams": 3.0,
+          "note": "USDA has no garam masala record; ground cumin stands in (was mis-mapped to masa harina)"
         },
         "1 Tbsp lime juice": {
           "food": "lime-juice",
@@ -1890,8 +1912,8 @@
           "food": "cilantro",
           "grams": 4.0
         },
-        "Plain whole-milk yogurt, for the table": {
-          "exclude": "no amount given"
+        "Plain whole-milk yogurt, for serving": {
+          "exclude": "serving suggestion, no amount"
         }
       }
     },
