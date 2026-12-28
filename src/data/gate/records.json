@@ -357,6 +357,30 @@
       "gate_version": "2.1.3",
       "passed_at": "2026-12-27 19:27 CST",
       "entry_md5": "128e5d1aa2231b763a5b4df0c95efcbd"
+    },
+    "korean-beef-and-broccoli-rice-bowls": {
+      "sha256": "bc8f27d102a0ec67d32663e37130947f63a15bddda1c665b48abf3b33d0d0add",
+      "gate_version": "2.1.4",
+      "passed_at": "2026-12-27 19:27 CST",
+      "entry_md5": "60f5e7b44a6861f4c020c6487bf67b08"
+    },
+    "tater-tot-hotdish": {
+      "sha256": "0b0ea224f4ea72fbb20570683dad4bb3edefa192da72e5786c531aefc5bee594",
+      "gate_version": "2.1.4",
+      "passed_at": "2026-12-27 19:27 CST",
+      "entry_md5": "8368ae4153a2a0f1df67f907f9a2d15d"
+    },
+    "tamale-pie": {
+      "sha256": "501a66282933b5863bb41eaa708f6f9b9065b8e6e62f86c953e29aec8739064a",
+      "gate_version": "2.1.4",
+      "passed_at": "2026-12-27 19:27 CST",
+      "entry_md5": "af3ddd907b648aeac7ac40c83a042921"
+    },
+    "beef-stroganoff-noodle-bake": {
+      "sha256": "5b982f3198cdc30d5662e44a5f21dd96fecdbab5b0d9abf268a2085df614a47f",
+      "gate_version": "2.1.4",
+      "passed_at": "2026-12-27 19:27 CST",
+      "entry_md5": "3c5f0ce0241310a944597f990dbdcbe3"
     }
   }
 }

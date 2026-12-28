@@ -4167,7 +4167,7 @@
     },
     "korean-beef-and-broccoli-rice-bowls": {
       "lines": {
-        "3 Tbsp soy sauce": {
+        "3 Tbsp soy sauce, plus more to taste": {
           "food": "soy-sauce",
           "grams": 47.8
         },
@@ -4206,8 +4206,8 @@
         "1 lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
           "grams": 453.6,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "fatRetain": 0.79,
+          "note": "fat drained 2-3 times (site figure 0.65 for browned and drained ground beef), then about 1 Tbsp (13 g) of it goes back in for the onion; an estimate, not a measured figure"
         },
         "½ tsp black pepper": {
           "food": "black-pepper",
@@ -4835,71 +4835,70 @@
     },
     "beef-stroganoff-noodle-bake": {
       "lines": {
-        "2 Tbsp table salt, for the pasta water": {
-          "food": "water",
-          "grams": 29.6
+        "1½ Tbsp table salt, for the pasta water": {
+          "exclude": "drained off with the pasta water"
         },
-        "12 oz wide egg noodles": {
+        "9 oz wide egg noodles": {
           "food": "egg-noodles-dry",
-          "grams": 340.2
+          "grams": 255.2
         },
-        "2 lb 80/20 ground beef": {
+        "1½ lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
-          "grams": 907.2,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "grams": 680.4,
+          "fatRetain": 0.79,
+          "note": "fat drained 2-3 times (site figure 0.65 for browned and drained ground beef), then about 1½ Tbsp (20 g) of it goes back in for the mushrooms and the sauce; an estimate, not a measured figure"
         },
-        "1 tsp table salt": {
+        "¾ tsp table salt, for the beef": {
           "food": "salt",
-          "grams": 6.1
+          "grams": 4.6
         },
         "½ tsp black pepper": {
           "food": "black-pepper",
           "grams": 1.1
         },
-        "16 oz white mushrooms, sliced": {
+        "12 oz white mushrooms, sliced": {
           "food": "mushroom-white",
-          "grams": 453.6
+          "grams": 340.2
         },
-        "1 large yellow onion, halved and thinly sliced": {
+        "1 medium yellow onion, halved and thinly sliced": {
           "food": "onion",
           "grams": 110.0
         },
-        "4 garlic cloves, minced": {
+        "3 garlic cloves, minced": {
           "food": "garlic",
-          "grams": 12.0
+          "grams": 9.0
         },
-        "¼ cup all-purpose flour": {
+        "3 Tbsp all-purpose flour": {
           "food": "flour-ap",
-          "grams": 31.2
+          "grams": 23.4
         },
-        "3 cups low-sodium beef broth": {
+        "2¼ cups low-sodium beef broth": {
           "food": "broth-beef-ls",
-          "grams": 720.0
+          "grams": 540.0
         },
-        "2 Tbsp Worcestershire sauce": {
+        "1½ Tbsp Worcestershire sauce": {
           "food": "worcestershire",
-          "grams": 34.4
+          "grams": 25.8
         },
-        "1 Tbsp Dijon mustard": {
+        "2 tsp Dijon mustard": {
           "food": "mustard-yellow",
-          "grams": 15.6
+          "grams": 10.4
         },
-        "1½ cups full-fat sour cream": {
+        "1 cup full-fat sour cream": {
           "food": "sour-cream",
-          "grams": 345.0
+          "grams": 230.0
         },
-        "1 cup panko bread crumbs": {
+        "¾ cup panko bread crumbs": {
           "food": "breadcrumbs",
-          "grams": 108.0
+          "grams": 81.0
         },
-        "3 Tbsp butter, melted": {
+        "2 Tbsp butter": {
           "food": "butter",
-          "grams": 42.6
+          "grams": 28.4
         },
-        "2 Tbsp chopped parsley": {
+        "1½ Tbsp chopped parsley": {
           "food": "parsley",
-          "grams": 7.5
+          "grams": 5.6
         }
       }
     },
@@ -5167,10 +5166,10 @@
         "2 lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
           "grams": 907.2,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "fatRetain": 0.79,
+          "note": "fat drained 2-3 times (site figure 0.65 for browned and drained ground beef), then about 2 Tbsp (26 g) of it goes back in for the mushrooms and onion; an estimate, not a measured figure"
         },
-        "1 tsp table salt": {
+        "1 tsp table salt, plus more to taste": {
           "food": "salt",
           "grams": 6.1
         },
@@ -5194,7 +5193,7 @@
           "food": "mushroom-cremini",
           "grams": 226.8
         },
-        "1 large yellow onion, diced": {
+        "1 large yellow onion, diced small (¼ inch)": {
           "food": "onion",
           "grams": 110.0
         },
@@ -5210,8 +5209,8 @@
           "food": "broth-beef-ls",
           "grams": 480.0
         },
-        "1 cup whole milk": {
-          "food": "milk-whole",
+        "1 cup 2% milk": {
+          "food": "milk-2pct",
           "grams": 244.0
         },
         "1 Tbsp Worcestershire sauce": {
@@ -5516,10 +5515,10 @@
         "2 lb 80/20 ground beef": {
           "food": "beef-ground-80-raw",
           "grams": 907.2,
-          "fatRetain": 0.65,
-          "note": "fat poured off after browning; assumes 35% of the fat leaves the dish (carried over from the old site code, not a measured figure)"
+          "fatRetain": 0.79,
+          "note": "fat drained 2-3 times (site figure 0.65 for browned and drained ground beef), then about 2 Tbsp (26 g) of it goes back in for the vegetables; an estimate, not a measured figure"
         },
-        "1 tsp table salt": {
+        "1 tsp table salt, for the beef": {
           "food": "salt",
           "grams": 6.1
         },
@@ -5543,11 +5542,11 @@
           "food": "garlic-powder",
           "grams": 3.1
         },
-        "1 large yellow onion, diced": {
+        "1 large yellow onion, diced small (¼ inch)": {
           "food": "onion",
           "grams": 110.0
         },
-        "1 red bell pepper, diced": {
+        "1 red bell pepper, diced small (¼ inch)": {
           "food": "bell-pepper-red",
           "grams": 120.0
         },
@@ -5576,7 +5575,7 @@
           "food": "corn-frozen",
           "grams": 145.0
         },
-        "1½ cups shredded Monterey Jack cheese": {
+        "1½ cups shredded Monterey Jack cheese, for the filling": {
           "food": "monterey-jack",
           "grams": 169.5
         },
@@ -5588,27 +5587,27 @@
           "food": "baking-powder",
           "grams": 4.0
         },
-        "½ tsp table salt": {
+        "½ tsp table salt, for the masa": {
           "food": "salt",
           "grams": 3.0
         },
-        "1¾ cups warm low-sodium chicken broth": {
+        "1¾ cups low-sodium chicken broth": {
           "food": "broth-chicken-ls",
           "grams": 420.0
         },
-        "6 Tbsp butter, melted": {
+        "6 Tbsp butter": {
           "food": "butter",
           "grams": 85.1
         },
-        "½ cup shredded Monterey Jack cheese": {
+        "½ cup shredded Monterey Jack cheese, for the top": {
           "food": "monterey-jack",
           "grams": 56.5
         },
-        "Sour cream": {
-          "exclude": "no amount given"
+        "Sour cream, for serving": {
+          "exclude": "serving suggestion, no amount"
         },
-        "Pickled jalapeños": {
-          "exclude": "no amount given"
+        "Pickled jalapeños, for serving": {
+          "exclude": "serving suggestion, no amount"
         }
       }
     },
