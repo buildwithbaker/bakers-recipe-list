@@ -255,3 +255,5 @@ main.page {
     text-align: right;
   }
 }
+
+.primary { pointer-events: none; }
