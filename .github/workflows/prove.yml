@@ -1,0 +1,127 @@
+# The browser check. `prove` opens the built site in Chrome and uses it the way
+# a person does (scripts/prove/journeys.mjs). It is a required check on main, so
+# a change that breaks a journey cannot merge. `proof-post` then puts the
+# pictures and the result on the pull request as one comment.
+#
+# Never pull_request_target, and no `paths:` filter: a required check that does
+# not run blocks the merge for good.
+name: Prove
+on:
+  pull_request:
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  # Runs the pull request's own code, so it gets no write access.
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: Use the site in a browser
+        shell: bash
+        env:
+          # Text from the pull request: passed as data, read by showPaths().
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          PROVE_SHOW="$(printf '%s\n' "$BODY" | tr -d '\r' | sed -n 's/^SHOW: *//p' | head -n 1)" \
+            npm run --silent prove | tee prove-summary.txt
+          exit "${PIPESTATUS[0]}"
+      - if: always()
+        run: mkdir -p prove-out && cp prove-summary.txt prove-out/summary.txt || true
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: prove-out
+          path: prove-out
+          retention-days: 14
+
+  # Has write access, so it runs no code from the pull request: no checkout, and
+  # the files it is handed are treated as data.
+  proof-post:
+    needs: prove
+    if: always() && needs.prove.result != 'cancelled' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: evidence-branch
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      RESULT: ${{ needs.prove.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/download-artifact@v6
+        continue-on-error: true
+        with:
+          name: prove-out
+          path: in
+      - name: Keep the pictures on the evidence branch
+        run: |
+          set -euo pipefail
+          DIR="pr-$PR/$SHA"
+          mkdir -p in repo && cd repo
+          git init -q
+          git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$REPO.git"
+          git fetch -q --depth 1 origin evidence && git checkout -q FETCH_HEAD || echo "no evidence branch yet"
+          rm -rf "$DIR" && mkdir -p "$DIR"
+          # Pictures only, by their own names, 1 MB each at most.
+          for size in phone desktop; do for k in 1 2 3 4 5 6 7 8; do
+            f="$size-$k.jpg"
+            if [ -f "../in/$f" ] && [ ! -L "../in/$f" ] && [ "$(stat -c %s "../in/$f")" -lt 1048576 ]; then cp "../in/$f" "$DIR/$f"; fi
+          done; done
+          date -u +%FT%TZ > "$DIR/when.txt"
+          # One commit, newest 30 folders: the branch must not grow the repo.
+          for w in $(for f in pr-*/*/when.txt; do echo "$(cat "$f") $f"; done | sort -r | tail -n +31 | cut -d' ' -f2); do rm -rf "$(dirname "$w")"; done
+          printf 'Pictures from the browser check. Written by .github/workflows/prove.yml; safe to delete.\n' > README.md
+          git checkout -q --orphan fresh
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "evidence: PR $PR at ${SHA:0:12}"
+          git push -q -f origin HEAD:evidence
+      - name: Write the comment
+        run: |
+          set -euo pipefail
+          DIR="pr-$PR/$SHA"
+          RAW="https://raw.githubusercontent.com/$REPO/evidence/$DIR"
+          [ "$RESULT" = success ] && HEAD='## Proven in a browser' || HEAD='## Not proven: do not merge'
+          {
+            echo '<!-- prove -->'
+            echo "$HEAD"
+            echo
+            echo "PROOF: $RESULT"
+            echo "COMMIT: $SHA"
+            echo "RUN: $RUN_URL"
+            TOUCHED="$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' | grep -E '^(\.github/|scripts/prove/)' | head -n 10 || true)"
+            [ -z "$TOUCHED" ] || { echo; echo '**This change edits the check itself.** Read these files before you approve:'; echo '```'; echo "$TOUCHED"; echo '```'; }
+            echo
+            echo '```'
+            head -c 3000 in/summary.txt 2>/dev/null | tr -d '`' || echo 'The check stopped before it wrote a result.'
+            echo '```'
+            for f in repo/"$DIR"/phone-?.jpg repo/"$DIR"/desktop-?.jpg; do
+              [ -f "$f" ] || continue
+              n="${f##*/}"
+              what="$(awk -F '\t' -v n="$n" '$1 == n { print $2 }' in/pictures.txt 2>/dev/null | tr -cd 'A-Za-z0-9 ,./()-' | head -c 120)"
+              echo "PICTURE: $RAW/$n $what"
+            done
+            echo
+            for f in repo/"$DIR"/phone-?.jpg; do
+              if [ -f "$f" ]; then echo "<img src=\"$RAW/${f##*/}\" width=\"240\" alt=\"Phone picture\">"; fi
+            done
+          } > comment.md
+          ID="$(gh api --paginate "repos/$REPO/issues/$PR/comments" --jq '.[] | select(.user.login=="github-actions[bot]") | select(.body | startswith("<!-- prove -->")) | .id' | awk 'NR == 1')"
+          if [ -n "$ID" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$ID" -F body=@comment.md --silent
+          else gh api "repos/$REPO/issues/$PR/comments" -F body=@comment.md --silent; fi

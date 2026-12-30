@@ -189,6 +189,23 @@ That is the argument for the rule. The failure mode is not "the check errors" â€
 it is "the check quietly answers a different question", and the answer looks
 plausible enough to act on.
 
+## The browser check: `prove`
+
+A pull request cannot merge until a real browser has used the built site
+(`.github/workflows/prove.yml`, the `prove` check). It writes one comment on the
+pull request with the result and phone pictures.
+
+- **Changing what the site does? Add or edit a journey** in
+  `scripts/prove/journeys.mjs`, in the same pull request. Then break the feature
+  on purpose, once, and see the journey fail: a journey that cannot fail proves
+  nothing.
+- **Say which pages to picture** with one line in the pull request body:
+  `SHOW: /meals/ /r/quinoa/` (six at most).
+- Run it here with `npm run build && npm run prove`. It needs Chrome; where there
+  is none, let GitHub run it.
+- Never weaken a journey to get a change through. Fix the change, or say why the
+  old behaviour is no longer wanted.
+
 ## Workflow & guardrails (from CLAUDE.md)
 
 - `main` is **protected** - direct pushes are rejected, so `git push origin main` never
