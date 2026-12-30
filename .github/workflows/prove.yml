@@ -51,9 +51,6 @@ jobs:
     if: always() && needs.prove.result != 'cancelled' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    concurrency:
-      group: evidence-branch
-      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write
@@ -76,22 +73,33 @@ jobs:
           DIR="pr-$PR/$SHA"
           mkdir -p in repo && cd repo
           git init -q
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$REPO.git"
-          git fetch -q --depth 1 origin evidence && git checkout -q FETCH_HEAD || echo "no evidence branch yet"
-          rm -rf "$DIR" && mkdir -p "$DIR"
-          # Pictures only, by their own names, 1 MB each at most.
-          for size in phone desktop; do for k in 1 2 3 4 5 6 7 8; do
-            f="$size-$k.jpg"
-            if [ -f "../in/$f" ] && [ ! -L "../in/$f" ] && [ "$(stat -c %s "../in/$f")" -lt 1048576 ]; then cp "../in/$f" "$DIR/$f"; fi
-          done; done
-          date -u +%FT%TZ > "$DIR/when.txt"
-          # One commit, newest 30 folders: the branch must not grow the repo.
-          for w in $(for f in pr-*/*/when.txt; do echo "$(cat "$f") $f"; done | sort -r | tail -n +31 | cut -d' ' -f2); do rm -rf "$(dirname "$w")"; done
-          printf 'Pictures from the browser check. Written by .github/workflows/prove.yml; safe to delete.\n' > README.md
-          git checkout -q --orphan fresh
-          git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "evidence: PR $PR at ${SHA:0:12}"
-          git push -q -f origin HEAD:evidence
+          # Two pull requests may post at once: the lease refuses a push over
+          # someone else's pictures, and the loop takes theirs in and tries again.
+          for try in 1 2 3 4 5 6; do
+            OLD="$(git ls-remote origin refs/heads/evidence | cut -f1)"
+            git checkout -q --orphan "new-$try"
+            git rm -rqf . 2>/dev/null || true
+            if [ -n "$OLD" ]; then git fetch -q --depth 1 origin "$OLD"; git checkout -q "$OLD" -- .; fi
+            rm -rf "$DIR" && mkdir -p "$DIR"
+            # Pictures only, by their own names, 1 MB each at most.
+            for size in phone desktop; do for k in 1 2 3 4 5 6 7 8; do
+              f="$size-$k.jpg"
+              if [ -f "../in/$f" ] && [ ! -L "../in/$f" ] && [ "$(stat -c %s "../in/$f")" -lt 1048576 ]; then cp "../in/$f" "$DIR/$f"; fi
+            done; done
+            date -u +%FT%TZ > "$DIR/when.txt"
+            # One commit, and pictures older than 30 days go: the branch must not grow the repo.
+            KEEP="$(date -u -d '30 days ago' +%FT%TZ)"
+            for w in pr-*/*/when.txt; do if [[ "$(cat "$w")" < "$KEEP" ]]; then rm -rf "$(dirname "$w")"; fi; done
+            printf 'Pictures from the browser check. Written by .github/workflows/prove.yml; safe to delete.\n' > README.md
+            git add -A
+            git commit -qm "evidence: PR $PR at ${SHA:0:12}"
+            if git push -q --force-with-lease="refs/heads/evidence:$OLD" origin HEAD:refs/heads/evidence; then exit 0; fi
+            sleep $((try * 3))
+          done
+          echo 'Could not save the pictures after 6 tries.'; exit 1
       - name: Write the comment
         run: |
           set -euo pipefail
@@ -105,7 +113,7 @@ jobs:
             echo "PROOF: $RESULT"
             echo "COMMIT: $SHA"
             echo "RUN: $RUN_URL"
-            TOUCHED="$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' | grep -E '^(\.github/|scripts/prove/)' | head -n 10 || true)"
+            TOUCHED="$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | select((.filename | test("^(\\.github/|scripts/prove/(run|report)\\.mjs$)")) or (.filename == "scripts/prove/journeys.mjs" and ((.patch // "-") | test("(^|\n)-"))) or (.filename == "package.json" and ((.patch // "\n-\"prove\"") | test("\n[+-].*\"(pre|post)?(prove|build|lint|test)\"")))) | .filename')"
             [ -z "$TOUCHED" ] || { echo; echo '**This change edits the check itself.** Read these files before you approve:'; echo '```'; echo "$TOUCHED"; echo '```'; }
             echo
             echo '```'
