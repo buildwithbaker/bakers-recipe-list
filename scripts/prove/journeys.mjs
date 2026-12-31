@@ -110,7 +110,7 @@ export const journeys = [
       t.check('with the date', await page.getByText(/^Made \w+ \d+, \d{4}$/).isVisible());
       await t.picture('made', 'Made, from the menu');
 
-      // A Chef's Draft that was cooked is there too, still labelled a draft.
+      // A Chef's Draft that was cooked is there too, labelled "Draft".
       await t.go('drafts/');
       const draft = await cards.first().innerText();
       await cards.first().getByRole('link').click();
@@ -119,7 +119,7 @@ export const journeys = [
       await page.getByRole('dialog', { name: 'Menu' }).getByRole('button', { name: 'Made' }).click();
       await page.getByRole('heading', { level: 2, name: /^Made/ }).waitFor();
       const draftCard = page.getByRole('main').getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3, name: draft, exact: true }) });
-      t.check("Made keeps a Chef's Draft that was cooked, labelled a draft", (await draftCard.count()) === 1 && await draftCard.getByText(/^Draft/).isVisible(), draft);
+      t.check("Made keeps a Chef's Draft that was cooked, labelled a draft", (await draftCard.count()) === 1 && await draftCard.getByText('Draft', { exact: true }).isVisible(), draft);
       await t.picture('made-draft', "Made, with a Chef's Draft");
     },
   },

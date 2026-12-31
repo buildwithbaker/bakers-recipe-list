@@ -7,7 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import App from './App.jsx';
 import { DRAFT_ROWS, LISTED_ROWS, categoryOf } from './data/catalog.js';
 import { recipesById } from './data/recipeIndex.js';
-import { DRAFT_LABEL, isDraft } from './data/sections.js';
+import { DRAFT_LABEL, DRAFT_MADE_LABEL, isDraft } from './data/sections.js';
 import { formatCookDate } from './utils/cookDates.js';
 import { totalMinutes } from './utils/totalTime.js';
 
@@ -179,8 +179,11 @@ describe('Made, from the menu', () => {
     chooseInMenu('Made');
     expect(headings()).toEqual(['Made2']);
     expect(cardIds()).toEqual([draft.id, 'lasagna']);
-    expect(cards()[0].closest('li').textContent).toContain(DRAFT_LABEL);
-    expect(cards()[1].closest('li').textContent).not.toContain(DRAFT_LABEL);
+    const [draftCard, cookbookCard] = cards().map((a) => within(a.closest('li')));
+    // "Draft" beside the date, never "not cooked yet".
+    expect(draftCard.getByText(DRAFT_MADE_LABEL)).toBeTruthy();
+    expect(draftCard.queryByText(DRAFT_LABEL)).toBeNull();
+    expect(cookbookCard.queryByText(DRAFT_MADE_LABEL)).toBeNull();
     // Every chip still counts exactly what it shows.
     fireEvent.click(document.querySelector('[data-cat="chefs-drafts"]'));
     expect(cardIds()).toEqual([draft.id]);

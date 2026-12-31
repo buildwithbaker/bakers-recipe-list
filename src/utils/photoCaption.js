@@ -11,9 +11,16 @@ import { isDraft } from '../data/sections.js';
 export const AI_CAPTION = 'AI-generated image.';
 export const TESTED = 'Every dish here has been cooked by a real person. Steps get updated.';
 export const DRAFT_NOTE = "This one is a Chef's Draft: I haven't cooked it yet.";
+// The same draft once it is marked made on this device.
+export const DRAFT_MADE_NOTE = "This one is a Chef's Draft.";
 export const AI_PHOTO_CAPTION = `${AI_CAPTION} ${TESTED}`;
 export const DRAFT_PHOTO_CAPTION = `${AI_CAPTION} ${DRAFT_NOTE}`;
+export const DRAFT_MADE_PHOTO_CAPTION = `${AI_CAPTION} ${DRAFT_MADE_NOTE}`;
 export const CAPTION_LINK_TEXT = 'Why?';
 
 // The caption sentence(s) for this recipe's AI photo, before the "Why?" link.
-export const photoCaptionFor = (recipe) => (isDraft(recipe) ? DRAFT_PHOTO_CAPTION : AI_PHOTO_CAPTION);
+// `made`: marked made on this device.
+export const photoCaptionFor = (recipe, made = false) => {
+  if (!isDraft(recipe)) return AI_PHOTO_CAPTION;
+  return made ? DRAFT_MADE_PHOTO_CAPTION : DRAFT_PHOTO_CAPTION;
+};

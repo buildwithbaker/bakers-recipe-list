@@ -8,7 +8,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { displayRecipes } from '../../data/recipeIndex.js';
 import photoCredits from '../../data/photoCredits.json';
 import { isDraft } from '../../data/sections.js';
-import { AI_PHOTO_CAPTION, CAPTION_LINK_TEXT, DRAFT_PHOTO_CAPTION, TESTED } from '../../utils/photoCaption.js';
+import { AI_PHOTO_CAPTION, CAPTION_LINK_TEXT, DRAFT_MADE_PHOTO_CAPTION, DRAFT_PHOTO_CAPTION, TESTED } from '../../utils/photoCaption.js';
 import { DISPLAY_KEYS } from '../../utils/displaySettings.js';
 import { CookHistoryProvider } from '../../context/CookHistoryContext.jsx';
 import RecipeView from './RecipeView.jsx';
@@ -388,6 +388,19 @@ describe("RecipeView: Chef's Drafts", () => {
     render(<RecipeView recipe={draftWithPhoto} headingLevel={1} />);
     expect(caption().textContent).toBe(`${DRAFT_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
     expect(caption().textContent).not.toContain(TESTED);
+  });
+
+  it('says only "Draft", in the label and the caption, once it is marked made, and goes back when unmarked', () => {
+    render(<CookHistoryProvider><RecipeView recipe={draftWithPhoto} headingLevel={1} /></CookHistoryProvider>);
+    const label = () => screen.getByRole('heading', { level: 1 }).nextElementSibling.textContent;
+    const made = screen.getByRole('button', { name: 'Made it' });
+    expect(label()).toBe('Draft - not cooked yet');
+    fireEvent.click(made);
+    expect(label()).toBe('Draft');
+    expect(caption().textContent).toBe(`${DRAFT_MADE_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
+    fireEvent.click(made);
+    expect(label()).toBe('Draft - not cooked yet');
+    expect(caption().textContent).toBe(`${DRAFT_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
   });
 
   it('still captions a cookbook recipe as cooked, with no draft label', () => {

@@ -205,7 +205,9 @@ a push in, Back out, a list entry put behind a direct load, and a prerendered
 file (`noindex`, never in the sitemap). The only way in from the UI is a small
 muted footer link after the last category on the Recipes tab. A draft opened
 there opens as a full page, so Back returns to `/drafts/`. A draft's own page
-still works by path and by `?recipe=`, labelled `DRAFT_LABEL`.
+still works by path and by `?recipe=`, labelled `DRAFT_LABEL`. Once it is marked
+made on this device, its card, page and photo caption say only that it is a
+draft (`draftLabel`, `photoCaptionFor`), never "not cooked yet".
 
 Graduating a draft into the Cookbook is a one-field change to its `section`;
 `isDraft` is the only test any surface uses. (Plus `added`, the go-live date,

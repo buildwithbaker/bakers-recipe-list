@@ -16,7 +16,7 @@
 import { memo } from 'react';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { categoryOf, categoryStyle } from '../../data/catalog.js';
-import { DRAFT_LABEL, isDraft } from '../../data/sections.js';
+import { draftLabel, isDraft } from '../../data/sections.js';
 import { photoInitial, recipePhoto } from '../../utils/recipePhoto.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import { recipePath } from '../../utils/recipeRoute.js';
@@ -77,7 +77,7 @@ function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = ''
             <div className={styles.top}>
               {fresh && <span className={`${styles.pill} ${styles.new}`}>New</span>}
               {kicker && <p className={styles.kicker}>{category.label}</p>}
-              {draft && <span className={`${styles.pill} ${styles.draft}`}>{DRAFT_LABEL}</span>}
+              {draft && <span className={`${styles.pill} ${styles.draft}`}>{draftLabel(isMade)}</span>}
               {isMade && (
                 <span className={`${styles.pill} ${styles.made}`}>
                   <Icon name="check" size={12} />{madeOn ? `Made ${madeOn}` : 'Made'}

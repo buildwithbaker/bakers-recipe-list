@@ -46,6 +46,9 @@ export const isDraft = (recipe) => recipe?.section === DRAFTS_SECTION;
 
 // The label every draft carries, on its page and on its card.
 export const DRAFT_LABEL = 'Draft - not cooked yet';
+// Once this reader has marked it made, "not cooked yet" is no longer true for them.
+export const DRAFT_MADE_LABEL = 'Draft';
+export const draftLabel = (made) => (made ? DRAFT_MADE_LABEL : DRAFT_LABEL);
 // The one line under the Chef's Drafts heading in the list (Adam, 2026-10-11).
 export const DRAFTS_INTRO = "Recipes my cooking assistant built that I haven't cooked yet. Once I've made one and liked it, it moves into the cookbook.";
 // The second part of the Chef's Drafts page: the placeholders, by name

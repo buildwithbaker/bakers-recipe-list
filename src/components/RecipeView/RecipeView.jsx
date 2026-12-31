@@ -30,7 +30,7 @@ import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import { SITE_NAME, recipeDocumentTitle } from '../../utils/siteTitle.js';
 import { recipePhoto } from '../../utils/recipePhoto.js';
 import { CAPTION_LINK_TEXT, photoCaptionFor } from '../../utils/photoCaption.js';
-import { DRAFT_LABEL, isDraft } from '../../data/sections.js';
+import { draftLabel, isDraft } from '../../data/sections.js';
 import { asTag, chipLabel } from '../RecipeCard/cardChips.js';
 import {
   formatMinutes, isoToMinutes, recipeTimes, unattendedMinutes, waitBadgeText,
@@ -251,7 +251,7 @@ export default function RecipeView({
             {!narrow && pills}
             <TitleTag id={titleId} ref={titleRef} className={styles.title}>{recipe.name}</TitleTag>
             {/* A Chef's Draft says so right under its name: it has not been cooked yet. */}
-            {isDraft(recipe) && <p className={styles.draftLabel}>{DRAFT_LABEL}</p>}
+            {isDraft(recipe) && <p className={styles.draftLabel}>{draftLabel(isMade)}</p>}
             {!recipe.is_blank && (
               <p className={styles.facts}>
                 {times && (
@@ -323,7 +323,7 @@ export default function RecipeView({
               </div>
               {photo.ai && (
                 <figcaption className={styles.photoCaption}>
-                  {photoCaptionFor(recipe)}{' '}
+                  {photoCaptionFor(recipe, isMade)}{' '}
                   <a
                     href={aboutPath(undefined, 'photos')}
                     onClick={(e) => {

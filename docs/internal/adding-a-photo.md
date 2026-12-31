@@ -143,7 +143,7 @@ What the entry does:
 The caption is the label (the faint badge is decorative, and exempt from
 `contrast.test.js`). On a Cookbook recipe it reads "AI-generated image. Every
 dish here has been cooked by a real person. Steps get updated." A Chef's Draft
-says it has not been cooked yet instead. A meal's photo collage carries the same
+says it has not been cooked yet instead, until it is marked made on that device. A meal's photo collage carries the same
 cooked line. The words are `src/utils/photoCaption.js`.
 
 `src/utils/photoCredits.test.js` fails the suite when an entry names an id
