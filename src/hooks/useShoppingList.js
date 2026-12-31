@@ -1,17 +1,17 @@
-// Shopping list — persisted to localStorage.
-// Items are grouped by recipe id (ShoppingList resolves the label). Checked
-// items are crossed out but kept
-// until explicitly cleared so the user can shop at their own pace.
+// Shopping list: persisted to localStorage. Lines are grouped by dinner and
+// recipe on screen (ShoppingList resolves the names). Checked lines are crossed
+// out but kept until explicitly cleared, so the user can shop at their own pace.
 //
 // A line also remembers where it came from: `meal` is the id of the meal that
 // added it, and is absent when the recipe's own page did. Two dinners that share
 // a recipe each keep their own lines; adding the same meal, or the same recipe
 // page, again replaces only its own. Lines saved before `meal` existed have
-// none, so they count as the recipe page's.
+// none, so they count as the recipe page's. The rules are utils/shoppingLines.js.
 //
 // schema: [{ id, text, recipe (recipe id), meal? (meal id), checked }]
 
 import { useCallback, useState } from 'react';
+import { addLines, removeLines, restoreLines } from '../utils/shoppingLines.js';
 
 const STORAGE_KEY = 'brl_shopping_list';
 
@@ -24,7 +24,7 @@ function load() {
 
 function save(items) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
-  catch { /* quota — ignore */ }
+  catch { /* quota: ignore */ }
 }
 
 let idCounter = Date.now();
@@ -33,53 +33,28 @@ function nextId() { return String(++idCounter); }
 export function useShoppingList() {
   const [items, setItems] = useState(load);
 
-  // Add all ingredients from a recipe (already scaled text). `mealId` is the
-  // meal they are for; leave it out for the recipe on its own.
-  const addItems = useCallback((recipeId, scaledTexts, mealId = null) => {
+  const change = useCallback((fn) => {
     setItems((prev) => {
-      // Same recipe from the same place: re-adding replaces, never doubles.
-      const without = prev.filter((it) => it.recipe !== recipeId || (it.meal ?? null) !== mealId);
-      const added = scaledTexts.map((text) => ({
-        id: nextId(),
-        text,
-        recipe: recipeId,
-        ...(mealId && { meal: mealId }),
-        checked: false,
-      }));
-      const next = [...without, ...added];
+      const next = fn(prev);
       save(next);
       return next;
     });
   }, []);
+
+  // `texts` are already scaled. `mealId` is the meal they are for; leave it out
+  // for the recipe on its own.
+  const addItems = useCallback((recipeId, texts, mealId = null) => {
+    change((prev) => addLines(prev, recipeId, texts, mealId, nextId));
+  }, [change]);
 
   const toggleItem = useCallback((id) => {
-    setItems((prev) => {
-      const next = prev.map((it) => it.id === id ? { ...it, checked: !it.checked } : it);
-      save(next);
-      return next;
-    });
-  }, []);
+    change((prev) => prev.map((it) => it.id === id ? { ...it, checked: !it.checked } : it));
+  }, [change]);
 
-  const removeItem = useCallback((id) => {
-    setItems((prev) => {
-      const next = prev.filter((it) => it.id !== id);
-      save(next);
-      return next;
-    });
-  }, []);
+  const removeItems = useCallback((ids) => { change((prev) => removeLines(prev, ids)); }, [change]);
 
-  const clearChecked = useCallback(() => {
-    setItems((prev) => {
-      const next = prev.filter((it) => !it.checked);
-      save(next);
-      return next;
-    });
-  }, []);
+  // Undo for removeItems: `before` is the list as it was, `ids` what was taken off.
+  const restoreItems = useCallback((before, ids) => { change((prev) => restoreLines(prev, before, ids)); }, [change]);
 
-  const clearAll = useCallback(() => {
-    save([]);
-    setItems([]);
-  }, []);
-
-  return [items, addItems, toggleItem, removeItem, clearChecked, clearAll];
+  return { items, addItems, toggleItem, removeItems, restoreItems };
 }

@@ -24,7 +24,7 @@ import { useShoppingList } from './hooks/useShoppingList.js';
 import { useLessonsDone } from './hooks/useLessonsDone.js';
 import { useInstallPrompt } from './hooks/useInstallPrompt.js';
 import { useToast } from './hooks/useToast.jsx';
-import { scaleIngredientText } from './utils/scaleIngredient.js';
+import { shoppingTexts } from './utils/shoppingLines.js';
 import { SEARCH_MODES } from './utils/search.js';
 import {
   LIST, MADE_ALL, MADE_ONLY, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MADE, VIEW_MEALS, activeTab,
@@ -79,7 +79,9 @@ function AppInner() {
   const [canInstall, install] = useInstallPrompt();
   const [lessonsDone, toggleLessonDone] = useLessonsDone();
   const [recentHistory, addToHistory, clearHistory] = useRecentlyViewed();
-  const [listItems, addListItems, toggleListItem, removeListItem, clearChecked, clearAll] = useShoppingList();
+  const {
+    items: listItems, addItems: addListItems, toggleItem: toggleListItem, removeItems: removeListItems, restoreItems: restoreListItems,
+  } = useShoppingList();
 
   // A Back or Forward has landed: run the tag search that was waiting for it.
   const applyPendingSearch = useCallback(() => {
@@ -136,10 +138,7 @@ function AppInner() {
   // Called from RecipeModal's "List" button — adds scaled ingredients to shopping list.
   // The list opens on TOP of the card, so Back closes the list and leaves the card open.
   const handleAddToList = useCallback((recipeId, ingredients, scale) => {
-    const texts = ingredients
-      .filter((ing) => ing.type === 'item')
-      .map((ing) => scaleIngredientText(ing.text, scale));
-    addListItems(recipeId, texts);
+    addListItems(recipeId, shoppingTexts(ingredients, scale));
     openOverlay(LIST);
   }, [addListItems, openOverlay]);
 
@@ -147,9 +146,7 @@ function AppInner() {
   // the same per-recipe list as above, marked as this meal's.
   const handleAddMeal = useCallback((portions, mealId) => {
     for (const { recipe, scale } of portions) {
-      addListItems(recipe.id, recipe.ingredients
-        .filter((ing) => ing.type === 'item')
-        .map((ing) => scaleIngredientText(ing.text, scale)), mealId);
+      addListItems(recipe.id, shoppingTexts(recipe.ingredients, scale), mealId);
     }
     openOverlay(LIST);
   }, [addListItems, openOverlay]);
@@ -349,9 +346,8 @@ function AppInner() {
         open={listOpen}
         onClose={handleListClose}
         onToggle={toggleListItem}
-        onRemove={removeListItem}
-        onClearChecked={clearChecked}
-        onClearAll={clearAll}
+        onRemove={removeListItems}
+        onRestore={restoreListItems}
       />
       <SiteMenu
         open={menuOpen}

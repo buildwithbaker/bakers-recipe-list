@@ -99,7 +99,6 @@ export default function RecipeView({
   onTagClick, onAddToList, footer = null, onAbout, onLearn, onViewRecipe, startScale = 1,
 }) {
   const [scale, setScale] = useRecipeScale(recipe?.id, startScale);
-  const [listSelecting, setListSelecting] = useState(false);
   const [stuck, setStuck] = useState(false);
   const [display, setDisplay] = useState(loadDisplaySettings);
   const [cardBusy, setCardBusy] = useState(false);
@@ -113,8 +112,6 @@ export default function RecipeView({
 
   const servingEstimate = useMemo(() => (recipe ? estimateServings(recipe) : null), [recipe]);
   const macroState = useMacroEstimate(recipe, servingEstimate);
-
-  useEffect(() => { setListSelecting(false); }, [recipe]);
 
   // Name the recipe in the browser tab, history and bookmarks. Covers both
   // frames, and matters most for a returning visitor on /r/<slug>/: the service
@@ -359,12 +356,11 @@ export default function RecipeView({
               onScaleDown={scaleDown}
               onScaleUp={scaleUp}
               onAddToList={onAddToList ? (items, sc) => onAddToList(recipe.id, items, sc) : null}
-              onListModeChange={setListSelecting}
               onViewRecipe={onViewRecipe}
               Heading={Heading}
               toast={toast}
             />
-            <div className={listSelecting ? styles.dimmed : undefined}>
+            <div>
               <RecipeMethod
                 steps={recipe.instructions}
                 headingId={methodId}

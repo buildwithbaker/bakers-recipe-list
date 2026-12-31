@@ -661,11 +661,6 @@ h2.title {
   border-radius: 999px;
 }
 
-.dimmed {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
 .comingSoon {
   margin: 0;
   padding: var(--s5);
@@ -861,9 +856,6 @@ h2.title {
   }
   .step {
     break-inside: avoid;
-  }
-  .dimmed {
-    opacity: 1;
   }
   .techBtn {
     display: none;
