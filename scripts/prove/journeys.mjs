@@ -11,6 +11,67 @@
 
 export const journeys = [
   {
+    name: 'Find something quick, cook it, and find it again',
+    async run(t) {
+      const { page, size } = t;
+      const cards = page.getByRole('main').getByRole('listitem').getByRole('heading', { level: 3 });
+      const servings = page.getByText(/^\d+ servings/).first();
+
+      // Quickest first, on the list and in search.
+      await t.go('');
+      const quickest = page.getByRole('button', { name: 'Quickest first' });
+      const firstBefore = await cards.first().innerText();
+      await quickest.click();
+      await page.getByRole('heading', { level: 2, name: /^Quickest first/ }).waitFor();
+      t.check('Quickest first changes what the list starts with', (await cards.first().innerText()) !== firstBefore);
+      await t.picture('quickest', 'The list, quickest first');
+      await page.getByRole('searchbox').fill('ground beef');
+      await page.getByText(/results for/).waitFor();
+      t.check('search keeps Quickest first', (await quickest.getAttribute('aria-pressed')) === 'true');
+
+      // Servings: one at a time, and still there after the full page and a refresh.
+      await t.go('');
+      await page.getByRole('link', { name: 'Meatloaf', exact: true }).first().click();
+      await page.getByRole('button', { name: 'More servings' }).click();
+      const chosen = await servings.innerText();
+      t.check('one tap is one more serving', chosen.startsWith('9 servings'), chosen);
+      await page.getByRole('button', { name: 'Open full page' }).click();
+      await page.getByRole('heading', { level: 1, name: 'Meatloaf' }).waitFor();
+      t.check('the full page keeps the servings', (await servings.innerText()) === chosen, await servings.innerText());
+      await page.reload({ waitUntil: 'networkidle' });
+      t.check('a refresh keeps the servings', (await servings.innerText()) === chosen, await servings.innerText());
+
+      // The first screen of a recipe: its name and cook mode.
+      await page.goto('about:blank');
+      await t.go('r/pepperoncini-beef/');
+      if (size === 'phone') {
+        const cook = await page.getByRole('button', { name: 'Start cook mode' }).boundingBox();
+        const tabs = await page.getByRole('navigation', { name: 'Main' }).last().boundingBox();
+        t.check('Start cook mode is on the first screen, above the tabs', cook.y + cook.height <= tabs.y, `ends at ${Math.round(cook.y + cook.height)}, tabs at ${Math.round(tabs.y)}`);
+      }
+      await t.picture('recipe-page', 'A recipe from a shared link');
+
+      // From a shared link: All recipes, then Back, stays on the site.
+      await page.getByRole('button', { name: 'All recipes' }).click();
+      await page.getByRole('searchbox').waitFor();
+      await page.goBack();
+      const again = page.getByRole('heading', { level: 1, name: 'Pepperoncini Beef' });
+      await again.waitFor();
+      t.check('All recipes, then Back, returns to the recipe', await again.isVisible());
+
+      // Made it, and the Made list in the menu.
+      await page.getByRole('button', { name: 'Made it' }).click();
+      await page.getByRole('button', { name: 'Log a cook' }).click();
+      t.check('Made it and Log a cook on one day count once', await page.getByText(/^Cooked 1×/).isVisible());
+      await page.getByRole('button', { name: 'Menu' }).click();
+      await page.getByRole('dialog', { name: 'Menu' }).getByRole('button', { name: 'Made' }).click();
+      await page.getByRole('heading', { level: 2, name: /^Made/ }).waitFor();
+      t.check('Made lists what was cooked', (await cards.allInnerTexts()).join() === 'Pepperoncini Beef', (await cards.allInnerTexts()).join());
+      t.check('with the date', await page.getByText(/^Made \w+ \d+, \d{4}$/).isVisible());
+      await t.picture('made', 'Made, from the menu');
+    },
+  },
+  {
     name: 'Find a recipe and shop for it',
     async run(t) {
       const { page } = t;
