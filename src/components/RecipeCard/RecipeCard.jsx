@@ -40,8 +40,10 @@ const hourglass = (
  * @param {object} props
  * @param {string} [props.matchedLine] search only: the line the query matched,
  *   shown as "matched: <line>" under the description.
+ * @param {string} [props.madeOn] the Made list only: when it was last made, as
+ *   words, shown in the Made pill.
  */
-function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = '', matchedLine }) {
+function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = '', matchedLine, madeOn }) {
   const { madeSet, pinnedSet, togglePinned } = useCookHistoryContext();
   const isMade = madeSet.has(recipe.id);
   const isPinned = pinnedSet.has(recipe.id);
@@ -78,7 +80,7 @@ function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = ''
               {draft && <span className={`${styles.pill} ${styles.draft}`}>{DRAFT_LABEL}</span>}
               {isMade && (
                 <span className={`${styles.pill} ${styles.made}`}>
-                  <Icon name="check" size={12} />Made
+                  <Icon name="check" size={12} />{madeOn ? `Made ${madeOn}` : 'Made'}
                 </span>
               )}
             </div>

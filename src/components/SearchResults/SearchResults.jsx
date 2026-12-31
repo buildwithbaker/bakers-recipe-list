@@ -4,9 +4,14 @@
 // draft pill its card already shows. The mode (Name / Ingredient / All) comes
 // from SearchModeContext, provided by App. Each card is told why it matched
 // (`matchedLine`, see utils/search.js); a name hit has no line.
+//
+// "Quickest first" sits beside the count, under the mode toggle. It is the same
+// setting as the one beside Filters on the list, and drafts stay last.
 import { useContext, useMemo } from 'react';
 import { DRAFT_ROWS, ROWS } from '../../data/catalog.js';
 import { SEARCH_MODES, searchMatches } from '../../utils/search.js';
+import { QUICKEST_LABEL, QUICKEST_NOTE, quickestFirst } from '../../utils/totalTime.js';
+import Icon from '../Icon/Icon.jsx';
 import RecipeCard from '../RecipeCard/RecipeCard.jsx';
 import { SearchModeContext } from './searchModeContext.js';
 import styles from './SearchResults.module.css';
@@ -19,10 +24,13 @@ const SCOPE = {
   [SEARCH_MODES.INGREDIENT]: { where: ' in ingredients', covers: 'Searching ingredients only.' },
 };
 
-export default function SearchResults({ query, onViewRecipe, onClear }) {
+export default function SearchResults({ query, onViewRecipe, onClear, quickest = false, onQuickestChange }) {
   const mode = useContext(SearchModeContext);
   const scope = SCOPE[mode] ?? SCOPE[SEARCH_MODES.ALL];
-  const hits = useMemo(() => searchMatches(SEARCHED_ROWS, query, mode), [query, mode]);
+  const hits = useMemo(() => {
+    const found = searchMatches(SEARCHED_ROWS, query, mode);
+    return quickest ? quickestFirst(found, (hit) => hit.recipe) : found;
+  }, [query, mode, quickest]);
   const q = query.trim();
 
   if (hits.length === 0) {
@@ -37,9 +45,15 @@ export default function SearchResults({ query, onViewRecipe, onClear }) {
 
   return (
     <>
-      <p className={styles.summary} role="status">
-        {hits.length} result{hits.length === 1 ? '' : 's'} for “{q}”{scope.where}
-      </p>
+      <div className={styles.summaryRow}>
+        <p className={styles.summary} role="status">
+          {hits.length} result{hits.length === 1 ? '' : 's'} for “{q}”{scope.where}
+        </p>
+        <button type="button" className={styles.order} aria-pressed={quickest} onClick={() => onQuickestChange?.(!quickest)}>
+          <Icon name="clock" />{QUICKEST_LABEL}
+        </button>
+      </div>
+      {quickest && <p className={styles.orderNote}>{QUICKEST_NOTE}</p>}
       <ul className={styles.grid}>
         {hits.map(({ recipe, matchedLine }) => (
           <RecipeCard

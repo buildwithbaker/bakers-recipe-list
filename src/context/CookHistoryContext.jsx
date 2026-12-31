@@ -15,19 +15,26 @@ const CookHistoryContext = createContext({
 
 export function CookHistoryProvider({ children }) {
   const [madeSet, toggleMadeRaw] = useCookHistory();
-  const [cookLog, logCook, updateNotes] = useCookLog();
+  const [cookLog, logCookRaw, updateNotes] = useCookLog();
   const [pinnedSet, togglePinned] = usePinnedRecipes();
 
   // Wrap toggleMade so the first time a recipe is ever marked made also logs a
   // dated cook entry. Only the first time: repeat cooks use the explicit
-  // "+ Log cook" button, so toggling made off→on→off→on no longer inflates the
+  // "Log a cook" button, so toggling made off→on→off→on no longer inflates the
   // "Cooked N×" count.
   const toggleMade = useCallback((name) => {
     const wasAlreadyMade = madeSet.has(name);
     const hasCookHistory = (cookLog[name]?.dates?.length ?? 0) > 0;
     toggleMadeRaw(name);
-    if (!wasAlreadyMade && !hasCookHistory) logCook(name);
-  }, [madeSet, cookLog, toggleMadeRaw, logCook]);
+    if (!wasAlreadyMade && !hasCookHistory) logCookRaw(name);
+  }, [madeSet, cookLog, toggleMadeRaw, logCookRaw]);
+
+  // Logging a cook marks the recipe made too, so it is in the Made list
+  // whichever of the two buttons was used.
+  const logCook = useCallback((name) => {
+    if (!madeSet.has(name)) toggleMadeRaw(name);
+    logCookRaw(name);
+  }, [madeSet, toggleMadeRaw, logCookRaw]);
 
   const value = useMemo(
     () => ({ madeSet, toggleMade, cookLog, logCook, updateNotes, pinnedSet, togglePinned }),

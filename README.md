@@ -12,7 +12,7 @@ _The Cookbook list and a recipe page (Lasagna), at phone size._
 ## Features
 
 - **The Cookbook**, narrowed by colour-coded **category chips** and a
-  **Filters** sheet (pinned, made, tags).
+  **Filters** sheet (pinned, made, tags), or ordered **Quickest first**.
 - **One search**: names, ingredients and tags, plus **auto-tagging** with a
   tag browser.
 - **Recipe card and full page** themed to the recipe's category: tickable
@@ -37,7 +37,8 @@ _The Cookbook list and a recipe page (Lasagna), at phone size._
 - **Navigation:** Recipes / Pinned / Shopping as a bottom tab bar on a phone
   (in the header on wider screens), and a sticky compact header with a
   **Menu** button on the left. The menu lists All recipes, Surprise me, Meals,
-  Learn to Cook (`/learning-to-cook/`), Pinned, About (`/about/`), Share this site
+  Learn to Cook (`/learning-to-cook/`), Pinned, Made (what you have cooked, newest
+  first), About (`/about/`), Share this site
   and, when the browser offers it, Install the app.
 
 ## Tech stack

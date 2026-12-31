@@ -64,6 +64,11 @@ describe('formatQuantity', () => {
     expect(formatQuantity(0.38)).toBe('⅜');
   });
 
+  it('never turns a tiny amount into 1: a quarter of ⅛ tsp is still ⅛', () => {
+    expect(formatQuantity(0.125 * 0.25)).toBe('⅛');
+    expect(formatQuantity(2.01)).toBe('2');
+  });
+
   it('returns "0" for non-positive or non-finite input', () => {
     expect(formatQuantity(0)).toBe('0');
     expect(formatQuantity(-1)).toBe('0');

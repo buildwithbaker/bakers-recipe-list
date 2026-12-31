@@ -26,7 +26,9 @@ import { useInstallPrompt } from './hooks/useInstallPrompt.js';
 import { useToast } from './hooks/useToast.jsx';
 import { scaleIngredientText } from './utils/scaleIngredient.js';
 import { SEARCH_MODES } from './utils/search.js';
-import { LIST, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MEALS, activeTab } from './utils/navHistory.js';
+import {
+  LIST, MADE_ALL, MADE_ONLY, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MADE, VIEW_MEALS, activeTab,
+} from './utils/navHistory.js';
 import { getParam, setParam } from './utils/currentEntry.js';
 import { BASE_PATH } from './utils/recipeRoute.js';
 import { shareLink } from './utils/shareLink.js';
@@ -60,6 +62,9 @@ function AppInner() {
   // Which category the list shows. Owned here so it survives the list
   // unmounting behind a full recipe page.
   const [category, setCategory] = useState(landingCategory);
+  // "Quickest first", for the list and for search results alike. Owned here for
+  // the same reason.
+  const [quickest, setQuickest] = useState(false);
   const searchBarRef = useRef(null);
   // Holds a tag search that must be applied after a back navigation lands.
   const pendingSearchRef = useRef(null);
@@ -94,6 +99,7 @@ function AppInner() {
 
   const {
     selectedRecipe, fullPage, aboutView, draftsView, learningView, lessonId, mealsView, startScale, overlays, tab, tabRef,
+    made, handleMadeFilter, handleAllRecipes,
     openOverlay, closeOverlay, goToList, closeRecipe,
     handleViewRecipe, handleViewRelated, handleCloseModal, handleOpenFullPage,
     handleAbout, handleLearn, handleDrafts, handleMeals, handleMealRecipe, handleTab, handleMenuGo, handleMenuRecipe,
@@ -154,15 +160,17 @@ function AppInner() {
   const handleMenuClose = useCallback(() => { closeOverlay(MENU); }, [closeOverlay]);
 
   // A page or tab chosen in the menu. "All recipes" means all of them: the
-  // search, the category and the filters are cleared on the way. A
+  // search, the category, the filters and the order are cleared on the way.
+  // "Made" clears them too, then shows every made recipe, newest first. A
   // destination already on screen closes the menu by stepping Back, so what
   // has to happen on that view waits until the Back lands (applyPendingSearch).
   const handleMenuGoTo = useCallback((dest) => {
-    const all = dest === TAB_RECIPES;
+    const all = dest === TAB_RECIPES || dest === VIEW_MADE;
     const result = handleMenuGo(dest);
     if (all) {
       setSearchMode(SEARCH_MODES.ALL);
       setCategory('');
+      setQuickest(false);
       setListEpoch((n) => n + 1);
     }
     if (result === 'closing') {
@@ -221,7 +229,7 @@ function AppInner() {
   const menuCurrent = aboutView ? VIEW_ABOUT
     : (learningView && !lessonId) ? VIEW_LEARN
       : mealsView === '' ? VIEW_MEALS
-        : (learningView || draftsView || mealsOpen || selectedRecipe) ? '' : tab;
+        : (learningView || draftsView || mealsOpen || selectedRecipe) ? '' : (tab === TAB_RECIPES && made === MADE_ONLY) ? VIEW_MADE : tab;
 
   return (
     <ErrorBoundary>
@@ -279,7 +287,7 @@ function AppInner() {
             recipe={selectedRecipe}
             startScale={startScale}
             onOpenMeals={handleMeals}
-            onBackToList={handleCloseModal}
+            onBackToList={handleAllRecipes}
             onTagClick={handleTagClick}
             onAddToList={handleAddToList}
             onViewRelated={handleViewRelated}
@@ -308,6 +316,11 @@ function AppInner() {
                   onSearch={handleSearch}
                   category={category}
                   onCategoryChange={setCategory}
+                  made={made}
+                  onMadeChange={handleMadeFilter}
+                  onShowAll={() => handleMenuGoTo(TAB_RECIPES)}
+                  quickest={quickest}
+                  onQuickestChange={setQuickest}
                   recentHistory={recentHistory}
                   onClearRecent={clearHistory}
                   onOpenDrafts={handleDrafts}

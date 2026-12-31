@@ -151,12 +151,31 @@ describe('one servings control', () => {
 
   it('a layer closing over the recipe does not put the amount back', async () => {
     mount('/r/meatloaf/', { ...LIST_STATE, page: true, scale: 1.5 });
-    more();
+    for (let i = 0; i < 4; i++) more(); // 12 servings to 16
     expect(screen.getByText('4 lb ground beef')).toBeTruthy();
     fireEvent.click(screen.getAllByRole('button', { name: /^Shopping/ })[0]);
     await goBack();
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(screen.getByText('4 lb ground beef')).toBeTruthy();
+  });
+
+  it("the meal's amount wins over one chosen on the recipe before", () => {
+    mount('/r/meatloaf/', { ...LIST_STATE, page: true });
+    more();
+    expect(screen.getByText(/^9 servings/)).toBeTruthy();
+    cleanup();
+    mount('/meals/meatloaf-supper/');
+    fireEvent.click(screen.getByRole('link', { name: 'Meatloaf' }));
+    expect(screen.getByText(/^8 servings/).textContent).toBe('8 servings');
+  });
+
+  it('a refresh with the shopping list open keeps the amount the meal carried over', () => {
+    mount('/r/meatloaf/', { ...LIST_STATE, page: true, scale: 1.5 });
+    fireEvent.click(screen.getAllByRole('button', { name: /^Shopping/ })[0]);
+    const { state } = window.history;
+    cleanup();
+    mount('/r/meatloaf/', state);
+    expect(screen.getByText('3 lb ground beef')).toBeTruthy();
   });
 
   it('two rolls each: the servings line, the shopping list, the recipe and the plate all use it', async () => {

@@ -15,11 +15,14 @@ import styles from './RecipeView.module.css';
 import { estimateServings } from '../../utils/estimateServings.js';
 import { useMacroEstimate } from '../../hooks/useMacroEstimate.js';
 import { BATCH_STEPS } from '../../utils/batch.js';
+import { servingSteps } from '../../utils/servingSteps.js';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { getEffectiveTags } from '../../utils/autoTags.js';
+import { useNarrow } from '../../hooks/useNarrow.js';
 import { useToast } from '../../hooks/useToast.jsx';
 import { shareLink } from '../../utils/shareLink.js';
 import { glide } from '../../utils/glide.js';
+import { useRecipeScale } from '../../hooks/useRecipeScale.js';
 import { useWakeLock } from '../../hooks/useWakeLock.js';
 import { cookModeMessage } from '../../utils/screenLock.js';
 import { aboutPath, learningPath, recipePath } from '../../utils/recipeRoute.js';
@@ -56,7 +59,6 @@ class MacroErrorBoundary extends Component {
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-const SCALE_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4];
 const isUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
 
 // Hourglass for the Plan ahead and Mostly hands-off chips. Decorative: the words carry it.
@@ -89,18 +91,20 @@ const hourglass = (
  *                     technique popup's link falls back to a plain navigation
  *                     without it
  * @param startScale   the amount to open at: a meal page's servings, carried
- *                     over. It can sit between the scaler's own steps
+ *                     over. It can sit between the scaler's own steps. A change the
+ *                     cook makes is kept for the session (useRecipeScale)
  */
 export default function RecipeView({
   recipe, titleId, headingLevel = 2, barStart = null, barEnd = null,
   onTagClick, onAddToList, footer = null, onAbout, onLearn, onViewRecipe, startScale = 1,
 }) {
-  const [scale, setScale] = useState(startScale);
+  const [scale, setScale] = useRecipeScale(recipe?.id, startScale);
   const [listSelecting, setListSelecting] = useState(false);
   const [stuck, setStuck] = useState(false);
   const [display, setDisplay] = useState(loadDisplaySettings);
   const [cardBusy, setCardBusy] = useState(false);
   const wakeLock = useWakeLock();
+  const narrow = useNarrow();
   const { madeSet, toggleMade, pinnedSet, togglePinned } = useCookHistoryContext();
   const [toastNode, toast] = useToast();
   const titleRef = useRef(null);
@@ -110,7 +114,7 @@ export default function RecipeView({
   const servingEstimate = useMemo(() => (recipe ? estimateServings(recipe) : null), [recipe]);
   const macroState = useMacroEstimate(recipe, servingEstimate);
 
-  useEffect(() => { setScale(startScale); setListSelecting(false); }, [recipe, startScale]);
+  useEffect(() => { setListSelecting(false); }, [recipe]);
 
   // Name the recipe in the browser tab, history and bookmarks. Covers both
   // frames, and matters most for a returning visitor on /r/<slug>/: the service
@@ -160,7 +164,7 @@ export default function RecipeView({
   const unattended = unattendedMinutes(recipe);
   const hasSource = recipe.source && recipe.source !== 'Original';
 
-  const scaleSteps = recipe.batch ? BATCH_STEPS : SCALE_STEPS;
+  const scaleSteps = recipe.batch ? BATCH_STEPS : servingSteps(servingEstimate);
   // The next step below or above, wherever the amount is now.
   const scaleDown = () => { const next = scaleSteps.findLast((s) => s < scale); if (next) setScale(next); };
   const scaleUp = () => { const next = scaleSteps.find((s) => s > scale); if (next) setScale(next); };
@@ -203,6 +207,23 @@ export default function RecipeView({
     target?.focus({ preventScroll: true });
   };
 
+  // The reader-facing category, never the staging state: this page is what a
+  // shared link opens (architecture.md §8). One wrapping row: the category
+  // first (a plain label: the main page has no category route to link to), then
+  // the tags, each a search. Above the title; on a phone below the actions, so
+  // the name and cook mode are on the first screen. Moved in the page, not with
+  // CSS order, so Tab goes the way the eye does.
+  const pills = (category || tags.length > 0) && (
+    <div className={styles.pills} role="group" aria-label="Category and tags">
+      {category && <span className={styles.kicker}>{category.label}</span>}
+      {tags.map((tag) => (
+        <button key={tag} type="button" className={styles.tag} onClick={() => onTagClick?.(tag)} data-print-hide>
+          {chipLabel(tag)}
+        </button>
+      ))}
+    </div>
+  );
+
   const cookButton = (className, withLabel) => wakeLock.supported && (
     <button
       type="button"
@@ -229,22 +250,8 @@ export default function RecipeView({
 
       <header className={styles.top}>
         <div className={styles.head}>
-          <div className={styles.headText}>
-            {/* The reader-facing category, never the staging state: this page
-                is what a shared link opens (architecture.md §8). */}
-            {/* One wrapping row above the title: the category first (a plain
-                label: the main page has no category route to link to), then
-                the tags, each a search. */}
-            {(category || tags.length > 0) && (
-              <div className={styles.pills} role="group" aria-label="Category and tags">
-                {category && <span className={styles.kicker}>{category.label}</span>}
-                {tags.map((tag) => (
-                  <button key={tag} type="button" className={styles.tag} onClick={() => onTagClick?.(tag)} data-print-hide>
-                    {chipLabel(tag)}
-                  </button>
-                ))}
-              </div>
-            )}
+          <div className={`${styles.headText} ${narrow ? styles.stacked : ''}`}>
+            {!narrow && pills}
             <TitleTag id={titleId} ref={titleRef} className={styles.title}>{recipe.name}</TitleTag>
             {/* A Chef's Draft says so right under its name: it has not been cooked yet. */}
             {isDraft(recipe) && <p className={styles.draftLabel}>{DRAFT_LABEL}</p>}
@@ -303,6 +310,7 @@ export default function RecipeView({
                 )}
               </div>
             </div>
+            {narrow && pills}
           </div>
           {/* Only a real photo. alt="" because the title beside it names the
               dish; describing it again is noise to a screen reader. An AI

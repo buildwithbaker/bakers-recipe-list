@@ -5,7 +5,7 @@
 import { useRef, useState } from 'react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MEALS } from '../../utils/navHistory.js';
+import { TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MADE, VIEW_MEALS } from '../../utils/navHistory.js';
 import SiteMenu, { menuGroups } from './SiteMenu.jsx';
 
 afterEach(cleanup);
@@ -13,7 +13,7 @@ afterEach(cleanup);
 const APPROVED = [
   ['Browse', ['All recipes', 'Surprise me', 'Meals']],
   ['Learn', ['Learn to Cook']],
-  ['My kitchen', ['Pinned']],
+  ['My kitchen', ['Pinned', 'Made']],
   ['This site', ['About', 'Share this site']],
 ];
 const NOT_IN_MENU = [
@@ -68,7 +68,7 @@ describe('SiteMenu', () => {
     expect(within(dialog()).queryByRole('searchbox')).toBeNull();
     expect(within(dialog()).queryByRole('textbox')).toBeNull();
     for (const label of NOT_IN_MENU) expect(within(dialog()).queryByText(label)).toBeNull();
-    expect(within(dialog()).getAllByRole('listitem')).toHaveLength(8);
+    expect(within(dialog()).getAllByRole('listitem')).toHaveLength(9);
   });
 
   it('hides "Install the app" until the browser offers an install prompt, then lists it last', () => {
@@ -122,7 +122,8 @@ describe('SiteMenu', () => {
       fireEvent.click(within(dialog()).getByRole('link', { name }));
     }
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Pinned' }));
-    expect(onGo.mock.calls.map(([dest]) => dest)).toEqual([TAB_RECIPES, VIEW_MEALS, VIEW_LEARN, VIEW_ABOUT, TAB_PINNED]);
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Made' }));
+    expect(onGo.mock.calls.map(([dest]) => dest)).toEqual([TAB_RECIPES, VIEW_MEALS, VIEW_LEARN, VIEW_ABOUT, TAB_PINNED, VIEW_MADE]);
   });
 
   it('makes the page items real links, and leaves a modified click to the browser', () => {

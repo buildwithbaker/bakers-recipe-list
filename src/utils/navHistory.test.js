@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   LIST, MENU, TAB_PINNED, TAB_RECIPES, TAB_SHOPPING, VIEW_ABOUT, VIEW_LEARN, VIEW_RECIPE,
-  activeTab, enterView, entryOverlays, entryScale, entryTab, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay,
+  activeTab, enterView, entryExtras, entryMade, entryOverlays, entryScale, entryTab, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay, withMade,
   tabTapAction, withoutMenu,
 } from './navHistory.js';
 
@@ -204,5 +204,34 @@ describe('the amount kept on an entry', () => {
     for (const state of [null, {}, { scale: 0 }, { scale: -2 }, { scale: 'x' }, { scale: Infinity }]) {
       expect(entryScale(state)).toBe(1);
     }
+  });
+});
+
+describe('what else an entry can carry', () => {
+  it('reads the made filter, and only a known one', () => {
+    expect(entryMade({ made: 'made' })).toBe('made');
+    expect(entryMade({ made: 'unmade' })).toBe('unmade');
+    expect(entryMade({ made: 'junk' })).toBe('all');
+    expect(entryMade(null)).toBe('all');
+  });
+
+  it('marks an entry only when there is a filter', () => {
+    const plain = makeEntry([], false, TAB_RECIPES);
+    expect(withMade(plain, 'made')).toEqual({ ...plain, made: 'made' });
+    expect(withMade({ ...plain, made: 'made' }, 'all')).toEqual(plain);
+  });
+
+  it('a layer carries the amount and the made filter of the entry under it', () => {
+    const under = { ...makeEntry([], true, TAB_RECIPES), scale: 1.5, made: 'made' };
+    const h = fakeHistory(under, '/r/lasagna/');
+    pushOverlay(h, [], LIST, { page: true, tab: TAB_RECIPES, url: '/r/lasagna/', extras: entryExtras(h.state) });
+    expect(h.state).toEqual({ ...under, overlays: [LIST] });
+    expect(entryExtras(makeEntry([], true, TAB_RECIPES))).toEqual({});
+  });
+
+  it('opens a tab with the made filter it is asked for', () => {
+    const h = fakeHistory(makeEntry([], false, TAB_PINNED));
+    expect(goToTab(h, { type: 'push', tab: TAB_RECIPES, made: 'made' }, '/').made).toBe('made');
+    expect('made' in goToTab(h, { type: 'push', tab: TAB_RECIPES }, '/')).toBe(false);
   });
 });
