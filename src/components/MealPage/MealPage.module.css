@@ -119,34 +119,7 @@ main.page {
 
 /* ---------- Servings ---------- */
 .scaler {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
   margin-bottom: var(--s3);
-}
-
-.people {
-  min-width: 6.5em;
-  text-align: center;
-  font: 700 var(--t-lg)/1.2 var(--sans);
-  font-variant-numeric: tabular-nums;
-}
-
-.stepBtn {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r2);
-  background: var(--surface);
-  color: var(--brand);
-  font: 600 1.5rem/1 var(--sans);
-  cursor: pointer;
-}
-
-.stepBtn:disabled {
-  opacity: 0.45;
-  cursor: default;
 }
 
 .amounts {

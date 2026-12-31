@@ -124,6 +124,36 @@ export const journeys = [
     },
   },
   {
+    name: 'Pick the dinners for the week',
+    async run(t) {
+      const { page } = t;
+      await t.go('meals/');
+      const bar = page.getByRole('region', { name: 'This week' });
+      const list = page.getByRole('dialog', { name: 'Shopping list' });
+      const add = bar.getByRole('button', { name: 'Add to shopping list' });
+      const ticks = page.getByRole('checkbox');
+      await ticks.nth(0).click();
+      await ticks.nth(1).click();
+      t.check('the bar counts the ticked dinners', await bar.getByText('2 dinners').isVisible());
+      await page.getByRole('button', { name: /^More servings for/ }).first().click();
+      await t.picture('picks', 'Two dinners ticked');
+
+      await add.click();
+      await list.waitFor();
+      const once = await t.saved();
+      t.check('one tap puts both dinners on the shopping list', once > 10, `${once} lines`);
+      await t.picture('picks-list', 'Both dinners on the shopping list');
+      await page.getByRole('button', { name: 'Close shopping list' }).click();
+      await add.click();
+      await list.waitFor();
+      const twice = await t.saved();
+      t.check('adding them again does not double anything', twice === once, `${once}, then ${twice}`);
+
+      await page.reload({ waitUntil: 'networkidle' });
+      t.check('the ticks are there after a reload', await ticks.nth(0).isChecked() && await ticks.nth(1).isChecked());
+    },
+  },
+  {
     name: 'Find a recipe and shop for it',
     async run(t) {
       const { page } = t;

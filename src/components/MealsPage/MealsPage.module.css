@@ -96,3 +96,143 @@ main.page {
   font-size: var(--t-sm);
   line-height: 1.45;
 }
+
+/* ---------- This week ---------- */
+.hint {
+  max-width: 60ch;
+  margin: 0 0 var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r2);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Over the card's link, so a tap here ticks and never opens the meal. */
+.week {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: var(--s1) var(--s4) var(--s2);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s1);
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tick input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.note {
+  margin: 0;
+  padding: var(--s1) 0;
+  color: var(--ink-muted);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+
+/* Sticky, not fixed: at the end of the page it rests under the last card
+   instead of covering it. On a phone it sits on top of the tab bar. */
+.bar {
+  position: sticky;
+  z-index: 20;
+  bottom: var(--tabbar-space);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin: var(--s4) calc(-1 * var(--s4)) 0;
+  padding: var(--s2) var(--s4);
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 -2px 8px rgb(70 45 20 / 0.1);
+}
+
+.bar p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--brand);
+  border-radius: var(--r2);
+  background: var(--brand);
+  color: #fff;
+  font: 600 var(--t-md)/1.25 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bar button:hover {
+  background: var(--brand-hover);
+}
+
+.bar button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* The words, not the icon, on the narrowest phones. */
+@media (max-width: 359.98px) {
+  .bar button svg {
+    display: none;
+  }
+}
+
+/* The bar is the end of the page while it is there: no gap under it. */
+@media screen {
+  main.page:has(.bar) {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 720px) {
+  .bar {
+    padding-bottom: calc(var(--s2) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Goes away with the tab bar under a sheet or a menu. Invisible rather than
+   removed, so the page behind keeps its height and its place. */
+:global(:root:has([data-hides-tabbar])) .bar {
+  visibility: hidden;
+}
+
+/* A control reached with the keyboard stops above the bar, not behind it. */
+:global(:root):has(.bar) {
+  scroll-padding-bottom: calc(var(--tabbar-space) + 72px);
+}
+
+@media print {
+  .hint,
+  .week,
+  .bar {
+    display: none;
+  }
+}

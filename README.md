@@ -20,7 +20,8 @@ _The Cookbook list and a recipe page (Lasagna), at phone size._
   **serving scaler**, pin / made, share and print.
 - **Meals** (`/meals/`): recipes that go together, each meal with one servings
   control, one shopping list, a plan for what to start first and nutrition per
-  plate. The data is `src/data/mealSets.json`.
+  plate. The data is `src/data/mealSets.json`. Tick weeknight dinners for the
+  week and one tap puts them all on the shopping list.
 - **Photos:** drop `src/photos/<id>.jpg` and the build makes the card, page and
   link-preview sizes (see `docs/internal/adding-a-photo.md`).
 - **Macro & nutrition estimates** per recipe from pinned USDA FoodData Central
