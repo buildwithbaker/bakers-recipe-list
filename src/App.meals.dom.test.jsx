@@ -8,6 +8,7 @@ import App from './App.jsx';
 import mealSets from './data/mealSets.json';
 import { recipesById } from './data/recipeIndex.js';
 import { scaleIngredientText } from './utils/scaleIngredient.js';
+import { shoppingTexts } from './utils/shoppingLines.js';
 
 const LIST_STATE = { overlays: [], page: false, tab: 'recipes' };
 const mount = (url = '/', state = LIST_STATE) => {
@@ -176,7 +177,7 @@ describe('one servings control', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Add the whole meal to the shopping list' }));
     expect(savedList().filter((i) => i.recipe === id).map((i) => i.text))
-      .toEqual(rolls.ingredients.filter((i) => i.type === 'item').map((i) => scaleIngredientText(i.text, 1.2)));
+      .toEqual(shoppingTexts(rolls.ingredients, 1.2));
     await goBack();
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 
@@ -195,7 +196,7 @@ describe('one servings control', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Add the whole meal to the shopping list' }));
     expect(savedList().filter((i) => i.recipe === id).map((i) => i.text))
-      .toEqual(rolls.ingredients.filter((i) => i.type === 'item').map((i) => i.text));
+      .toEqual(shoppingTexts(rolls.ingredients, 1));
     await goBack();
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 

@@ -584,8 +584,13 @@ the estimate from a recipe's category.
 existing list through the same `addListItems`, one recipe at a time. Each line
 keeps the `meal` id it came from (none from a recipe's own page), and adding
 again replaces only lines with the same recipe and the same source. So two meals
-that share a recipe each keep their own amounts, and the list heads those groups
-"<recipe>, for <meal>". Amounts are not added up.
+that share a recipe each keep their own amounts. Amounts are not added up.
+
+On the list a dinner is one group, headed by its name, with its recipes under
+it; a recipe added from its own page is a group by itself. Every heading has a
+Remove. Remove, Remove checked and Clear all offer Undo in the toast until the
+list closes. Adding again keeps the check mark on a line whose text is the same.
+A line that is only water is never added. The rules are `utils/shoppingLines.js`.
 
 **The plan** is counted back from "ready to eat" out of `prepTime`, `cookTime`,
 `waitTime` and `waitLabel`:
