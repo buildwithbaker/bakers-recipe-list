@@ -11,7 +11,7 @@ import { recipePhoto } from '../../utils/recipePhoto.js';
 import { SITE_NAME, mealDocumentTitle } from '../../utils/siteTitle.js';
 import { shareLink } from '../../utils/shareLink.js';
 import { CAPTION_LINK_TEXT, TESTED } from '../../utils/photoCaption.js';
-import { canScale, defaultPeople, eachOf, maxPeople, mealPortion, portionLine } from '../../utils/mealServings.js';
+import { canScale, defaultPeople, eachOf, maxPeople, mealPortion, mealPortions, portionLine } from '../../utils/mealServings.js';
 import { pluralUnit } from '../../utils/authoredYield.js';
 import {
   PLAN_AHEAD, PLAN_DAY, PLAN_EARLY, PLAN_FOOTNOTE, PLAN_HEADING, PLAN_OVEN, PLAN_READY, mealPlan,
@@ -22,6 +22,7 @@ import { useToast } from '../../hooks/useToast.jsx';
 import { MEALS_HEADING, MEAL_RECIPES_HEADING, mealCountLine } from '../MealsPage/mealsCopy.js';
 import LazyMacroCard from '../MacroCard/LazyMacroCard.jsx';
 import MealCollage from '../MealCollage/MealCollage.jsx';
+import ServingsControl from '../ServingsControl/ServingsControl.jsx';
 import RecipeCard from '../RecipeCard/RecipeCard.jsx';
 import Icon from '../Icon/Icon.jsx';
 import styles from './MealPage.module.css';
@@ -172,11 +173,7 @@ export default function MealPage({ meal, onOpenMeals, onViewRecipe, onAddToList,
       <section className={styles.card} aria-labelledby="meal-servings">
         <h2 id="meal-servings">Servings for the meal</h2>
         {canScale(recipes) && (
-          <div className={styles.scaler}>
-            <button type="button" className={styles.stepBtn} onClick={() => setPeople(people - 1)} disabled={people <= 1} aria-label="Fewer servings">−</button>
-            <span className={styles.people} role="status">Serves {people}</span>
-            <button type="button" className={styles.stepBtn} onClick={() => setPeople(people + 1)} disabled={people >= max} aria-label="More servings">+</button>
-          </div>
+          <ServingsControl className={styles.scaler} people={people} max={max} onChange={setPeople} />
         )}
         <ul className={styles.amounts}>
           {recipes.map((r) => (
@@ -187,7 +184,7 @@ export default function MealPage({ meal, onOpenMeals, onViewRecipe, onAddToList,
           <button
             type="button"
             className={`${styles.btn} ${styles.primary}`}
-            onClick={() => onAddToList(recipes.map((recipe) => ({ recipe, scale: scaleOf(recipe) })), meal.id)}
+            onClick={() => onAddToList(mealPortions(recipes, meal, people), meal.id)}
           >
             <Icon name="list" />Add the whole meal to the shopping list
           </button>

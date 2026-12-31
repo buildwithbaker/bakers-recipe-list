@@ -24,7 +24,7 @@ import { useShoppingList } from './hooks/useShoppingList.js';
 import { useLessonsDone } from './hooks/useLessonsDone.js';
 import { useInstallPrompt } from './hooks/useInstallPrompt.js';
 import { useToast } from './hooks/useToast.jsx';
-import { scaleIngredientText } from './utils/scaleIngredient.js';
+import { scaledItemTexts } from './utils/scaleIngredient.js';
 import { SEARCH_MODES } from './utils/search.js';
 import { LIST, MENU, TAB_RECIPES, VIEW_ABOUT, VIEW_LEARN, VIEW_MEALS, activeTab } from './utils/navHistory.js';
 import { getParam, setParam } from './utils/currentEntry.js';
@@ -130,23 +130,23 @@ function AppInner() {
   // Called from RecipeModal's "List" button — adds scaled ingredients to shopping list.
   // The list opens on TOP of the card, so Back closes the list and leaves the card open.
   const handleAddToList = useCallback((recipeId, ingredients, scale) => {
-    const texts = ingredients
-      .filter((ing) => ing.type === 'item')
-      .map((ing) => scaleIngredientText(ing.text, scale));
-    addListItems(recipeId, texts);
+    addListItems(recipeId, scaledItemTexts(ingredients, scale));
     openOverlay(LIST);
   }, [addListItems, openOverlay]);
 
-  // A meal's one button: every recipe in it, each at its own amount, through
-  // the same per-recipe list as above, marked as this meal's.
-  const handleAddMeal = useCallback((portions, mealId) => {
-    for (const { recipe, scale } of portions) {
-      addListItems(recipe.id, recipe.ingredients
-        .filter((ing) => ing.type === 'item')
-        .map((ing) => scaleIngredientText(ing.text, scale)), mealId);
+  // Meals, one or the week's: every recipe in each, at its own amount, through
+  // the same per-recipe list as above, marked as that meal's.
+  const handleAddMeals = useCallback((meals) => {
+    for (const { mealId, portions } of meals) {
+      for (const { recipe, scale } of portions) {
+        addListItems(recipe.id, scaledItemTexts(recipe.ingredients, scale), mealId);
+      }
     }
     openOverlay(LIST);
   }, [addListItems, openOverlay]);
+  const handleAddMeal = useCallback((portions, mealId) => {
+    handleAddMeals([{ mealId, portions }]);
+  }, [handleAddMeals]);
 
   // ---- The site menu (components/SiteMenu). A layer, like the shopping list.
   const menuOpen = overlays[overlays.length - 1] === MENU;
@@ -269,7 +269,7 @@ function AppInner() {
         </ErrorBoundary>
       ) : mealsOpen ? (
         <ErrorBoundary key="__meals__">
-          <MealsPage onOpenMeals={handleMeals} />
+          <MealsPage onOpenMeals={handleMeals} listItems={listItems} onAddMeals={handleAddMeals} />
         </ErrorBoundary>
       ) : fullPage ? (
         // Arrived here from a shared link: there is no list to lay a card over,

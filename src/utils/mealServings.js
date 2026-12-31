@@ -39,6 +39,10 @@ export function mealPortion(recipe, people, each = 1) {
   return { scale: Math.max(MIN_SCALE, exact), known: true, yield: y };
 }
 
+/** A whole meal for `people`: [{ recipe, scale }], in the meal's order. What the shopping list is given. */
+export const mealPortions = (recipes, meal, people) =>
+  recipes.map((recipe) => ({ recipe, scale: mealPortion(recipe, people, eachOf(meal, recipe.id)).scale }));
+
 const times = (scale) => `×${Number.isInteger(scale) ? scale : scale.toFixed(2).replace(/0$/, '')}`;
 
 /**

@@ -90,3 +90,8 @@ export function scaleIngredientText(text, scale) {
   // "Olive oil (¼ cup)" has no amount in front, so nothing after it is counted.
   return `${qStr}${(LEADING_QTY_RE.test(text) ? agree : agreeUnit)(` ${after}`, newQty)}`;
 }
+
+/** The shopping list's lines for a recipe's ingredients: items only, headings left out. */
+export const scaledItemTexts = (ingredients, scale) => ingredients
+  .filter((ing) => ing.type === 'item')
+  .map((ing) => scaleIngredientText(ing.text, scale));
