@@ -167,8 +167,8 @@ the Recipes list are unchanged.
   where the menu was opened and a reload keeps it. The Filters sheet's Made
   choice is the same state and rewrites the entry in place. `viewNow` names a
   filtered list `VIEW_MADE` / `VIEW_UNMADE`, so "All recipes" from it is a real
-  move. It reads the Cookbook only, like the rest of the list: a Chef's Draft
-  marked made is not in it.
+  move. A Chef's Draft marked made is in it too, with its draft pill, and gets
+  a Chef's Drafts chip there: the one place the list shows a draft.
 - **Surprise me** opens one random recipe from `SURPRISE_POOL`
   (`utils/surpriseRecipe.js`: written Cookbook recipes, so never a placeholder
   and never a Chef's Draft), never the recipe already open. Over a list it is
@@ -194,7 +194,8 @@ already on screen only closes the menu (`menuGoAction`) and scrolls to the top.
 Chef's Drafts (`section: "CHEFS DRAFTS"`, `isDraft` in `sections.js`) are
 recipes built but not cooked yet, kept for Adam's own reference. They are **not
 part of the Cookbook**: `catalog.js` `ROWS` leaves them out, so the list, its
-chips and counts and the Filters sheet never show one, and
+chips and counts and the Filters sheet never show one (except the made filter,
+once a draft has been cooked), and
 `recipeIndex.js` `cookbookRecipes` is the Cookbook without them. Search is the exception: it finds drafts too (see §3a), each card
 wearing its draft pill. Recently viewed skips them; Pinned, the shopping list and the cook
 log keep a draft Adam put there.
@@ -807,7 +808,7 @@ src/
     recipePhoto.js          the ONE place a recipe's photo URL is resolved
     photoFiles.js           rules for the src/photos/ drop folder (+ photoCredits.json guard)
     photoCredit.js          AI-photo credits (data/photoCredits.json); also imported by prerender.mjs
-    photoCaption.js         the caption under an AI photo (Cookbook adds the tested sentence)
+    photoCaption.js         the caption under an AI photo (Cookbook adds the cooked sentence)
     currentEntry.js         the current URL and history entry, read and written
     navHistory.js           tab + layer history rules (shopping list, site menu), injectable history (tested)
     totalTime.js            "Quickest first": the time it counts and the order

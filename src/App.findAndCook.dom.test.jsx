@@ -7,7 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import App from './App.jsx';
 import { DRAFT_ROWS, LISTED_ROWS, categoryOf } from './data/catalog.js';
 import { recipesById } from './data/recipeIndex.js';
-import { isDraft } from './data/sections.js';
+import { DRAFT_LABEL, isDraft } from './data/sections.js';
 import { formatCookDate } from './utils/cookDates.js';
 import { totalMinutes } from './utils/totalTime.js';
 
@@ -165,6 +165,33 @@ describe('Made, from the menu', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     await goBack();
     await at('/about/');
+  });
+
+  it("keeps a Chef's Draft that was cooked, with its draft label; the whole list still has none", () => {
+    const draft = DRAFT_ROWS[0];
+    localStorage.setItem('brl_made_v1', JSON.stringify(['lasagna', draft.id]));
+    localStorage.setItem('brl_cook_log', JSON.stringify({
+      lasagna: { dates: [day(3, 1).toISOString()], notes: '' },
+      [draft.id]: { dates: [day(12, 20).toISOString()], notes: '' },
+    }));
+    mount();
+    expect(cardIds()).not.toContain(draft.id);
+    chooseInMenu('Made');
+    expect(headings()).toEqual(['Made2']);
+    expect(cardIds()).toEqual([draft.id, 'lasagna']);
+    expect(cards()[0].closest('li').textContent).toContain(DRAFT_LABEL);
+    expect(cards()[1].closest('li').textContent).not.toContain(DRAFT_LABEL);
+    // Every chip still counts exactly what it shows.
+    fireEvent.click(document.querySelector('[data-cat="chefs-drafts"]'));
+    expect(cardIds()).toEqual([draft.id]);
+    // "Not made yet" and the whole list are the Cookbook only.
+    fireEvent.click(button('Filters · 1'));
+    fireEvent.click(button('Not made yet'));
+    fireEvent.click(button('Close filters'));
+    expect(cards()).toHaveLength(0);
+    fireEvent.click(document.querySelector('[data-cat=""]'));
+    expect(cards()).toHaveLength(LISTED_ROWS.length - 1);
+    expect(document.querySelector('[data-cat="chefs-drafts"]')).toBeNull();
   });
 
   it('from the list: Back is the whole list again, and a refresh or a recipe keeps Made', async () => {

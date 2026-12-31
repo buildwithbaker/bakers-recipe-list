@@ -12,8 +12,10 @@
 // first with the date on each card. With a category chosen, its heading stays
 // and the order applies inside it.
 //
-// Chef's Drafts are not listed here: LISTED_ROWS is the Cookbook only. A quiet
-// footer line after the last category is the one way in to their own page.
+// Chef's Drafts are not listed here: LISTED_ROWS is the Cookbook only. The one
+// exception is the made recipes, which keep a draft that has been cooked, draft
+// pill and all. A quiet footer line after the last category is the one way in to
+// their own page.
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CATEGORY_BY_ID, DRAFT_ROWS, LISTED_ROWS, categoryStyle, groupByCategory,
@@ -36,6 +38,9 @@ import MealShelf from '../MealShelf/MealShelf.jsx';
 // the list has: cuisine is not a heading, so the sheet is where to pick one.
 const TOP_TAGS = 24;
 import styles from './RecipeList.module.css';
+
+// What the made filter picks from: a draft that has been cooked was made too.
+const MADE_FROM = [...LISTED_ROWS, ...DRAFT_ROWS];
 
 // ---------------------------------------------------------------------------
 // Component
@@ -76,7 +81,7 @@ export default function RecipeList({
   // tapping it shows.
   const base = useMemo(() => {
     let rows = LISTED_ROWS;
-    if (madeFilter === MADE_ONLY) rows = rows.filter((r) => madeSet.has(r.id));
+    if (madeFilter === MADE_ONLY) rows = MADE_FROM.filter((r) => madeSet.has(r.id));
     else if (madeFilter === MADE_NOT) rows = rows.filter((r) => !madeSet.has(r.id));
     if (pinnedFilter) rows = rows.filter((r) => pinnedSet.has(r.id));
     for (const tag of tagFilter) rows = rows.filter((r) => getEffectiveTags(r).includes(tag));

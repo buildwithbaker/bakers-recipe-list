@@ -11,6 +11,46 @@
 
 export const journeys = [
   {
+    name: 'Keep your place on the shopping list',
+    async run(t) {
+      const { page } = t;
+      const list = page.getByRole('dialog', { name: 'Shopping list' });
+      const checked = list.getByRole('button', { pressed: true });
+      const remove = (name) => list.getByRole('button', { name: `Remove ${name}`, exact: true });
+
+      // A dinner, one line checked off, then the same dinner again.
+      await t.go('meals/lebanese-kafta-dinner/');
+      const addMeal = page.getByRole('button', { name: 'Add the whole meal to the shopping list' });
+      await addMeal.click();
+      await list.waitFor();
+      const dinner = await t.saved();
+      await list.getByRole('listitem').first().getByRole('button').first().click();
+      const line = await checked.innerText();
+      await page.getByRole('button', { name: 'Close shopping list' }).click();
+      await addMeal.click();
+      await list.waitFor();
+      t.check('adding a dinner again keeps the check mark', (await checked.allInnerTexts()).join() === line, `${line}, then ${(await checked.allInnerTexts()).join() || 'none'}`);
+
+      // A recipe: one tap adds everything but the water, and ticks nothing off.
+      await t.go('r/coconut-rice/');
+      const boxes = page.getByRole('region', { name: 'Ingredients' }).getByRole('checkbox');
+      const all = await boxes.count();
+      await page.getByRole('button', { name: 'Add to shopping list' }).click();
+      await list.waitFor();
+      const both = await t.saved();
+      t.check('one tap adds every ingredient but the water', all > 5 && both - dinner === all - 1, `${all} ingredients, ${both - dinner} added`);
+      const ticked = await boxes.evaluateAll((inputs) => inputs.filter((b) => b.checked).length);
+      t.check('nothing on the recipe is struck through', (await boxes.count()) === all && ticked === 0, `${ticked} of ${await boxes.count()} ticked`);
+
+      // Remove the whole dinner, then Undo.
+      await remove('Lebanese kafta dinner').click();
+      t.check('one Remove takes the whole dinner and leaves the recipe', (await t.saved()) === both - dinner && await remove('Coconut Rice').isVisible(), `${both}, then ${await t.saved()}`);
+      await t.picture('dinner-removed', 'A dinner taken off the list, with Undo');
+      await list.getByRole('button', { name: 'Undo' }).click();
+      t.check('Undo puts the dinner back, check mark and all', (await t.saved()) === both && (await checked.allInnerTexts()).join() === line, `${await t.saved()} of ${both}`);
+    },
+  },
+  {
     name: 'Find something quick, cook it, and find it again',
     async run(t) {
       const { page, size } = t;
@@ -69,6 +109,18 @@ export const journeys = [
       t.check('Made lists what was cooked', (await cards.allInnerTexts()).join() === 'Pepperoncini Beef', (await cards.allInnerTexts()).join());
       t.check('with the date', await page.getByText(/^Made \w+ \d+, \d{4}$/).isVisible());
       await t.picture('made', 'Made, from the menu');
+
+      // A Chef's Draft that was cooked is there too, still labelled a draft.
+      await t.go('drafts/');
+      const draft = await cards.first().innerText();
+      await cards.first().getByRole('link').click();
+      await page.getByRole('button', { name: 'Made it' }).click();
+      await page.getByRole('button', { name: 'Menu' }).click();
+      await page.getByRole('dialog', { name: 'Menu' }).getByRole('button', { name: 'Made' }).click();
+      await page.getByRole('heading', { level: 2, name: /^Made/ }).waitFor();
+      const draftCard = page.getByRole('main').getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3, name: draft, exact: true }) });
+      t.check("Made keeps a Chef's Draft that was cooked, labelled a draft", (await draftCard.count()) === 1 && await draftCard.getByText(/^Draft/).isVisible(), draft);
+      await t.picture('made-draft', "Made, with a Chef's Draft");
     },
   },
   {
@@ -91,7 +143,6 @@ export const journeys = [
       t.check('its nutrition opens', await calories.isVisible());
 
       await card.getByRole('button', { name: 'Add to shopping list' }).click();
-      await card.getByRole('button', { name: /^Add \d+ items?$/ }).click();
       const list = page.getByRole('dialog', { name: 'Shopping list' });
       await list.waitFor();
       const lines = await t.saved();

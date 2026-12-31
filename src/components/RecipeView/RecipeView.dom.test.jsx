@@ -75,7 +75,7 @@ describe('RecipeView', () => {
     render(<RecipeView recipe={lasagna} headingLevel={1} />);
     const caption = screen.getByRole('link', { name: CAPTION_LINK_TEXT }).closest('figcaption');
     expect(caption.textContent).toBe(`${AI_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
-    expect(caption.textContent).toContain('Every recipe is cooked and tested');
+    expect(caption.textContent).toContain('Every dish here has been cooked by a real person.');
     expect(caption.closest('figure').querySelector('img')).toBeTruthy();
   });
 
@@ -371,7 +371,7 @@ describe('RecipeView servings line', () => {
   });
 });
 
-// Chef's Drafts: labelled under the title, and never captioned as tested.
+// Chef's Drafts: labelled under the title, and never captioned as cooked.
 describe("RecipeView: Chef's Drafts", () => {
   const shawarma = displayRecipes.find((r) => r.id === 'sheet-pan-chicken-shawarma-thighs');
   // Lasagna filed as a draft: the same AI photo, so the caption renders.
@@ -384,13 +384,13 @@ describe("RecipeView: Chef's Drafts", () => {
     expect(title.nextElementSibling.textContent).toBe('Draft - not cooked yet');
   });
 
-  it("captions a draft's AI photo as a draft, with no tested claim", () => {
+  it("captions a draft's AI photo as a draft, with no cooked claim", () => {
     render(<RecipeView recipe={draftWithPhoto} headingLevel={1} />);
     expect(caption().textContent).toBe(`${DRAFT_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
     expect(caption().textContent).not.toContain(TESTED);
   });
 
-  it('still captions a cookbook recipe as cooked and tested, with no draft label', () => {
+  it('still captions a cookbook recipe as cooked, with no draft label', () => {
     render(<RecipeView recipe={lasagna} headingLevel={1} />);
     expect(caption().textContent).toContain(TESTED);
     expect(screen.queryByText('Draft - not cooked yet')).toBeNull();

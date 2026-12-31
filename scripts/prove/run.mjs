@@ -23,7 +23,7 @@ const TRIES = 2;
 // How many checks a full run makes at least, the "Pages to show" ones aside. A
 // journey emptied or cut short drops the count under it. Raise it when journeys
 // are added; it lives here because hub-coder may edit journeys, never this file.
-const FEWEST_CHECKS = 58;
+const FEWEST_CHECKS = 93;
 const SHOWN = 'Pages this change asked to show';
 
 rmSync(OUT, { recursive: true, force: true });
