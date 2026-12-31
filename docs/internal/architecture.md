@@ -1091,12 +1091,21 @@ npm run photos           # just make the photo sizes (also runs before dev)
 npm run preview          # serve dist/ — the only way to see prerendered output locally
 npm run lint             # must pass before commit
 npm test                 # vitest, node env, pure utils + data integrity
+npm run prove            # use the BUILT site in Chrome (run build first)
 ```
 
 `prebuild` runs `validate-recipes.mjs` then `build-photos.mjs`, so a schema
 violation, a missing id manifest entry, a broken photo path, an oversized photo
 or a photo named after no recipe fails the build and CI, and can never reach
 the live site.
+
+**The browser check** (`.github/workflows/prove.yml`) is the required `prove`
+check. It serves `dist/`, runs `scripts/prove/journeys.mjs` in Chrome at phone and
+desktop size, and fails on any failed check, page error or console error, or when
+fewer checks ran than `FEWEST_CHECKS`. A second job,
+`proof-post`, holds the write access and runs none of the pull request's code: it
+puts the pictures on the `evidence` branch (one commit, the last 30 days) and writes
+one comment on the pull request. Chrome only: Safari and Firefox are not covered.
 
 **CI** (`.github/workflows/ci.yml`) runs lint, test and build
 as the required `verify` check. It runs on every PR whatever its base, so a

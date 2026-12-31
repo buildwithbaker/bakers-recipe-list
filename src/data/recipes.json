@@ -1003,7 +1003,7 @@
   },
   {
     "id": "noodle-dough",
-    "name": "Noodle Dough",
+    "name": "Fresh Egg Noodle Dough",
     "section": "DOUGHS",
     "category": "Doughs",
     "source": "Original",
@@ -1843,31 +1843,31 @@
       },
       {
         "type": "item",
-        "text": "1½ tsp paprika"
+        "text": "1½ tsp paprika, for the beef"
       },
       {
         "type": "item",
-        "text": "1 tsp garlic powder"
+        "text": "1 tsp garlic powder, for the beef"
       },
       {
         "type": "item",
-        "text": "1 tsp onion powder"
+        "text": "1 tsp onion powder, for the beef"
       },
       {
         "type": "item",
-        "text": "½ tsp chili powder"
+        "text": "½ tsp chili powder, for the beef"
       },
       {
         "type": "item",
-        "text": "½ tsp ground cumin"
+        "text": "½ tsp ground cumin, for the beef"
       },
       {
         "type": "item",
-        "text": "1 tsp table salt"
+        "text": "1 tsp table salt, for the beef"
       },
       {
         "type": "item",
-        "text": "½ tsp black pepper"
+        "text": "½ tsp black pepper, for the beef"
       },
       {
         "type": "header",
@@ -1879,31 +1879,35 @@
       },
       {
         "type": "item",
-        "text": "1 large yellow onion, sliced"
+        "text": "1 Tbsp table salt, for the potato water"
       },
       {
         "type": "item",
-        "text": "1 Tbsp paprika"
+        "text": "1 large yellow onion, sliced ¼ inch thick"
       },
       {
         "type": "item",
-        "text": "1 tsp garlic powder"
+        "text": "1 Tbsp paprika, for the potatoes"
       },
       {
         "type": "item",
-        "text": "1 tsp onion powder"
+        "text": "1 tsp garlic powder, for the potatoes"
       },
       {
         "type": "item",
-        "text": "1 tsp table salt"
+        "text": "1 tsp onion powder, for the potatoes"
       },
       {
         "type": "item",
-        "text": "½ tsp black pepper"
+        "text": "1 tsp table salt, for the potatoes"
       },
       {
         "type": "item",
-        "text": "¼ cup reserved rendered beef fat (drained from the beef)"
+        "text": "½ tsp black pepper, for the potatoes"
+      },
+      {
+        "type": "item",
+        "text": "2 Tbsp neutral oil, divided"
       },
       {
         "type": "header",
@@ -1919,7 +1923,7 @@
       },
       {
         "type": "item",
-        "text": "Salt, black pepper, and paprika, for the eggs"
+        "text": "Table salt, black pepper, and paprika, to taste, for the eggs"
       },
       {
         "type": "item",
@@ -1929,45 +1933,45 @@
     "instructions": [
       {
         "step": "Boil the Potatoes",
-        "detail": "Peel the potatoes (2 lb) and cut into ½-inch dice. Start them in cold, well-salted water, bring to a boil, then simmer until a knife slides in with no resistance, about 5-8 minutes after the boil. Drain and let them sit in the colander 2-3 minutes to steam-dry.",
+        "detail": "Making a double batch? Read the note first. Put the diced Yukon Gold potatoes (2 lb) in a large pot, cover with cold water by 1 inch, then add the table salt (1 Tbsp). Set it over high heat and start the next steps while the pot heats. Once it boils, simmer until a knife slides in with no resistance, about 5-8 minutes. Drain and leave them in the colander to steam-dry until step 6. Take the skillet off the heat while you drain.",
         "why": "A wet potato surface is pinned at 212°F and cannot brown, so this pause is doing real work."
       },
       {
         "step": "Season the Raw Beef",
-        "detail": "In a bowl, mix the ground beef (1 lb, 80/20) with paprika (1½ tsp), garlic powder (1 tsp), onion powder (1 tsp), chili powder (½ tsp), ground cumin (½ tsp), salt (1 tsp), and black pepper (½ tsp). Season it before it hits the pan, not after.",
+        "detail": "In a bowl, mix the ground beef (1 lb) with the paprika (1½ tsp), garlic powder (1 tsp), onion powder (1 tsp), chili powder (½ tsp), ground cumin (½ tsp), salt (1 tsp), and black pepper (½ tsp) for the beef. Season it before it hits the pan, not after.",
         "why": "The spices are fat-soluble and bloom in the fat as it renders."
       },
       {
-        "step": "Brown and Drain Twice",
-        "detail": "Cook the seasoned beef (1 lb) in a 12-inch skillet over medium-high, breaking it up. As fat and juice pool, tip it off into a heatproof cup and reserve. Drain a second time once more renders. Do not discard the fat - it is the cooking medium for everything that follows.",
+        "step": "Brown and Drain",
+        "detail": "Heat a 12-inch skillet at least 2 inches deep over medium-high, dry. Add the seasoned beef and break it up as it cooks, 6 to 8 minutes, until no pink is left. When liquid pools, tilt the pan and spoon it off into a heatproof cup, 2 to 3 times as the beef cooks. Do not discard it. The fat rises to the top of the cup, and it is the cooking medium for everything that follows. Leave the juice at the bottom behind.",
         "why": "80/20 gives up more fat than the pan can use, and beef sitting in liquid is held at 212°F and will not brown."
       },
       {
         "step": "Fry the Beef in Its Own Fat",
-        "detail": "Return a spoonful of the reserved beef fat to the pan. Press the beef flat and leave it alone 3-4 minutes, then flip; repeat 2-3 times, adding reserved fat a spoonful at a time whenever the surface goes dry and dull. Move it to a plate.",
+        "detail": "Keep frying the crumbled beef 4 to 6 minutes, stirring now and then, until the edges are brown and crisp. Add back a spoonful of the fat only if the pan goes dry. If the bits on the pan turn dark brown, lower the heat to medium. Move the beef to a clean bowl.",
         "why": "You are frying it now, not steaming it."
       },
       {
         "step": "Brown the Onion",
-        "detail": "Add about 2 Tbsp of the reserved beef fat and the sliced onion (1 large). Cook 8-10 minutes over medium-high until the edges are deep brown.",
+        "detail": "Spoon about 2 Tbsp of fat off the top of the cup into the pan, or all of it if there is less, and add the sliced onion (1 large). Cook 8-10 minutes over medium-high, scraping up the browned bits, until the edges are deep brown.",
         "why": "Sliced, not minced, so it holds its texture through the rest of the cook."
       },
       {
         "step": "Add the Potatoes",
-        "detail": "Add the drained potatoes (2 lb) with paprika (1 Tbsp), garlic powder (1 tsp), onion powder (1 tsp), salt (1 tsp), and black pepper (½ tsp). Toss to coat and cook 2-3 minutes to soften and take on the fat."
+        "detail": "Turn the heat to medium. Add the drained potatoes, then their paprika (1 Tbsp), garlic powder (1 tsp), onion powder (1 tsp), salt (1 tsp), and black pepper (½ tsp). Fold gently to coat and cook 2-3 minutes to soften and take on the fat."
       },
       {
         "step": "Crisp It All Together",
-        "detail": "Return the beef to the pan. Press the whole thing flat, leave it 4 minutes without stirring, flip in sections, and go another 4 minutes. Two or three passes total. Add reserved beef fat a spoonful at a time any time the pan looks dry.",
+        "detail": "Return the beef and any juices in its bowl to the pan. Press everything into an even layer and leave it 4 minutes without stirring. Turn it in sections, bottom to top, and press it again. Keep going, 4 minutes a side, for 8 to 12 minutes in all, until plenty of the potatoes have a browned side. It is a deep layer and only the bottom browns, so turn it well. If nothing is browning, raise the heat to medium-high. Any time the pan looks dry, add a spoonful of the beef fat, or neutral oil (1 Tbsp) once the fat is gone.",
         "why": "A dry pan means the crust stops forming."
       },
       {
         "step": "Melt the Cheese",
-        "detail": "Turn the heat to low, scatter the shredded cheddar (½ cup) evenly over the top, cover for 1 minute, and pull it off the heat."
+        "detail": "If you have a second skillet, leave the hash where it is. If not, tip it onto a platter and wipe the skillet clean. Scatter the shredded cheddar (½ cup) evenly over the top. In the skillet, cover it 1 minute over low heat to melt the cheese, then take it off the heat. On the platter, cover it with foil and the cheese melts while you fry the eggs."
       },
       {
         "step": "Fry the Eggs",
-        "detail": "In a separate pan, fry the eggs (4 large) in a spoonful of the reserved beef fat, seasoned with salt, black pepper, and paprika. Cover the pan for 1-2 minutes to set the whites by steam, and pull them while the yolks are still loose. Keep them off the hash while they cook.",
+        "detail": "Heat the rest of the neutral oil (1 Tbsp) in the skillet over medium. Fry the eggs (4 large), seasoned with salt, black pepper, and paprika. Once the edges set, cover the pan (no lid: use foil or a sheet pan) for 1-2 minutes to set the whites by steam, and pull them while the yolks are still loose. Keep them off the hash while they cook.",
         "why": "The yolk sets at about 158°F and the white not until about 185°F, so steam finishes the whites first; on top of the hash, the heat underneath keeps cooking them and they overshoot."
       },
       {
@@ -1976,9 +1980,12 @@
         "why": "This is not a garnish - the hash reads dry without one."
       }
     ],
+    "notes": [
+      "For a double batch, use two pans, the skillet and a Dutch oven, each with its own lid and fat cup. The amounts in the steps are the total for both, so each pan gets half. The Dutch oven may take a few minutes more to brown, so go by the look. For the eggs, empty only the skillet onto the platter. Put half the cheese on each half of the hash, with the Dutch oven covered and off the heat. Fry four eggs at a time, with half the oil for each batch, and keep the first four on a plate."
+    ],
     "is_blank": false,
-    "description": "Spiced ground beef and diced potatoes cooked in one skillet and topped with fried eggs.",
-    "prepTime": "PT15M",
+    "description": "Spiced ground beef and diced potatoes crisped together in one skillet and topped with fried eggs.",
+    "prepTime": "PT20M",
     "cookTime": "PT50M",
     "recipeYield": "4 servings"
   },
@@ -4076,11 +4083,11 @@
       },
       {
         "type": "item",
-        "text": "1 medium onion, sliced"
+        "text": "1 medium onion, sliced ¼ inch thick"
       },
       {
         "type": "item",
-        "text": "3 carrots, sliced into strips"
+        "text": "3 carrots, cut into ¼-inch strips"
       },
       {
         "type": "item",
@@ -4116,7 +4123,7 @@
       },
       {
         "type": "item",
-        "text": "1 Tbsp chili sauce"
+        "text": "1 Tbsp chili garlic sauce"
       },
       {
         "type": "item",
@@ -4153,41 +4160,40 @@
     ],
     "instructions": [
       {
-        "step": "Cook Noodles",
-        "detail": "Cook the egg noodles (8 oz) 1 minute short of the package directions, since they finish in the sauce. Drain and set aside."
-      },
-      {
         "step": "Make Sauce",
-        "detail": "Whisk together the soy sauce (¼ cup), water (¼ cup), rice wine vinegar (3 Tbsp), honey (2 Tbsp), Sriracha (2 Tbsp), oyster sauce (2 Tbsp), chili sauce (1 Tbsp), garlic (4 cloves, minced), ground ginger (1 tsp), and black pepper (1 tsp). Set aside."
+        "detail": "Making a double batch? Read the note first. Have the broccoli thawed and patted dry, and put a large pot of water on to boil for the noodles. Whisk together the soy sauce (¼ cup), water (¼ cup), rice wine vinegar (3 Tbsp), honey (2 Tbsp), Sriracha (2 Tbsp), oyster sauce (2 Tbsp), chili garlic sauce (1 Tbsp), garlic (4 cloves, minced), ground ginger (1 tsp), and black pepper (1 tsp). Set it aside."
       },
       {
         "step": "Brown Beef",
-        "detail": "Heat a large skillet or wok over medium-high heat. Add the ground beef (1 lb), press it flat and leave it 3 to 4 minutes before breaking it up, then cook until browned. Drain the fat into a bowl and keep it. Remove beef and set aside.",
-        "why": "Broken up right away, the beef steams gray in its own juice; contact time is what builds the crust."
+        "detail": "Heat a Dutch oven (or a large wok, if you have one) over medium-high heat. Add the ground beef (1 lb) and break it up as it cooks, 6 to 8 minutes, until it is browned with no pink left. When liquid pools, tilt the pan and spoon it off into a heatproof cup, 2 to 3 times as the beef cooks. Move the beef to a clean bowl and take the pan off the heat.",
+        "why": "Beef sitting in its own liquid is held at 212°F and turns gray instead of brown, so the liquid comes out as it collects."
       },
       {
-        "step": "Stir Fry Vegetables",
-        "detail": "Return 1 Tbsp of the drained beef fat to the pan over medium-high heat. Add the onion (1 medium, sliced) and carrots (3, sliced into strips). Stir fry 3-4 minutes until beginning to soften. Add the thawed, dried broccoli (1 bag, 12 oz) and stir fry another 2-3 minutes.",
+        "step": "Cook Noodles and Vegetables",
+        "detail": "Drop the egg noodles (8 oz) into the boiling water and cook them 1 minute short of the package directions, since they finish in the sauce. Set a timer. When it goes off, drain them, return them to their empty pot and toss them with a couple of spoonfuls of the sauce so they do not clump. If the vegetables are not done yet, slide them off the heat while you drain, then finish them. While the noodles boil, start the vegetables: spoon about 1 Tbsp of fat off the top of the cup back into the pan, set it over medium-high heat and throw out the rest. Add the onion (1 medium, sliced) and carrots (3, sliced into strips). Stir fry 3-4 minutes until beginning to soften. Add the thawed, dried broccoli (1 bag) and stir fry another 2-3 minutes.",
         "why": "Frozen broccoli straight from the bag dumps its water into the pan, which holds it at 212°F and steams everything."
       },
       {
         "step": "Combine",
-        "detail": "Return the beef (1 lb, cooked) to the pan. Add the noodles (8 oz, cooked) and pour in the sauce. Toss to combine and cook 2 minutes."
+        "detail": "Set the pan back over medium-high heat. Return the beef and its juices to the pan and add the noodles. Whisk the sauce again and pour it in. Toss to combine and cook 2 minutes."
       },
       {
         "step": "Thicken",
-        "detail": "Stir together the cornstarch (1 Tbsp) and water (2 Tbsp) to form a slurry. Add to the pan and stir until the sauce bubbles and tightens, about 1 minute."
+        "detail": "Stir together the cornstarch (1 Tbsp) and water (2 Tbsp) to form a slurry. Add to the pan and stir until the sauce turns glossy and clings to the noodles, about 1 minute."
       },
       {
         "step": "Finish",
-        "detail": "Remove from heat. Add the fresh spinach (3 cups) and let sit 2 minutes off heat to steam and wilt. Drizzle with the sesame oil (1 Tbsp), toss to incorporate and serve.",
+        "detail": "Remove from heat. Fold the fresh spinach (3 cups) into the hot noodles, cover with a lid, foil or a sheet pan and let sit 2 minutes to wilt. Drizzle with the sesame oil (1 Tbsp), toss to incorporate and serve.",
         "why": "Toasted sesame oil is a finishing oil; cooked in the sauce, its aroma fades."
       }
     ],
+    "notes": [
+      "For a double batch, cook it in two rounds, start to finish, and rinse out the pan in between. The amounts in the steps are the total for both, so each round gets half: half the noodles, boiled fresh, half the sauce, whisked first, and half the slurry, stirred again. Keep the first round in a covered bowl."
+    ],
     "is_blank": false,
     "description": "Ground beef and egg noodles with broccoli, carrots and spinach in a sweet-spicy sesame, soy and Sriracha sauce.",
-    "prepTime": "PT15M",
-    "cookTime": "PT20M",
+    "prepTime": "PT20M",
+    "cookTime": "PT25M",
     "recipeYield": "4 servings"
   },
   {
@@ -4388,7 +4394,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp table salt"
+        "text": "1 tsp table salt, plus more to taste"
       },
       {
         "type": "item",
@@ -4476,27 +4482,27 @@
       },
       {
         "type": "item",
-        "text": "Plain whole-milk yogurt, for the table"
+        "text": "Plain whole-milk yogurt, for serving"
       }
     ],
     "instructions": [
       {
         "step": "Par-Boil Potatoes",
-        "detail": "Put the diced potatoes (1 lb, cut into ½-inch dice) in 2 quarts of cold water with the table salt (1 Tbsp), bring to a boil, and cook 7 to 8 minutes, until a knife meets slight resistance at the center. Drain and leave them in the colander to steam dry while everything else happens.",
+        "detail": "Making a double batch? Read the note first. Put the diced russet potatoes (1 lb) in a large pot with 2 quarts of cold water and the table salt (1 Tbsp) and set it over high heat. Start the next steps while the pot heats. Once it boils, turn it down to a steady simmer and start testing at 4 minutes. Drain the potatoes as soon as a knife meets slight resistance at the center, up to 8 minutes, and leave them in the colander to steam dry until step 8. Take the pan off the heat while you drain.",
         "why": "Dry surfaces are what let them take a fried face later. ½-inch dice turns to mush well before the 20 minutes a whole potato wants."
       },
       {
         "step": "Season Beef Raw",
-        "detail": "Mix the ground beef (1 lb, 80/20) by hand with the table salt (1 tsp), cumin (2 tsp), coriander (2 tsp), turmeric (1 tsp), cayenne (1 tsp) and black pepper (½ tsp) until the color is even. Season before the pan, not after.",
+        "detail": "Mix the ground beef (1 lb) by hand in a bowl with the table salt (1 tsp), cumin (2 tsp), coriander (2 tsp), turmeric (1 tsp), cayenne (1 tsp) and black pepper (½ tsp) until the color is even. Season before the pan, not after.",
         "why": "The ground spices bloom in the beef's own fat as it renders; added to the finished crumbles, they taste raw and dusty."
       },
       {
-        "step": "Brown and Drain Twice",
-        "detail": "Heat a 12-inch skillet over medium-high until a drop of water skates. Add the beef (1 lb), press it flat into one slab, and leave it 3 to 4 minutes. Flip in large pieces, press again, 3 minutes. Pour the rendered fat into a bowl. Repeat the press-and-flip once or twice more, draining a second time, until the beef is in browned crumbles with real crust - about 10 minutes total. Move the beef to a plate. Reserve the drained fat and discard about 2 Tbsp of it."
+        "step": "Brown and Drain",
+        "detail": "Heat a 12-inch skillet at least 2 inches deep, or a Dutch oven, over medium-high, dry. Add the seasoned beef and break it up as it cooks, 6 to 8 minutes, until it is browned with no pink left. When liquid pools, tilt the pan and spoon it off into a heatproof cup, 2 to 3 times as the beef cooks. If the bits on the pan turn dark brown, lower the heat to medium. If any go black, push the beef aside and wipe them out with a folded paper towel. Move the beef to a clean bowl and let the cup settle a minute."
       },
       {
         "step": "Onion in Beef Fat",
-        "detail": "Return 2 Tbsp of the reserved beef fat to the pan over medium heat. Add the sliced onion (1 large) and a pinch of table salt; cook 7 to 8 minutes, scraping the fond up as the onion releases its water, until soft and golden at the edges.",
+        "detail": "Turn the heat to medium. Spoon about 2 Tbsp of fat off the top of the cup back into the pan, or all of it if there is less. Leave the juice at the bottom behind, and keep the rest of the fat for step 8. Add the sliced onion (1 large) and a pinch of table salt; cook 7 to 8 minutes, scraping the fond up as the onion releases its water, until soft and golden at the edges.",
         "why": "Spice flavor is fat-soluble, so the fat that carries it should already taste like the dish."
       },
       {
@@ -4505,23 +4511,24 @@
       },
       {
         "step": "Fry Tomato Paste",
-        "detail": "Add the tomato paste (2 Tbsp) and fry it, stirring, 1 to 2 minutes, until it darkens from red to brick and fat separates at the edges. That split is the signal the raw-paste flavor is gone."
+        "detail": "Add the tomato paste (2 Tbsp) and fry it, stirring, 1 to 2 minutes, until it darkens from red to brick. That color is the signal the raw-paste flavor is gone. You may see fat separate at the edges too."
       },
       {
         "step": "Carrots",
-        "detail": "Add the carrots (1 cup, cut into ¼-inch dice) and the water (½ cup). Simmer uncovered, stirring now and then, 5 to 6 minutes, until the water is gone and the pan is sizzling in fat again. No lid; a lid steams the pan and costs the dry style."
+        "detail": "Add the diced carrots (2) and the water (½ cup). Simmer uncovered, stirring now and then, 5 to 6 minutes, until the water is gone and the pan is sizzling in fat again. Go by the sizzle. No lid; a lid steams the pan and costs the dry style."
       },
       {
         "step": "Bhuna the Beef and Potato",
-        "detail": "Return the beef and add the par-boiled potatoes (1 lb) plus another 1 to 2 Tbsp of the reserved beef fat. Stir in the garam masala (1½ tsp). Press the mixture flat and leave it 2 to 3 minutes, then turn it in sections and press again - twice more, about 8 minutes total. Browned faces on the potato, not a stir. This step is the dish."
+        "detail": "Turn the heat to medium-high. Return the beef and its juices, add the drained potatoes and spoon in the fat left at the top of the cup, up to 2 Tbsp. None left is fine. Stir in the garam masala (1½ tsp). Level the mixture and leave it 2 to 3 minutes, then turn it in sections and level it again, twice more, about 8 minutes total. You want browned faces on the potato, not a stir. It is done when about a third of the pieces have one and the pan is dry and sizzling; give it another turn if it is not there. If the spices darken too fast, lower the heat to medium. This step is the dish.",
+        "why": "Bhuna means frying: the dish is finished in fat until nearly dry, and the potato only browns while it sits still."
       },
       {
         "step": "Peas",
-        "detail": "Scatter the frozen peas (1 cup) over the top and fold through; 2 minutes, just to heat."
+        "detail": "Turn the heat to medium. Scatter the frozen peas (1 cup) over the top and fold through; 2 minutes, just to heat."
       },
       {
         "step": "Spinach",
-        "detail": "Add the spinach ribbons (5 oz) in two handfuls, folding until collapsed - 60 to 90 seconds. Kill the heat."
+        "detail": "Add the spinach ribbons (5 oz) in two handfuls, folding until collapsed - 60 to 90 seconds in all. Kill the heat."
       },
       {
         "step": "Finish Off Heat",
@@ -4529,9 +4536,12 @@
         "why": "Lime goes in off heat and after the spinach: heat drives off its fresh aroma, and acid turns the spinach olive-drab if it lands first."
       }
     ],
+    "notes": [
+      "For a double batch, use two pans, the skillet and a Dutch oven, each with its own fat cup. The amounts in the steps are the total for both, so each pan gets half. The Dutch oven may take a few minutes more to brown the beef and the potatoes, so go by the look. Start it about 10 minutes after the skillet, so you never have garlic going in both."
+    ],
     "is_blank": false,
     "description": "Dry-style ground beef and potato curry with peas, carrot and spinach, fried in its own fat and finished with lime.",
-    "prepTime": "PT15M",
+    "prepTime": "PT25M",
     "cookTime": "PT45M",
     "recipeYield": "4 servings"
   },
@@ -7446,12 +7456,13 @@
   {
     "id": "greek-yogurt-cookie-dough",
     "name": "Greek Yogurt Cookie Dough",
-    "section": "SNACKS",
-    "category": "Snacks",
+    "section": "DESSERTS",
+    "category": "Desserts",
     "source": "Original",
     "tags": [
       "#no-bake",
-      "#make-ahead"
+      "#make-ahead",
+      "#snack"
     ],
     "ingredients": [
       {
@@ -8494,7 +8505,7 @@
   },
   {
     "id": "tandoori-chicken-marinade",
-    "name": "Tandoori - Chicken Marinade",
+    "name": "Roasted Tandoori Chicken Drumsticks",
     "section": "INDIAN",
     "category": "Indian",
     "source": "Original",
@@ -9295,7 +9306,7 @@
       },
       {
         "type": "item",
-        "text": "3 Tbsp soy sauce"
+        "text": "3 Tbsp soy sauce, plus more to taste"
       },
       {
         "type": "item",
@@ -9377,32 +9388,32 @@
     "instructions": [
       {
         "step": "Mix the Sauce",
-        "detail": "Whisk the soy sauce (3 Tbsp), brown sugar (2 Tbsp), gochujang (2 Tbsp), rice vinegar (1 Tbsp), cornstarch (1 tsp) and water (¼ cup) until the gochujang and cornstarch dissolve.",
+        "detail": "Making a double batch? Read the last note first. If the rice is not made yet, start it now. In a small bowl, whisk the soy sauce (3 Tbsp), brown sugar (2 Tbsp), gochujang (2 Tbsp), rice vinegar (1 Tbsp), cornstarch (1 tsp) and water (¼ cup) until the gochujang and cornstarch dissolve.",
         "why": "Mixed ahead, it goes in all at once, so the garlic doesn't sit in a hot pan waiting on you."
       },
       {
         "step": "Sear the Broccoli",
-        "detail": "Heat the neutral oil (1 Tbsp) in a 12-inch skillet over medium-high until it shimmers. Add the frozen broccoli (12 oz) straight from the bag and the water (2 Tbsp), cover and cook 3 minutes. Uncover and cook 3 to 4 minutes more, stirring once or twice, until the water is gone and some edges are browned. Move to a plate.",
+        "detail": "Have a lid, foil or a sheet pan ready to cover the skillet. Heat the neutral oil (1 Tbsp) in a 12-inch skillet over medium-high until it shimmers. Add the frozen broccoli (1 bag) straight from the freezer, pour in the water (2 Tbsp) and cover right away, because it spatters. Cook 3 minutes. Uncover and cook 3 to 4 minutes more, stirring once or twice, until the water is gone and some edges are browned. Move to a plate.",
         "why": "The cover steams it through from frozen; once the water boils off, the dry pan can brown the edges instead of boiling them soft."
       },
       {
         "step": "Brown the Beef",
-        "detail": "Season the raw ground beef (1 lb) with the black pepper (½ tsp). Put it in the empty skillet over medium-high, press it into one flat layer and leave it 3 to 4 minutes, until browned underneath. Flip it in sections, brown 3 minutes more, then break it into bite-size crumbles. Drain the fat into a heatproof bowl and keep it.",
-        "why": "Pressed flat and left alone, the beef browns. Broken up right away, it releases water and turns gray and steamed."
+        "detail": "Season the raw ground beef (1 lb) with the black pepper (½ tsp). Put it in the empty skillet over medium-high and break it up as it cooks, 6 to 8 minutes, until it is browned with no pink left. When liquid pools, tilt the pan and spoon it off into a heatproof cup, 2 to 3 times as the beef cooks. The beef stays in the pan.",
+        "why": "Beef sitting in its own liquid turns gray and steamed instead of brown, so the liquid comes out as it collects."
       },
       {
         "step": "Cook the Onion",
-        "detail": "Push the beef to one side. Add 1 Tbsp of the reserved fat to the empty side, then the onion (1 medium) and cook 4 to 5 minutes, stirring now and then, until soft and browned at the edges. Stir it into the beef.",
+        "detail": "Turn the heat down to medium and push the beef to one side. Spoon about 1 Tbsp of fat off the top of the cup onto the empty side, or all of it if there is less, and throw out the rest. Add the onion (1 medium) and cook 5 to 7 minutes, stirring the onion often and the beef once or twice, until the onion is soft and starting to brown at the edges. Stir it into the beef.",
         "why": "Cooking the onion in the beef's own fat gives it the beef flavor without adding more oil."
       },
       {
         "step": "Add the Aromatics",
-        "detail": "Clear a spot in the pan, add the garlic (4 cloves) and ginger (1 Tbsp) and stir 30 seconds, until fragrant.",
-        "why": "Garlic goes in last, next to food that buffers the heat, because minced garlic burns within a minute in a hot, bare pan."
+        "detail": "Add the garlic (4 cloves) and ginger (1 Tbsp) on top of the beef and onion and stir 30 seconds, until fragrant.",
+        "why": "Garlic goes in last, on food that buffers the heat, because minced garlic burns within a minute in a hot, bare pan."
       },
       {
         "step": "Sauce",
-        "detail": "Stir the sauce again and pour it in. Simmer 1 to 2 minutes, stirring, until it thickens and coats the beef. Return the broccoli and toss 1 minute to heat through. Take the pan off the heat and stir in the toasted sesame oil (1 tsp).",
+        "detail": "Stir the sauce again and pour it in. Simmer 1 to 2 minutes, stirring, until it turns glossy and coats the beef. Return the broccoli and toss 1 minute to heat through. Take the pan off the heat and stir in the toasted sesame oil (1 tsp). Taste, and add a splash more soy sauce if it needs it.",
         "why": "Toasted sesame oil goes in off the heat because heat drives off its aroma."
       },
       {
@@ -9411,13 +9422,14 @@
       }
     ],
     "notes": [
-      "No added salt: the soy sauce and gochujang carry it. Taste before serving and add a splash more soy if it needs it.",
-      "For more heat, add up to 1 Tbsp more gochujang to the sauce."
+      "No added salt: the soy sauce and gochujang carry it.",
+      "For more heat, add up to half again as much gochujang to the sauce.",
+      "For a double batch, use two pans, the skillet and a Dutch oven, each with its own cover and fat cup. The amounts in the steps are the total for both, so each pan gets half, the sauce included; stir it before each pour. Start the Dutch oven about 5 minutes after the skillet, and push its beef aside to spoon out the liquid instead of tilting the pot. It may take a few minutes more to brown, so go by the look."
     ],
     "is_blank": false,
     "description": "Browned ground beef, onion and seared frozen broccoli in a soy, gochujang, ginger and garlic sauce, served over rice.",
-    "prepTime": "PT10M",
-    "cookTime": "PT20M",
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
     "recipeYield": "4 servings"
   },
   {
@@ -10618,11 +10630,11 @@
       },
       {
         "type": "item",
-        "text": "2 Tbsp table salt, for the pasta water"
+        "text": "1½ Tbsp table salt, for the pasta water"
       },
       {
         "type": "item",
-        "text": "12 oz wide egg noodles"
+        "text": "9 oz wide egg noodles"
       },
       {
         "type": "header",
@@ -10630,11 +10642,11 @@
       },
       {
         "type": "item",
-        "text": "2 lb 80/20 ground beef"
+        "text": "1½ lb 80/20 ground beef"
       },
       {
         "type": "item",
-        "text": "1 tsp table salt"
+        "text": "¾ tsp table salt, for the beef"
       },
       {
         "type": "item",
@@ -10642,35 +10654,35 @@
       },
       {
         "type": "item",
-        "text": "16 oz white mushrooms, sliced"
+        "text": "12 oz white mushrooms, sliced"
       },
       {
         "type": "item",
-        "text": "1 large yellow onion, halved and thinly sliced"
+        "text": "1 medium yellow onion, halved and thinly sliced"
       },
       {
         "type": "item",
-        "text": "4 garlic cloves, minced"
+        "text": "3 garlic cloves, minced"
       },
       {
         "type": "item",
-        "text": "¼ cup all-purpose flour"
+        "text": "3 Tbsp all-purpose flour"
       },
       {
         "type": "item",
-        "text": "3 cups low-sodium beef broth"
+        "text": "2¼ cups low-sodium beef broth"
       },
       {
         "type": "item",
-        "text": "2 Tbsp Worcestershire sauce"
+        "text": "1½ Tbsp Worcestershire sauce"
       },
       {
         "type": "item",
-        "text": "1 Tbsp Dijon mustard"
+        "text": "2 tsp Dijon mustard"
       },
       {
         "type": "item",
-        "text": "1½ cups full-fat sour cream"
+        "text": "1 cup full-fat sour cream"
       },
       {
         "type": "header",
@@ -10678,58 +10690,57 @@
       },
       {
         "type": "item",
-        "text": "1 cup panko bread crumbs"
+        "text": "¾ cup panko bread crumbs"
       },
       {
         "type": "item",
-        "text": "3 Tbsp butter, melted"
+        "text": "2 Tbsp butter"
       },
       {
         "type": "item",
-        "text": "2 Tbsp chopped parsley"
+        "text": "1½ Tbsp chopped parsley"
       }
     ],
     "instructions": [
       {
-        "step": "Start the Water and Oven",
-        "detail": "Heat the oven to 375°F. Bring 4 quarts of water and the pasta-water salt (2 Tbsp) to a boil."
-      },
-      {
-        "step": "Cook the Noodles",
-        "detail": "Cook the egg noodles (12 oz) 2 minutes short of the package time, drain and set aside.",
-        "why": "They keep soaking up sauce in the oven; fully cooked noodles turn soft by the leftovers."
-      },
-      {
         "step": "Brown the Beef",
-        "detail": "Season the raw beef (2 lb) with the salt (1 tsp) and pepper (½ tsp). Press it flat into a 12-inch skillet over medium-high heat and leave it 4 minutes, then flip in sections and give it 3 to 4 minutes more. Break into crumbles, move to a bowl, and pour off all but 2 Tbsp of the fat."
+        "detail": "In a large bowl, season the raw ground beef (1½ lb) with the salt (¾ tsp) and pepper (½ tsp). Brown it in two batches of ¾ lb in a Dutch oven over medium-high heat, breaking it up as it cooks, 5 to 7 minutes a batch, until browned with no pink left, and move both batches to one clean bowl. When liquid pools, tilt the pot and spoon it off into a heatproof cup, 2 to 3 times a batch. If the bits on the bottom turn dark brown, lower the heat to medium. If any go black, push the beef aside and wipe them out with a folded paper towel. After the second batch, take the pot off the heat and let the cup settle a minute. Spoon about 1½ Tbsp of fat off the top back into the pot, or all of it if there is less, and throw out the rest.",
+        "why": "A pot browns about a pound at a time; any more, or a pot of liquid, and the beef steams instead."
+      },
+      {
+        "step": "Start the Pasta Water",
+        "detail": "Put 3 quarts of water and the pasta-water salt (1½ Tbsp) on to boil in a large pot, covered. When it boils, turn it down to a low boil and keep it covered."
       },
       {
         "step": "Brown the Mushrooms and Onion",
-        "detail": "Add the mushrooms (16 oz) to the fat in the skillet and cook over medium-high heat 8 to 10 minutes, stirring now and then, until their liquid cooks off and they brown. Add the onion (1 large) and cook 5 minutes more until soft. Add the garlic (4 cloves) and stir 30 seconds.",
-        "why": "Mushrooms only brown once their water has boiled away, so don't salt or crowd them early."
+        "detail": "Add the mushrooms (12 oz) to the fat in the Dutch oven and cook over medium-high heat 10 to 13 minutes, stirring now and then, until their liquid cooks off and they brown. Go by the look. Add the onion (1 medium) and cook 5 minutes more until soft. Add the garlic (3 cloves) and stir 30 seconds.",
+        "why": "Mushrooms only brown once their water has boiled away, which is why this takes so long."
       },
       {
-        "step": "Make the Sauce",
-        "detail": "Sprinkle the flour (¼ cup) over the vegetables and stir 1 minute. Whisk in the broth (3 cups), Worcestershire (2 Tbsp) and Dijon (1 Tbsp), scraping up the browned bits. Simmer 5 minutes until it thickens. Stir the beef back in."
+        "step": "Make the Sauce and Boil the Noodles",
+        "detail": "Heat the oven to 375°F and bring the water back to a full boil. Turn the heat under the Dutch oven to medium. Sprinkle the flour (3 Tbsp) over the vegetables and stir constantly for 1 minute. Stir in the broth (2¼ cups) a little at a time, then the Worcestershire (1½ Tbsp) and Dijon (2 tsp), scraping up the browned bits. When the sauce starts to simmer, put the egg noodles (9 oz, three quarters of a 12-oz bag) in the boiling water, cook them 2 minutes short of the package time, and set a timer. Meanwhile simmer the sauce 5 minutes, stirring often, until it lightly coats a spoon. Stir in the beef and its juices and take the pot off the heat, even if the noodles are not done. When the timer goes off, drain the noodles, return them to their pot and toss them with a ladle of the sauce so they do not clump.",
+        "why": "The noodles keep soaking up sauce in the oven; fully cooked noodles turn soft by the leftovers."
       },
       {
         "step": "Add the Sour Cream",
-        "detail": "Take the skillet off the heat and let it stand 5 minutes. Stir in the sour cream (1½ cups), then fold in the noodles.",
+        "detail": "Let the sauce stand off the heat 5 minutes. Meanwhile melt the butter (2 Tbsp) in a small saucepan, take it off the heat and stir in the panko (¾ cup). Stir the sour cream (1 cup) into the sauce, then fold the noodles into the Dutch oven.",
         "why": "Full-fat sour cream in a flour-thickened sauce, added off the boil, stays smooth; boiled or low-fat, it curdles."
       },
       {
         "step": "Top and Bake",
-        "detail": "Spread into a 9x13-inch baking dish. Toss the panko (1 cup) with the melted butter (3 Tbsp) and scatter it over. Bake 20 to 25 minutes, until bubbling at the edges and the crumbs are golden. Rest 5 minutes and sprinkle with parsley (2 Tbsp)."
+        "detail": "Set a 9x13-inch baking dish at least 2 inches deep on a rimmed sheet pan. Spread the noodle and beef mixture in it and scatter the buttered panko over the top. Bake uncovered 18 to 22 minutes, until bubbling at the edges, the crumbs are golden and the center reads 165°F. If the crumbs brown first, turn the oven down to 350°F and keep baking. Rest 5 minutes and sprinkle with parsley (1½ Tbsp)."
       }
     ],
     "notes": [
-      "Reheat leftovers covered with a splash of broth or water; the noodles will have drunk some of the sauce."
+      "Reheat leftovers covered with a splash of broth or water; the noodles will have drunk some of the sauce.",
+      "To make ahead, cook only the beef sauce: follow steps 1, 3 and 4, and leave out the oven, the water and the noodles. Spread it in shallow containers, no more than 2 inches deep, and refrigerate it right away, for up to a day. To finish, heat the oven to 375°F, start the water as in step 2, and reheat the sauce in the Dutch oven over medium with a splash of water (about ¼ cup), stirring often, until it reads 165°F all through, and take it off the heat. Boil the noodles 2 minutes short of the package time, drain them, toss them with a ladle of the sauce and go on from step 5. Do not assemble it ahead: the noodles would soak up the sauce overnight."
     ],
     "is_blank": false,
     "description": "Ground beef, browned mushrooms and egg noodles in a sour cream and Dijon sauce, baked under buttered panko.",
-    "prepTime": "PT35M",
-    "cookTime": "PT25M",
-    "recipeYield": "8 servings"
+    "prepTime": "PT15M",
+    "cookTime": "PT1H10M",
+    "recipeYield": "6 servings",
+    "batch": "one 9x13"
   },
   {
     "id": "chicken-divan",
@@ -11217,7 +11228,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp table salt"
+        "text": "1 tsp table salt, plus more to taste"
       },
       {
         "type": "item",
@@ -11241,7 +11252,7 @@
       },
       {
         "type": "item",
-        "text": "1 large yellow onion, diced"
+        "text": "1 large yellow onion, diced small (¼ inch)"
       },
       {
         "type": "header",
@@ -11261,7 +11272,7 @@
       },
       {
         "type": "item",
-        "text": "1 cup whole milk"
+        "text": "1 cup 2% milk"
       },
       {
         "type": "item",
@@ -11290,45 +11301,46 @@
     ],
     "instructions": [
       {
-        "step": "Heat the Oven",
-        "detail": "Heat the oven to 400°F."
+        "step": "Brown the Beef",
+        "detail": "In a large bowl, season the raw ground beef (2 lb) with the salt (1 tsp), pepper (1 tsp), paprika (1½ tsp), garlic powder (1 tsp) and onion powder (1 tsp). Brown it in two batches of 1 lb in a Dutch oven over medium-high heat, breaking it up as it cooks, 6 to 8 minutes a batch, until browned with no pink left, and move both batches to one clean bowl. When liquid pools, tilt the pot and spoon it off into a heatproof cup, 2 to 3 times a batch. If the bits on the bottom turn dark brown, lower the heat to medium. If any go black, push the beef aside and wipe them out with a folded paper towel. After the second batch, take the pot off the heat and let the cup settle a minute. Spoon about 2 Tbsp of fat off the top back into the pot, or all of it if there is less, and throw out the rest.",
+        "why": "A pound browns at a time; any more, or a pot of liquid, and the beef steams instead."
       },
       {
-        "step": "Brown the Beef",
-        "detail": "Season the raw beef (2 lb) with the salt (1 tsp), pepper (1 tsp), paprika (1½ tsp), garlic powder (1 tsp) and onion powder (1 tsp). Press it flat into a 12-inch skillet over medium-high heat and leave it 4 minutes, then flip in sections and brown 3 to 4 minutes more. Break it into small crumbles. Drain the fat into a heatproof bowl and keep it.",
-        "why": "Pressed flat and left alone, the beef browns in its own fat instead of steaming in its juices."
+        "step": "Heat the Oven",
+        "detail": "Heat the oven to 400°F with a rack in the middle."
       },
       {
         "step": "Brown the Mushrooms and Onion",
-        "detail": "Return 2 Tbsp of the reserved fat to the skillet over medium-high. Add the mushrooms (8 oz) and cook 5 to 6 minutes without stirring much, until their liquid is gone and they brown. Add the onion (1 large) and cook 5 minutes more, until soft. Stir in the beef and take the pan off the heat.",
+        "detail": "Add the mushrooms (8 oz) to the fat in the Dutch oven and cook over medium-high 8 to 10 minutes without stirring much, until their liquid is gone and they brown. Add the onion (1 large) and cook 5 minutes more, until soft. Stir in the beef and its juices and take the pot off the heat.",
         "why": "Browned mushrooms in the gravy are what canned cream of mushroom soup was standing in for."
       },
       {
         "step": "Make the Gravy",
-        "detail": "Melt the butter (4 Tbsp) in a medium saucepan over medium heat. Whisk in the flour (⅓ cup) and cook 2 minutes. Whisk in the broth (2 cups) a little at a time, then the milk (1 cup) and Worcestershire (1 Tbsp). Simmer 3 to 4 minutes, whisking, until it thickly coats a spoon.",
+        "detail": "Melt the butter (4 Tbsp) in a large pot, or a saucepan that holds at least 2 quarts, over medium heat. Whisk in the flour (⅓ cup) and cook 2 minutes. Whisk in the broth (2 cups) a little at a time, then the milk (1 cup) and Worcestershire (1 Tbsp). Bring it to a simmer, whisking, then simmer 3 to 4 minutes, until it thickly coats a spoon.",
         "why": "It should be thicker than you would serve it, because the frozen vegetables release water in the oven and thin it."
       },
       {
         "step": "Assemble",
-        "detail": "Stir the gravy, frozen green beans (12 oz) and frozen corn (1 cup) into the beef. Spread it in a 9x13-inch baking dish and scatter the cheddar (2 cups) over the top. Stand the frozen tots (32 oz) on end in tight rows over the cheese, in a single layer.",
-        "why": "Tots in one upright layer brown on every side; piled up, the bottom ones steam soft."
+        "detail": "Stir the gravy, frozen green beans (1 bag) and frozen corn (1 cup) into the beef in the Dutch oven. Taste, and add a pinch of salt only if it needs it. Set a 9x13-inch baking dish at least 2 inches deep on a rimmed sheet pan. Spread the filling in it and scatter the cheddar (2 cups) over the top. Lay the frozen tater tots (1 bag) on their sides in tight rows over the cheese, in a single layer. Small gaps are fine. It is a full dish, and the tots will stand a little above the rim.",
+        "why": "Tots in one layer brown on top and crisp; piled up, the bottom ones steam soft."
       },
       {
         "step": "Bake and Rest",
-        "detail": "Bake 40 to 45 minutes, until the tots are deep golden and the filling bubbles at the edges. Let it stand 10 minutes before serving."
+        "detail": "Bake uncovered 40 to 45 minutes, until the tots are deep golden, the filling bubbles at the edges and the center reads 165°F. If the tots brown first, turn the oven down to 350°F and keep baking. Let it stand 10 minutes before serving."
       }
     ],
     "notes": [
-      "No added salt in the gravy: the beef seasoning, cheese and tots carry it. Taste the beef before assembling and add a pinch only if it needs it.",
-      "To make ahead, assemble without the tots, cover and refrigerate up to a day. Add the tots and bake 50 to 55 minutes."
+      "No added salt in the gravy: the beef seasoning, cheese and tots carry it.",
+      "To make ahead, cook through step 4 and stir the gravy into the beef, without the frozen vegetables. Spread it in shallow containers, no more than 2 inches deep, and refrigerate it right away, for up to a day. To finish, heat the oven to 400°F and reheat the beef and gravy in the Dutch oven over medium with a splash of water (about ¼ cup), stirring often, until it reads 165°F all through, and take it off the heat. Go on from step 5; the gravy is already in. Do not assemble it ahead: the vegetables would thaw and water down the gravy."
     ],
     "is_blank": false,
     "description": "Minnesota-style hotdish: browned beef, mushrooms, green beans and corn in a scratch gravy under cheddar and a layer of crisp tater tots.",
-    "prepTime": "PT30M",
-    "cookTime": "PT45M",
+    "prepTime": "PT20M",
+    "cookTime": "PT1H30M",
     "waitTime": "PT10M",
     "waitLabel": "rest 10 min before serving",
-    "recipeYield": "8 servings"
+    "recipeYield": "8 servings",
+    "batch": "one 9x13"
   },
   {
     "id": "lazy-pierogi-bake",
@@ -11889,7 +11901,7 @@
       },
       {
         "type": "item",
-        "text": "1 tsp table salt"
+        "text": "1 tsp table salt, for the beef"
       },
       {
         "type": "item",
@@ -11913,11 +11925,11 @@
       },
       {
         "type": "item",
-        "text": "1 large yellow onion, diced"
+        "text": "1 large yellow onion, diced small (¼ inch)"
       },
       {
         "type": "item",
-        "text": "1 red bell pepper, diced"
+        "text": "1 red bell pepper, diced small (¼ inch)"
       },
       {
         "type": "item",
@@ -11945,7 +11957,7 @@
       },
       {
         "type": "item",
-        "text": "1½ cups shredded Monterey Jack cheese"
+        "text": "1½ cups shredded Monterey Jack cheese, for the filling"
       },
       {
         "type": "header",
@@ -11961,19 +11973,19 @@
       },
       {
         "type": "item",
-        "text": "½ tsp table salt"
+        "text": "½ tsp table salt, for the masa"
       },
       {
         "type": "item",
-        "text": "1¾ cups warm low-sodium chicken broth"
+        "text": "1¾ cups low-sodium chicken broth"
       },
       {
         "type": "item",
-        "text": "6 Tbsp butter, melted"
+        "text": "6 Tbsp butter"
       },
       {
         "type": "item",
-        "text": "½ cup shredded Monterey Jack cheese"
+        "text": "½ cup shredded Monterey Jack cheese, for the top"
       },
       {
         "type": "header",
@@ -11981,53 +11993,55 @@
       },
       {
         "type": "item",
-        "text": "Sour cream"
+        "text": "Sour cream, for serving"
       },
       {
         "type": "item",
-        "text": "Pickled jalapeños"
+        "text": "Pickled jalapeños, for serving"
       }
     ],
     "instructions": [
       {
         "step": "Brown the Beef",
-        "detail": "Season the raw beef (2 lb) with the salt (1 tsp), chili powder (2 Tbsp), cumin (2 tsp), smoked paprika (1 tsp), oregano (1 tsp) and garlic powder (1 tsp). Press it flat into a 12-inch skillet over medium-high heat and leave it 4 minutes, then flip in sections and brown 3 to 4 minutes more. Break it up and drain off all but 2 Tbsp of the fat.",
+        "detail": "In a large bowl, season the raw ground beef (2 lb) with the salt (1 tsp), chili powder (2 Tbsp), cumin (2 tsp), smoked paprika (1 tsp), oregano (1 tsp) and garlic powder (1 tsp). Brown it in two batches of 1 lb in a Dutch oven over medium-high heat, breaking it up as it cooks, 6 to 8 minutes a batch, until browned with no pink left, and move both batches to one clean bowl. When liquid pools, tilt the pot and spoon it off into a heatproof cup, 2 to 3 times a batch. If the bits on the bottom turn dark brown, lower the heat to medium. If any go black, push the beef aside and wipe them out with a folded paper towel. After the second batch, take the pot off the heat and let the cup settle a minute. Spoon about 2 Tbsp of fat off the top back into the pot, or all of it if there is less, and throw out the rest.",
         "why": "Seasoning the raw meat toasts the spices in the beef's own fat as it browns."
       },
       {
         "step": "Cook the Vegetables",
-        "detail": "Add the onion (1 large) and bell pepper (1) and cook 5 to 6 minutes, until soft. Add the garlic (3 cloves) and chipotles (2, plus 1 Tbsp sauce) and stir 30 seconds."
+        "detail": "Set the pot over medium heat. Add the onion (1 large) and bell pepper (1) to the fat and cook 7 to 9 minutes, stirring often, until soft. Add the garlic (3 cloves), chipotle peppers (2) and adobo sauce (1 Tbsp) and stir 30 seconds. Stir in the beef and its juices."
       },
       {
         "step": "Simmer the Filling",
-        "detail": "Add the tomatoes (1 can, with their juice), black beans (1 can) and corn (1 cup). Simmer 10 minutes, stirring now and then, until thick and no liquid pools when you drag a spoon through it. Heat the oven to 375°F.",
+        "detail": "Heat the oven to 375°F. Add the tomatoes (1 can, with their juice), black beans (1 can) and corn (1 cup) to the pot. Simmer over medium 10 minutes, stirring now and then, until thick and no liquid pools when you drag a spoon through it. Take the pot off the heat and cover it (lid, foil or a sheet pan) so it stays hot.",
         "why": "A wet filling soaks the masa from below and leaves it pasty."
       },
       {
         "step": "Mix the Masa",
-        "detail": "Whisk the masa harina (1½ cups), baking powder (1 tsp) and salt (½ tsp) in a bowl. Stir in the warm broth (1¾ cups) and melted butter (6 Tbsp) to a thick, spreadable batter. Let it stand 5 minutes to hydrate.",
+        "detail": "Heat the chicken broth (1¾ cups) and butter (6 Tbsp) together in a small saucepan over low heat until the butter melts and the broth is warm, not simmering. Whisk the masa harina (1½ cups), baking powder (1 tsp) and salt (½ tsp) in a bowl. Stir in the broth and butter to make a thick, spreadable batter. Let it stand 5 minutes to hydrate.",
         "why": "Masa harina needs a few minutes to absorb the liquid; spread right away and it weeps."
       },
       {
         "step": "Assemble and Bake",
-        "detail": "Spread the filling in a 9x13-inch baking dish and scatter the Jack cheese (1½ cups) over it. Drop the masa over the cheese in spoonfuls and spread it gently to the edges. Bake 30 to 35 minutes, until the topping is set and golden at the edges. Scatter the remaining Jack (½ cup) over the top and bake 5 minutes more."
+        "detail": "Set a 9x13-inch baking dish at least 2 inches deep on a rimmed sheet pan. Spread the hot filling in it and scatter the Jack cheese for the filling (1½ cups) over it. Drop the masa over the cheese in spoonfuls and spread it gently to the edges. The dish will be nearly full. Bake uncovered 30 to 35 minutes, until the topping is set and golden at the edges and the filling under it reads 165°F in the center. The filling gets there first, so the topping decides. Scatter the Jack cheese for the top (½ cup) over it and bake 5 minutes more."
       },
       {
         "step": "Rest",
-        "detail": "Let it stand 10 minutes. Serve with sour cream and pickled jalapeños."
+        "detail": "Let it stand 10 minutes. Serve with the sour cream and pickled jalapeños."
       }
     ],
     "notes": [
       "Masa harina (such as Maseca) is shelf-stable and sits with the flour in most stores.",
-      "For more heat, add a third chipotle."
+      "For more heat, add a third chipotle.",
+      "To make ahead, cook the filling through step 3. Spread it in shallow containers, no more than 2 inches deep, and refrigerate it right away, for up to a day. To finish, heat the oven to 375°F and reheat the filling in the Dutch oven over medium with a splash of water (about ¼ cup), stirring often, until it reads 165°F all through, and take it off the heat. Cover it and go on from step 4. Do not assemble it ahead: the masa has to be mixed fresh and go on a hot filling, or it bakes up pasty."
     ],
     "is_blank": false,
     "description": "Chipotle-spiced beef, black beans and corn under a baked masa harina crust and melted Monterey Jack.",
-    "prepTime": "PT30M",
-    "cookTime": "PT40M",
+    "prepTime": "PT20M",
+    "cookTime": "PT1H30M",
     "waitTime": "PT10M",
     "waitLabel": "rest 10 min before serving",
-    "recipeYield": "8 servings"
+    "recipeYield": "8 servings",
+    "batch": "one 9x13"
   },
   {
     "id": "greek-lemon-chicken-orzo-bake",
