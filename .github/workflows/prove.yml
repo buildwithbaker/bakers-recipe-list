@@ -113,7 +113,7 @@ jobs:
             echo "PROOF: $RESULT"
             echo "COMMIT: $SHA"
             echo "RUN: $RUN_URL"
-            TOUCHED="$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | select((.filename | test("^(\\.github/|scripts/prove/(run|report)\\.mjs$)")) or (.filename == "scripts/prove/journeys.mjs" and ((.patch // "-") | test("(^|\n)-"))) or (.filename == "package.json" and ((.patch // "\n-\"prove\"") | test("\n[+-].*\"(pre|post)?(prove|build|lint|test)\"")))) | .filename')"
+            TOUCHED="$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | select((.filename | test("^(\\.github/|scripts/prove/(run|report)\\.mjs$|vite\\.config\\.js$|package-lock\\.json$)")) or (.filename == "scripts/prove/journeys.mjs" and ((.patch // "-") | test("(^|\n)-"))) or (.filename == "package.json" and ((.patch // "\n-\"prove\"") | test("\n[+-].*\"(pre|post)?(prove|build|lint|test)\"")))) | .filename')"
             [ -z "$TOUCHED" ] || { echo; echo '**This change edits the check itself.** Read these files before you approve:'; echo '```'; echo "$TOUCHED"; echo '```'; }
             echo
             echo '```'

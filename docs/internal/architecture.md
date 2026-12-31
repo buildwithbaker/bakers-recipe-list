@@ -1082,9 +1082,10 @@ the live site.
 
 **The browser check** (`.github/workflows/prove.yml`) is the required `prove`
 check. It serves `dist/`, runs `scripts/prove/journeys.mjs` in Chrome at phone and
-desktop size, and fails on any failed check or page error. A second job,
+desktop size, and fails on any failed check, page error or console error, or when
+fewer checks ran than `FEWEST_CHECKS`. A second job,
 `proof-post`, holds the write access and runs none of the pull request's code: it
-puts the pictures on the `evidence` branch (one commit, newest 30 runs) and writes
+puts the pictures on the `evidence` branch (one commit, the last 30 days) and writes
 one comment on the pull request. Chrome only: Safari and Firefox are not covered.
 
 **CI** (`.github/workflows/ci.yml`) runs lint, test and build

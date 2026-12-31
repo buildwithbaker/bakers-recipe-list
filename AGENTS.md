@@ -198,9 +198,10 @@ pull request with the result and phone pictures.
 - **Changing what the site does? Add or edit a journey** in
   `scripts/prove/journeys.mjs`, in the same pull request. Then break the feature
   on purpose, once, and see the journey fail: a journey that cannot fail proves
-  nothing.
+  nothing. Put a new journey first in the file and take a picture (`t.picture`) of
+  the screen that changed: that picture is what Adam approves from.
 - **Say which pages to picture** with one line in the pull request body:
-  `SHOW: /meals/ /r/quinoa/` (six at most).
+  `SHOW: /meals/ /r/quinoa/` (three at most).
 - Run it here with `npm run build && npm run prove`. It needs Chrome; where there
   is none, let GitHub run it.
 - Never weaken a journey to get a change through. Fix the change, or say why the

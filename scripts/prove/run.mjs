@@ -20,6 +20,11 @@ const SIZES = [
   { name: 'desktop', viewport: { width: 1280, height: 900 } },
 ];
 const TRIES = 2;
+// How many checks a full run makes at least, the "Pages to show" ones aside. A
+// journey emptied or cut short drops the count under it. Raise it when journeys
+// are added; it lives here because hub-coder may edit journeys, never this file.
+const FEWEST_CHECKS = 58;
+const SHOWN = 'Pages this change asked to show';
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -43,6 +48,8 @@ async function attempt(journey, size) {
   const pictures = [];
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
+  // A crash React catches never reaches pageerror: it is only in the console.
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
   const settle = () => page.waitForTimeout(150);
   const picture = async (slug, caption) => {
     await settle();
@@ -75,7 +82,7 @@ async function attempt(journey, size) {
 const show = showPaths(process.env.PROVE_SHOW);
 const all = [
   ...(show.length ? [{
-    name: 'Pages this change asked to show',
+    name: SHOWN,
     async run(t) {
       for (const path of show) {
         const res = await t.go(path);
@@ -102,6 +109,13 @@ for (const size of SIZES) {
 await browser.close();
 await server.close();
 
+const made = results.filter((r) => r.journey !== SHOWN).reduce((n, r) => n + r.checks.length, 0);
+if (made < FEWEST_CHECKS) {
+  results.push({
+    journey: 'The check itself', size: 'all sizes', tries: 1, pass: false, pictures: [],
+    checks: [{ check: 'no journey was emptied or cut short', pass: false, detail: `${made} checks ran, at least ${FEWEST_CHECKS} expected` }],
+  });
+}
 const pass = results.every((r) => r.pass);
 // phone-1.jpg, phone-2.jpg ... : the hub's card asks for them by number.
 const pictures = numberPictures(results);

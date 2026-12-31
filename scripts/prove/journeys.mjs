@@ -24,6 +24,10 @@ export const journeys = [
       await card.getByRole('heading', { name: /lasagna/i }).first().waitFor();
       t.check('a searched recipe opens', /\/r\/[a-z0-9-]+\/$/.test(new URL(page.url()).pathname));
       await t.picture('recipe', 'A recipe opened from search');
+      await card.getByText('Estimated nutrition').first().click();
+      const calories = card.getByText('cal', { exact: true }).first();
+      await calories.waitFor();
+      t.check('its nutrition opens', await calories.isVisible());
 
       await card.getByRole('button', { name: 'Add to shopping list' }).click();
       await card.getByRole('button', { name: /^Add \d+ items?$/ }).click();
@@ -85,6 +89,15 @@ export const journeys = [
         t.check(`/${path} opens`, seen);
         const wide = await t.page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
         t.check(`/${path} does not scroll sideways`, wide <= 0, `${wide}px`);
+        // The three tabs: a bar at the bottom on a phone, in the header on a desktop.
+        const { width, height } = t.page.viewportSize();
+        const away = [];
+        for (const tab of ['Recipes', 'Pinned', 'Shopping']) {
+          const boxes = await Promise.all((await t.page.getByRole('navigation').getByText(tab, { exact: true }).all()).map((x) => x.boundingBox()));
+          const onScreen = boxes.some((b) => b && b.width > 0 && b.x >= 0 && b.y >= 0 && b.x + b.width <= width && b.y + b.height <= height);
+          if (!onScreen) away.push(tab);
+        }
+        t.check(`/${path} shows the Recipes, Pinned and Shopping tabs`, away.length === 0, `not on screen: ${away.join(', ')}`);
       }
     },
   },

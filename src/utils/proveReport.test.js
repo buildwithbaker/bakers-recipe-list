@@ -6,8 +6,8 @@ describe('showPaths', () => {
     expect(showPaths('/meals/, /r/quinoa/ /meals/ / https://x.com/ /../a/ /r/$(id)/ meals /a//b/'))
       .toEqual(['meals/', 'r/quinoa/', '']);
   });
-  it('takes six at most, and none from nothing', () => {
-    expect(showPaths('/a/ /b/ /c/ /d/ /e/ /f/ /g/')).toHaveLength(6);
+  it('takes three at most, and none from nothing', () => {
+    expect(showPaths('/a/ /b/ /c/ /d/ /e/ /f/ /g/')).toHaveLength(3);
     expect(showPaths(undefined)).toEqual([]);
   });
 });

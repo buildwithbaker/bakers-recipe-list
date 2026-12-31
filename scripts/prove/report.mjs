@@ -2,11 +2,11 @@
 
 export const slugFor = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** Pages to picture, from text a pull request supplies: plain site paths only, six at most. */
+/** Pages to picture, from text a pull request supplies: plain site paths only, three at most. */
 export function showPaths(text) {
   return [...new Set((text ?? '').split(/[\s,]+/))]
     .filter((p) => /^\/(?:[a-z0-9-]+\/)*$/.test(p))
-    .slice(0, 6)
+    .slice(0, 3)
     .map((p) => p.slice(1));
 }
 
