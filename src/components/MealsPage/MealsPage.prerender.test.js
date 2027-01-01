@@ -1,7 +1,7 @@
 // /meals/ and /meals/<id>/ as GitHub Pages serves them: the REAL
 // scripts/prerender.mjs over a fixture tree (BRL_PRERENDER_ROOT), like the
 // Learn to Cook test. One recipe has a photo, so the collage is made for real.
-import { afterAll, describe, it, expect } from 'vitest';
+import { afterAll, describe, it, expect, vi } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,6 +10,9 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { MEALS_INTRO } from './mealsCopy.js';
+
+// This file starts the real prerender script as a child process, slow on a busy CI machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const ORIGIN = 'https://buildwithbaker.github.io/bakers-recipe-list/';
