@@ -47,7 +47,7 @@ export default defineConfig({
         name: "Baker's Recipe List",
         short_name: 'Recipes',
         description:
-          "Baker's Recipe List — a personal recipe collection with search, serving scaler, and automatic macro & nutrition estimates.",
+          "Baker's Recipe List - a personal recipe collection with search, serving scaler, and automatic macro & nutrition estimates.",
         id: BASE,
         scope: BASE,
         start_url: BASE,

@@ -60,7 +60,7 @@ describe('prerendered meals', () => {
 
   it('gives each meal its own title, description, address and 1200x630 collage', async () => {
     const html = read('meals', 'photo-meal', 'index.html');
-    expect(html).toContain('<title>Photo &lt;meal&gt; — Baker&#39;s Recipe List</title>');
+    expect(html).toContain('<title>Photo &lt;meal&gt; - Baker&#39;s Recipe List</title>');
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html).toContain('<meta property="og:description" content="2 recipes made to go together: First &amp; Best and Second Dish.">');
     expect(html).toContain(`<link rel="canonical" href="${ORIGIN}meals/photo-meal/">`);

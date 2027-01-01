@@ -11,6 +11,28 @@
 
 export const journeys = [
   {
+    name: 'Page titles and the description use a plain hyphen',
+    async run(t) {
+      const { page } = t;
+      const longDash = /[\u2013\u2014]/;
+
+      await t.go('');
+      const desc = (await page.locator('meta[name="description"]').first().getAttribute('content')) || '';
+      t.check('the site description reads with a plain hyphen', desc.startsWith("Baker's Recipe List - a personal recipe collection") && !longDash.test(desc), desc);
+
+      await t.go('r/lasagna/');
+      await page.getByRole('heading', { level: 1, name: 'Lasagna' }).waitFor();
+      await page.waitForFunction("document.title.startsWith('Lasagna')");
+      t.check('a recipe title reads "Lasagna - Baker\'s Recipe List"', (await page.title()) === "Lasagna - Baker's Recipe List", await page.title());
+
+      await t.go('meals/');
+      await page.waitForFunction("document.title.startsWith('Meals')");
+      const title = await page.title();
+      t.check('the Meals title reads "Meals - Baker\'s Recipe List"', title === "Meals - Baker's Recipe List" && !longDash.test(title), title);
+      await t.picture('meals-title', 'The Meals page, titled "Meals - Baker\'s Recipe List"');
+    },
+  },
+  {
     name: 'Keep your place on the shopping list',
     async run(t) {
       const { page } = t;
