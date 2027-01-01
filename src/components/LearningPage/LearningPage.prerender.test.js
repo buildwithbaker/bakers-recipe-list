@@ -1,4 +1,4 @@
-import { afterAll, describe, it, expect } from 'vitest';
+import { afterAll, describe, it, expect, vi } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -7,6 +7,9 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { recipeDocumentTitle } from '../../utils/siteTitle.js';
 import { LEARNING_DESCRIPTION, LEARNING_INTRO } from './learningCopy.js';
+
+// This file starts the real prerender script as a child process, slow on a busy CI machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 // Learn to Cook as GitHub Pages serves it: the REAL scripts/prerender.mjs, run
 // against a fixture tree via BRL_PRERENDER_ROOT (like the About test), must

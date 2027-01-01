@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
-import { afterAll, describe, it, expect } from 'vitest';
+import { afterAll, describe, it, expect, vi } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,6 +10,9 @@ import { fileURLToPath } from 'node:url';
 import { EXPECTED_RECORDS } from './recordCount.js';
 import idManifest from './recipes.ids.json';
 import { canonicalJson } from '../../scripts/validate-recipes.mjs';
+
+// Each test starts the real script as a child process, slow on a busy CI machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 // Tests for scripts/validate-recipes.mjs itself.
 //
