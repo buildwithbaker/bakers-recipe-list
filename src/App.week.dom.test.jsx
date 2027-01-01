@@ -8,7 +8,7 @@ import App from './App.jsx';
 import mealSets from './data/mealSets.json';
 import { mealById, mealRecipes } from './utils/mealSets.js';
 import { defaultPeople, mealPortions } from './utils/mealServings.js';
-import { scaledItemTexts } from './utils/scaleIngredient.js';
+import { shoppingTexts } from './utils/shoppingLines.js';
 import { isWeekly } from './utils/weekPicks.js';
 
 const LIST_STATE = { overlays: [], page: false, tab: 'recipes' };
@@ -18,7 +18,7 @@ const SALAD = 'lebanese-cucumber-salad';
 const WEEKLY = mealSets.filter((m) => isWeekly(m.id));
 const start = (meal) => defaultPeople(mealRecipes(meal), meal);
 const wanted = (meal, people) => mealPortions(mealRecipes(meal), meal, people)
-  .flatMap(({ recipe, scale }) => scaledItemTexts(recipe.ingredients, scale).map((text) => [meal.id, recipe.id, text]));
+  .flatMap(({ recipe, scale }) => shoppingTexts(recipe.ingredients, scale).map((text) => [meal.id, recipe.id, text]));
 
 const visit = (url = '/meals/') => {
   cleanup();
@@ -48,6 +48,19 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   window.history.replaceState(null, '', '/');
+});
+
+it('water on a list saved before water was left off does not make a dinner look changed', async () => {
+  visit();
+  tick(KAFTA);
+  add();
+  await closeList();
+  const before = card(KAFTA).textContent;
+  const first = saved()[0];
+  localStorage.setItem('brl_shopping_list', JSON.stringify([...saved(), { ...first, id: 'old', text: '2 cups water' }]));
+  visit();
+  expect(saved().some((line) => line.text === '2 cups water')).toBe(true);
+  expect(card(KAFTA).textContent).toBe(before);
 });
 
 describe('ticking dinners', () => {

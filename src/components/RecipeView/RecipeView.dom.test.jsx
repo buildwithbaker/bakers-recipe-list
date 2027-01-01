@@ -8,7 +8,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { displayRecipes } from '../../data/recipeIndex.js';
 import photoCredits from '../../data/photoCredits.json';
 import { isDraft } from '../../data/sections.js';
-import { AI_PHOTO_CAPTION, CAPTION_LINK_TEXT, DRAFT_PHOTO_CAPTION, TESTED } from '../../utils/photoCaption.js';
+import { AI_PHOTO_CAPTION, CAPTION_LINK_TEXT, DRAFT_MADE_PHOTO_CAPTION, DRAFT_PHOTO_CAPTION, TESTED } from '../../utils/photoCaption.js';
 import { DISPLAY_KEYS } from '../../utils/displaySettings.js';
 import { CookHistoryProvider } from '../../context/CookHistoryContext.jsx';
 import RecipeView from './RecipeView.jsx';
@@ -21,6 +21,7 @@ const items = lasagna.ingredients.filter((i) => i.type === 'item');
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   // The nutrition estimate looks ingredients up over the network; never let a
   // test reach it.
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
@@ -74,7 +75,7 @@ describe('RecipeView', () => {
     render(<RecipeView recipe={lasagna} headingLevel={1} />);
     const caption = screen.getByRole('link', { name: CAPTION_LINK_TEXT }).closest('figcaption');
     expect(caption.textContent).toBe(`${AI_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
-    expect(caption.textContent).toContain('Every recipe is cooked and tested');
+    expect(caption.textContent).toContain('Every dish here has been cooked by a real person.');
     expect(caption.closest('figure').querySelector('img')).toBeTruthy();
   });
 
@@ -132,6 +133,40 @@ describe('RecipeView actions', () => {
     render(<RecipeView recipe={lasagna} headingLevel={1} />);
     const tiles = screen.getByRole('button', { name: 'Pin' }).parentElement;
     expect([...tiles.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Pin', 'Made it', 'Share', 'Card']);
+  });
+});
+
+// On a phone the tags come after the actions, so the name and cook mode are on
+// the first screen; in the page order, not only on screen.
+describe('RecipeView header order', () => {
+  const follows = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  it.each([['phone', true], ['wide', false]])('%s: where the tags sit', (_name, narrow) => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: narrow, addEventListener: () => {}, removeEventListener: () => {} })));
+    render(<RecipeView recipe={lasagna} headingLevel={1} />);
+    const [tags, ...more] = screen.getAllByRole('group', { name: 'Category and tags' });
+    expect(more).toEqual([]);
+    expect(follows(tags, screen.getByRole('heading', { level: 1 }))).toBe(!narrow);
+    expect(follows(screen.getByRole('button', { name: 'Pin' }), tags)).toBe(narrow);
+  });
+});
+
+// "Made it" and "Log a cook" on one day are one cook.
+describe('RecipeView cook log', () => {
+  it('counts a day once, and Log a cook marks the recipe made', () => {
+    render(<CookHistoryProvider><RecipeView recipe={lasagna} headingLevel={1} /></CookHistoryProvider>);
+    const made = screen.getByRole('button', { name: 'Made it' });
+    fireEvent.click(made);
+    expect(screen.getByText(/^Cooked 1×/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Log a cook' }));
+    expect(screen.getByText(/^Cooked 1×/)).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem('brl_cook_log')).lasagna.dates).toHaveLength(1);
+    cleanup();
+
+    localStorage.clear();
+    render(<CookHistoryProvider><RecipeView recipe={lasagna} headingLevel={1} /></CookHistoryProvider>);
+    fireEvent.click(screen.getByRole('button', { name: 'Log a cook' }));
+    expect(screen.getByRole('button', { name: 'Made it' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText(/^Cooked 1×/)).toBeTruthy();
   });
 });
 
@@ -273,6 +308,7 @@ describe('RecipeView display settings', () => {
 // The scaler states the authored yield when there is one (Adam, 2026-10-11).
 describe('RecipeView servings line', () => {
   const tandoori = displayRecipes.find((r) => r.id === 'tandoori-chicken-marinade-serious-eats');
+  const pilot = displayRecipes.find((r) => r.id === 'quinoa');
   const line = () => screen.getByRole('button', { name: 'More servings' }).parentElement.querySelector('span').textContent;
 
   it('shows the authored "4 servings", not an estimate', () => {
@@ -281,11 +317,51 @@ describe('RecipeView servings line', () => {
     expect(line()).toBe('4 servings');
   });
 
-  it('doubles an authored count when scaled to x2', () => {
+  it('goes one serving at a time, up and down, to four times the recipe', () => {
     render(<RecipeView recipe={tandoori} headingLevel={1} />);
-    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
-    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+    const more = screen.getByRole('button', { name: 'More servings' });
+    const fewer = screen.getByRole('button', { name: 'Fewer servings' });
+    fireEvent.click(more);
+    expect(line()).toBe('5 servings (×1.25)');
+    for (let i = 0; i < 3; i++) fireEvent.click(more);
     expect(line()).toBe('8 servings (×2)');
+    for (let i = 0; i < 8; i++) fireEvent.click(more);
+    expect(line()).toBe('16 servings (×4)');
+    expect(more.disabled).toBe(true);
+    for (let i = 0; i < 15; i++) fireEvent.click(fewer);
+    expect(line()).toBe('1 serving (×0.25)');
+    expect(fewer.disabled).toBe(true);
+  });
+
+  it('keeps the amount for the session, per recipe: a refresh or the full page starts where you were', () => {
+    const { unmount } = render(<RecipeView recipe={tandoori} />);
+    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+    unmount();
+    const { rerender } = render(<RecipeView recipe={tandoori} headingLevel={1} />);
+    expect(line()).toBe('5 servings (×1.25)');
+    rerender(<RecipeView recipe={pilot} headingLevel={1} />);
+    expect(line()).not.toMatch(/×/);
+    rerender(<RecipeView recipe={tandoori} headingLevel={1} />);
+    expect(line()).toBe('5 servings (×1.25)');
+    // Opened at a meal's amount instead: that amount, not the saved one.
+    rerender(<RecipeView recipe={tandoori} headingLevel={1} startScale={2} />);
+    expect(line()).toBe('8 servings (×2)');
+  });
+
+  it('ignores a saved amount that makes no sense, and still scales with storage blocked', () => {
+    sessionStorage.setItem('brl_recipe_scale', JSON.stringify({ [tandoori.id]: { start: 1, scale: 'x' } }));
+    const { unmount } = render(<RecipeView recipe={tandoori} headingLevel={1} />);
+    expect(line()).toBe('4 servings');
+    unmount();
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+    try {
+      render(<RecipeView recipe={tandoori} headingLevel={1} />);
+      fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+      expect(line()).toBe('5 servings (×1.25)');
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 
   it('names the unit and keeps "About" for an about-yield', () => {
@@ -295,7 +371,7 @@ describe('RecipeView servings line', () => {
   });
 });
 
-// Chef's Drafts: labelled under the title, and never captioned as tested.
+// Chef's Drafts: labelled under the title, and never captioned as cooked.
 describe("RecipeView: Chef's Drafts", () => {
   const shawarma = displayRecipes.find((r) => r.id === 'sheet-pan-chicken-shawarma-thighs');
   // Lasagna filed as a draft: the same AI photo, so the caption renders.
@@ -308,13 +384,26 @@ describe("RecipeView: Chef's Drafts", () => {
     expect(title.nextElementSibling.textContent).toBe('Draft - not cooked yet');
   });
 
-  it("captions a draft's AI photo as a draft, with no tested claim", () => {
+  it("captions a draft's AI photo as a draft, with no cooked claim", () => {
     render(<RecipeView recipe={draftWithPhoto} headingLevel={1} />);
     expect(caption().textContent).toBe(`${DRAFT_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
     expect(caption().textContent).not.toContain(TESTED);
   });
 
-  it('still captions a cookbook recipe as cooked and tested, with no draft label', () => {
+  it('says only "Draft", in the label and the caption, once it is marked made, and goes back when unmarked', () => {
+    render(<CookHistoryProvider><RecipeView recipe={draftWithPhoto} headingLevel={1} /></CookHistoryProvider>);
+    const label = () => screen.getByRole('heading', { level: 1 }).nextElementSibling.textContent;
+    const made = screen.getByRole('button', { name: 'Made it' });
+    expect(label()).toBe('Draft - not cooked yet');
+    fireEvent.click(made);
+    expect(label()).toBe('Draft');
+    expect(caption().textContent).toBe(`${DRAFT_MADE_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
+    fireEvent.click(made);
+    expect(label()).toBe('Draft - not cooked yet');
+    expect(caption().textContent).toBe(`${DRAFT_PHOTO_CAPTION} ${CAPTION_LINK_TEXT}`);
+  });
+
+  it('still captions a cookbook recipe as cooked, with no draft label', () => {
     render(<RecipeView recipe={lasagna} headingLevel={1} />);
     expect(caption().textContent).toContain(TESTED);
     expect(screen.queryByText('Draft - not cooked yet')).toBeNull();

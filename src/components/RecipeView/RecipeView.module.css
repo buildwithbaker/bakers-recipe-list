@@ -90,13 +90,18 @@
   min-width: 0;
 }
 
-/* One wrapping row above the title: the category pill, then the tag pills. */
+/* One wrapping row: the category pill, then the tag pills. Above the title; on
+   a phone (.stacked) it comes after the actions. */
 .pills {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s2);
   margin: 0 0 var(--s3);
+}
+
+.actions + .pills {
+  margin: var(--s4) 0 0;
 }
 
 .kicker {
@@ -656,11 +661,6 @@ h2.title {
   border-radius: 999px;
 }
 
-.dimmed {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
 .comingSoon {
   margin: 0;
   padding: var(--s5);
@@ -784,6 +784,11 @@ h2.title {
     width: 100%;
     order: -1;
   }
+  /* Shorter than on a wide screen, so the name and Start cook mode are on a
+     phone's first screen (390x844, above the tab bar). */
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
   .title {
     font-size: var(--t-2xl);
   }
@@ -809,6 +814,16 @@ h2.title {
   .top {
     background: none;
     border-bottom: 1px solid #000;
+  }
+  /* On paper the category stays above the title, whatever printed it. */
+  .stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stacked .pills {
+    order: -1;
+    margin: 0;
   }
   .kicker {
     background: none;
@@ -841,9 +856,6 @@ h2.title {
   }
   .step {
     break-inside: avoid;
-  }
-  .dimmed {
-    opacity: 1;
   }
   .techBtn {
     display: none;

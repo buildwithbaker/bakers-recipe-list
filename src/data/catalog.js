@@ -56,7 +56,8 @@ const SORTED_ROWS = [...displayRecipes].sort(
 );
 
 // The Cookbook: every row except Chef's Drafts. The list, its chips and
-// counts and the Filters sheet read this, so a draft can never reach them.
+// counts and the Filters sheet read this, so a draft can never reach them. (The
+// made filter adds the drafts that have been cooked: RecipeList, MADE_FROM.)
 // Search reads this AND DRAFT_ROWS (SearchResults), so a draft is findable
 // there, wearing its draft pill. isDraft is the one test: graduating a draft is
 // a change to its `section` and nothing else.

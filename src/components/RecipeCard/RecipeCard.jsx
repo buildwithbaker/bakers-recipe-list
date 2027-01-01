@@ -16,7 +16,7 @@
 import { memo } from 'react';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
 import { categoryOf, categoryStyle } from '../../data/catalog.js';
-import { DRAFT_LABEL, isDraft } from '../../data/sections.js';
+import { draftLabel, isDraft } from '../../data/sections.js';
 import { photoInitial, recipePhoto } from '../../utils/recipePhoto.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import { recipePath } from '../../utils/recipeRoute.js';
@@ -40,8 +40,10 @@ const hourglass = (
  * @param {object} props
  * @param {string} [props.matchedLine] search only: the line the query matched,
  *   shown as "matched: <line>" under the description.
+ * @param {string} [props.madeOn] the Made list only: when it was last made, as
+ *   words, shown in the Made pill.
  */
-function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = '', matchedLine }) {
+function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = '', matchedLine, madeOn }) {
   const { madeSet, pinnedSet, togglePinned } = useCookHistoryContext();
   const isMade = madeSet.has(recipe.id);
   const isPinned = pinnedSet.has(recipe.id);
@@ -75,10 +77,10 @@ function RecipeCard({ recipe, onViewRecipe, showCategory = false, highlight = ''
             <div className={styles.top}>
               {fresh && <span className={`${styles.pill} ${styles.new}`}>New</span>}
               {kicker && <p className={styles.kicker}>{category.label}</p>}
-              {draft && <span className={`${styles.pill} ${styles.draft}`}>{DRAFT_LABEL}</span>}
+              {draft && <span className={`${styles.pill} ${styles.draft}`}>{draftLabel(isMade)}</span>}
               {isMade && (
                 <span className={`${styles.pill} ${styles.made}`}>
-                  <Icon name="check" size={12} />Made
+                  <Icon name="check" size={12} />{madeOn ? `Made ${madeOn}` : 'Made'}
                 </span>
               )}
             </div>

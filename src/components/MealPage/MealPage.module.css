@@ -93,8 +93,12 @@ main.page {
   line-height: 1.45;
 }
 
+/* The size of a recipe's photo caption (RecipeView .photoCaption), so the same
+   words take two lines at 360px here too. */
 .figure .small {
   margin-top: var(--s2);
+  font-size: var(--t-xs);
+  line-height: 1.35;
 }
 
 /* "Why?" is one short word: the padding makes it a 44px target without

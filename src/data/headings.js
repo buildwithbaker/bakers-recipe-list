@@ -28,8 +28,9 @@ export const HEADINGS = [
   { id: 'seasonings', label: 'Seasonings and Marinades', color: '#1f3a5f' },
   { id: 'thanksgiving', label: 'Thanksgiving', color: '#8a2846' },
   // Chef's Drafts: the --ink-muted value, so drafts read as set apart from the
-  // cookbook rather than as one more course. Never a chip or a list heading
-  // (ROWS has no drafts); it colours a draft's card and page.
+  // cookbook rather than as one more course. Not a chip or a list heading
+  // (ROWS has no drafts), except among the made recipes once a draft has been
+  // cooked; it colours a draft's card and page.
   { id: 'chefs-drafts', label: "Chef's Drafts", color: '#5f5349' },
 ];
 

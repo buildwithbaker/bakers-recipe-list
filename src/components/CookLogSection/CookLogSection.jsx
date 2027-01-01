@@ -5,13 +5,8 @@
 import { useEffect, useId, useState } from 'react';
 import styles from '../RecipeView/RecipeView.module.css';
 import { useCookHistoryContext } from '../../context/CookHistoryContext.jsx';
+import { cookCount, formatCookDate, lastCooked } from '../../utils/cookDates.js';
 import Icon from '../Icon/Icon.jsx';
-
-function formatDate(iso) {
-  try {
-    return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-  } catch { return ''; }
-}
 
 export default function CookLogSection({ recipeId, Heading }) {
   const { cookLog, logCook, updateNotes } = useCookHistoryContext();
@@ -33,18 +28,17 @@ export default function CookLogSection({ recipeId, Heading }) {
     setTimeout(() => setLoggedFlash(false), 2000);
   };
 
-  const cookCount = entry?.dates?.length ?? 0;
-  const lastCooked = cookCount ? formatDate(entry.dates[cookCount - 1]) : null;
+  const count = cookCount(entry?.dates);
 
   return (
     <section className={styles.notes} data-print-hide>
       <div className={styles.sectionHead}>
         <Heading>My notes</Heading>
-        {cookCount > 0 && (
-          <span className={styles.n}>Cooked {cookCount}×{lastCooked && <> · last {lastCooked}</>}</span>
+        {count > 0 && (
+          <span className={styles.n}>Cooked {count}× · last {formatCookDate(lastCooked(entry.dates))}</span>
         )}
         <button type="button" className={`${styles.btn} ${styles.push}`} onClick={handleLogCook}>
-          {loggedFlash ? <><Icon name="check" />Logged</> : <><Icon name="plus" />Log a cook</>}
+          {loggedFlash ? <><Icon name="check" />Logged today</> : <><Icon name="plus" />Log a cook</>}
         </button>
       </div>
       <label htmlFor={notesId} className="sr-only">Your notes on this recipe</label>

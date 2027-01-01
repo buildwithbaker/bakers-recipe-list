@@ -9,9 +9,9 @@ import {
   aboutPath, draftsPath, isAboutPath, isDraftsPath, learningPath, mealKeyFromPath, mealsPath, recipeKeyFromPath,
 } from '../utils/recipeRoute.js';
 import {
-  LIST, MENU, TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_DRAFTS, VIEW_LEARN, VIEW_LESSON, VIEW_MEAL, VIEW_MEALS,
-  VIEW_RECIPE, enterView, entryScale, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay, tabTapAction,
-  withoutMenu,
+  LIST, MADE_ALL, MADE_ONLY, MENU, TAB_PINNED, TAB_RECIPES, VIEW_ABOUT, VIEW_DRAFTS, VIEW_LEARN, VIEW_LESSON,
+  VIEW_MADE, VIEW_MEAL, VIEW_MEALS, VIEW_RECIPE, VIEW_UNMADE, enterView, entryExtras, entryFromList, entryMade,
+  entryScale, goToTab, makeEntry, menuGoAction, popOverlay, pushOverlay, tabTapAction, withMade, withoutMenu,
 } from '../utils/navHistory.js';
 import {
   currentEntryTab, currentUrl, entryOverlays, initialRoute, isPageEntry, learningRoute, listUrl, searchWithoutRecipe,
@@ -19,6 +19,7 @@ import {
 } from '../utils/currentEntry.js';
 import { glide } from '../utils/glide.js';
 import { useLandingHistory } from './useLandingHistory.js';
+import { forgetScale } from './useRecipeScale.js';
 
 /*
  * Routing model
@@ -75,6 +76,14 @@ import { useLandingHistory } from './useLandingHistory.js';
  * entry records its `tab`, and a tab switch pushes an entry, only from the
  * tap itself, so Back returns to the previous tab. The rules, and the state
  * shape every entry carries, live in utils/navHistory.js (unit-tested).
+ *
+ * The made filter
+ * ---------------
+ * "Made" in the site menu is the Recipes list with its made filter on, so the
+ * filter is on the history entry (`state.made`): Back from it returns to where
+ * the menu was opened, and Back to it, or a reload, brings it back. Changing the
+ * filter in the Filters sheet rewrites the entry in place. A tab tap or "All
+ * recipes" opens the whole list.
  */
 
 // Which meals page the address names: null for none, '' for the Meals page,
@@ -83,6 +92,12 @@ function mealsViewNow() {
   const key = mealKeyFromPath(window.location.pathname);
   return key && !mealById(key) ? '' : key;
 }
+const madeNow = () => {
+  try { return entryMade(window.history.state); } catch { return MADE_ALL; }
+};
+const extrasNow = () => {
+  try { return entryExtras(window.history.state); } catch { return {}; }
+};
 const startScaleNow = () => {
   try { return entryScale(window.history.state); } catch { return 1; }
 };
@@ -112,6 +127,8 @@ export function useAppNavigation({ addToHistory, onLanded }) {
   const [mealsView, setMealsView] = useState(mealsViewNow);
   // The amount the open recipe starts at (a meal's servings), 1 otherwise.
   const [startScale, setStartScale] = useState(startScaleNow);
+  // The Recipes list's made filter, off the entry.
+  const [made, setMade] = useState(madeNow);
   const [overlays, setOverlays] = useState(entryOverlays);
   const [tab, setTab] = useState(currentEntryTab);
   // Mirrors `overlays` for use inside callbacks that must not re-create on every change.
@@ -129,6 +146,8 @@ export function useAppNavigation({ addToHistory, onLanded }) {
   const lessonRef = useRef(lessonId);
   // Same, for Meals.
   const mealsRef = useRef(mealsView);
+  // Same, for the made filter.
+  const madeRef = useRef(made);
 
   const selectedRecipe = recipeId ? resolveRecipe(recipeId) : null;
   const fullPage = !!selectedRecipe && pageView;
@@ -170,12 +189,29 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     setMealsView(view);
   }, []);
 
+  const applyMade = useCallback((next) => {
+    madeRef.current = next;
+    setMade(next);
+  }, []);
+
+  // The Filters sheet's made choice: same view, same entry, so nothing to step
+  // Back through.
+  const handleMadeFilter = useCallback((next) => {
+    try {
+      const entry = window.history.state ?? makeEntry([], false, tabRef.current);
+      window.history.replaceState(withMade(entry, next), '', currentUrl());
+    } catch { /* ignore */ }
+    applyMade(next);
+  }, [applyMade]);
+
   // Opening a layer PUSHES a history entry, so Back pops the layer, not the site.
   // The URL does not change: only the recipe is mirrored into it. `page` rides
   // along so that popping back to this entry restores the same rendering.
   const openOverlay = useCallback((token) => {
     try {
-      applyOverlays(pushOverlay(window.history, overlaysRef.current, token, { page: isPageEntry(), tab: tabRef.current, url: currentUrl() }));
+      applyOverlays(pushOverlay(window.history, overlaysRef.current, token, {
+        page: isPageEntry(), tab: tabRef.current, url: currentUrl(), extras: extrasNow(),
+      }));
     } catch { /* ignore */ }
   }, [applyOverlays]);
 
@@ -202,7 +238,8 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     const stack = overlaysRef.current;
     const under = withoutMenu(stack);
     try {
-      const entry = makeEntry(under, asPage, tabRef.current);
+      // A card keeps the list under it as it was, made filter and all.
+      const entry = withMade(makeEntry(under, asPage, tabRef.current), asPage ? MADE_ALL : madeRef.current);
       if (scale !== 1) entry.scale = scale;
       enterView(window.history, stack, entry, urlForRecipe(recipe.id));
     } catch { /* ignore */ }
@@ -238,7 +275,9 @@ export function useAppNavigation({ addToHistory, onLanded }) {
   }, [openRecipe]);
 
   // From a meal page: a full page, already at the amount the meal asks for.
+  // The meal's amount wins over one chosen on the recipe earlier.
   const handleMealRecipe = useCallback((recipe, scale) => {
+    forgetScale(recipe.id);
     openRecipe(recipe, true, scale);
     window.scrollTo({ top: 0 });
   }, [openRecipe]);
@@ -256,8 +295,9 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     applyLearning(false);
     applyMeals(null);
     applyTab(TAB_RECIPES);
+    applyMade(MADE_ALL);
     setPageView(false);
-  }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyMeals, applyTab]);
+  }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyMeals, applyTab, applyMade]);
 
   // Returns true when a back navigation is in flight (popstate finishes the close).
   const closeRecipe = useCallback(() => {
@@ -279,13 +319,28 @@ export function useAppNavigation({ addToHistory, onLanded }) {
 
   const handleCloseModal = useCallback(() => { closeRecipe(); }, [closeRecipe]);
 
+  // "All recipes" on a full recipe page. When the page was opened from a card,
+  // the list is right behind it: step Back, which keeps the reader's place.
+  // Otherwise go forward to the list, so Back from there returns to the recipe
+  // instead of leaving the site (a shared link) or landing on a meal.
+  const handleAllRecipes = useCallback(() => {
+    try {
+      if (entryFromList(window.history.state)) { closeRecipe(); return; }
+    } catch { /* ignore */ }
+    goToList();
+    window.scrollTo({ top: 0 });
+  }, [closeRecipe, goToList]);
+
   // The modal and the page are the same route, so "open full page" is not a
   // navigation: same URL, same history entry, different rendering. Recording it
   // on the entry is what makes Back out of a layer opened from the page return
   // to the page rather than to a card.
   const handleOpenFullPage = useCallback(() => {
     try {
-      window.history.replaceState(makeEntry(overlaysRef.current, true, tabRef.current), '', currentUrl());
+      const entry = makeEntry(overlaysRef.current, true, tabRef.current);
+      // Pinned is not "All recipes": from there the button goes to the list.
+      if (tabRef.current === TAB_RECIPES) entry.fromList = true;
+      window.history.replaceState(entry, '', currentUrl());
     } catch { /* ignore */ }
     setPageView(true);
     window.scrollTo({ top: 0 });
@@ -378,8 +433,9 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     applyMeals(null);
     setPageView(false);
     applyTab(action.tab);
+    applyMade(action.made ?? MADE_ALL);
     window.scrollTo({ top: 0 });
-  }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyMeals, applyTab]);
+  }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyMeals, applyTab, applyMade]);
 
   // A tab tap: the only place a tab switch writes history (besides the site
   // menu's All recipes and Pinned, below).
@@ -405,11 +461,16 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     if (draftsRef.current) return VIEW_DRAFTS;
     if (learningRef.current) return lessonRef.current ? VIEW_LESSON : VIEW_LEARN;
     if (mealsRef.current !== null) return mealsRef.current ? VIEW_MEAL : VIEW_MEALS;
+    // A filtered list is not "All recipes": going there from it is a real move.
+    if (tabRef.current === TAB_RECIPES && madeRef.current !== MADE_ALL) {
+      return madeRef.current === MADE_ONLY ? VIEW_MADE : VIEW_UNMADE;
+    }
     return tabRef.current;
   }, []);
 
   // A destination chosen in the site menu: TAB_RECIPES (All recipes),
-  // TAB_PINNED, VIEW_LEARN, VIEW_MEALS or VIEW_ABOUT. Returns what happened:
+  // TAB_PINNED, VIEW_MADE, VIEW_LEARN, VIEW_MEALS or VIEW_ABOUT. Returns what
+  // happened:
   //   'went'     the menu's entry became the destination's
   //   'closing'  already there: the menu is closing by a Back still in flight
   //              (popstate finishes it, then onLanded runs)
@@ -421,7 +482,10 @@ export function useAppNavigation({ addToHistory, onLanded }) {
     if (dest === VIEW_ABOUT) handleAbout();
     else if (dest === VIEW_LEARN) handleLearn();
     else if (dest === VIEW_MEALS) handleMeals();
-    else landOnTab({ type: overlaysRef.current.includes(MENU) ? 'replace' : 'push', tab: dest });
+    else {
+      const type = overlaysRef.current.includes(MENU) ? 'replace' : 'push';
+      landOnTab(dest === VIEW_MADE ? { type, tab: TAB_RECIPES, made: MADE_ONLY } : { type, tab: dest });
+    }
     return 'went';
   }, [viewNow, closeOverlay, handleAbout, handleLearn, handleMeals, landOnTab]);
 
@@ -429,7 +493,7 @@ export function useAppNavigation({ addToHistory, onLanded }) {
   // underneath, a full page anywhere else (there is no list to lay it over).
   const handleMenuRecipe = useCallback((recipe) => {
     const view = viewNow();
-    const asPage = view !== TAB_RECIPES && view !== TAB_PINNED;
+    const asPage = ![TAB_RECIPES, TAB_PINNED, VIEW_MADE, VIEW_UNMADE].includes(view);
     openRecipe(recipe, asPage);
     if (asPage) window.scrollTo({ top: 0 });
   }, [viewNow, openRecipe]);
@@ -454,11 +518,12 @@ export function useAppNavigation({ addToHistory, onLanded }) {
       applyMeals(mealsViewNow());
       setPageView(isPageEntry());
       applyTab(currentEntryTab());
+      applyMade(madeNow());
       onLanded();
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyMeals, applyTab, onLanded]);
+  }, [applyOverlays, applyRecipe, applyAbout, applyDrafts, applyLearning, applyMeals, applyTab, applyMade, onLanded]);
 
   // On Back the browser puts the old scroll position back right after the new
   // view is drawn. Firefox checks it against the length of the page being left
@@ -474,6 +539,7 @@ export function useAppNavigation({ addToHistory, onLanded }) {
 
   return {
     selectedRecipe, fullPage, aboutView, draftsView, learningView, lessonId, mealsView, startScale, overlays, tab, tabRef,
+    made, handleMadeFilter, handleAllRecipes,
     openOverlay, closeOverlay, goToList, closeRecipe,
     handleViewRecipe, handleViewRelated, handleCloseModal, handleOpenFullPage,
     handleAbout, handleLearn, handleDrafts, handleMeals, handleMealRecipe, handleTab, handleMenuGo, handleMenuRecipe,

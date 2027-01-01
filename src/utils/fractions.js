@@ -62,7 +62,8 @@ export function formatQuantity(n) {
   const whole = Math.floor(n);
   const frac = n - whole;
 
-  if (frac < 0.04) return String(whole || 1);
+  // Under the smallest measure there is (a quarter of ⅛ tsp) says ⅛, never 1.
+  if (frac < 0.04) return whole ? String(whole) : '⅛';
   if (frac > 0.96) return String(whole + 1);
 
   const FRACS = [

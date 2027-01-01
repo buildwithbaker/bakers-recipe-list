@@ -18,6 +18,7 @@ const short = (a) => a.getAttribute('href').replace(/^.*\/r\//, '/r/');
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -155,9 +156,10 @@ describe('Make it a meal', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Fewer servings' }));
     expect(screen.getByText(/^15 rolls/).textContent).toBe('15 rolls (×0.50)');
     cleanup();
+    sessionStorage.clear();
     page(byId('soft-pull-apart-dinner-rolls'), { startScale: 16 / 30 });
     fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
-    expect(screen.getByText(/rolls \(×/).textContent).toBe('23 rolls (×0.75)');
+    expect(screen.getByText(/^30 rolls/).textContent).toBe('30 rolls');
   });
 
   it('is absent on a recipe in no set, and in the modal frame', () => {

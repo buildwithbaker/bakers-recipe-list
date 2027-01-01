@@ -4,6 +4,7 @@
 //
 // Every entry the app writes carries the same state shape:
 //   { overlays: [...layer tokens], page: bool, tab: 'recipes' | 'pinned' }
+// plus, only when they apply, `scale`, `made` and `fromList` (each below).
 // `overlays` is the layer stack open at that entry, `page` whether the recipe
 // in the path renders as a full page, `tab` which main view sits underneath.
 // Back therefore pops exactly one step: a layer, a recipe, or a tab switch.
@@ -30,6 +31,33 @@ export const entryScale = (state) => (Number.isFinite(state?.scale) && state.sca
 
 export const makeEntry = (overlays, page, tab) => ({ overlays, page: !!page, tab });
 
+// The Recipes list's made filter: 'all', 'made' (the menu's Made list) or
+// 'unmade'. It is on the entry, so Back, Forward and a reload bring it back.
+export const MADE_ALL = 'all';
+export const MADE_ONLY = 'made';
+export const MADE_NOT = 'unmade';
+export const entryMade = (state) => ([MADE_ONLY, MADE_NOT].includes(state?.made) ? state.made : MADE_ALL);
+
+// Whether the list a full recipe page was opened from is right behind it: a
+// card, then "Open full page". That is when "All recipes" can step Back, which
+// keeps the reader's place in the list. Anywhere else (a shared link, a meal,
+// About) the entry behind is something else, or the last one on the site.
+export const entryFromList = (state) => !!state?.fromList;
+
+/** What a layer opened over an entry has to carry along, for a reload while it is open. */
+export function entryExtras(state) {
+  const extras = {};
+  if (entryScale(state) !== 1) extras.scale = entryScale(state);
+  if (entryMade(state) !== MADE_ALL) extras.made = entryMade(state);
+  return extras;
+}
+
+/** An entry with the made filter set; the plain list carries no mark. */
+export function withMade(entry, made) {
+  const { made: _old, ...rest } = entry;
+  return made === MADE_ALL ? rest : { ...rest, made };
+}
+
 // What can be on screen under the site menu, and where a menu item can go.
 // The two tab views use their tab names (TAB_RECIPES, TAB_PINNED).
 export const VIEW_ABOUT = 'about';
@@ -39,6 +67,8 @@ export const VIEW_DRAFTS = 'drafts';
 export const VIEW_RECIPE = 'recipe';
 export const VIEW_MEALS = 'meals';   // the Meals page
 export const VIEW_MEAL = 'meal';     // one meal's page: not a menu item
+export const VIEW_MADE = 'made';     // the Recipes list, made recipes only
+export const VIEW_UNMADE = 'unmade'; // the same, not made yet: a filter, not a menu item
 
 const menuOnTop = (stack) => stack[stack.length - 1] === MENU;
 
@@ -88,19 +118,25 @@ export function tabTapAction({ tapped, tab, overlays, onRecipePage }) {
   return { type: 'scrollTop' };
 }
 
-/** Writes the entry for a push/replace tab action; returns the new entry. */
+/**
+ * Writes the entry for a push/replace tab action; returns the new entry.
+ * `action.made` is the made filter the list opens with.
+ */
 export function goToTab(history, action, url) {
-  const entry = makeEntry([], false, action.tab);
+  const entry = withMade(makeEntry([], false, action.tab), action.made ?? MADE_ALL);
   if (action.type === 'replace') history.replaceState(entry, '', url);
   else history.pushState(entry, '', url);
   return entry;
 }
 
-/** Opens a layer on a new entry. Returns the new stack (unchanged if already open). */
-export function pushOverlay(history, stack, token, { page, tab, url }) {
+/**
+ * Opens a layer on a new entry. Returns the new stack (unchanged if already
+ * open). `extras` is entryExtras() of the entry underneath.
+ */
+export function pushOverlay(history, stack, token, { page, tab, url, extras = {} }) {
   if (stack.includes(token)) return stack;
   const next = [...stack, token];
-  history.pushState(makeEntry(next, page, tab), '', url);
+  history.pushState({ ...makeEntry(next, page, tab), ...extras }, '', url);
   return next;
 }
 

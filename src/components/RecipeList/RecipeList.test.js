@@ -17,10 +17,11 @@ function chipRow(html) {
 }
 
 describe('category chip row', () => {
-  it('leads with Filters and ends with Surprise me', () => {
+  it('leads with Filters, then Quickest first, and ends with Surprise me', () => {
     const chips = chipRow(render());
     expect(chips[0]).toBe('Filters');
-    expect(chips[1]).toBe('All');
+    expect(chips[1]).toBe('Quickest first');
+    expect(chips[2]).toBe('All');
     expect(chips.at(-1)).toBe('Surprise me');
   });
 

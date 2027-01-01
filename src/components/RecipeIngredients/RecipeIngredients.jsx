@@ -1,8 +1,8 @@
 // The recipe's ingredients: tick-off list, serving or batch scaler, copy, and
-// the "Add to shopping list" picker. Rendered only by RecipeView.
+// "Add to shopping list". Rendered only by RecipeView.
 // Styled by RecipeView.module.css, which stays one file: its container query,
 // print block and .btn overrides cut across the sections of the recipe.
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import styles from '../RecipeView/RecipeView.module.css';
 import { yieldLabel } from '../../utils/authoredYield.js';
 import { scaleIngredientText } from '../../utils/scaleIngredient.js';
@@ -14,41 +14,14 @@ import { linkIngredientText, linkTargetsFor } from '../../utils/mealSets.js';
 import { recipesById } from '../../data/recipeIndex.js';
 import Icon from '../Icon/Icon.jsx';
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-export default function RecipeIngredients({ recipeId, items, batch, scale, steps, servings, onScaleDown, onScaleUp, onAddToList, onListModeChange, onViewRecipe, Heading, toast }) {
+export default function RecipeIngredients({ recipeId, items, batch, scale, steps, servings, onScaleDown, onScaleUp, onAddToList, onViewRecipe, Heading, toast }) {
   const linkTargets = useMemo(() => linkTargetsFor(recipeId), [recipeId]);
   const [ticks, toggleTick, clearTicks] = useIngredientTicks(recipeId);
-  const [selecting, setSelecting] = useState(false);
-  const [selected, setSelected] = useState(() => new Set());
 
   if (!items?.length) return null;
 
-  const itemIndices = items.reduce((acc, ing, i) => (ing.type === 'item' ? [...acc, i] : acc), []);
+  const count = items.filter((ing) => ing.type === 'item').length;
   const lineText = (ing) => (ing.type === 'item' ? scaleIngredientText(ing.text, scale) : ing.text);
-
-  // "Add to shopping list" opens a pick list with every ingredient ticked, so
-  // the ones already in the cupboard can be left out.
-  const startSelecting = () => {
-    setSelected(new Set(itemIndices));
-    setSelecting(true);
-    onListModeChange?.(true);
-  };
-  const stopSelecting = () => {
-    setSelecting(false);
-    setSelected(new Set());
-    onListModeChange?.(false);
-  };
-  const confirm = () => {
-    const chosen = items.filter((ing, i) => ing.type === 'item' && selected.has(i));
-    onAddToList?.(chosen, scale);
-    stopSelecting();
-  };
-  const toggleSelected = (i) => setSelected((prev) => {
-    const next = new Set(prev);
-    if (next.has(i)) next.delete(i); else next.add(i);
-    return next;
-  });
 
   const handleCopy = () => {
     const text = items
@@ -60,22 +33,19 @@ export default function RecipeIngredients({ recipeId, items, batch, scale, steps
       .catch(() => toast('Could not copy: your browser blocked the clipboard'));
   };
 
-  const checked = selecting ? selected : ticks;
-  const onCheck = selecting ? toggleSelected : toggleTick;
-
   return (
     <section className={styles.ingredients} aria-labelledby={`${recipeId}-ing`}>
       <div className={styles.sectionHead}>
-        <Heading id={`${recipeId}-ing`}>{selecting ? 'Add to shopping list' : 'Ingredients'}</Heading>
-        <span className={styles.n}>{itemIndices.length}</span>
-        {!selecting && ticks.size > 0 && (
+        <Heading id={`${recipeId}-ing`}>Ingredients</Heading>
+        <span className={styles.n}>{count}</span>
+        {ticks.size > 0 && (
           <button type="button" className={styles.textBtn} onClick={clearTicks} data-print-hide>
             Clear ticks
           </button>
         )}
       </div>
 
-      {(batch || servings) && !selecting && (
+      {(batch || servings) && (
         <div className={styles.scaler} data-print-hide>
           {/* The authored yield's own words ("4 servings", "8 patties",
               "About 24 balls"); an estimate stays "About N servings". */}
@@ -95,7 +65,7 @@ export default function RecipeIngredients({ recipeId, items, batch, scale, steps
           return (
             <li key={i}>
               <label className={styles.check}>
-                <input type="checkbox" checked={checked.has(i)} onChange={() => onCheck(i)} />
+                <input type="checkbox" checked={ticks.has(i)} onChange={() => toggleTick(i)} />
                 <span>
                   {linkIngredientText(lineText(ing), linkTargets).map((part, k) => (part.id ? (
                     <a
@@ -116,23 +86,12 @@ export default function RecipeIngredients({ recipeId, items, batch, scale, steps
       </ul>
 
       <div className={styles.ingActions} data-print-hide>
-        {selecting ? (
-          <>
-            <button type="button" className={`${styles.btn} ${styles.primary}`} onClick={confirm} disabled={selected.size === 0}>
-              Add {plural(selected.size, 'item')}
-            </button>
-            <button type="button" className={styles.btn} onClick={stopSelecting}>Cancel</button>
-          </>
-        ) : (
-          <>
-            {onAddToList && (
-              <button type="button" className={styles.btn} onClick={startSelecting}>
-                <Icon name="plus" />Add to shopping list
-              </button>
-            )}
-            <button type="button" className={styles.btn} onClick={handleCopy}>Copy</button>
-          </>
+        {onAddToList && (
+          <button type="button" className={styles.btn} onClick={() => onAddToList(items, scale)}>
+            <Icon name="plus" />Add to shopping list
+          </button>
         )}
+        <button type="button" className={styles.btn} onClick={handleCopy}>Copy</button>
       </div>
     </section>
   );

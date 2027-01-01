@@ -99,6 +99,17 @@ recipe on that entry renders as a modal or as a full page, and `state.tab`,
 the main view underneath (`recipes` or `pinned`). That is what makes Back,
 Forward **and reload** all restore what was actually on screen.
 
+An entry carries three more marks, only when they apply (`navHistory.js`):
+`scale` (the amount a meal opened the recipe at), `made` (the Recipes list's
+made filter, below) and `fromList` (a full page that began as a card, so the
+list is the entry right behind it). A layer copies the first two from the entry
+under it (`entryExtras`), so a reload with the shopping list open loses nothing.
+
+**"All recipes"** on a full recipe page steps Back only when the entry says
+`fromList`, which keeps the reader's place in the list. Anywhere else (a shared
+link, a meal, another recipe) it *pushes* the list, so Back from there returns
+to the recipe instead of leaving the site.
+
 ### Tabs (2026-09 mobile navigation)
 
 Three destinations: **Recipes** (the list), **Pinned** (`PinnedList`, every
@@ -141,7 +152,7 @@ What it lists is fixed in `SiteMenu.jsx` (`menuGroups`), in this order:
 |---|---|
 | Browse | All recipes; Surprise me; Meals |
 | Learn | Learn to Cook |
-| My kitchen | Pinned |
+| My kitchen | Pinned; Made |
 | This site | About; Share this site; Install the app |
 
 Only pages that exist. Left out on purpose: Chef's Drafts, the shopping list
@@ -150,6 +161,14 @@ the Recipes list are unchanged.
 
 - **All recipes** lands on the Recipes tab and clears the search, the category
   and the Filters sheet (App remounts `RecipeList` to drop the filters).
+- **Made** is the Recipes list with its made filter on, newest first, with the
+  date last made in each card's Made pill (`utils/cookDates.js`). The filter is
+  on the history entry (`state.made`, `withMade`), so Back from it returns to
+  where the menu was opened and a reload keeps it. The Filters sheet's Made
+  choice is the same state and rewrites the entry in place. `viewNow` names a
+  filtered list `VIEW_MADE` / `VIEW_UNMADE`, so "All recipes" from it is a real
+  move. A Chef's Draft marked made is in it too, with its draft pill, and gets
+  a Chef's Drafts chip there: the one place the list shows a draft.
 - **Surprise me** opens one random recipe from `SURPRISE_POOL`
   (`utils/surpriseRecipe.js`: written Cookbook recipes, so never a placeholder
   and never a Chef's Draft), never the recipe already open. Over a list it is
@@ -175,7 +194,8 @@ already on screen only closes the menu (`menuGoAction`) and scrolls to the top.
 Chef's Drafts (`section: "CHEFS DRAFTS"`, `isDraft` in `sections.js`) are
 recipes built but not cooked yet, kept for Adam's own reference. They are **not
 part of the Cookbook**: `catalog.js` `ROWS` leaves them out, so the list, its
-chips and counts and the Filters sheet never show one, and
+chips and counts and the Filters sheet never show one (except the made filter,
+once a draft has been cooked), and
 `recipeIndex.js` `cookbookRecipes` is the Cookbook without them. Search is the exception: it finds drafts too (see §3a), each card
 wearing its draft pill. Recently viewed skips them; Pinned, the shopping list and the cook
 log keep a draft Adam put there.
@@ -185,7 +205,9 @@ a push in, Back out, a list entry put behind a direct load, and a prerendered
 file (`noindex`, never in the sitemap). The only way in from the UI is a small
 muted footer link after the last category on the Recipes tab. A draft opened
 there opens as a full page, so Back returns to `/drafts/`. A draft's own page
-still works by path and by `?recipe=`, labelled `DRAFT_LABEL`.
+still works by path and by `?recipe=`, labelled `DRAFT_LABEL`. Once it is marked
+made on this device, its card, page and photo caption say only that it is a
+draft (`draftLabel`, `photoCaptionFor`), never "not cooked yet".
 
 Graduating a draft into the Cookbook is a one-field change to its `section`;
 `isDraft` is the only test any surface uses. (Plus `added`, the go-live date,
@@ -257,7 +279,10 @@ page drift apart the moment they are two components.
 Both frames give `RecipeView` a sticky bar (at most 56px, so the modal's Close
 is always on screen at 390px) and put their own controls in it: the page's
 "All recipes", the modal's "Open full page" and Close. A photo shows beside the
-title only when one exists; there is no placeholder hero. The modal returns
+title only when one exists; there is no placeholder hero. On a phone the photo
+is on top at 16:9 and the category and tags come after the actions
+(`hooks/useNarrow.js` moves them in the page, so Tab order matches the screen):
+the name and Start cook mode are on the first 390x844 screen of every recipe. The modal returns
 focus to the card that opened it when it closes.
 
 On a wide frame (760px and up) the ingredients sit beside the method. The
@@ -339,6 +364,14 @@ has none (`matchRecipe` / `searchMatches`).
 not count them (the "N more planned" text was removed on 2026-12-24). The
 Chef's Drafts page names them under "Planned" (§3). They still have a URL and
 still open in the app if someone has one; they just are not browsable.
+
+**Quickest first** (`utils/totalTime.js`) is one switch, off by default, owned by
+`App.jsx` and shown twice: beside Filters on the list and beside the result
+count in search. The time is prep + cooking + `waitTime`, so a dish that
+marinates overnight is not quick. Rows with no time go last, Chef's Drafts
+after those. On the list it replaces the headings with one run of cards that
+name their category; with a category chosen, the heading stays and the order
+applies inside it. It is not in the URL and not saved.
 
 **Category colour.** Each category owns one colour of its own (`HEADINGS[].color`).
 Its 13% and 30% tints are mixed in JavaScript (`src/utils/colour.js`) and
@@ -585,8 +618,13 @@ the estimate from a recipe's category.
 existing list through the same `addListItems`, one recipe at a time. Each line
 keeps the `meal` id it came from (none from a recipe's own page), and adding
 again replaces only lines with the same recipe and the same source. So two meals
-that share a recipe each keep their own amounts, and the list heads those groups
-"<recipe>, for <meal>". Amounts are not added up.
+that share a recipe each keep their own amounts. Amounts are not added up.
+
+On the list a dinner is one group, headed by its name, with its recipes under
+it; a recipe added from its own page is a group by itself. Every heading has a
+Remove. Remove, Remove checked and Clear all offer Undo in the toast until the
+list closes. Adding again keeps the check mark on a line whose text is the same.
+A line that is only water is never added. The rules are `utils/shoppingLines.js`.
 
 **This week** (2026-12, `MealsPage`). A weeknight dinner's card has a tick box
 and, once ticked, the servings control; a bar counts the ticks and its button
@@ -706,7 +744,7 @@ consequences follow and are worth knowing before they bite:
    key it writes is `brl_`-prefixed (`brl_cook_log`, `brl_made_v1`,
    `brl_pinned_v1`, `brl_week_picks`, `brl_lessons_done_v1`, `brl_recently_viewed`, `brl_show_why` and
    `brl_step_amounts` (the Display settings, `'0'` when turned off),
-   `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_meal_servings`, `brl_sw_reloaded`;
+   `brl_shopping_list`, `brl_state_version`; session: `brl_ingredient_ticks`, `brl_recipe_scale`, `brl_meal_servings`, `brl_sw_reloaded`;
    cache: `brl-photos`). `brl_dark_mode`, `brl_hide_blanks` and
    `brl_collapsed_sections` are no longer read. Keep it that way; never
    introduce an unprefixed key.
@@ -766,6 +804,8 @@ src/
     useMacroEstimate.js     ★ macros for one recipe; loads the nutrition data on demand (§11)
     useShoppingList / useCookLog / useCookHistory / usePinnedRecipes /
     useRecentlyViewed / useFocusTrap / useIngredientTicks
+    useRecipeScale.js       the servings a recipe is set to, kept for the session
+    useNarrow.js            whether the recipe header is stacked, as on a phone
 
   data/
     recipes.json            ★ the content
@@ -789,9 +829,12 @@ src/
     recipePhoto.js          the ONE place a recipe's photo URL is resolved
     photoFiles.js           rules for the src/photos/ drop folder (+ photoCredits.json guard)
     photoCredit.js          AI-photo credits (data/photoCredits.json); also imported by prerender.mjs
-    photoCaption.js         the caption under an AI photo (Cookbook adds the tested sentence)
+    photoCaption.js         the caption under an AI photo (Cookbook adds the cooked sentence)
     currentEntry.js         the current URL and history entry, read and written
     navHistory.js           tab + layer history rules (shopping list, site menu), injectable history (tested)
+    totalTime.js            "Quickest first": the time it counts and the order
+    cookDates.js            the cook log by the day: one cook a day, last made, newest first
+    servingSteps.js         the amounts the servings control steps through
     surpriseRecipe.js       the menu's "Surprise me": the pool and the pick
     colour.js               tint mixing + WCAG contrast for the category palette
     search.js               one search across the Cookbook + drafts (Name / Ingredient / All)
@@ -938,6 +981,23 @@ without a phone — see `screenLock.test.js`.
 > no preview environment — the criterion could not be met before deploying. The
 > logic is unit-tested including revoke-then-return; a real phone confirmation
 > against the live site is still outstanding.
+
+---
+
+## 12a. Servings and the cook log
+
+**Servings.** The control goes in whole numbers from a quarter of the recipe to
+four times it (`utils/servingSteps.js`): a recipe for 6 goes 2, 3, 4 ... 24.
+Recipes counted in pieces by the dozen ("30 rolls") keep the plain multiples
+that come out whole. A `batch` recipe goes by whole pans (`utils/batch.js`).
+The amount is kept in `sessionStorage` per recipe (`hooks/useRecipeScale.js`),
+so a refresh and "Open full page" keep it; it is never in the address. It is
+saved with the amount the recipe was opened at, and a meal opening a recipe
+clears it, so the meal's own amount wins.
+
+**Cook log.** A day counts once (`utils/cookDates.js`): "Made it" logs today by
+itself the first time, and "Log a cook" after it on the same day adds nothing.
+"Log a cook" also marks the recipe made, so it is in the Made list.
 
 ---
 

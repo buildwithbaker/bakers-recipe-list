@@ -13,6 +13,7 @@ const recipe = { ...plain, batch: 'one 9x13' };
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
 });
 afterEach(() => {
@@ -81,8 +82,7 @@ describe('RecipeView with a batch recipe', () => {
   it('leaves a recipe without batch scaling servings and steps', () => {
     render(<RecipeView recipe={plain} headingLevel={1} />);
     const before = stepText();
-    fireEvent.click(button('More servings'));
-    fireEvent.click(button('More servings'));
+    for (let i = 0; i < 6; i++) fireEvent.click(button('More servings'));
     expect(button('More servings').parentElement.querySelector('span').textContent).toBe('12 servings (×2)');
     expect(stepText()).not.toBe(before);
     expect(screen.getByText(SCALED_STEPS_NOTE)).toBeTruthy();

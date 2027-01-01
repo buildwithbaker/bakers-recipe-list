@@ -141,10 +141,10 @@ What the entry does:
 | `og:image` | the photo; `og:image:alt` is the recipe name | the photo, unmarked (a burned-in mark is still an open decision); `og:image:alt` is the entry's `alt` |
 
 The caption is the label (the faint badge is decorative, and exempt from
-`contrast.test.js`). It reads "AI-generated image, not a photo of this recipe as
-cooked." It adds "Every Cookbook recipe is cooked and tested by a real person
-before it's posted.", since every recipe on the site is a Cookbook recipe. The
-caption is `src/utils/photoCaption.js`.
+`contrast.test.js`). On a Cookbook recipe it reads "AI-generated image. Every
+dish here has been cooked by a real person. Steps get updated." A Chef's Draft
+says it has not been cooked yet instead, until it is marked made on that device. A meal's photo collage carries the same
+cooked line. The words are `src/utils/photoCaption.js`.
 
 `src/utils/photoCredits.test.js` fails the suite when an entry names an id
 that is not a recipe or has no photo in `src/photos/`, or when an `"ai": true`
@@ -164,8 +164,8 @@ A photo can go into `src/photos/` before its recipe is written (a record with
   `generated/` folder cannot show it either.
 - No link-preview image is made, because blanks get no prerendered page.
 
-Dormant matters for the label: the AI caption says the recipe was cooked and
-tested, which an unwritten recipe never was. When the recipe is filled in
+Dormant matters for the label: the AI caption says the dish has been
+cooked, which an unwritten recipe never was. When the recipe is filled in
 (`is_blank: false`), the next build makes its sizes and the photo appears, with
 no second step. Check that the photo still matches the recipe as written
 before merging that change, and replace it if it does not. The rule lives in

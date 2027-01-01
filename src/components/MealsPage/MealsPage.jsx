@@ -12,7 +12,7 @@ import { mealsPath } from '../../utils/recipeRoute.js';
 import { isModifiedClick } from '../../utils/isModifiedClick.js';
 import { joinNames } from '../../utils/mealPlan.js';
 import { canScale, defaultPeople, maxPeople, mealPortions } from '../../utils/mealServings.js';
-import { scaledItemTexts } from '../../utils/scaleIngredient.js';
+import { isWaterLine, shoppingTexts } from '../../utils/shoppingLines.js';
 import { isWeekly, rememberedPeople } from '../../utils/weekPicks.js';
 import { MEALS_DOCUMENT_TITLE, SITE_NAME } from '../../utils/siteTitle.js';
 import { useWeekPicks } from '../../hooks/useWeekPicks.js';
@@ -25,10 +25,11 @@ import {
 import styles from './MealsPage.module.css';
 
 // Whether every line this meal has on the list is one it would add now. Lines
-// taken off by hand (already in the cupboard) are not a difference.
+// taken off by hand (already in the cupboard) are not a difference, and nor is
+// water on a list saved before water was left off.
 function listMatches(lines, portions) {
-  const now = new Map(portions.map(({ recipe, scale }) => [recipe.id, new Set(scaledItemTexts(recipe.ingredients, scale))]));
-  return lines.every((line) => now.get(line.recipe)?.has(line.text));
+  const now = new Map(portions.map(({ recipe, scale }) => [recipe.id, new Set(shoppingTexts(recipe.ingredients, scale))]));
+  return lines.every((line) => isWaterLine(line.text) || now.get(line.recipe)?.has(line.text));
 }
 
 /** @param people null when not ticked; @param lines this meal's lines on the shopping list */
