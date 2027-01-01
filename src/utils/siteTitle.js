@@ -6,7 +6,7 @@
 export const SITE_NAME = "Baker's Recipe List";
 
 export function recipeDocumentTitle(name) {
-  return `${name} — ${SITE_NAME}`;
+  return `${name} - ${SITE_NAME}`;
 }
 
 // The About page's title, built the same way as a recipe's. prerender.mjs

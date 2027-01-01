@@ -92,8 +92,8 @@ describe('prerendered Learn to Cook page', () => {
 
   it('writes dist/learning-to-cook/index.html with its own title and description, and only those', () => {
     const html = read('learning-to-cook', 'index.html');
-    expect(html).toContain("<title>Learn to Cook — Baker&#39;s Recipe List</title>");
-    expect(html).toContain('<meta property="og:title" content="Learn to Cook — Baker&#39;s Recipe List">');
+    expect(html).toContain("<title>Learn to Cook - Baker&#39;s Recipe List</title>");
+    expect(html).toContain('<meta property="og:title" content="Learn to Cook - Baker&#39;s Recipe List">');
     expect(html).not.toContain('<title>Shell</title>');
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html).toContain(`<meta name="description" content="${LEARNING_DESCRIPTION}">`);

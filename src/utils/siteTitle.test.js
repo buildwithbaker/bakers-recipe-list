@@ -3,8 +3,8 @@ import { describe, it, expect } from 'vitest';
 import { SITE_NAME, recipeDocumentTitle } from './siteTitle.js';
 
 describe('recipeDocumentTitle', () => {
-  it('names the recipe first, then the site, with an em dash', () => {
-    expect(recipeDocumentTitle('Pulled Pork')).toBe("Pulled Pork — Baker's Recipe List");
+  it('names the recipe first, then the site, with a plain hyphen', () => {
+    expect(recipeDocumentTitle('Pulled Pork')).toBe("Pulled Pork - Baker's Recipe List");
   });
 
   // Closing a recipe restores the title that was there before it opened, which
