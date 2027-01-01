@@ -15,7 +15,7 @@
 
 @media (max-width: 719px) {
   .bottom {
-    display: flex;
+    display: none;
   }
   /* Hidden under a modal or sheet: they mark themselves data-hides-tabbar. */
   :global(:root:has([data-hides-tabbar])) .bottom {
